@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>2026-11-28 文献日报 - 文献追踪系统</title>
+<link href="../style.css" rel="stylesheet"/>
+<link href="../bookmarks.css" rel="stylesheet"/>
+<script defer="" src="../exports.js"></script>
+<script defer="" src="../bookmarks.js"></script>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="文献追踪" name="apple-mobile-web-app-title"/>
+<meta content="#f59e0b" name="theme-color"/>
+<link href="2026-11-28.xml" rel="alternate" title="2026-11-28 日报 RSS" type="application/rss+xml"/>
+<link href="../daily-common.css" rel="stylesheet"/>
+<style id="daily-enhancement-style">
+#daily-enhancement-top-nav, #daily-enhancement-bottom-nav {
+    margin-top: 18px;
+}
+
+.daily-page-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.daily-page-nav-link,
+.daily-page-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: rgba(255,255,255,0.92);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: all var(--transition-fast);
+}
+
+.daily-page-nav-link:hover,
+.daily-page-nav-pill:hover {
+    color: var(--accent-primary);
+    border-color: rgba(99,102,241,0.35);
+    background: rgba(99,102,241,0.08);
+}
+
+.daily-page-nav-disabled {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.daily-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.daily-title-link:hover {
+    color: var(--accent-primary);
+}
+
+.daily-permalink-link {
+    margin-left: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.daily-permalink-link:hover {
+    color: var(--accent-primary);
+}
+
+.daily-inline-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.daily-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--accent-primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.daily-inline-link:hover {
+    color: var(--accent-hover);
+}
+
+.daily-toc-card {
+    max-height: min(74vh, calc(100vh - 40px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable both-edges;
+    padding-right: 12px;
+}
+
+.daily-toc-card::-webkit-scrollbar {
+    width: 10px;
+}
+
+.daily-toc-card::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.28);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.daily-toc-card::-webkit-scrollbar-track {
+    background: rgba(148, 163, 184, 0.10);
+    border-radius: 999px;
+}
+
+.daily-outline-scroll {
+    max-height: min(40vh, calc(100vh - 320px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable both-edges;
+    padding-right: 6px;
+}
+
+.daily-outline-scroll::-webkit-scrollbar {
+    width: 10px;
+}
+
+.daily-outline-scroll::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.28);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.daily-outline-scroll::-webkit-scrollbar-track {
+    background: rgba(148, 163, 184, 0.10);
+    border-radius: 999px;
+}
+
+.daily-outline-group + .daily-outline-group {
+    margin-top: 14px;
+}
+
+.daily-outline-group-title {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.daily-outline-group-title:hover {
+    color: var(--accent-primary);
+}
+
+.daily-outline-list {
+    display: grid;
+    gap: 6px;
+}
+
+.daily-outline-link {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 12px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(148,163,184,0.18);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.daily-outline-link:hover {
+    color: var(--accent-primary);
+    background: rgba(99,102,241,0.08);
+}
+
+.daily-outline-link-highlight {
+    border-color: rgba(99,102,241,0.24);
+}
+
+.daily-outline-meta {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.daily-topic-anchor {
+    margin-left: 8px;
+}
+
+@media (max-width: 980px) {
+    .daily-toc-card {
+        max-height: none;
+    }
+    .daily-outline-scroll {
+        max-height: none;
+    }
+}
+</style></head>
+<body>
+<div class="daily-shell">
+<div class="daily-topbar">
+<div class="daily-topbar-left">
+<a class="back-link" href="../index.html">← 返回主页</a>
+<span class="daily-mini-chip">AI × Science Daily</span>
+</div>
+<div class="daily-topbar-right">
+<a class="daily-mini-chip" href="2026-11-28.xml">📡 当日 RSS</a>
+<a class="daily-mini-chip" href="../feed.xml">📰 全站 RSS</a>
+<span class="daily-mini-chip">2026-11-28</span>
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="切换主题">🌙</button>
+</div>
+</div>
+<nav aria-label="日报日期导航" class="daily-nav daily-nav-top"><a class="daily-nav-link daily-nav-prev" href="2026-11-27.html">← 前一天 · 2026-11-27</a><a class="daily-nav-home" href="../index.html#daily">📅 日报索引</a><span class="daily-nav-link daily-nav-disabled">后一天 →</span></nav>
+<nav aria-label="移动目录" class="daily-toc-sticky">
+<a href="#summary">摘要</a>
+<a href="#core-focus">核心关注</a>
+<a href="#papers">今日文献</a>
+</nav>
+<div class="daily-layout">
+<article class="daily-article">
+<div class="daily-hero">
+<div class="daily-kicker">AI 文献日报</div>
+<h1 class="daily-title">AI × Science 文献日报 2026/11/28</h1>
+<p class="daily-subtitle">聚焦 AI × 物理 / 化学 / 材料交叉方向，按交叉强度与方向匹配度排序。</p>
+<div class="daily-stats">
+<div class="daily-stat">
+<div class="daily-stat-label">日报精选</div>
+<div class="daily-stat-value">38</div>
+</div>
+<div class="daily-stat">
+<div class="daily-stat-label">AI × 科学交叉</div>
+<div class="daily-stat-value">2</div>
+</div>
+<div class="daily-stat">
+<div class="daily-stat-label">主线候选</div>
+<div class="daily-stat-value">38</div>
+</div>
+<div class="daily-stat">
+<div class="daily-stat-label">arXiv / 期刊</div>
+<div class="daily-stat-value">0<small> / 38</small></div>
+</div>
+</div>
+<p class="daily-filter-note">原始候选 41 篇 → 剔除偏题 3 篇 → 主线 38 篇 → 精选 38 篇。</p>
+<details aria-label="今日概览" class="daily-viz"><summary>📊 今日分布图（主题 / 来源 / 分层）</summary><div class="daily-viz-grid"><svg aria-label="主题分布" class="daily-viz-svg" role="img" style="max-width:100%;height:auto" viewbox="0 0 360 210"><title>主题分布</title><text class="vt" x="8" y="20">主题分布</text><text class="vl" x="8" y="50">其他</text><rect class="vb" height="18" rx="5" width="190.0" x="142" y="36"></rect><text class="vn" x="338" y="50">27</text><text class="vl" x="8" y="78">磁性·自旋电子学</text><rect class="vb" height="18" rx="5" width="35.2" x="142" y="64"></rect><text class="vn" x="183.2" y="78">5</text><text class="vl" x="8" y="106">其他凝聚态</text><rect class="vb" height="18" rx="5" width="21.1" x="142" y="92"></rect><text class="vn" x="169.1" y="106">3</text><text class="vl" x="8" y="134">AI×化学·材料</text><rect class="vb" height="18" rx="5" width="7.0" x="142" y="120"></rect><text class="vn" x="155.0" y="134">1</text><text class="vl" x="8" y="162">量子信息·计算</text><rect class="vb" height="18" rx="5" width="7.0" x="142" y="148"></rect><text class="vn" x="155.0" y="162">1</text><text class="vl" x="8" y="190">铁电·极化</text><rect class="vb" height="18" rx="5" width="7.0" x="142" y="176"></rect><text class="vn" x="155.0" y="190">1</text></svg><svg aria-label="来源构成" class="daily-viz-svg" role="img" style="max-width:100%;height:auto" viewbox="0 0 360 70"><title>来源构成</title><text class="vt" x="8" y="20">来源构成</text><text class="vl" x="8" y="50">期刊</text><rect class="vb" height="18" rx="5" width="190.0" x="142" y="36"></rect><text class="vn" x="338" y="50">38</text></svg><svg aria-label="方向分层" class="daily-viz-svg" role="img" style="max-width:100%;height:auto" viewbox="0 0 360 126"><title>方向分层</title><text class="vt" x="8" y="20">方向分层</text><text class="vl" x="8" y="50">神经网络势·电子结构</text><rect class="vb" height="18" rx="5" width="0.0" x="142" y="36"></rect><text class="vn" x="148.0" y="50">0</text><text class="vl" x="8" y="78">AI × 物理/材料/化学</text><rect class="vb" height="18" rx="5" width="10.6" x="142" y="64"></rect><text class="vn" x="158.6" y="78">2</text><text class="vl" x="8" y="106">其他物理/材料</text><rect class="vb" height="18" rx="5" width="190.0" x="142" y="92"></rect><text class="vn" x="338" y="106">36</text></svg></div></details>
+<div class="daily-page-nav" id="daily-enhancement-top-nav"><a class="daily-page-nav-link" href="2026-11-27.html">前一天 · 2026-11-27</a><span class="daily-page-nav-link daily-page-nav-disabled">后一天 · 暂无</span><a class="daily-page-nav-link" href="2026-11-28.html">最新一期 · 2026-11-28</a><a class="daily-page-nav-link" href="index.html">日报归档</a><a class="daily-page-nav-link" href="2026-11-28.xml">当日RSS</a><a class="daily-page-nav-link" href="../feed.xml">站点RSS</a><a class="daily-page-nav-link" href="../index.html">主页</a><a class="daily-page-nav-link" href="#summary">今日摘要</a><a class="daily-page-nav-link" href="#papers">今日文献</a></div></div>
+<section class="daily-section" id="summary">
+<div class="daily-section-head">
+<span class="daily-section-index">01</span>
+<h2 class="daily-section-title">今日摘要</h2>
+</div>
+<div class="daily-summary-card">
+<p><strong>总览：</strong>今日精选 38 篇：AI × 物理 / 材料 / 化学 2 篇、其他物理 / 材料进展 36 篇。（AI 摘要服务今日不可用，以下条目的中文标题与摘要可能为机器翻译。）</p>
+<p><strong>与我们研究方向的总体关系：</strong>本日文献与团队研究的交集主要集中在机器学习与物理建模，并落到磁性、自旋以及自旋—晶格耦合、晶体结构、功能材料和结构—性质关系、非共线磁性、DMI/Kitaev 相互作用和交替磁性、铁电/多铁、极化翻转和电场驱动过程。对现有工作最直接的价值是提供可复用的表示、采样或验证流程，而不是替代具体材料体系的物理判断。</p>
+</div>
+</section>
+<section class="daily-section daily-core-section" id="core-focus">
+<div class="daily-section-head">
+<span class="daily-section-index">🎯</span>
+<h2 class="daily-section-title">核心关注（ML × ferro / 凝聚态）</h2>
+<span class="daily-core-count">6 篇</span>
+</div>
+<ol class="daily-core-list">
+<li class="daily-core-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.75804?af=R">
+<div class="daily-core-number">01</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-1">基于人工智能的大自旋劈裂新型反铁磁候选材料生成式搜索</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 8 / 10" class="daily-relevance is-cross" title="AI×科学交叉 8 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:80.0%"></i></span><strong>8</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-core-work">《先进材料》，EarlyView。</p>
+<a class="daily-core-jump" href="#paper-1">查看完整卡片 ↓</a>
+</div>
+</li>
+<li class="daily-core-card" data-bookmark-key="https://www.nature.com/articles/s41524-026-02342-0">
+<div class="daily-core-number">02</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-2">LeMat-GenBench：晶体生成模型的统一评估框架</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 8 / 10" class="daily-relevance is-cross" title="AI×科学交叉 8 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:80.0%"></i></span><strong>8</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-core-work">LeMat-GenBench：晶体生成模型的统一评估框架</p>
+<a class="daily-core-jump" href="#paper-2">查看完整卡片 ↓</a>
+</div>
+</li>
+<li class="daily-core-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0010465526005205?dgcid=rss_sd_all">
+<div class="daily-core-number">03</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-3">AlterSeeK-Path：用于显示交变磁自旋分裂的广义能带结构路径的系统构建</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-core-work">出版日期：2026 年 11 月 26 日在线发布来源：计算机物理通讯 作者：Yujia Teng、Mesfin Eshete、Andrea Urru、Daniel Seleznev、Se Young Park、Seba…</p>
+<a class="daily-core-jump" href="#paper-3">查看完整卡片 ↓</a>
+</div>
+</li>
+<li class="daily-core-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79938?af=R">
+<div class="daily-core-number">04</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-5">通过多模态4D-STEM对铁电材料的原子级理解</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-core-work">《先进功能材料》，EarlyView。</p>
+<p class="daily-core-why">🎯 与你方向的关键词重合：ferroelectric。</p>
+<a class="daily-core-jump" href="#paper-5">查看完整卡片 ↓</a>
+</div>
+</li>
+<li class="daily-core-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79315?af=R">
+<div class="daily-core-number">05</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-4">增强自旋电子泊松测辐射热计对黑体辐射的灵敏度</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-core-work">先进功能材料，EarlyView。</p>
+<a class="daily-core-jump" href="#paper-4">查看完整卡片 ↓</a>
+</div>
+</li>
+<li class="daily-core-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79821?af=R">
+<div class="daily-core-number">06</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-6">非共线反铁磁薄膜中的自旋结构导航</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-core-work">《先进功能材料》，EarlyView。</p>
+<a class="daily-core-jump" href="#paper-6">查看完整卡片 ↓</a>
+</div>
+</li>
+</ol>
+</section>
+<section class="daily-section" id="papers">
+<div class="daily-section-head">
+<span class="daily-section-index">📚</span>
+<h2 class="daily-section-title">今日文献</h2>
+<span class="daily-core-count">38 篇 · 0 含图深析</span>
+</div>
+<section class="daily-priority-group"><h3>🤖 AI × 物理 / 材料 / 化学</h3><p>机器学习与第一性原理、分子动力学、材料与化学问题的交叉研究。</p><ol class="daily-paper-list">
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.75804?af=R" id="paper-1">
+<span class="daily-paper-number">01</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.75804?af=R" rel="noopener noreferrer" target="_blank">基于人工智能的大自旋劈裂新型反铁磁候选材料生成式搜索</a><a class="daily-permalink-link" href="#paper-1" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.75804?af=R" rel="noopener noreferrer" target="_blank">AI‐Based Generative Search for New Altermagnetic Candidates With Large Spin Splitting</a><a class="daily-permalink-link" href="#paper-1" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Jiwon Choi、Yuhyun Cha、Yoon‐Gu Kang、Ze‐Feng Gao、Zhong‐Yi Lu、Claudio Zeni 等 7 人。</span><span class="daily-byline-source">Wiley: Advanced Materials: Table of Contents，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · 磁性·自旋电子学</span><span aria-label="AI×科学交叉 8 / 10" class="daily-relevance is-cross" title="AI×科学交叉 8 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:80.0%"></i></span><strong>8</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进材料》，EarlyView。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.75804?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-1">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.nature.com/articles/s41524-026-02342-0" id="paper-2">
+<span class="daily-paper-number">02</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.nature.com/articles/s41524-026-02342-0" rel="noopener noreferrer" target="_blank">LeMat-GenBench：晶体生成模型的统一评估框架</a><a class="daily-permalink-link" href="#paper-2" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.nature.com/articles/s41524-026-02342-0" rel="noopener noreferrer" target="_blank">LeMat-GenBench: a unified evaluation framework for crystal generative models</a><a class="daily-permalink-link" href="#paper-2" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Siddharth Betala、Samuel P. Gleason、Ali Ramlaoui、Andy Xu、Georgia Channing、Daniel Levy 等 15 人。</span><span class="daily-byline-source">npj Computational Materials，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · AI×化学·材料</span><span aria-label="AI×科学交叉 8 / 10" class="daily-relevance is-cross" title="AI×科学交叉 8 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:80.0%"></i></span><strong>8</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>LeMat-GenBench：晶体生成模型的统一评估框架</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">LeMat-GenBench: a unified evaluation framework for crystal generative models</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.nature.com/articles/s41524-026-02342-0" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-2">页内定位</a></div></div>
+</div>
+</li>
+</ol></section><section class="daily-priority-group"><h3>🧲 其他物理 / 材料进展</h3><p>不含机器学习成分的凝聚态、铁电磁性与材料工作。</p><ol class="daily-paper-list">
+<li class="daily-paper-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0010465526005205?dgcid=rss_sd_all" id="paper-3">
+<span class="daily-paper-number">03</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0010465526005205?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">AlterSeeK-Path：用于显示交变磁自旋分裂的广义能带结构路径的系统构建</a><a class="daily-permalink-link" href="#paper-3" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0010465526005205?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">AlterSeeK-Path: Systematic construction of generalized band-structure paths for displaying altermagnetic spin splitting</a><a class="daily-permalink-link" href="#paper-3" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-source">ScienceDirect，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 磁性·自旋电子学</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>出版日期：2026 年 11 月 26 日在线发布来源：计算机物理通讯 作者：Yujia Teng、Mesfin Eshete、Andrea Urru、Daniel Seleznev、Se Young Park、Sebastian E. Reyes-Lillo、Karin M. Rabe</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Publication date: Available online 26 November 2026 Source: Computer Physics Communications Author(s): Yujia Teng, Mesfin Eshete, Andrea Urru, Daniel Seleznev, Se Young Park, Sebastian E. Reyes-Lillo, Karin M. Rabe</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.sciencedirect.com/science/article/pii/S0010465526005205?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-3">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79315?af=R" id="paper-4">
+<span class="daily-paper-number">04</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79315?af=R" rel="noopener noreferrer" target="_blank">增强自旋电子泊松测辐射热计对黑体辐射的灵敏度</a><a class="daily-permalink-link" href="#paper-4" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79315?af=R" rel="noopener noreferrer" target="_blank">Enhanced Sensitivity to Blackbody Radiation in Spintronic Poisson Bolometers</a><a class="daily-permalink-link" href="#paper-4" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Ziyi Yang、Sakshi Gupta、Jehan Shalabi、Daien He、Leif Bauer、Mohamed A. Mousa 等 8 人。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 磁性·自旋电子学</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>先进功能材料，EarlyView。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79315?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-4">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79938?af=R" id="paper-5">
+<span class="daily-paper-number">05</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79938?af=R" rel="noopener noreferrer" target="_blank">通过多模态4D-STEM对铁电材料的原子级理解</a><a class="daily-permalink-link" href="#paper-5" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79938?af=R" rel="noopener noreferrer" target="_blank">Atomic‐Scale Understanding of Ferroelectric Materials Enabled by Multimodal 4D‐STEM</a><a class="daily-permalink-link" href="#paper-5" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Shiyu Wang、Lin Gu、Qinghua Zhang。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 铁电·极化</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进功能材料》，EarlyView。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与你方向的关键词重合：ferroelectric。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79938?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-5">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79821?af=R" id="paper-6">
+<span class="daily-paper-number">06</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79821?af=R" rel="noopener noreferrer" target="_blank">非共线反铁磁薄膜中的自旋结构导航</a><a class="daily-permalink-link" href="#paper-6" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79821?af=R" rel="noopener noreferrer" target="_blank">Navigating Spin Architectures in Non‐Collinear Antiferromagnetic Thin Films</a><a class="daily-permalink-link" href="#paper-6" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Freya Johnson、Jan Zemen、Geri Topore、Michele Shelly Conroy、Jayjit Kumar Dey、Connor S. Inglis 等 20 人。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 磁性·自旋电子学</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进功能材料》，EarlyView。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79821?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-6">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11706421/latest" id="paper-7">
+<span class="daily-paper-number">07</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11706421/latest" rel="noopener noreferrer" target="_blank">复合材料ABnC宇航服对行星体屏蔽能力的对比评价</a><a class="daily-permalink-link" href="#paper-7" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11706421/latest" rel="noopener noreferrer" target="_blank">Comparative evaluation of the shielding capacities between space suits made from the composite material ABnC on planetary bodies</a><a class="daily-permalink-link" href="#paper-7" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Lasany Arfin Kunja、Yu Yi、Eojin Kim、Jongdae Sohn、Jonggil Jung。</span><span class="daily-byline-source">Preprints，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 磁性·自旋电子学</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>月球和火星是未来人类在地球之外探索的首要目标，也是未来人类最有可能居住的地方之一。极端辐射是人类居住的重大障碍。银河宇宙辐射、太阳粒子和反照率辐射事件已在自由空间以及行星和卫星表面被检测到。与地球不同，月球和火星由于磁场较弱且大气层极薄，因此不会为潜在的安全区提供任何保护。在这项研究中，我们研究了宇航服可能材料的辐射屏蔽性能。除了传统材料之外，我们还研究了由芳香酰胺聚合物 (A) 和氮化硼纳米管 (B) 制成的 ABn 复合材料。这种复合材料可以纺成纤维并制成用于宇航服的纺织材料。我们在 MULASSIS（多层屏蔽仿真软件）中进行了蒙特卡罗仿真，以测试 ABnC 对 GCR 和二次辐射的各种贡献的屏蔽效率，并将其与传统材料进行比较。我们发现，富含氢的 A 对于大多数辐射类型（包括快二次中子）效果最佳，而富含硼的 AB5C 对热中子提供了最佳的屏蔽质量。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">The Moon and Mars are the primary targets for future human exploration outside of Earth and are also among the most likely places for future human habitation. Extreme radiation is a significant barrier to human settlement. Galactic cosmic radiation, solar particles, and albedo radiation events have been detected in free space and on the surfaces of planets and moons. Unlike Earth, the Moon and Mars do not provide any protection for a potential secure zone because of their weak magnetic fields and extremely thin atmospheres. In this study, we investigated the radiation shielding properties of possible materials for space suits. In addition to conventional materials, we investigated an ABn composite made from Aromatic Amide Polymer (A) and Boron Nitride nanotubes (B). This composite material can be spun into fibers and made into textile materials to be utilized in space suits. We performed Monte-Carlo simulations in MULASSIS (Multi-Layered Shielding Simulation Software) to test the shielding efficiency of ABnC against various contributions of GCR and secondary radiation, and compare it against traditional materials. We found that A, which is rich in hydrogen, worked best for most radiation types, including fast secondary neutrons, while AB5C, which is rich in boron, provides the best shielding qualities against thermal neutrons.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11706421/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-7">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11882628/latest" id="paper-8">
+<span class="daily-paper-number">08</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11882628/latest" rel="noopener noreferrer" target="_blank">优化真核病原体和载体共表达网络的构建以推断基因功能</a><a class="daily-permalink-link" href="#paper-8" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11882628/latest" rel="noopener noreferrer" target="_blank">Optimising construction of co-expression networks for eukaryotic pathogens and vectors to infer gene function</a><a class="daily-permalink-link" href="#paper-8" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Freyja A Redmond、Daniel J Rigden、Andrew R Jones。</span><span class="daily-byline-source">Preprints，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>背景 真核病原体、载体和宿主信息学资源 (VEuPathDB) 拥有 195 种生物体的 RNA-seq 数据集，其中许多生物体的功能注释有限。共表达网络结合这些数据集的信号来识别具有相似表达模式的基因，这些基因可能共享转录控制并提供有价值的功能线索。这样的网络在 VEuPathDB 上尚不可用。方法网络是根据 VEuPathDB RNA-seq 数据集针对七个基因组（烟曲霉、构巢曲霉、冈比亚按蚊、耳念珠菌、伯氏疟原虫、恶性疟原虫和弓形虫）构建的。比较预处理（批量校正和分位数归一化），然后在测试三种共表达方法之前应用最佳预处理：皮尔逊相关系数（PCC）、相互排名（MR）和加权基因共表达网络分析（WGCNA）。通过基因本体（GO）术语预测（邻居投票 AUROC）和蛋白质复合物恢复（AUPRC）来评估网络。通过二次抽样估计最小样本量，并通过基因的顶级伙伴共享 GO 术语或复杂成员资格的频率来评估效用。结果 批量校正改善了 PCC 和 WGCNA；分位数归一化仅改善了 WGCNA。各种方法的邻域投票 AUROC 值相似 (0.72–0.73)，但 MR 实现了最高的复合物回收 AUPRC（0.64，而排名 PCC 为 0.59，WGCNA 为 0.46）。所有子采样网络的 AUROC 均超过 0.7，其中烟曲霉中的 20-30 个样本和刚地弓形虫中的 50-60 个样本均超过了 AUROC 0.7。所有基因组的 GO 匹配仍然远高于随机，而复杂的恢复率随着样本大小的增加而下降。在概念验证分析中，恶性疟原虫 MR 网络正确指出了 PfABP 的作用，PfABP 是最近表征的抗疟靶标 ATP4 的调节剂，并得到 AlphaFold3 建模的支持。 结论 这些网络通过适度的样本量丰富了具有共享基因功能的邻居，而 MR 在复杂恢复方面表现最佳。它们集成到基因记录页面中，可以帮助表征未知基因，并为已部署在 VEuPathDB 上的人工智能工具提供另一个输入。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Background The Eukaryotic Pathogen, Vector and Host Informatics Resource (VEuPathDB) hosts RNA-seq datasets for 195 organisms, many with limited functional annotation. Co-expression networks combine signal across these datasets to identify genes with similar expression patterns, which may share transcriptional control and offer valuable clues to function. Such networks are not yet available across VEuPathDB.Methods Networks were built from VEuPathDB RNA-seq datasets for seven genomes (Aspergillus fumigatus, A. nidulans, Anopheles gambiae, Candida auris, Plasmodium berghei, P. falciparum and Toxoplasma gondii). Preprocessing (batch correction and quantile normalisation) was compared, then the optimal preprocessing was applied before testing three co-expression methods: Pearson correlation coefficient (PCC), mutual rank (MR) and weighted gene co-expression network analysis (WGCNA). Networks were assessed by Gene Ontology (GO) term prediction (neighbour-voting AUROC) and protein complex recovery (AUPRC). Minimum sample size was estimated by subsampling, and utility was evaluated by how often the top partners of a gene shared GO terms or complex membership.Results Batch correction improved both PCC and WGCNA; quantile normalisation only improved WGCNA. Neighbour-voting AUROC values were similar across methods (0.72–0.73), but MR achieved the highest complex-recovery AUPRC (0.64, vs 0.59 for ranked PCC and 0.46 for WGCNA). All subsampled networks exceeded AUROC 0.7 from 20–30 samples in A. fumigatus and 50–60 in T. gondii. GO matching remained well above random for all genomes, whereas complex recovery declined with sample size. In a proof-of-concept analysis, the P. falciparum MR network correctly pointed to the role for PfABP, a recently characterised modulator of the antimalarial target ATP4, supported by AlphaFold3 modelling.Conclusions These networks enrich for neighbours with shared gene functions from modest sample sizes, with MR performing best for complex recovery. Integrated into gene record pages, they could help characterise unknown genes and provide another input to the AI tools already deployed on VEuPathDB.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11882628/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-8">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79791?af=R" id="paper-9">
+<span class="daily-paper-number">09</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79791?af=R" rel="noopener noreferrer" target="_blank">后组装晶格匹配分子桥，用于钙钛矿太阳能电池中高效且均匀的界面载流子传输</a><a class="daily-permalink-link" href="#paper-9" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79791?af=R" rel="noopener noreferrer" target="_blank">Post‐Assembled Lattice‐Matched Molecules Bridges for Efficient and Homogeneous Interfacial Carrier Transport in Perovskite Solar Cells</a><a class="daily-permalink-link" href="#paper-9" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Congcong Tian、Anxin Sun、Rongshan Zhuang、Jinling Chen、Lei Cai、Shulin Han 等 9 人。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>先进功能材料，EarlyView。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与你方向的关键词重合：perovskite。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79791?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-9">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.nature.com/articles/s41524-026-02389-z" id="paper-10">
+<span class="daily-paper-number">10</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.nature.com/articles/s41524-026-02389-z" rel="noopener noreferrer" target="_blank">声子对非微扰激子束缚重整化的影响泛函方法</a><a class="daily-permalink-link" href="#paper-10" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.nature.com/articles/s41524-026-02389-z" rel="noopener noreferrer" target="_blank">Influence functional approach to non-perturbative exciton binding renormalization from phonons</a><a class="daily-permalink-link" href="#paper-10" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Rohit Rana、Eric R. Heller、Antonios M. Alvertis、Jeffrey B. Neaton、David T. Limmer。</span><span class="daily-byline-source">npj Computational Materials，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他凝聚态</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>声子对非微扰激子束缚重整化的影响泛函方法</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Influence functional approach to non-perturbative exciton binding renormalization from phonons</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.nature.com/articles/s41524-026-02389-z" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-10">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11698544/latest" id="paper-11">
+<span class="daily-paper-number">11</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11698544/latest" rel="noopener noreferrer" target="_blank">表面场对 CMOS SPAD 击穿电压影响的综合研究</a><a class="daily-permalink-link" href="#paper-11" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11698544/latest" rel="noopener noreferrer" target="_blank">Comprehensive Investigation of Surface Fields Effect on Breakdown Voltage for CMOS SPADs</a><a class="daily-permalink-link" href="#paper-11" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Sajid Hasan、Samia Subrina、Mst Shamim Ara Shawkat。</span><span class="daily-byline-source">Preprints，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>本文介绍了在标准 CMOS 工艺中实现表面场的单光子雪崩二极管 (SPAD) 的全面建模、设计、制造和表征，以全面研究它们对击穿电压的影响。我们通过将表面场纳入所设计的 SPAD 器件的结和其他扩散区域来检查单个和多个表面场对击穿电压的影响。据我们所知，这项工作首次对包含多个表面场的 SPAD 进行了全面研究，包括器件设计、建模、制造和实验表征。使用 Sentaurus TCAD 器件模拟器开发了基于物理的器件模型，其中包括真实 SPAD 器件的所有功能，以及在商业 CMOS 深亚微米工艺中制造的附加表面场，包括浅沟槽隔离 (STI)。基于该模型，我们考虑了各种关键SPAD器件参数的影响，例如栅极（表面场）长度、栅极氧化物厚度、有源区和N阱几何形状以及掺杂浓度，进行了全面的参数分析，以研究表面场如何影响击穿电压。此外，我们还研究了施加的表面场对其他关键器件性能参数的影响，例如电场分布、总电流密度、静电势和碰撞电离。我们进一步证明，施加的表面场通过击穿电压的调制提高了 SPAD 噪声性能。为了全面研究表面场对击穿电压的影响，我们在 Sentaurus TCAD 仿真框架中实现并分析了一种包含多个表面场的 SPAD 器件，其中一个表面场位于结上，第二个表面场位于 N 阱扩散区域上。最后，我们制造并测试了采用标准 180 nm CMOS 工艺实现的包含单个和多个表面场的 SPAD 器件，以研究其对真实 SPAD 器件击穿电压的影响并验证模型。实验结果验证了表面场的击穿电压调制，从而证实了模型的准确性。这些发现表明表面场诱导击穿电压调制是一种有前途的精确调节和增强 SPAD 器件性能的方法。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">This article presents a comprehensive modeling, design, fabrication, and characterization of single-photon avalanche diodes (SPADs) with surface fields implemented in a standard CMOS process to fully investigate their effect on breakdown voltage. We examine the impact of both single and multiple surface fields on the breakdown voltage by incorporating surface fields over the junction and other diffusion regions of the designed SPAD devices. To the best of our knowledge, this work presents the first comprehensive investigation of SPADs incorporating multiple surface fields, encompassing device design, modeling, fabrication, and experimental characterization. A physics-based device model has been developed using Sentaurus TCAD device simulator, which includes all the features of a real SPAD device with the added surface fields fabricated in a commercial CMOS deep submicron process, including shallow trench isolation (STI). Based on the model, we have conducted a comprehensive parametric analysis to study how the surface field affects breakdown voltage by considering the effect of various key SPAD device parameters, such as gate (surface field) length, gate oxide thickness, active region and N-well geometry and doping concentration. Furthermore, we examine the effect of the applied surface field on other critical device performance parameters, such as electric field distribution, total current density, electrostatic potential, and impact ionization. We further demonstrate that the applied surface field improves SPAD noise performance through modulation of the breakdown voltage. To fully investigate the impact of surface fields on breakdown voltage, we implement and analyze a SPAD device incorporating multiple surface fields in a Sentaurus TCAD simulation framework, with one surface field positioned over the junction and a second over the N-well diffusion region. Finally, we have fabricated and tested the SPAD device incorporating a single and multiple surface fields implemented in a standard 180 nm CMOS process to investigate its effect on breakdown voltage for a real SPAD device and validate the model. Experimental results verify the breakdown voltage modulation with the surface fields, thereby confirming the model accuracy. These findings establish surface-field-induced breakdown voltage modulation as a promising approach for precisely tuning and enhancing SPAD device performance.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11698544/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-11">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.nature.com/articles/s41467-026-79910-x" id="paper-12">
+<span class="daily-paper-number">12</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.nature.com/articles/s41467-026-79910-x" rel="noopener noreferrer" target="_blank">为下一代电池设计电解质离子溶剂化结构</a><a class="daily-permalink-link" href="#paper-12" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.nature.com/articles/s41467-026-79910-x" rel="noopener noreferrer" target="_blank">Engineering electrolyte ion solvation structures for next-generation batteries</a><a class="daily-permalink-link" href="#paper-12" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Hongtao Sun。</span><span class="daily-byline-source">Nature Communications，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>电池性能在很大程度上取决于电解质中可移动离子的溶剂化结构。本文作者探讨了如何通过对这些结构的工程化来指导电解液的设计，以实现快速充电、在较宽温度范围内运行以及高电压稳定性。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Battery performance strongly depends on the solvation structures of mobile ions within electrolytes. Here, the author explores how engineering these structures can guide electrolyte design for fast charging, operation across a wide temperature range and high-voltage stability.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.nature.com/articles/s41467-026-79910-x" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-12">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79695?af=R" id="paper-13">
+<span class="daily-paper-number">13</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79695?af=R" rel="noopener noreferrer" target="_blank">光潜性复分解和阳离子聚合实现可降解热固性材料的单波长多材料3D打印</a><a class="daily-permalink-link" href="#paper-13" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79695?af=R" rel="noopener noreferrer" target="_blank">Photolatent Metathetic and Cationic Polymerizations Enable Single‐Wavelength Multimaterial 3D Printing of Degradable Thermosets</a><a class="daily-permalink-link" href="#paper-13" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Reagan J. Dreiling、Elizabeth A. Recker、Paige E. Montgomery、Kiara C. Jones、Zachariah A. Page、Brett P. Fors。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进功能材料》，EarlyView。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79695?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-13">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79823?af=R" id="paper-14">
+<span class="daily-paper-number">14</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79823?af=R" rel="noopener noreferrer" target="_blank">共价接枝MnTAPc@CNT异质结构中的界面电子耦合用于锂硫电池中的多硫化物催化</a><a class="daily-permalink-link" href="#paper-14" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79823?af=R" rel="noopener noreferrer" target="_blank">Interfacial Electronic Coupling in Covalently Grafted MnTAPc@CNT Heterostructures for Polysulfide Catalysis in Lithium–Sulfur Batteries</a><a class="daily-permalink-link" href="#paper-14" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Wenjun Yi、Tianqi Yang、Bo Niu、Huke Liu、Chao‐Qun Niu、Min Jiang 等 9 人。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进功能材料》，EarlyView。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79823?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-14">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11653306/latest" id="paper-15">
+<span class="daily-paper-number">15</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11653306/latest" rel="noopener noreferrer" target="_blank">喷射粘合剂的 316L 不锈钢对充氢的拉伸响应</a><a class="daily-permalink-link" href="#paper-15" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11653306/latest" rel="noopener noreferrer" target="_blank">Tensile Response of Binder-Jetted 316L Stainless Steel to Hydrogen Charging</a><a class="daily-permalink-link" href="#paper-15" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Emrecan Soylemez、Cem Örnek、Burçak Avcı。</span><span class="daily-byline-source">Preprints，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>氢脆限制了许多钢在暴露于氢的应用中的使用，并且喷射粘合剂 (BJT) 316L 不锈钢对其的敏感性在很大程度上仍未得到探索。为了测试这种敏感性，通过喷射粘合剂生产微型拉伸样品，并在 1370°C 下真空烧结 90 和 180 分钟，然后通过电化学充氢（50°C，7 天）和气态氢吸收（20 vol.% H2 在 N2 中，850°C，30 分钟）暴露于氢气。真空烧结产生的相对密度为98±1%，烧结时间从90分钟增加一倍至180分钟，拉伸强度从380±17 MPa适度提高到400±15 MPa，同时延展性从76±4%降低到65±4%。长时间的电化学充电和气态氢暴露都没有显着改变应力应变行为。扫描电子显微镜断口分析证实，在不带电和电化学充电的样品中均存在延性、凹坑断裂，而在带电样品的空隙边缘仅存在一些孤立的微裂纹。因此，喷射粘合剂的 SS316L 几乎没有氢脆现象，是暴露在氢气中的应用的有力候选者。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Hydrogen embrittlement limits the use of many steels in hydrogen-exposed applications, and the susceptibility of binder-jetted (BJT) 316L stainless steel to it remains largely unexplored. To test for this susceptibility, miniature tensile specimens were produced by binder jetting and vacuum-sintered at 1370°C for 90 and 180 min, followed by hydrogen exposure via electrochemical hydrogen charging (50°C, 7 days) and gaseous hydrogen absorption (20 vol.% H₂ in N₂, 850°C, 30 min). Vacuum sintering produced a relative density of 98 ± 1%, and doubling the sintering time from 90 to 180 min modestly raised the tensile strength from 380 ± 17 MPa to 400 ± 15 MPa while reducing the ductility from 76 ± 4% to 65 ± 4%. Neither prolonged electrochemical charging nor gaseous hydrogen exposure measurably changed the stress–strain behavior. Scanning electron microscopy fractography confirmed ductile, dimpled fracture in both uncharged and electrochemically charged specimens, with only a few isolated microcracks at void rims in the charged specimen. Binder-jetted SS316L therefore shows practically no hydrogen embrittlement and is a strong candidate for hydrogen-exposed applications.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11653306/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-15">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.75871?af=R" id="paper-16">
+<span class="daily-paper-number">16</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.75871?af=R" rel="noopener noreferrer" target="_blank">在基于COF的电解质中构建仿生离子通道，用于超低电压下的大变形电化学致动</a><a class="daily-permalink-link" href="#paper-16" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.75871?af=R" rel="noopener noreferrer" target="_blank">Creating Biomimetic Ionic Channels in COF‐Based Electrolytes for Large‐Deformation Electrochemical Actuation Under Ultralow Voltage</a><a class="daily-permalink-link" href="#paper-16" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Yifan Li、Suqian Ma、Zirui Liu、Shuai Xu、Hao Zhang、Hui Xu 等 14 人。</span><span class="daily-byline-source">Wiley: Advanced Materials: Table of Contents，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进材料》，EarlyView。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.75871?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-16">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79918?af=R" id="paper-17">
+<span class="daily-paper-number">17</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79918?af=R" rel="noopener noreferrer" target="_blank">用于引导液晶微畴图案化取向的光聚合诱导应力场</a><a class="daily-permalink-link" href="#paper-17" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79918?af=R" rel="noopener noreferrer" target="_blank">Photopolymerization‐Induced Stress Fields for Directing Microdomain Patterned Alignment of Liquid Crystals</a><a class="daily-permalink-link" href="#paper-17" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Xiaxin Gao、Liyang Wang、Tianjiao Ma、Shuzhen Yan、Jin Li、Xiaodong Ma 等 8 人。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进功能材料》，EarlyView。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79918?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-17">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79138?af=R" id="paper-18">
+<span class="daily-paper-number">18</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79138?af=R" rel="noopener noreferrer" target="_blank">通过表面改性增强无钴氧电极的电催化活性</a><a class="daily-permalink-link" href="#paper-18" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79138?af=R" rel="noopener noreferrer" target="_blank">Enhanced Electrocatalytic Activity of Cobalt‐Free Oxygen Electrodes via Surface Modifications</a><a class="daily-permalink-link" href="#paper-18" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Veronica Humlebæk Jensen、Sade Aw‐Ali、André Wark、Mohamad Khoshkalam、Adam Alemayehu、Roxy Lee 等 11 人。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进功能材料》，EarlyView。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79138?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-18">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79832?af=R" id="paper-19">
+<span class="daily-paper-number">19</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79832?af=R" rel="noopener noreferrer" target="_blank">通过随机聚多巴胺聚合实现多模态光学身份验证的皮肤集成物理不可克隆函数</a><a class="daily-permalink-link" href="#paper-19" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79832?af=R" rel="noopener noreferrer" target="_blank">Skin‐Integrated Physical Unclonable Functions for Multimodal Optical Authentication Via Stochastic Polydopamine Polymerization</a><a class="daily-permalink-link" href="#paper-19" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Min Seok Choi、Yun Gi Hong、Woo Seok Tack、Jun Hyun Park、Wonsik Kim、Sang Uk Pang 等 9 人。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进功能材料》，EarlyView。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79832?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-19">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79962?af=R" id="paper-20">
+<span class="daily-paper-number">20</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79962?af=R" rel="noopener noreferrer" target="_blank">Co–Pd薄膜中选择性晶界钝化和抑制电子散射的成分分级</a><a class="daily-permalink-link" href="#paper-20" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79962?af=R" rel="noopener noreferrer" target="_blank">Compositional Grading for Selective Grain Boundary Passivation and Suppressed Electron Scattering in Co–Pd Thin Films</a><a class="daily-permalink-link" href="#paper-20" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Hyeong Jun Kim、Jinho Ahn、Joonho Moon、Sangeun Lee、Tae Won Jeong、Keun Wook Shin 等 11 人。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进功能材料》，EarlyView。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79962?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-20">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11565916/latest" id="paper-21">
+<span class="daily-paper-number">21</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11565916/latest" rel="noopener noreferrer" target="_blank">WriterKnowsBest：忠实的存储库级文档的证据绑定写作</a><a class="daily-permalink-link" href="#paper-21" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11565916/latest" rel="noopener noreferrer" target="_blank">WriterKnowsBest: Evidence-Bound Writing for Faithful Repository-Level Documentation</a><a class="daily-permalink-link" href="#paper-21" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Yaokai Zu、Tongtong Wang、Danfeng Zhang、Jiayu Zhang。</span><span class="daily-byline-source">Preprints，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>存储库文档必须描述已实现的行为并涵盖开发人员所需的公共应用程序编程接口 (API)。详细的描述可能会超出现有的证据，而谨慎的描述可能会遗漏有用的内容。我们提出了 WriterKnowsBest，这是一种有证据支持的方法，需要在生成过程中明确声明归属和覆盖范围。系统记录存储库读取，编写者在起草期间将可检查的声明绑定到这些记录。单独的覆盖义务确定要处理的内容，并在交付前进行类型检查来验证结构事实和使用示例。声明-证据关联可以在整个世代中进行检查。我们在四个 Java 存储库上评估该方法，其中包括 31 个匹配组件、62 个文档和 3,808 个原子事实。与RepoDoc相比，加权原子支持从0.844增加到0.924，公共API覆盖率从87.3%增加到99.0%。当需要相同的生成器来覆盖存储库事实并将其声明与证据联系起来时，原子支持率从 0.871 上升到 0.904。在 223 份经审计的绑定中，88.8% 拥有全部或部分证据支持。这些结果表明，明确的证据和覆盖范围限制可以在研究环境中共同提高事实支持和完整性。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Repository documentation must describe implemented behavior and cover the public application programming interfaces (APIs) developers need. Detailed descriptions may go beyond the available evidence, while cautious ones may omit useful content. We present WriterKnowsBest, an evidence-bound approach that requires explicit claim attribution and coverage during generation. The system records repository reads, and the writer binds checkable claims to these records during drafting. Separate coverage obligations identify the content to address, and typed checks validate structural facts and usage examples before delivery. Claim–evidence associations are available for inspection throughout generation. We evaluate the approach on four Java repositories comprising 31 matched components, 62 documents, and 3,808 atomic facts. Compared with RepoDoc, weighted atomic support increases from 0.844 to 0.924 and public-API coverage from 87.3% to 99.0%. When the same generator is required to cover repository facts and link its claims to evidence, the atomic support rate rises from 0.871 to 0.904. Of 223 audited bindings, 88.8% have full or partial evidentiary support. These results suggest that explicit evidence and coverage constraints can improve factual support and completeness together within the studied setting.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11565916/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-21">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11811657/latest" id="paper-22">
+<span class="daily-paper-number">22</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11811657/latest" rel="noopener noreferrer" target="_blank">从沙底反射的水下爆炸冲击波：理论建模和损伤区演化</a><a class="daily-permalink-link" href="#paper-22" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11811657/latest" rel="noopener noreferrer" target="_blank">Underwater Explosion Shock Waves Reflected from Sandy Bottoms: Theoretical Modeling and Damage Zone Evolution</a><a class="daily-permalink-link" href="#paper-22" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Jifeng Wei、Xingwei Liu、Yuxuan Zheng、Fangfei Ren、Junjie Xiao、Jialin Zhu。</span><span class="daily-byline-source">Preprints，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>通常在预测水下结构和人员的水下爆炸（UNDEX）载荷时忽略海底或将其视为刚性墙，因此从底部返回的波在幅度和到达时间上都存在误差。饱和沙半空间的反射模型将图像方法与水和沙的速度-压力 (u-p) 方程相结合。计算出的反射系数与其理想刚性壁值的比率定义了残余反射系数 η，表示为电荷质量、离开高度和入射角的函数。它适合 44 个任意拉格朗日-欧拉模拟，涵盖 1-150 g、0.1-0.3 m 和 0-60°，再现了 6 次储罐测试的 16 个仪表记录，平均绝对偏差为 8.8%。 η 在 40° 之前几乎保持恒定，此后急剧下降，并在 62° 临界角附近消失，此时透射的纵波退化为界面波。应用于基于脉冲的伤害标准时，该模型给出了，对于 200 m 距离处的 5 kg 电荷，最大轻度伤害半径为 416.5 m，而不是自由场中的 215.5 m，系数为 1.93；仅反射就占该因子的 1.19。在距离轴线 250 m 处，脉冲从 106.2 kPa·ms 上升到 182.4 kPa·ms，将传统估计留下的轻度损伤阈值以下的位置提升到中度损伤范围。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Underwater explosion (UNDEX) loads on submerged structures and personnel are usually predicted with the seabed either ignored or treated as a rigid wall, so that the wave returned by the bottom is misplaced in both amplitude and arrival time. A reflection model for a saturated sand half-space combines the image method with the velocity–pressure (u–p) equations of water and sand. The ratio of the calculated reflection coefficient to its ideal rigid-wall value defines a residual reflection coefficient η, expressed as a function of charge mass, stand-off height and incident angle. Fitted to 44 arbitrary Lagrangian–Eulerian simulations covering 1–150 g, 0.1–0.3 m and 0–60°, it reproduces 16 gauge records from six tank tests with a mean absolute deviation of 8.8%. η stays nearly constant up to about 40°, falls steeply thereafter, and vanishes near the critical angle of 62°, where the transmitted longitudinal wave degenerates into an interface wave. Applied to impulse-based injury criteria, the model gives, for a 5 kg charge at a stand-off of 200 m, a maximum mild-injury radius of 416.5 m instead of 215.5 m in the free field, a factor of 1.93; reflection alone accounts for 1.19 of that factor. At 250 m from the axis the impulse rises from 106.2 to 182.4 kPa·ms, lifting a location that the conventional estimate leaves below the mild-injury threshold into the moderate-injury range.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11811657/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-22">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11763832/latest" id="paper-23">
+<span class="daily-paper-number">23</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11763832/latest" rel="noopener noreferrer" target="_blank">使用表面安装的配重环减轻液化引起的人孔隆起：探索性振动台测试及其对震后道路和下水道功能的影响</a><a class="daily-permalink-link" href="#paper-23" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11763832/latest" rel="noopener noreferrer" target="_blank">Mitigating Liquefaction-Induced Manhole Uplift with a Surface-Installed Weight Collar: Exploratory Shaking Table Tests and Implications for Post-Earthquake Road and Sewer Functionality</a><a class="daily-permalink-link" href="#paper-23" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Khin Nyein Chan Kyaw、Daiki Fujita、Shinya Inazumi。</span><span class="daily-byline-source">Preprints，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>背景 液化引起的下水道检修孔隆起是地震对城市生命线造成破坏的一种反复出现的形式。升高的沙井阻碍了疏散和应急响应所需的道路，而受损的沙井则在恢复过程中中断了废水服务。由于沙井数量众多且位于正在使用的道路下方，因此必须在有限的开挖范围内快速安装震前对策。本研究研究了一项改造，其中预制环和砂浆的配重环安装在现有沙井顶部 425 毫米周围的路面上。结果 在标准 1 号沙井的 1/20 比例模型上进行了配对 1-g 振动台试验。将模型并排嵌入松散的、名义上饱和的硅砂（相对密度 38-40%）中，地下水位位于地表，并以 3 Hz 的名义振幅进行正弦振动，名义振幅为 0.5、1.0 和 1.5 m/s2。在过量孔隙水压力大量增加后，未加权模型升高了 9.6–14.0 毫米（其高度的 8–12%）。带衣领的模型没有显示出明显的隆起。由于周围地面沉降了 11-14 毫米，因此它仍比平均沉降面高出估计 10-13 毫米，约为未加权模型的一半。由于项圈改变了质量和几何形状，因此该响应不能仅归因于增加的重量。极限平衡解释以反算的等效超孔隙水压力比约为 0.45-0.55 为条件，给出了加权模型的安全系数接近于 1 (0.95-1.09)。在示例性原型计算中，对于 1.0 m 的地下水位，三个环将完全液化时的安全系数从 0.76 提高到 1.09，但当环被淹没时，仅从 0.55 提高到 0.72。结论 这些测试提供了探索性证据，表明表面安装的配重环可以在测试的小规模条件下抑制一种损坏模式，即绝对隆起。残余突出物、管道连接和地下水条件对于震后道路和下水道功能仍然具有决定性作用。提出了基于故障后果、季节性高地下水位和所需功能性能的三步筛选程序，以确定改造地点的优先顺序。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Background Liquefaction-induced uplift of sewer manholes is a recurrent form of earthquake damage to urban lifelines. Uplifted manholes obstruct roads needed for evacuation and emergency response, and damaged manholes interrupt wastewater service during recovery. Because manholes are numerous and lie beneath roads in service, pre-earthquake countermeasures must be quick to install with limited excavation. This study examines a retrofit in which a weight collar of precast rings and mortar is installed from the road surface around the top 425 mm of an existing manhole.Results Paired 1-g shaking table tests were conducted on 1/20-scale models of a standard No. 1 manhole. The models were embedded side by side in loose, nominally saturated silica sand (relative density 38–40%) with the groundwater table at the ground surface and were shaken sinusoidally at 3 Hz with nominal amplitudes of 0.5, 1.0, and 1.5 m/s2. The unweighted model was uplifted by 9.6–14.0 mm (8–12% of its height) after a substantial buildup of excess pore water pressure. The model with the collar showed no measurable uplift. Because the surrounding ground settled by 11–14 mm, it still protruded by an estimated 10–13 mm above the mean settled surface, about half that of the unweighted model. Because the collar changed both mass and geometry, the response cannot be attributed to the added weight alone. A limit equilibrium interpretation, conditional on a back-calculated equivalent excess pore water pressure ratio of about 0.45–0.55, gives factors of safety close to unity (0.95–1.09) for the weighted model. In an illustrative prototype calculation, three rings raised the factor of safety at full liquefaction from 0.76 to 1.09 for a groundwater table depth of 1.0 m, but only from 0.55 to 0.72 when the collar was submerged.Conclusions The tests provide exploratory evidence that a surface-installed weight collar can suppress one damage mode, absolute uplift, under the tested small-scale conditions. Residual protrusion, pipe connections, and groundwater conditions remain decisive for post-earthquake road and sewer functionality. A three-step screening procedure based on the consequence of failure, the seasonal high groundwater level, and the required functional performance is proposed for prioritizing retrofit sites.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11763832/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-23">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79888?af=R" id="paper-24">
+<span class="daily-paper-number">24</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79888?af=R" rel="noopener noreferrer" target="_blank">具有可定制高温微波吸收性能的高熵钙钛矿氧化物的加速发现</a><a class="daily-permalink-link" href="#paper-24" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79888?af=R" rel="noopener noreferrer" target="_blank">Accelerated Discovery of High‐Entropy Perovskite Oxides With Tailorable High‐Temperature Microwave Absorption</a><a class="daily-permalink-link" href="#paper-24" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Huate Dong、Guohao Dai、Haogeng Li、Guoliang Xu、Jiahao Yang、Qidong Chen 等 11 人。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进功能材料》，EarlyView。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与你方向的关键词重合：perovskite。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79888?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-24">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79939?af=R" id="paper-25">
+<span class="daily-paper-number">25</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79939?af=R" rel="noopener noreferrer" target="_blank">具有辐照诱导畸变纳米孪晶的高熵合金用于高效全水分解</a><a class="daily-permalink-link" href="#paper-25" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79939?af=R" rel="noopener noreferrer" target="_blank">High‐Entropy Alloy With Irradiation‐Induced Distorted Nanotwins for Efficient Overall Water Splitting</a><a class="daily-permalink-link" href="#paper-25" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Dong Li、Ruichun Luo、Jiaqi Zhou、Zhen Liu、Qilin Wu、Minglei Wang 等 9 人。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进功能材料》，EarlyView。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79939?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-25">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11557275/latest" id="paper-26">
+<span class="daily-paper-number">26</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11557275/latest" rel="noopener noreferrer" target="_blank">利用高产率藻池生物质生产生物塑料</a><a class="daily-permalink-link" href="#paper-26" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11557275/latest" rel="noopener noreferrer" target="_blank">Bioplastics production from high-rate algal pond biomass</a><a class="daily-permalink-link" href="#paper-26" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Priscila Romana da Silva、Ann H. Mounteer、Eder Carlos Lopes Coimbra。</span><span class="daily-byline-source">Preprints，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>目的对可持续发展的兴趣日益浓厚，人们加大了对传统塑料替代品的寻找，同时促进废水资源回收。本研究旨在从处理原生活污水（化粪池污水）的高效率藻池（HRAP）中培养的微藻-细菌生物质生产生物塑料。方法使用Doehlert设计通过响应面方法优化蛋白质提取，并通过用明胶和甘油浇铸整个生物质或生物质蛋白质溶液（BPS）来制备生物塑料膜。结果在九天内，HRAP实现了完全去除铵（N-NH₄⁺），有机氮减少 84%，消除固体部分中的雌激素活性，并产生富含蛋白质的生物质（干重 43.3%）。最佳提取条件为 pH 12、93°C 和 47 分钟，预计 4 g L-1 生物量的蛋白质产量为 11.3%。这些薄膜表现出均匀、无裂纹的表面。尽管初始配方对芥菜种子表现出中等程度的植物毒性（发芽指数 62-78.8），但在 BPS 薄膜中联合添加氧化镁和玉米淀粉可将发芽指数提高至 106，表明无植物毒性并促进生长。 结论 这些发现证明了在循环生物经济框架内将废水处理、蛋白质回收和可持续生物塑料生产联系起来的综合策略。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Purpose Growing interest in sustainability has intensified the search for alternatives to conventional plastics while promoting resource recovery from wastewater. This study aimed to produce bioplastics from microalgae–bacteria biomass cultivated in high-rate algal ponds (HRAPs) treating raw domestic sewage (septic tank effluent).Methods Protein extraction was optimized by response surface methodology using a Doehlert design, and bioplastic films were prepared by casting whole biomass or biomass protein solution (BPS) with gelatin and glycerol.Results Within nine days, HRAPs achieved complete ammonium (N-NH₄⁺) removal, an 84% reduction in organic nitrogen, eliminated estrogenic activity from the solid fraction, and produced protein-rich biomass (43.3% dry weight). Optimal extraction conditions were pH 12, 93°C, and 47 min, with a predicted protein yield of 11.3% from biomass at 4 g L⁻¹. The films exhibited homogeneous, crack-free surfaces. Although initial formulations showed moderate phytotoxicity toward Eruca sativa seeds (Germination Index 62–78.8), the combined addition of magnesium oxide and corn starch to BPS-based films raised the Germination Index to 106, indicating non-phytotoxicity and growth promotion.Conclusion These findings demonstrate an integrated strategy linking wastewater treatment, protein recovery, and sustainable bioplastic production within a circular bioeconomy framework.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11557275/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-26">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79872?af=R" id="paper-27">
+<span class="daily-paper-number">27</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79872?af=R" rel="noopener noreferrer" target="_blank">实现多级状态和突触可塑性的尖锐界面NbOx/HfO2双层忆阻器，用于神经形态计算</a><a class="daily-permalink-link" href="#paper-27" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79872?af=R" rel="noopener noreferrer" target="_blank">Sharp‐Interface NbOx/HfO2 Bilayer Memristor Enabling Multilevel States and Synaptic Plasticity for Neuromorphic Computing</a><a class="daily-permalink-link" href="#paper-27" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Muhammad Wajid Zulfiqar、Rimsha Zulfiqar、Sobia Nisar、Rana Faryad Ali、Abdul Rehman、Muneeb Ahmad 等 13 人。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进功能材料》，EarlyView。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与你方向的关键词重合：hfo2。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79872?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-27">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79287?af=R" id="paper-28">
+<span class="daily-paper-number">28</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79287?af=R" rel="noopener noreferrer" target="_blank">水性界面上的PEDOT:PSS和P3HT：将生物电子耦合与神经形态功能联系起来</a><a class="daily-permalink-link" href="#paper-28" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79287?af=R" rel="noopener noreferrer" target="_blank">PEDOT:PSS and P3HT at Aqueous Interfaces: Linking Bioelectronic Coupling and Neuromorphic Function</a><a class="daily-permalink-link" href="#paper-28" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Giuseppe Ciccone、Matteo Boggiatto、Luisa Petti。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进功能材料》，EarlyView。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79287?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-28">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.nature.com/articles/s41467-026-79666-4" id="paper-29">
+<span class="daily-paper-number">29</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.nature.com/articles/s41467-026-79666-4" rel="noopener noreferrer" target="_blank">用于可扩展3D软应变传感模块的蒸腾驱动溶剂焊接</a><a class="daily-permalink-link" href="#paper-29" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.nature.com/articles/s41467-026-79666-4" rel="noopener noreferrer" target="_blank">Transpiration-driven solvent welding for extendable 3D soft strain sensing modules</a><a class="daily-permalink-link" href="#paper-29" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Changchao Zhang、Qingsong Fan、Qingqing Dai、Shuai Guo、Songlin Zhang、Bo Li 等 15 人。</span><span class="daily-byline-source">Nature Communications，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>作者通过涂覆少量会挥发的甲苯来连接软应变传感模块，从而实现聚合物的相互扩散和导电颗粒的渗透，重建连续界面，为实用器件提供耐用、可扩展的三维传感器布局。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Authors connect soft strain sensing modules by applying a small amount of toluene that evaporates, enabling polymer interdiffusion and conductive particle penetration to rebuild a continuous interface, supporting durable, extendable three-dimensional sensor layouts for practical devices.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.nature.com/articles/s41467-026-79666-4" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-29">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79904?af=R" id="paper-30">
+<span class="daily-paper-number">30</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79904?af=R" rel="noopener noreferrer" target="_blank">用于可穿戴应变传感和人机界面的离子导电水凝胶的一步合成</a><a class="daily-permalink-link" href="#paper-30" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79904?af=R" rel="noopener noreferrer" target="_blank">One‐Step Synthesis of Ion‐Conductive Hydrogels for Wearable Strain Sensing and Human‐Machine Interfaces</a><a class="daily-permalink-link" href="#paper-30" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Linghui Tang、Yufeng Huang、Yue Wang、Mengmeng Zhang、Shaoli Fang、Ray H. Baughman。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进功能材料》，EarlyView。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79904?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-30">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79917?af=R" id="paper-31">
+<span class="daily-paper-number">31</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79917?af=R" rel="noopener noreferrer" target="_blank">用于碳-硫界面演化和钠储存的纤维素结晶度-微观结构耦合</a><a class="daily-permalink-link" href="#paper-31" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79917?af=R" rel="noopener noreferrer" target="_blank">Cellulose Crystallinity‐Microstructure Coupling for Carbon‐Sulfur Interface Evolution and Sodium Storage</a><a class="daily-permalink-link" href="#paper-31" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Yujie Huang、Xue Zhong、Xinyu Hu、Dongyang Cai、Dandan Ling、Siyang Gan 等 14 人。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进功能材料》，EarlyView。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79917?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-31">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79954?af=R" id="paper-32">
+<span class="daily-paper-number">32</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79954?af=R" rel="noopener noreferrer" target="_blank">石墨烯介导的光管理用于高效率碳电极柔性钙钛矿太阳能电池</a><a class="daily-permalink-link" href="#paper-32" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79954?af=R" rel="noopener noreferrer" target="_blank">Graphene‐mediated Light Management for Highly Efficient Carbon‐electrode Flexible Perovskite Solar Cells</a><a class="daily-permalink-link" href="#paper-32" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Zihan Jin、Hongzheng Chen、Xu Wang、Shizhong Yue、Xiayao Lu、Zhijie Wang 等 7 人。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他凝聚态</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进功能材料》，EarlyView。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与你方向的关键词重合：perovskite。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79954?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-32">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79822?af=R" id="paper-33">
+<span class="daily-paper-number">33</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79822?af=R" rel="noopener noreferrer" target="_blank">石墨烯氧化物在调节互穿网络水凝胶泡沫特性以实现稳健的触觉传感和准确的手势解码方面的四重作用</a><a class="daily-permalink-link" href="#paper-33" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79822?af=R" rel="noopener noreferrer" target="_blank">Quadruple Roles of Graphene Oxide in Regulating the Properties of Interpenetrating Network Hydrogel Foam for Robust Tactile Sensing and Accurate Gesture Decoding</a><a class="daily-permalink-link" href="#paper-33" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Zengyu Hui、Tianmin Cheng、Runrun Zhang、Xinyu Guo、Yurong Wang、Chenghui Jiang 等 11 人。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他凝聚态</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进功能材料》，EarlyView。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79822?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-33">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.75816?af=R" id="paper-34">
+<span class="daily-paper-number">34</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.75816?af=R" rel="noopener noreferrer" target="_blank">软性交联界面赋予柔性聚合物发光二极管出色的应变耐受能力</a><a class="daily-permalink-link" href="#paper-34" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.75816?af=R" rel="noopener noreferrer" target="_blank">Soft Crosslinked‐Interface‐Enabled Excellent Strain Tolerance Capacity for Flexible Polymer Light‐Emitting Diodes</a><a class="daily-permalink-link" href="#paper-34" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Jiabin Liu、Zhiqiang Zhuo、Dunliang He、Mingjian Ni、Hong Ren、Haixu Zhao 等 21 人。</span><span class="daily-byline-source">Wiley: Advanced Materials: Table of Contents，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进材料》，EarlyView。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.75816?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-34">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79883?af=R" id="paper-35">
+<span class="daily-paper-number">35</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79883?af=R" rel="noopener noreferrer" target="_blank">通过可重新定位的开关电极实现直流放电输出的机械可编程极性</a><a class="daily-permalink-link" href="#paper-35" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79883?af=R" rel="noopener noreferrer" target="_blank">Mechanically Programmable Polarity of Direct‐Current Discharge Output via a Repositionable Switching Electrode</a><a class="daily-permalink-link" href="#paper-35" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Myunghwan Song、Minseok Kim、Sujung Kang、Hyungseok Yong、Hyoungsoon Lee、Dongwhi Choi 等 8 人。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>《先进功能材料》，EarlyView。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79883?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-35">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79676?af=R" id="paper-36">
+<span class="daily-paper-number">36</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79676?af=R" rel="noopener noreferrer" target="_blank">通过阳离子异构和水分控制Dion‐Jacobson型二维钙钛矿的结晶</a><a class="daily-permalink-link" href="#paper-36" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79676?af=R" rel="noopener noreferrer" target="_blank">Controlling the Crystallization of Dion‐Jacobson 2D Perovskites by Cation Isomerism and Moisture</a><a class="daily-permalink-link" href="#paper-36" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Lucas Scalon、Raquel Dantas Campos、Ruth Pinheiro Muniz、Zuzanna Molenda、Debdutta Chakraborty、Apurba Mahapatra 等 16 人。</span><span class="daily-byline-source">Wiley，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>先进功能材料，EarlyView。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与你方向的关键词重合：perovskite。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79676?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-36">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://phys.org/news/2026-11-fundamental-complexity-limit-quantum-circuit.html" id="paper-37">
+<span class="daily-paper-number">37</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://phys.org/news/2026-11-fundamental-complexity-limit-quantum-circuit.html" rel="noopener noreferrer" target="_blank">新研究确立了量子电路优化的基本复杂性极限</a><a class="daily-permalink-link" href="#paper-37" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://phys.org/news/2026-11-fundamental-complexity-limit-quantum-circuit.html" rel="noopener noreferrer" target="_blank">New research establishes fundamental complexity limit for quantum circuit optimization</a><a class="daily-permalink-link" href="#paper-37" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-source">Physics News，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 量子信息·计算</span><span aria-label="AI×科学交叉 0 / 10" class="daily-relevance is-cross" title="AI×科学交叉 0 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:0.0%"></i></span><strong>0</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>量子电路优化是一个重要的研究领域，因为执行量子算法所需的计算资源仍然是一个重大挑战。特别是，在当前量子硬件上，两量子位操作通常与比单量子位门更高的错误率相关，这使得减少两量子位门的数量成为一个重要目标。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Quantum circuit optimization is an important research area, as the computational resources required to execute quantum algorithms remain a major challenge. In particular, two-qubit operations are generally associated with higher error rates than single-qubit gates on current quantum hardware, making reducing the number of two-qubit gates an important objective.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://phys.org/news/2026-11-fundamental-complexity-limit-quantum-circuit.html" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-37">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11799925/latest" id="paper-38">
+<span class="daily-paper-number">38</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11799925/latest" rel="noopener noreferrer" target="_blank">一种实用的小样本随机实验多保真度异方差高斯过程建模方法</a><a class="daily-permalink-link" href="#paper-38" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11799925/latest" rel="noopener noreferrer" target="_blank">A Practical Multi-fidelity Heteroscedastic Gaussian Process Modeling Approach for Small-Sample Stochastic Experiments</a><a class="daily-permalink-link" href="#paper-38" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Zecong Liu、Jiawei Liu、Liang Yan、Binglin Wang、Xiaojun Duan。</span><span class="daily-byline-source">Preprints，2026-11-28</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 0 / 10" class="daily-relevance is-cross" title="AI×科学交叉 0 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:0.0%"></i></span><strong>0</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>多保真度仿真实验将大量廉价的低保真数据与一些昂贵但准确的高保真数据联合建模，以近似工程响应面。然而，当高保真样本稀缺时，现有的多保真高斯过程方法不能很好地处理异质噪声。这项工作提出了一种多保真度异方差高斯过程（MF-hetGP）。 MF-hetGP保留了自回归结构，同时以相关的低到高仿射形式对多保真度异质噪声进行建模，以获得模型的不确定性量化实用性。与随机协同克里金法（SCK）仍然需要大量高保真样本来构建其经验噪声场不同，MF-hetGP通过仿射链路将低保真潜在噪声场转移到高保真水平，从而仅用少量高保真样本即可实现准确的预测和可靠的不确定性量化。通过将拉普拉斯先验分配给高保真参数并采用伍德伯里恒等式，这项工作为似然函数提供了封闭形式的表达式。此外，为了提高超参数估计的效率，我们推导了闭式超参数导数，并使用拟牛顿算法有效地求解它们。此外，将MF-hetGP扩展到多个保真度级别的情况，数值结果验证了预测精度随着保真度级别数量的增加而增加。使用多个数值测试函数和雷达导引头性能评估案例验证了该方法的优点。这些结果表明，MF-hetGP 比异方差高斯过程和 SCK 获得了更好的预测精度。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Multi-fidelity simulation experiments jointly model abundant cheap low-fidelity data with a few expensive but accurate high-fidelity data to approximate engineering response surfaces. Existing multi-fidelity Gaussian process methods , however, handle heterogeneous noise poorly when high-fidelity samples are scarce. This work proposes a multi-fidelity heteroscedastic Gaussian process (MF-hetGP). MF-hetGP retains the autoregressive structure while modeling multi-fidelity heterogeneous noise in a correlated low-to-high affine form to obtain the models’ uncertainty quantification practicality. Unlike stochastic co-kriging (SCK), which still requires many high-fidelity samples to build its empirical noise field, MF-hetGP transfers the low-fidelity latent noise field to the high-fidelity level through the affine link, so that accurate prediction and reliable uncertainty quantification are achieved with only a few high-fidelity samples. By assigning Laplace priors to the high-fidelity parameters and employing the Woodbury identity, this work provides a closed-form expression for the likelihood function. Furthermore, to improve the efficiency of hyperparameter estimation, we derive closed-form hyperparameter derivatives and solve them efficiently using 1 a quasi-Newton algorithm. In addition, the MF-hetGP is extended to the case of multiple fidelity levels, and numerical results verify that prediction accuracy increases with the number of fidelity levels. Several numerical test functions and a radar seeker performance evaluation case are used to verify the advantages of the proposed method. These results demonstrate that MF-hetGP obtains better prediction accuracy than heteroscedastic Gaussian process and SCK.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11799925/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-38">页内定位</a></div></div>
+</div>
+</li>
+</ol></section>
+</section>
+<nav aria-label="日报日期导航" class="daily-nav daily-nav-bottom"><a class="daily-nav-link daily-nav-prev" href="2026-11-27.html">← 前一天 · 2026-11-27</a><a class="daily-nav-home" href="../index.html#daily">📅 日报索引</a><span class="daily-nav-link daily-nav-disabled">后一天 →</span></nav>
+<div class="daily-page-nav" id="daily-enhancement-bottom-nav"><a class="daily-page-nav-link" href="2026-11-27.html">前一天 · 2026-11-27</a><span class="daily-page-nav-link daily-page-nav-disabled">后一天 · 暂无</span><a class="daily-page-nav-link" href="2026-11-28.html">最新一期 · 2026-11-28</a><a class="daily-page-nav-link" href="index.html">日报归档</a><a class="daily-page-nav-link" href="2026-11-28.xml">当日RSS</a><a class="daily-page-nav-link" href="../feed.xml">站点RSS</a><a class="daily-page-nav-link" href="../index.html">主页</a><a class="daily-page-nav-link" href="#summary">今日摘要</a><a class="daily-page-nav-link" href="#papers">今日文献</a></div><div class="daily-footer">
+          本页由文献追踪系统自动生成，仅保留 AI × 物理 / 化学 / 材料主线相关文献，并按专题重新整理，方便快速筛选与深度阅读。
+        </div>
+</article>
+<aside class="daily-toc">
+<div class="daily-toc-card">
+<div class="daily-toc-title">目录</div>
+<a href="#summary"><span>今日摘要</span><span>01</span></a>
+<a href="#core-focus"><span>🎯 核心关注</span><span>6</span></a>
+<a href="#papers"><span>今日文献</span><span>📚</span></a>
+<div class="daily-sidebar-block">
+<div class="daily-sidebar-title">专题分布</div>
+<div class="daily-sidebar-stats"><div class="daily-sidebar-fact"><span>文献总数</span><strong>38</strong></div><div class="daily-sidebar-fact"><span>含图深析</span><strong>0</strong></div><div class="daily-sidebar-fact"><span>期刊数</span><strong>7</strong></div></div>
+</div>
+<div class="daily-sidebar-block" id="daily-enhancement-outline"><div class="daily-sidebar-title">单页目录</div><div class="daily-outline-scroll"><div class="daily-outline-group"><a class="daily-outline-group-title" href="#papers">今日文献</a><div class="daily-outline-list"><a class="daily-outline-link" href="#paper-1">基于人工智能的大自旋劈裂新型反铁磁候选材料生成式搜索<span class="daily-outline-meta">01</span></a><a class="daily-outline-link" href="#paper-2">LeMat-GenBench：晶体生成模型的统一评估框架<span class="daily-outline-meta">02</span></a><a class="daily-outline-link" href="#paper-3">AlterSeeK-Path：用于显示交变磁自旋分裂的广义能带结构路径的系统构建<span class="daily-outline-meta">03</span></a><a class="daily-outline-link" href="#paper-4">增强自旋电子泊松测辐射热计对黑体辐射的灵敏度<span class="daily-outline-meta">04</span></a><a class="daily-outline-link" href="#paper-5">通过多模态4D-STEM对铁电材料的原子级理解<span class="daily-outline-meta">05</span></a><a class="daily-outline-link" href="#paper-6">非共线反铁磁薄膜中的自旋结构导航<span class="daily-outline-meta">06</span></a><a class="daily-outline-link" href="#paper-7">复合材料ABnC宇航服对行星体屏蔽能力的对比评价<span class="daily-outline-meta">07</span></a><a class="daily-outline-link" href="#paper-8">优化真核病原体和载体共表达网络的构建以推断基因功能<span class="daily-outline-meta">08</span></a><a class="daily-outline-link" href="#paper-9">后组装晶格匹配分子桥，用于钙钛矿太阳能电池中高效且均匀的界面载流子传输<span class="daily-outline-meta">09</span></a><a class="daily-outline-link" href="#paper-10">声子对非微扰激子束缚重整化的影响泛函方法<span class="daily-outline-meta">10</span></a><a class="daily-outline-link" href="#paper-11">表面场对 CMOS SPAD 击穿电压影响的综合研究<span class="daily-outline-meta">11</span></a><a class="daily-outline-link" href="#paper-12">为下一代电池设计电解质离子溶剂化结构<span class="daily-outline-meta">12</span></a><a class="daily-outline-link" href="#paper-13">光潜性复分解和阳离子聚合实现可降解热固性材料的单波长多材料3D打印<span class="daily-outline-meta">13</span></a><a class="daily-outline-link" href="#paper-14">共价接枝MnTAPc@CNT异质结构中的界面电子耦合用于锂硫电池中的多硫化物催化<span class="daily-outline-meta">14</span></a><a class="daily-outline-link" href="#paper-15">喷射粘合剂的 316L 不锈钢对充氢的拉伸响应<span class="daily-outline-meta">15</span></a><a class="daily-outline-link" href="#paper-16">在基于COF的电解质中构建仿生离子通道，用于超低电压下的大变形电化学致动<span class="daily-outline-meta">16</span></a><a class="daily-outline-link" href="#paper-17">用于引导液晶微畴图案化取向的光聚合诱导应力场<span class="daily-outline-meta">17</span></a><a class="daily-outline-link" href="#paper-18">通过表面改性增强无钴氧电极的电催化活性<span class="daily-outline-meta">18</span></a><a class="daily-outline-link" href="#paper-19">通过随机聚多巴胺聚合实现多模态光学身份验证的皮肤集成物理不可克隆函数<span class="daily-outline-meta">19</span></a><a class="daily-outline-link" href="#paper-20">Co–Pd薄膜中选择性晶界钝化和抑制电子散射的成分分级<span class="daily-outline-meta">20</span></a><a class="daily-outline-link" href="#paper-21">WriterKnowsBest：忠实的存储库级文档的证据绑定写作<span class="daily-outline-meta">21</span></a><a class="daily-outline-link" href="#paper-22">从沙底反射的水下爆炸冲击波：理论建模和损伤区演化<span class="daily-outline-meta">22</span></a><a class="daily-outline-link" href="#paper-23">使用表面安装的配重环减轻液化引起的人孔隆起：探索性振动台测试及其对震后道路和下水道功能的影响<span class="daily-outline-meta">23</span></a><a class="daily-outline-link" href="#paper-24">具有可定制高温微波吸收性能的高熵钙钛矿氧化物的加速发现<span class="daily-outline-meta">24</span></a><a class="daily-outline-link" href="#paper-25">具有辐照诱导畸变纳米孪晶的高熵合金用于高效全水分解<span class="daily-outline-meta">25</span></a><a class="daily-outline-link" href="#paper-26">利用高产率藻池生物质生产生物塑料<span class="daily-outline-meta">26</span></a><a class="daily-outline-link" href="#paper-27">实现多级状态和突触可塑性的尖锐界面NbOx/HfO2双层忆阻器，用于神经形态计算<span class="daily-outline-meta">27</span></a><a class="daily-outline-link" href="#paper-28">水性界面上的PEDOT:PSS和P3HT：将生物电子耦合与神经形态功能联系起来<span class="daily-outline-meta">28</span></a><a class="daily-outline-link" href="#paper-29">用于可扩展3D软应变传感模块的蒸腾驱动溶剂焊接<span class="daily-outline-meta">29</span></a><a class="daily-outline-link" href="#paper-30">用于可穿戴应变传感和人机界面的离子导电水凝胶的一步合成<span class="daily-outline-meta">30</span></a><a class="daily-outline-link" href="#paper-31">用于碳-硫界面演化和钠储存的纤维素结晶度-微观结构耦合<span class="daily-outline-meta">31</span></a><a class="daily-outline-link" href="#paper-32">石墨烯介导的光管理用于高效率碳电极柔性钙钛矿太阳能电池<span class="daily-outline-meta">32</span></a><a class="daily-outline-link" href="#paper-33">石墨烯氧化物在调节互穿网络水凝胶泡沫特性以实现稳健的触觉传感和准确的手势解码方面的四重作用<span class="daily-outline-meta">33</span></a><a class="daily-outline-link" href="#paper-34">软性交联界面赋予柔性聚合物发光二极管出色的应变耐受能力<span class="daily-outline-meta">34</span></a><a class="daily-outline-link" href="#paper-35">通过可重新定位的开关电极实现直流放电输出的机械可编程极性<span class="daily-outline-meta">35</span></a><a class="daily-outline-link" href="#paper-36">通过阳离子异构和水分控制Dion‐Jacobson型二维钙钛矿的结晶<span class="daily-outline-meta">36</span></a><a class="daily-outline-link" href="#paper-37">新研究确立了量子电路优化的基本复杂性极限<span class="daily-outline-meta">37</span></a><a class="daily-outline-link" href="#paper-38">一种实用的小样本随机实验多保真度异方差高斯过程建模方法<span class="daily-outline-meta">38</span></a></div></div></div></div><div class="daily-sidebar-block" id="daily-enhancement-sidebar-nav"><div class="daily-sidebar-title">日期跳转</div><div class="daily-page-nav" id="daily-sidebar-nav-inner"><a class="daily-page-nav-link" href="2026-11-27.html">前一天 · 2026-11-27</a><span class="daily-page-nav-link daily-page-nav-disabled">后一天 · 暂无</span><a class="daily-page-nav-link" href="2026-11-28.html">最新一期 · 2026-11-28</a><a class="daily-page-nav-link" href="index.html">日报归档</a><a class="daily-page-nav-link" href="2026-11-28.xml">当日RSS</a><a class="daily-page-nav-link" href="../feed.xml">站点RSS</a><a class="daily-page-nav-link" href="../index.html">主页</a><a class="daily-page-nav-link" href="#summary">今日摘要</a><a class="daily-page-nav-link" href="#papers">今日文献</a></div></div><div class="daily-sidebar-block">
+<div class="daily-sidebar-title">阅读建议</div>
+<ul class="insight-note-list">
+<li class="insight-note-item">含「📊 含图深析」徽标的条目可点开看信息图、中文要素与深度分析。</li>
+<li class="insight-note-item">明显偏离主线的医学、教育等内容已自动剔除。</li>
+<li class="insight-note-item">若需回看历史日报，可从日报索引页按日期倒序进入。</li>
+</ul>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<script>
+    const THEME_KEY = 'literature_theme';
+
+    function initTheme() {
+      const theme = localStorage.getItem(THEME_KEY) || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      updateThemeButton();
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
+      localStorage.setItem(THEME_KEY, next);
+      document.documentElement.setAttribute('data-theme', next);
+      updateThemeButton();
+    }
+
+    function updateThemeButton() {
+      const btn = document.getElementById('themeToggle');
+      const theme = document.documentElement.getAttribute('data-theme') || 'light';
+      if (btn) btn.textContent = theme === 'light' ? '🌙' : '☀️';
+    }
+
+    initTheme();
+  </script>
+</body>
+</html>
