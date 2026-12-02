@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>2026-12-01 文献日报 - 文献追踪系统</title>
+<link href="../style.css" rel="stylesheet"/>
+<link href="../bookmarks.css" rel="stylesheet"/>
+<script defer="" src="../exports.js"></script>
+<script defer="" src="../bookmarks.js"></script>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="文献追踪" name="apple-mobile-web-app-title"/>
+<meta content="#f59e0b" name="theme-color"/>
+<link href="2026-12-01.xml" rel="alternate" title="2026-12-01 日报 RSS" type="application/rss+xml"/>
+<link href="../daily-common.css" rel="stylesheet"/>
+<style id="daily-enhancement-style">
+#daily-enhancement-top-nav, #daily-enhancement-bottom-nav {
+    margin-top: 18px;
+}
+
+.daily-page-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.daily-page-nav-link,
+.daily-page-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: rgba(255,255,255,0.92);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: all var(--transition-fast);
+}
+
+.daily-page-nav-link:hover,
+.daily-page-nav-pill:hover {
+    color: var(--accent-primary);
+    border-color: rgba(99,102,241,0.35);
+    background: rgba(99,102,241,0.08);
+}
+
+.daily-page-nav-disabled {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.daily-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.daily-title-link:hover {
+    color: var(--accent-primary);
+}
+
+.daily-permalink-link {
+    margin-left: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.daily-permalink-link:hover {
+    color: var(--accent-primary);
+}
+
+.daily-inline-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.daily-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--accent-primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.daily-inline-link:hover {
+    color: var(--accent-hover);
+}
+
+.daily-toc-card {
+    max-height: min(74vh, calc(100vh - 40px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable both-edges;
+    padding-right: 12px;
+}
+
+.daily-toc-card::-webkit-scrollbar {
+    width: 10px;
+}
+
+.daily-toc-card::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.28);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.daily-toc-card::-webkit-scrollbar-track {
+    background: rgba(148, 163, 184, 0.10);
+    border-radius: 999px;
+}
+
+.daily-outline-scroll {
+    max-height: min(40vh, calc(100vh - 320px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable both-edges;
+    padding-right: 6px;
+}
+
+.daily-outline-scroll::-webkit-scrollbar {
+    width: 10px;
+}
+
+.daily-outline-scroll::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.28);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.daily-outline-scroll::-webkit-scrollbar-track {
+    background: rgba(148, 163, 184, 0.10);
+    border-radius: 999px;
+}
+
+.daily-outline-group + .daily-outline-group {
+    margin-top: 14px;
+}
+
+.daily-outline-group-title {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.daily-outline-group-title:hover {
+    color: var(--accent-primary);
+}
+
+.daily-outline-list {
+    display: grid;
+    gap: 6px;
+}
+
+.daily-outline-link {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 12px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(148,163,184,0.18);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.daily-outline-link:hover {
+    color: var(--accent-primary);
+    background: rgba(99,102,241,0.08);
+}
+
+.daily-outline-link-highlight {
+    border-color: rgba(99,102,241,0.24);
+}
+
+.daily-outline-meta {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.daily-topic-anchor {
+    margin-left: 8px;
+}
+
+@media (max-width: 980px) {
+    .daily-toc-card {
+        max-height: none;
+    }
+    .daily-outline-scroll {
+        max-height: none;
+    }
+}
+</style></head>
+<body>
+<div class="daily-shell">
+<div class="daily-topbar">
+<div class="daily-topbar-left">
+<a class="back-link" href="../index.html">← 返回主页</a>
+<span class="daily-mini-chip">AI × Science Daily</span>
+</div>
+<div class="daily-topbar-right">
+<a class="daily-mini-chip" href="2026-12-01.xml">📡 当日 RSS</a>
+<a class="daily-mini-chip" href="../feed.xml">📰 全站 RSS</a>
+<span class="daily-mini-chip">2026-12-01</span>
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="切换主题">🌙</button>
+</div>
+</div>
+<nav aria-label="日报日期导航" class="daily-nav daily-nav-top"><a class="daily-nav-link daily-nav-prev" href="2026-11-30.html">← 前一天 · 2026-11-30</a><a class="daily-nav-home" href="../index.html#daily">📅 日报索引</a><span class="daily-nav-link daily-nav-disabled">后一天 →</span></nav>
+<nav aria-label="移动目录" class="daily-toc-sticky">
+<a href="#summary">摘要</a>
+<a href="#core-focus">核心关注</a>
+<a href="#papers">今日文献</a>
+</nav>
+<div class="daily-layout">
+<article class="daily-article">
+<div class="daily-hero">
+<div class="daily-kicker">AI 文献日报</div>
+<h1 class="daily-title">AI × Science 文献日报 2026/12/01</h1>
+<p class="daily-subtitle">聚焦 AI × 物理 / 化学 / 材料交叉方向，按交叉强度与方向匹配度排序。</p>
+<div class="daily-stats">
+<div class="daily-stat">
+<div class="daily-stat-label">日报精选</div>
+<div class="daily-stat-value">12</div>
+</div>
+<div class="daily-stat">
+<div class="daily-stat-label">AI × 科学交叉</div>
+<div class="daily-stat-value">0</div>
+</div>
+<div class="daily-stat">
+<div class="daily-stat-label">主线候选</div>
+<div class="daily-stat-value">12</div>
+</div>
+<div class="daily-stat">
+<div class="daily-stat-label">arXiv / 期刊</div>
+<div class="daily-stat-value">0<small> / 12</small></div>
+</div>
+</div>
+<details aria-label="今日概览" class="daily-viz"><summary>📊 今日分布图（主题 / 来源 / 分层）</summary><div class="daily-viz-grid"><svg aria-label="主题分布" class="daily-viz-svg" role="img" style="max-width:100%;height:auto" viewbox="0 0 360 182"><title>主题分布</title><text class="vt" x="8" y="20">主题分布</text><text class="vl" x="8" y="50">其他</text><rect class="vb" height="18" rx="5" width="190.0" x="142" y="36"></rect><text class="vn" x="338" y="50">5</text><text class="vl" x="8" y="78">AI×物理</text><rect class="vb" height="18" rx="5" width="76.0" x="142" y="64"></rect><text class="vn" x="224.0" y="78">2</text><text class="vl" x="8" y="106">磁性·自旋电子学</text><rect class="vb" height="18" rx="5" width="76.0" x="142" y="92"></rect><text class="vn" x="224.0" y="106">2</text><text class="vl" x="8" y="134">量子信息·计算</text><rect class="vb" height="18" rx="5" width="76.0" x="142" y="120"></rect><text class="vn" x="224.0" y="134">2</text><text class="vl" x="8" y="162">铁电·极化</text><rect class="vb" height="18" rx="5" width="38.0" x="142" y="148"></rect><text class="vn" x="186.0" y="162">1</text></svg><svg aria-label="来源构成" class="daily-viz-svg" role="img" style="max-width:100%;height:auto" viewbox="0 0 360 70"><title>来源构成</title><text class="vt" x="8" y="20">来源构成</text><text class="vl" x="8" y="50">期刊</text><rect class="vb" height="18" rx="5" width="190.0" x="142" y="36"></rect><text class="vn" x="338" y="50">12</text></svg><svg aria-label="方向分层" class="daily-viz-svg" role="img" style="max-width:100%;height:auto" viewbox="0 0 360 126"><title>方向分层</title><text class="vt" x="8" y="20">方向分层</text><text class="vl" x="8" y="50">神经网络势·电子结构</text><rect class="vb" height="18" rx="5" width="0.0" x="142" y="36"></rect><text class="vn" x="148.0" y="50">0</text><text class="vl" x="8" y="78">AI × 物理/材料/化学</text><rect class="vb" height="18" rx="5" width="0.0" x="142" y="64"></rect><text class="vn" x="148.0" y="78">0</text><text class="vl" x="8" y="106">其他物理/材料</text><rect class="vb" height="18" rx="5" width="190.0" x="142" y="92"></rect><text class="vn" x="338" y="106">12</text></svg></div></details>
+<div class="daily-page-nav" id="daily-enhancement-top-nav"><a class="daily-page-nav-link" href="2026-11-30.html">前一天 · 2026-11-30</a><span class="daily-page-nav-link daily-page-nav-disabled">后一天 · 暂无</span><a class="daily-page-nav-link" href="2026-12-01.html">最新一期 · 2026-12-01</a><a class="daily-page-nav-link" href="index.html">日报归档</a><a class="daily-page-nav-link" href="2026-12-01.xml">当日RSS</a><a class="daily-page-nav-link" href="../feed.xml">站点RSS</a><a class="daily-page-nav-link" href="../index.html">主页</a><a class="daily-page-nav-link" href="#summary">今日摘要</a><a class="daily-page-nav-link" href="#papers">今日文献</a></div></div>
+<section class="daily-section" id="summary">
+<div class="daily-section-head">
+<span class="daily-section-index">01</span>
+<h2 class="daily-section-title">今日摘要</h2>
+</div>
+<div class="daily-summary-card">
+<p><strong>总览：</strong>今日精选 12 篇：其他物理 / 材料进展 12 篇。（AI 摘要服务今日不可用，以下条目的中文标题与摘要可能为机器翻译。）</p>
+<p><strong>与我们研究方向的总体关系：</strong>本日文献与团队研究的交集主要集中在机器学习与物理建模，并落到铁电/多铁、极化翻转和电场驱动过程、磁性、自旋以及自旋—晶格耦合、声子、有限温度和输运性质、HfO₂ 基铁电体、氧空位和极化翻转。对现有工作最直接的价值是提供可复用的表示、采样或验证流程，而不是替代具体材料体系的物理判断。</p>
+</div>
+</section>
+<section class="daily-section daily-core-section" id="core-focus">
+<div class="daily-section-head">
+<span class="daily-section-index">🎯</span>
+<h2 class="daily-section-title">核心关注（ML × ferro / 凝聚态）</h2>
+<span class="daily-core-count">2 篇</span>
+</div>
+<ol class="daily-core-list">
+<li class="daily-core-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11716576/latest">
+<div class="daily-core-number">01</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-1">通过加速现象和双定时探测器尺度对德布罗意-玻姆导频波的扩展</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-core-work">当前量子计算硬件的发展正在将量子力学的争论转向确定性方法，将波函数视为物理上真实的实体而不仅仅是数学抽象概率。本文通过在微观力学中应用双定时探测器尺度的加速减速现象，提出了德布罗意-玻姆导频波的扩展。</p>
+<a class="daily-core-jump" href="#paper-1">查看完整卡片 ↓</a>
+</div>
+</li>
+<li class="daily-core-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11695796/latest">
+<div class="daily-core-number">02</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-2">磁性深共晶溶剂和离子液体：分离和萃取技术的绿色介质</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-core-work">分离和萃取操作占化学、制药、采矿和分析行业溶剂使用、能源需求和废物的很大一部分。</p>
+<a class="daily-core-jump" href="#paper-2">查看完整卡片 ↓</a>
+</div>
+</li>
+</ol>
+</section>
+<section class="daily-section" id="papers">
+<div class="daily-section-head">
+<span class="daily-section-index">📚</span>
+<h2 class="daily-section-title">今日文献</h2>
+<span class="daily-core-count">12 篇 · 0 含图深析</span>
+</div>
+<section class="daily-priority-group"><h3>🧲 其他物理 / 材料进展</h3><p>不含机器学习成分的凝聚态、铁电磁性与材料工作。</p><ol class="daily-paper-list">
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11716576/latest" id="paper-1">
+<span class="daily-paper-number">01</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11716576/latest" rel="noopener noreferrer" target="_blank">通过加速现象和双定时探测器尺度对德布罗意-玻姆导频波的扩展</a><a class="daily-permalink-link" href="#paper-1" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11716576/latest" rel="noopener noreferrer" target="_blank">An Extension of de Broglie-Bohm Pilot Wave Via Accedeceleration Phenomenon and Dual-Timing Detector Scale</a><a class="daily-permalink-link" href="#paper-1" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Mohammed A. H. Ali。</span><span class="daily-byline-source">Preprints，2026-12-01</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 量子信息·计算</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>当前量子计算硬件的发展正在将量子力学的争论转向确定性方法，将波函数视为物理上真实的实体而不仅仅是数学抽象概率。本文通过在微观力学中应用双定时探测器尺度的加速减速现象，提出了德布罗意-玻姆导频波的扩展。所提出的模型解决了波姆力学的三个主要缺点：（1）通用引导波的起源未知，（2）违反了作用-反应对称性，其中引导波通过量子势施加巨大的物理力而没有相互作用，以及（3）位置和动量之间的数学对称性被打破。在所提出的框架内，由于加速效应，导波在 4D 空间中生成，只要粒子的速度相互维持局部引力场，该效应就会持续存在。与双缝探测器相互作用和许多粒子的纠缠会产生前向波和后向波，其中后向波通过双定时探测器尺度和超光速洛伦兹变换与源握手。该方法在局部和非局部动作如何生成方面弥合了波姆解释和哥本哈根解释之间的差距。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">The current development of quantum computing hardware is shifting the debate on quantum mechanics toward deterministic approaches by treating the wave-function as a physically real entity rather than a merely mathematical abstraction probability. This paper presents an extension to de Broglie-Bohm pilot wave by applying the Accedeceleration phenomenon with dual-timing detector scale in micro level mechanics. The proposed model resolves three main drawbacks of Bohmian mechanics: (1) the unknown origin of the universal pilot wave, (2) the violation of action-reaction symmetry wherein the pilot wave exerts a massive physical force via the quantum potential without a reciprocal effect, and (3) the broken of mathematical symmetry between position and momentum. Within the proposed framework, the pilot wave is generated in 4D space due to an accedeceleration effect, which persists as long as the particle's velocity mutually sustains the local gravitational field. A forward and backward waves are generated upon interaction with detector in double slit and entanglement of many particles, where the backward wave will handshake with the source through dual-timing detector scale and superluminal Lorentz transformation. This proposed method bridges the gap between the Bohmian and Copenhagen interpretations in terms of how local and non-local actions are generated.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11716576/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-1">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11695796/latest" id="paper-2">
+<span class="daily-paper-number">02</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11695796/latest" rel="noopener noreferrer" target="_blank">磁性深共晶溶剂和离子液体：分离和萃取技术的绿色介质</a><a class="daily-permalink-link" href="#paper-2" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11695796/latest" rel="noopener noreferrer" target="_blank">Magnetic Deep Eutectic Solvents and Ionic Liquids: Green Media for Separation and Extraction Technologies</a><a class="daily-permalink-link" href="#paper-2" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：A. Amalorpavadoss、R. Sagayaraj。</span><span class="daily-byline-source">Preprints，2026-12-01</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 磁性·自旋电子学</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>分离和萃取操作占化学、制药、采矿和分析行业溶剂使用、能源需求和废物的很大一部分。离子液体（IL）和低共熔溶剂（DES）作为挥发性有机溶剂的可设计、低挥发性替代品而被广泛推广，但粘度、费力的相分离和昂贵的回收限制了它们的实际使用。磁性离子液体 (MIL)、磁性深共熔溶剂 (MDES) 和基于磁性纳米粒子的铁磁流体通过允许使用外部磁铁而不是通过离心或过滤来收集溶剂来解决这一处理问题。本综述 (i) 提出了固有（顺磁性）、混合（铁磁流体）和支持磁性溶剂介质的统一分类； (ii) 比较所用金属中心的磁矩、合成路线和物理化学行为； (iii) 调查分析微萃取、金属回收、有机污染物和染料去除、天然产物提取和生物分子分离中的应用，将代表性系统制成表格； (iv) 使用分阶段评估框架严格评估绿色度、毒性、金属浸出、稳定性和再利用。完全基于过去五年的文献，我们的分析表明，磁介质的主要优势在于可操作性（更快、无需离心机的相处理），而不是经过证实的环境负担减少：MIL 和 MDES 的生态毒性、生命周期和浸出数据仍然稀缺，固有磁化率较弱，并且大多数应用仅限于实验室规模的微萃取。我们确定了七个优先研究差距，并提出了报告标准，旨在推动该领域走向真正可持续的磁分离介质。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Separation and extraction operations account for a large share of the solvent use, energy demand and waste of the chemical, pharmaceutical, mining and analytical sectors. Ionic liquids (ILs) and deep eutectic solvents (DESs) are widely promoted as designable, low-volatility alternatives to volatile organic solvents, yet viscosity, laborious phase separation and costly recovery limit their practical use. Magnetic ionic liquids (MILs), magnetic deep eutectic solvents (MDESs) and magnetic-nanoparticle-based ferrofluids address this handling problem by allowing the solvent to be collected with an external magnet instead of by centrifugation or filtration. This review (i) proposes a unified classification of intrinsic (paramagnetic), hybrid (ferrofluid) and supported magnetic solvent media; (ii) compares the magnetic moments, synthesis routes and physicochemical behaviour of the metal centres used; (iii) surveys applications in analytical microextraction, metal recovery, organic-pollutant and dye removal, natural-product extraction and biomolecule separation, tabulating representative systems; and (iv) critically evaluates greenness, toxicity, metal leaching, stability and reuse using a stage-by-stage assessment framework. Based exclusively on the literature of the last five years, our analysis indicates that the main advantage of magnetic media is operational (faster, centrifuge-free phase handling) rather than a proven reduction in environmental burden: ecotoxicity, life-cycle and leaching data for MILs and MDESs remain scarce, intrinsic magnetic susceptibility is weak, and most applications are limited to laboratory-scale microextraction. We identify seven priority research gaps and propose reporting standards intended to move the field toward genuinely sustainable magnetic separation media.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11695796/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-2">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11090505/latest" id="paper-3">
+<span class="daily-paper-number">03</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11090505/latest" rel="noopener noreferrer" target="_blank">SimCert：经过训练的量子 NLP 文本分类器的经典可仿真性审核</a><a class="daily-permalink-link" href="#paper-3" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11090505/latest" rel="noopener noreferrer" target="_blank">SimCert: A Classical-Simulability Audit of Trained Quantum-NLP Text Classifiers</a><a class="daily-permalink-link" href="#paper-3" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Tanvir Ahmed。</span><span class="daily-byline-source">Preprints，2026-12-01</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 量子信息·计算</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>量子自然语言处理 (QNLP) 模型，从组合 DisCoCat 电路到量子自注意力网络和全量子令牌混合器，都在文本分类方面获得了量子优势。人们通常从准确性角度争论这种好处，但训练有素的 QNLP 电路是否离开了有效的经典可模拟机制却很少被测试。我们引入 SimCert，这是一种开放且与模型无关的协议，可以直接对此进行审核。它将每个训练电路重新模拟为键维卡矩阵乘积状态，扫描卡并记录经典代理恢复模型自身预测的最小值（书面卡*），以及纠缠去除消融和两个反量化见证。我们根据预先已知所需键维的正控制来校准标准，并恢复该数字。审核了四个已发布的 QNLP 架构以及变分分类器参考，我们发现产品状态就足够了。在 SST-2 上，这里唯一的测试集可以解决一些准确度点的语料库，三种架构在超过 200 个测试项目的 chi=1 代理下保持完全准确度，并且随着量子位计数增长到 16，对于两种架构，chi* 保持在 1，而精确表示所需的键维度增长到 256。在同一个语料库上，词袋逻辑回归匹配或击败每个审计模型。例外情况具有启发性：组合模型需要 chi=2，因此标准不会通过构造报告 1。沿着训练路径而不是仅在训练结束时进行审核，chi* 在 392 个快照中的 378 个中为 1，涵盖了从偶然到完美的准确度，因此结论并不取决于模型未能学习。这些电路确实存在纠缠，但消除它几乎不会改变结果。因此，在这些模型测试的规模上，量子资源并不是有效成分。这并没有解决渐近问题，但它转移了举证责任：缺乏证据表明所需的债券维数随系统规模而增长，这些模型的默认读数是经典的。我们将审计作为开放协议和工具发布，以便在声称量子效益之前可以根据此标准检查任何 QNLP 模型。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Quantum natural language processing (QNLP) models, from compositional DisCoCat circuits to quantum self-attention networks and all-quantum token mixers, are promoted for a quantum benefit on text classification. That benefit is usually argued from accuracy, yet whether a trained QNLP circuit ever leaves the efficiently classically-simulable regime is rarely tested. We introduce SimCert, an open and model-agnostic protocol that audits this directly. It re-simulates each trained circuit as a bond-dimension-chi matrix product state, sweeps chi, and records the smallest value (written chi*) at which a classical surrogate recovers the model's own predictions, together with an entanglement-removal ablation and two dequantization witnesses. We calibrate the criterion against a positive control whose required bond dimension is known in advance, and it recovers that number. Auditing four published QNLP architectures plus a variational-classifier reference, we find that a product state suffices. On SST-2, the only corpus here whose test set can resolve a few accuracy points, three architectures keep their full accuracy under a chi=1 surrogate over 200 test items, and chi* stays at 1 as the qubit count grows to sixteen, for two architectures independently, while the bond dimension an exact representation needs grows to 256. On that same corpus a bag-of-words logistic regression matches or beats every audited model. The exception is instructive: the compositional model needs chi=2, so the criterion is not reporting 1 by construction. Auditing along the training path rather than only at its end, chi* is 1 at 378 of 392 snapshots spanning accuracies from chance to perfect, so the verdict does not rest on the models having failed to learn. The circuits do carry entanglement, but removing it barely moves the result. At the scales these models are tested, the quantum resource is therefore not the operative ingredient. This does not settle the asymptotic question, but it shifts the burden of proof: absent evidence that the required bond dimension grows with system size, the default reading of these models is classical. We release the audit as an open protocol and harness so that any QNLP model can be checked against this bar before a quantum benefit is claimed.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11090505/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-3">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11673538/latest" id="paper-4">
+<span class="daily-paper-number">04</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11673538/latest" rel="noopener noreferrer" target="_blank">倾斜离心磁层的内边缘：渐近公式和 Hα 发射峰的界限</a><a class="daily-permalink-link" href="#paper-4" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11673538/latest" rel="noopener noreferrer" target="_blank">The inner edge of oblique centrifugal magnetospheres: an asymptotic formula and bounds on Hα emission peaks</a><a class="daily-permalink-link" href="#paper-4" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Seongwon Choi。</span><span class="daily-byline-source">Preprints，2026-12-01</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 磁性·自旋电子学</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>磁性 B 星离心磁层的 Hα 发射平均在开普勒共转半径 RK 之外的 25% 处达到峰值，一种提出的解释援引了斜场或非偶极场 RK 附近的浅层势能。我们量化了中心偶极子的倾斜度可以将保留在场对准势阱中的等离子体的内边缘移动多远。对于对齐的偶极子，最里面的孔出现在顶点半径 (2/3)1/3 RK 处。我们证明这个阈值是一个斜角β展开成折叠的干草叉分叉，并推导出最内层井的顶点半径Lfold/RK ≃ (2/3)1/3 + (21/3/3)(β|cos φ|)2/3（β以弧度表示，φ是包含两个轴的平面的磁经度）、其开口纬度和二阶系数。数值解证实了这些并将其扩展到 β = 89.9°。沿磁场线，顶点半径在 1.0 至 1.25 RK 之间的对齐井是中位热能深度的 11.8 至 89.6 倍；仅在整个领域潜力是持平的。我们特意得出了一个慷慨的界限：即使发射峰值追踪井中保持的等离子体的内边缘，其深度为中位热能深度的14.5倍，在任何旋转相位，对于β≤10°，它也不会超过1.098 RK，对于任何计算的倾角，它也不会超过1.285 RK。观测到的三颗恒星的倾角超出了列表值 3.1-3.8σ 的范围，其误差忽略了峰值定位的不确定性。这些偏移不太可能由中心偶极子的静态几何形状产生，而是指向动态或向外上升的发射率。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Hα emission from the centrifugal magnetospheres of magnetic B stars peaks on average about 25 per cent beyond the Kepler corotation radius RK, and one proposed explanation invokes the shallow potential near RK of an oblique or non-dipolar field. We quantify how far obliquity of a centred dipole can move the inner edge of plasma retained in field-aligned potential wells. For an aligned dipole the innermost well appears at apex radius (2/3)1/3 RK. We show that this threshold is a pitchfork bifurcation that an obliquity β unfolds into folds, and derive the apex radius of the innermost well, Lfold/RK ≃ (2/3)1/3 + (21/3/3)(β|cos φ|)2/3 (β in radians, φ the magnetic longitude from the plane containing both axes), its opening latitude and the next-order coefficient. Numerical solutions confirm these and extend them to β = 89.9°. Along field lines, aligned wells with apex radii between 1.0 and 1.25 RK are 11.8 to 89.6 times the median thermal energy deep; the potential is flat only across the field. We derive a deliberately generous bound: even if the emission peak traced the inner edge of plasma held in wells 14.5 times the median thermal energy deep, it could not lie beyond 1.098 RK for β ≤ 10°, nor beyond 1.285 RK for any computed obliquity, at any rotational phase. Three observed stars exceed the bound for their obliquity by 3.1–3.8σ on the tabulated values, whose errors omit the uncertainty of locating the peak. These offsets are unlikely to arise from the static geometry of a centred dipole and point to dynamics or an outward-rising emissivity.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11673538/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-4">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11478443/latest" id="paper-5">
+<span class="daily-paper-number">05</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11478443/latest" rel="noopener noreferrer" target="_blank">使用线束电极研究 Ni 含量对 Cu-Ni 合金界面腐蚀行为的影响</a><a class="daily-permalink-link" href="#paper-5" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11478443/latest" rel="noopener noreferrer" target="_blank">Effects of Ni content on the interfacial corrosion behaviour of Cu-Ni alloys investigated using a wire beam electrode</a><a class="daily-permalink-link" href="#paper-5" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Xuemei Wang、Qingdong Zhong。</span><span class="daily-byline-source">Preprints，2026-12-01</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 铁电·极化</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>利用自制线束电极系统研究了凹曲面铜镍合金（B10、B18和B30）在静态和动态3.5 wt% NaCl条件下的腐蚀行为。在 72 小时的浸泡过程中监测表面电位和电流分布的时空演变。结合局部腐蚀强度指数（LCII）、局部极化、电化学阻抗谱、循环伏安法、扫描电子显微镜和X射线光电子能谱，阐明了Ni含量对弯曲界面阳极活性空间定位的影响。结果表明，水动力扰动显着促进阳极溶解的局部化。静态条件下，不同Ni含量合金的腐蚀局部差异有限。在动态条件下，中间成分 B18 合金表现出更高的 LCII 值，表明更倾向于局部腐蚀，尽管其平均腐蚀电流不是最高的。随着Ni含量的增加，内部腐蚀产物膜的阻隔性能提高，有利于整体耐腐蚀性能。然而，增强的平均耐腐蚀性并不能保证阳极位点在曲面上的均匀分布。与镍含量相关的薄膜修复能力与弯曲几何形状引起的异质传质耦合，导致镍含量和局部腐蚀敏感性之间存在非单调关系。这项工作表明，基于平面样品的传统面积平均电化学测量无法完全评估实际流动条件下铜镍合金的局部腐蚀风险。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">The corrosion behaviour of Cu-Ni alloys (B10, B18 and B30) with concave curved surfaces under static and dynamic 3.5 wt% NaCl conditions was systematically investigated using a self-fabricated wire beam electrode. The spatiotemporal evolution of surface potential and current distributions was monitored over 72 h immersion. Combined with the local corrosion intensity index (LCII), local polarization, electrochemical impedance spectroscopy, cyclic voltammetry, scanning electron microscopy and X‑ray photoelectron spectroscopy, the influences of Ni content on the spatial localization of anodic activity on curved interfaces were clarified. Results show that hydrodynamic disturbance significantly promotes the localization of anodic dissolution. Under static conditions, the difference in corrosion localization among alloys with different Ni contents is limited. Under dynamic conditions, the intermediate‑composition B18 alloy exhibits higher LCII values, demonstrating a stronger tendency towards localized corrosion, even though its average corrosion current is not the highest. With the increase of Ni content, the barrier performance of inner corrosion‑product film is improved, which benefits the overall corrosion resistance. Nevertheless, enhanced average corrosion resistance cannot guarantee uniform distribution of anodic sites on curved surfaces. The film-repair capability related to Ni content couples with heterogeneous mass‑transfer induced by curved geometry, leading to a non‑monotonic relationship between Ni content and localized corrosion susceptibility. This work reveals that conventional area‑averaged electrochemical measurements based on planar specimens cannot fully evaluate the localized corrosion risk of Cu-Ni alloys under actual flow conditions.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11478443/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-5">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11797668/latest" id="paper-6">
+<span class="daily-paper-number">06</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11797668/latest" rel="noopener noreferrer" target="_blank">丙烯酸功能化碳量子点，用于四环素的荧光和纸基检测以及智能手机辅助定量</a><a class="daily-permalink-link" href="#paper-6" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11797668/latest" rel="noopener noreferrer" target="_blank">Acrylic Acid-Functionalized Carbon Quantum Dots for Fluorescent and Paper-Based Detection of Tetracycline with Smartphone-Assisted Quantification</a><a class="daily-permalink-link" href="#paper-6" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Xinhao Ren、Jitong Li、Mingzhu Su、Yougang Xiong、Longfei Chen、Wenhao Zuo 等 11 人。</span><span class="daily-byline-source">Preprints，2026-12-01</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>水生环境中的四环素 (TC) 残留引起了人们对其潜在生态影响和对人类健康风险的担忧。在此，通过简单的表面修饰策略合成了丙烯酸功能化碳量子点（AA/CQD），并用作 TC 检测的荧光探针。通过透射电子显微镜、高分辨率透射电子显微镜、X射线衍射、傅里叶变换红外光谱、紫外可见光谱和X射线光电子能谱进行综合表征，揭示了功能化后CQD表面化学环境和电子态的变化，同时保留了碳框架。 AA/CQD 的表面官能团促进了与 TC 的相互作用，导致浓度依赖性荧光猝灭。在优化条件下，传感器在 1.0–60 µmol L-1 的 TC 浓度范围内表现出线性响应，检测限为 0.21 µmol L-1。与结构相关的抗生素 OTC 和 DC 相比，探针对 TC 表现出更强的荧光响应，并且 AA 处理后的辨别力略有改善。湖水中的加标回收实验进一步证明了所提出的方法在测试的环境水基质中测定TC的可行性。为了实现现场检测，通过将AA/CQD固定在纤维素纸上构建了纸基荧光传感平台。结合基于智能手机的 RGB 分析，该平台实现了 TC 的视觉检测和定量测定，展示了其在水生环境中便携式抗生素残留监测的潜力。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Tetracycline (TC) residues in aquatic environments have raised concerns regarding their potential ecological impacts and risks to human health. Herein, acrylic acid-functionalized carbon quantum dots (AA/CQDs) were synthesized via a facile surface modification strategy and utilized as fluorescent probes for TC detection. Comprehensive characterization by transmission electron microscopy, high-resolution transmission electron microscopy, X-ray diffraction, Fourier transform infrared spectroscopy, UV–vis spectroscopy, and X-ray photoelectron spectroscopy revealed changes in the surface chemical environment and electronic states of the CQDs following functionalization, while their carbon framework was retained. The surface functional groups of AA/CQDs facilitated interactions with TC, resulting in concentration-dependent fluorescence quenching. Under optimized conditions, the sensor exhibited a linear response over a TC concentration range of 1.0–60 µmol L⁻¹, with a limit of detection of 0.21 µmol L⁻¹.The probe exhibited a stronger fluorescence response toward TC than toward the structurally related antibiotics OTC and DC, with a modest improvement in discrimination following AA treatment. Spike-recovery experiments in lake water further demonstrated the feasibility of the proposed method for TC determination in the tested environmental water matrix.To enable on-site detection, a paper-based fluorescence sensing platform was fabricated by immobilizing AA/CQDs on cellulose paper. Combined with smartphone-based RGB analysis, the platform enabled visual detection and quantitative determination of TC, demonstrating its potential for portable antibiotic residue monitoring in aquatic environments.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11797668/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-6">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11920133/latest" id="paper-7">
+<span class="daily-paper-number">07</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11920133/latest" rel="noopener noreferrer" target="_blank">ESP32MatrixVM：可重新配置的状态矩阵虚拟机，用于 ESP32 传感器节点的确定性、低延迟 Web 编程</a><a class="daily-permalink-link" href="#paper-7" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11920133/latest" rel="noopener noreferrer" target="_blank">ESP32MatrixVM: A Reconfigurable State-Matrix Virtual Machine for Deterministic, Low-Latency Web Programming of ESP32 Sensor Nodes</a><a class="daily-permalink-link" href="#paper-7" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Lucas Lima Freitag。</span><span class="daily-byline-source">Preprints，2026-12-01</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>ESP32 微控制器的基于 Web 的编程通常使用 MicroPython 等解释语言或云介导的仪表板来实现，每次代码更改都需要网关或完整的固件重新编译。这两种方法都会引入解释器开销、非确定性垃圾收集暂停以及限制可实现的控制循环速率的网络往返。本文介绍了 ESP32MatrixVM，这是一种固件，可将类 C 脚本编译为 128 至 4096 个 12 字节单元的线性状态矩阵，并通过单个 O(1) 调度开关在专用内核上执行。编译器、Wi-Fi 堆栈和二进制 WebSocket 服务器在 Core 0 上运行，而 Core 1 仅执行矩阵索引；执行引擎内部没有解析器，没有抽象语法树，也没有堆分配。算术使用 Q16.16 定点和 65 项正弦查找表，传感器协议作为排队总线事务发出，以便执行核心永远不会在 I²C 或 UART 上阻塞。二进制 WebSocket 通道传输变量名称一次，然后仅以 25 Hz 的频率更改值，而 JSON 描述的小部件布局将按钮、滑块、仪表和操纵杆直接绑定到矩阵使用的变量表，而无需重新加载页面。同一张表可以在 ESP-NOW 节点之间共享，从而允许将多个 ESP32 设备作为一台逻辑机进行编程和观察。在 240 MHz ESP32-WROOM-32 测试台上，对于相同的混合工作负载，矩阵引擎可维持 7.1 Mops/s，大约是 MicroPython 吞吐量的 148 倍，是已编译 Arduino C++ 吞吐量的 1.22 倍，而端到端 WebSocket 控制延迟中值保持在 15 毫秒以下，p99 时为 28 毫秒。结果表明，将语言复杂性从运行时转移到编译时，并将网络工作从执行核心移开，可以提供确定性的 30 毫秒以下控制，而不会牺牲基于浏览器编程的便利性。完整的固件和 Web 界面可在 https://github.com/houslast3/esp32-web-plc 上公开获取。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Web-based programming of ESP32 microcontrollers is usually implemented either with interpreted languages such as MicroPython or with cloud-mediated dashboards that require a gateway or a full firmware recompilation for every code change. Both approaches introduce interpreter overhead, non-deterministic garbage-collection pauses, and network round-trips that limit achievable control-loop rates. This paper presents ESP32MatrixVM, a firmware that compiles a C-like script into a linear state matrix of 128 to 4096 cells of 12 bytes and executes it on a dedicated core through a single O(1) dispatch switch. The compiler, the Wi-Fi stack, and a binary WebSocket server run on Core 0, while Core 1 executes only matrix indexing; there is no parser, no abstract syntax tree, and no heap allocation inside the execution engine. Arithmetic uses Q16.16 fixed point and a 65-entry sine lookup table, and sensor protocols are issued as queued bus transactions so that the execution core never blocks on I²C or UART. A binary WebSocket channel transmits variable names once and then only changed values at 25 Hz, and a JSON-described widget layout binds buttons, sliders, gauges, and joysticks directly to the variable table used by the matrix, without page reloads. The same table can be shared across ESP-NOW nodes, allowing several ESP32 devices to be programmed and observed as one logical machine. On a 240 MHz ESP32-WROOM-32 testbed, the matrix engine sustained 7.1 Mops/s, approximately 148× the throughput of MicroPython and 1.22× that of compiled Arduino C++ for the same mixed workload, while end-to-end WebSocket control latency remained below 15 ms at the median and 28 ms at p99. The results show that moving language complexity from run time to compile time, and moving network work away from the execution core, provides deterministic sub-30 ms control without sacrificing the convenience of browser-based programming. The complete firmware and web interface are publicly available at https://github.com/houslast3/esp32-web-plc.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11920133/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-7">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11650202/latest" id="paper-8">
+<span class="daily-paper-number">08</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11650202/latest" rel="noopener noreferrer" target="_blank">使用体外双培养和三培养细胞系统暴露于人体细胞后恩尼亚汀和白僵菌素鸡尾酒效应：细胞毒性和代谢命运</a><a class="daily-permalink-link" href="#paper-8" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11650202/latest" rel="noopener noreferrer" target="_blank">Enniatin and beauvericin cocktail effects after exposure to human cells using an in vitro bi- and tri-culture cell system: cytotoxicity and metabolic fate</a><a class="daily-permalink-link" href="#paper-8" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：France Coulet、Monika Coton、Lou le Breton、Thomas Gervais、Emmanuel Coton、Nolwenn Hymery。</span><span class="daily-byline-source">Preprints，2026-12-01</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>恩尼亚汀 (ENN) 和白僵菌素 (BEA) 是新出现的霉菌毒素，经常同时出现在食品中。因此，使用共同暴露场景来确定这些霉菌毒素可能影响人类健康的程度是高度相关的。在本研究中，我们开发了一种复杂的体外三培养模型，通过在顶室共培养粘液和肠细胞系，更好地模拟肠道，并在基底外侧部分添加肝细胞作为单层。将越来越复杂的 ENN 和 BEA 混合物应用于细胞 48 小时。我们首先评估肠道细胞毒性和屏障完整性，然后评估霉菌毒素穿过肠道层的情况，最后评估肝细胞毒性和这些霉菌毒素的潜在代谢。 IC50 值范围为 8 至 20 µM，具体取决于霉菌毒素和细胞系。 ENN B1 和 BEA 的细胞毒性最强，其次是 ENN B、ENN A 和 ENN A1。 Bliss独立分析揭示了一些混合物在低浓度（IC0-IC10）下潜在的协同相互作用，而在较高浓度（IC30-IC50）下观察到主要是相加或拮抗作用。无论混合物如何，在等 IC0 和等 IC10 下均保持肠道屏障完整性。暴露后，在基底外侧室上清液中检测到霉菌毒素，特别是 ENN B，检测到初始剂量的 70%。在单层肝细胞上，霉菌毒素混合物在暴露后诱导的细胞毒性低于单独的化合物。然而，使用三重培养物经过肠道后观察到更强的毒性作用，这表明肠道代谢后形成了更多的毒性代谢物。这些结果证明了这种三重培养的兴趣，因为我们展示了多种细胞相互作用的毒性作用。总体而言，这些先进的体外共培养和三重培养系统提供了一种强大的方法来评估新出现的霉菌毒素在饮食中共同暴露于多细胞系统的毒性影响，并识别潜在的代谢产物。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Enniatins (ENNs) and beauvericin (BEA) are emerging mycotoxins frequently co-occurring in foods. The use of co-exposure scenarios to determine to what extent these mycotoxins may impact human health are thus highly relevant. In this study, we developed a complex in vitro tri-culture model by co-culturing mucus and intestinal cell lines in the apical compartment, better simulating the intestinal tract, and adding liver cells in the basolateral section as a monolayer. Increasingly complex mixtures of ENNs and BEA were applied to cells for 48 h. We first evaluated intestinal cytotoxicity and barrier integrity, followed by the assessment of mycotoxin passage across the intestinal layer, and finally hepatocyte toxicity and the potential metabolization of these mycotoxins. IC₅₀ values ranged from 8 to 20 µM depending on the mycotoxin and the cell line. ENN B1 and BEA were the most cytotoxic followed by ENN B, ENN A and ENN A1. Bliss independence analysis revealed potential synergistic interactions for some mixtures at low concentrations (IC0–IC10), whereas predominantly additive or antagonistic effects were observed at higher concentrations (IC30–IC50). Intestinal barrier integrity was maintained at both equi-IC0 and equi-IC10, regardless of the mixture. After exposure, mycotoxins were detected in the basolateral compartment supernatents, especially for ENN B as 70% of the initial dose was detected. On monolayer hepatic cells, mycotoxin mixtures induced lower cytotoxicity after exposure than individual compounds. However, stronger toxic effects were observed after intestinal passage using tri-cultures, suggesting that more toxic metabolites were formed following intestinal metabolization. These results proved the interest of this tri-culture as we showed the toxic effects of multiple cell interactions. Overall, these advanced in vitro co-culture and tri-culture systems provide a robust means to assess the toxic impacts of dietary co-exposures of emerging mycotoxins to a multi-cell system and also identify potential metabolization products.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11650202/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-8">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11890763/latest" id="paper-9">
+<span class="daily-paper-number">09</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11890763/latest" rel="noopener noreferrer" target="_blank">自动 Web 应用程序漏洞扫描器</a><a class="daily-permalink-link" href="#paper-9" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11890763/latest" rel="noopener noreferrer" target="_blank">Automated Web Application vulnerability scanner</a><a class="daily-permalink-link" href="#paper-9" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Vivek Dhanisetti。</span><span class="daily-byline-source">Preprints，2026-12-01</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>标题：使用 OWASP ZAP 和 Flask 的自动 Web 应用程序漏洞扫描程序 Web 应用程序的使用不断增加也增加了网络安全威胁和漏洞的风险，使得应用程序安全测试成为软件开发的重要组成部分。手动漏洞评估通常非常耗时，并且需要专门的技术知识。为了应对这些挑战，本研究提出了使用 Python Flask、OWASP Zed 攻击代理 (ZAP)、HTML、CSS、JavaScript 和 SQLite 开发的自动 Web 应用程序漏洞扫描器。该系统提供了一个用户友好的Web界面，允许用户输入目标URL，选择扫描模式，并在确认授权后启动安全评估。 Flask 后端验证目标 URL 并通过其 API 与 OWASP ZAP 扫描引擎通信。扫描过程包括蜘蛛爬行以发现应用程序页面和端点、被动扫描以分析 HTTP 请求和响应以及主动扫描以识别潜在的安全漏洞。系统支持快速扫描和彻底扫描两种扫描模式，以提供不同级别的扫描覆盖范围和执行时间。扫描详细信息、执行状态和漏洞发现结果存储在 SQLite 数据库中，并通过集中式仪表板显示。该系统使用 OWASP Juice Shop 进行测试，OWASP Juice Shop 是一个故意存在漏洞的 Web 应用程序，专为安全测试和培训而设计。所提出的解决方案旨在简化 Web 应用程序安全评估，提高扫描可访问性，并提供有组织的漏洞信息以供进一步分析。该扫描仪将来可以通过高级报告、身份验证和其他安全测试功能进行扩展。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Title: Automated Web Application Vulnerability Scanner Using OWASP ZAP and Flask The increasing use of web applications has also increased the risk of cybersecurity threats and vulnerabilities, making application security testing an essential part of software development. Manual vulnerability assessment is often time-consuming and requires specialized technical knowledge. To address these challenges, this research presents an Automated Web Application Vulnerability Scanner developed using Python Flask, OWASP Zed Attack Proxy (ZAP), HTML, CSS, JavaScript, and SQLite. The proposed system provides a user-friendly web interface that allows users to enter a target URL, select a scanning mode, and initiate security assessments after confirming authorization. The Flask backend validates the target URL and communicates with the OWASP ZAP scanning engine through its API. The scanning process includes spider crawling to discover application pages and endpoints, passive scanning to analyze HTTP requests and responses, and active scanning to identify potential security weaknesses. The system supports two scanning modes, Quick Scan and Thorough Scan, to provide different levels of scanning coverage and execution time. Scan details, execution status, and vulnerability findings are stored in an SQLite database and displayed through a centralized dashboard. The system is tested using OWASP Juice Shop, an intentionally vulnerable web application designed for security testing and training. The proposed solution aims to simplify web application security assessment, improve scanning accessibility, and provide organized vulnerability information for further analysis. The scanner can be extended in the future with advanced reporting, authentication, and additional security testing capabilities.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11890763/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-9">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11206775/latest" id="paper-10">
+<span class="daily-paper-number">10</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11206775/latest" rel="noopener noreferrer" target="_blank">通过桌面应用程序的用户界面进行设计输入的缓存可访问性树控制和代码强制验证</a><a class="daily-permalink-link" href="#paper-10" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11206775/latest" rel="noopener noreferrer" target="_blank">Cached accessibility-tree control and code-enforced verification for design entry through a desktop application's user interface</a><a class="daily-permalink-link" href="#paper-10" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Tiago Miranda de leao。</span><span class="daily-byline-source">Preprints，2026-12-01</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>背景。 Mozaik Enterprise是一款Windows橱柜设计应用程序，根据作者的发布文档，它没有自动化界面；这项工作驱动了它的用户界面。方法。控制层遍历 UI 自动化树一次，然后在缓存的窗口相关位置进行操作。验证层在代码中而不是通过模型判断来决定视觉模型的绘图提取是否与模型或个人提供的绘图和构建结果的单独读取一致。公共模块中的八个监管检查点未能打开。作者根据他标识为版本 14 的版本记录了一台 Windows 计算机上的发现和查找成本。 结果。两次发现运行，计数不同，分别记录了 1,861 和 947 个元素；第二个的 598 个自动化标识符构成驱动程序的缓存。根范围的字段查找需要 91 到 94 秒；选项卡切换 29 至 57 秒，然后重用其第一次查找 155 至 323 毫秒。每个延迟都是 2026 年 1 月的一次运行，重复次数和差异未记录； none 涵盖了驱动程序的缓存位置操作。在 500 个一致的合成故障注入案例中，比较代码没有引发误报，并且在 14 个故障类别中的 13 个故障类别中的 13 个适用注入的预期检查中返回 FAIL；机柜宽度超出其范围。这测试代码，而不是提取。没有报告提取的准确性：唯一的评估不是从训练中进行的。唯一发现的真实构建记录是 2026 年 3 月 26 日的五个未提交的作业，每个作业都在底柜检查点报告失败。可用性。阿帕奇许可证 2.0； https://github.com/mv2a/desktop-control-verify，版本 v0.1.2，https://doi.org/10.5281/zenodo.23029796。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Background. Mozaik Enterprise, a Windows cabinet-design application, has no automation interface according to the author's release documentation; this work drives its user interface. Method. A control layer walks the UI Automation tree once, then acts at cached, window-relative positions. A verification layer decides in code, not by model judgement, whether a vision model's drawing extraction agrees with separate readings of the drawing and the built result, supplied by a model or a person. Eight supervision checkpoints fail open in the public module. The author recorded discovery and lookup costs on one Windows machine against the release he identifies as version 14. Results. Two discovery runs, counting differently, recorded 1,861 and 947 elements; the second's 598 automation identifiers form the driver's cache. A root-scoped field lookup took 91 to 94 s; a tab switch 29 to 57 s, then 155 to 323 ms reusing its first lookup. Each latency is a single January 2026 run, repetitions and variance unrecorded; none covers the driver's cached-position actions. On 500 synthetic fault-injection cases built to agree, the comparison code raised no false alarm and returned FAIL on the intended check for every applicable injection in 13 of 14 fault classes; cabinet width is outside its scope. This tests code, not extraction. Extraction accuracy is not reported: the only evaluation was not held out from training. The only real-build records found, five uncommitted jobs of 26 March 2026, each report a FAIL at the base-cabinet checkpoint. Availability. Apache License 2.0; https://github.com/mv2a/desktop-control-verify, release v0.1.2, https://doi.org/10.5281/zenodo.23029796.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11206775/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-10">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11799291/latest" id="paper-11">
+<span class="daily-paper-number">11</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11799291/latest" rel="noopener noreferrer" target="_blank">通过整合地震构造约束和多源地球科学数据来空间预测最大地震震级的物理信息机器学习框架</a><a class="daily-permalink-link" href="#paper-11" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11799291/latest" rel="noopener noreferrer" target="_blank">Physics-Informed Machine Learning Framework for Spatial Prediction of Maximum Earthquake Magnitude through Integration of Seismotectonic Constraints and Multisource Geoscience Data</a><a class="daily-permalink-link" href="#paper-11" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Trong Trinh Phan、Van Phong Tran、Thai Binh Pham、Hop Phong Lai、Viet Thuan Nguyen、Thi Thanh Huong Nguyen 等 7 人。</span><span class="daily-byline-source">Preprints，2026-12-01</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · AI×物理</span><span aria-label="AI×科学交叉 0 / 10" class="daily-relevance is-cross" title="AI×科学交叉 0 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:0.0%"></i></span><strong>0</strong></span><span aria-label="方向匹配 6 / 10" class="daily-relevance is-me" title="方向匹配 6 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:60.0%"></i></span><strong>6</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>最大地震震级的准确估计是地震危险性评估的基本组成部分，特别是在地震复发间隔可能超过仪器观测周期的板内区域。基于经验尺度关系和地震目录的传统方法提供了基本的限制；然而，它们仍然受到不完整的断层表征和相对于长期构造过程的短期地震记录的限制。机器学习 (ML) 的最新进展为整合异构地球科学数据集提供了新的机会，但纯粹数据驱动的方法通常缺乏与地震发生机制相关的明确物理约束。这项研究开发了一种基于物理的机器学习框架，通过将长期地震构造信息与短期地震观测相结合，在空间上预测最大地震震级（Mmax）。所提出的框架通过活动断层分割、破裂尺度关系和地震构造校准构建物理约束的目标变量。它将它们与多源预测器结合起来，包括断层特征、布格重力异常、地貌参数、遥感指标和地震目录衍生变量。我们对 12 种机器学习算法进行了基准测试，然后使用块空间交叉验证开发了一个空间堆叠集成框架，以减少空间依赖性并提高预测稳健性。 SHapley 加法解释 (SHAP) 分析和空间不确定性量化进一步支持模型解释和可靠性评估。结果表明，基于树的集成模型为本研究中研究的结构化地理空间数据集提供了最可靠的性能。同时，堆叠框架提高了预测稳定性和空间泛化能力。 SHAP 分析揭示了地震、地质和地球物理因素的相对贡献，凸显了整合深层地壳和地表信息对于了解最大地震震级空间分布的重要性。不确定性分析进一步识别预测置信度较高和较低的区域，提供确定性震级估计之外的附加信息。所提出的框架提供了一种通过可解释的、不确定性感知的机器学习来连接地质时间尺度过程和短期地震观测的新方法。该方法不是取代传统的地震构造评估，而是通过将地质知识转化为物理约束的预测模型来扩展其能力，为复杂的板内环境中的地震潜力评估提供可转移的框架。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Accurate estimation of maximum earthquake magnitude is a fundamental component of seismic hazard assessment, particularly in intraplate regions where earthquake recurrence intervals may exceed instrumental observation periods. Conventional approaches based on empirical scaling relationships and earthquake catalogs provide essential constraints; however, they remain limited by incomplete fault characterization and short-term seismic records relative to long-term tectonic processes. Recent advances in machine learning (ML) offer new opportunities to integrate heterogeneous geoscientific datasets, but purely data-driven approaches often lack explicit physical constraints tied to earthquake-generation mechanisms. This study develops a physics-informed machine-learning framework to spatially predict maximum earthquake magnitude (Mmax) by integrating long-term seismotectonic information with short-term seismic observations. The proposed framework constructs physically constrained target variables through active fault segmentation, rupture-scaling relationships, and seismotectonic calibration. It combines them with multisource predictors, including fault characteristics, Bouguer gravity anomalies, geomorphometric parameters, remote-sensing indicators, and earthquake catalog-derived variables. We benchmarked 12 machine-learning algorithms, then developed a spatial stacking ensemble framework using block spatial cross-validation to reduce spatial dependency and improve prediction robustness. SHapley Additive exPlanations (SHAP) analysis and spatial uncertainty quantification further supported model interpretation and reliability assessment. The results demonstrate that tree-based ensemble models provide the most reliable performance for the structured geospatial dataset investigated in this study. At the same time, the stacking framework improves predictive stability and spatial generalization. SHAP analysis reveals the relative contributions of seismic, geological, and geophysical factors, highlighting the importance of integrating deep crustal and surface information for understanding the spatial distribution of maximum earthquake magnitude. The uncertainty analysis further identifies areas with higher and lower prediction confidence, providing additional information beyond deterministic magnitude estimation. The proposed framework offers a new approach to bridge geological time-scale processes and short-term seismic observations through explainable, uncertainty-aware machine learning. Rather than replacing conventional seismotectonic assessment, this methodology extends its capability by transforming geological knowledge into physically constrained predictive models, offering a transferable framework for earthquake potential assessment in complex intraplate environments.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11799291/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-11">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-10420284/latest" id="paper-12">
+<span class="daily-paper-number">12</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-10420284/latest" rel="noopener noreferrer" target="_blank">HUWIE-Net：基于物理的多尺度融合，用于轻量级水下图像增强</a><a class="daily-permalink-link" href="#paper-12" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-10420284/latest" rel="noopener noreferrer" target="_blank">HUWIE-Net: Physics-Informed Multi-Scale Fusion for Lightweight Underwater Image Enhancement</a><a class="daily-permalink-link" href="#paper-12" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Shaobin Cai、Yunfeng Tang。</span><span class="daily-byline-source">Preprints，2026-12-01</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · AI×物理</span><span aria-label="AI×科学交叉 0 / 10" class="daily-relevance is-cross" title="AI×科学交叉 0 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:0.0%"></i></span><strong>0</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>自主水下航行器（AUV）和其他嵌入式平台上的水下图像增强必须在紧张的计算预算下运行，但现有的物理引导轻量级网络存在三个缺陷：单窗口水下暗通道先验（UDCP）提取产生的块伪影、无法匹配物理先验的空间变化可靠性的全局标量融合以及直接融合原始分支输出时互补高频信息的稀释。基于 HUWIE-Net citeDemir2025HUWIE（IEEE Access 2025），我们引入了三项改进：（1）多尺度 UDCP，结合三种窗口大小的暗通道先验以消除块伪影； (2) T-Hybrid，一种传输引导融合，它将全局统计量与每像素变化相结合，以实现空间自适应加权； (3)差分特征增强，向融合模块提供分支间残差而不是原始输出，以零参数成本恢复高频细节。在UIEB基准上，改进后的网络保留了0.57M参数，PSNR为((24.61±0.10)),dB(三个种子的平均值)，SSIM为0.925，比原始HUWIE-Net增益((+1.10)),dB，在对比CNN方法中SSIM排名第一，PSNR排名第二。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Underwater image enhancement on autonomous underwater vehicles (AUVs) and other embedded platforms must operate under tight compute budgets, yet existing physics-guided lightweight networks suffer from three defects: block artifacts arising from single-window underwater dark channel prior (UDCP) extraction, global scalar fusion that cannot match the spatially varying reliability of the physics prior, and dilution of complementary high-frequency information when raw branch outputs are fused directly. Building on HUWIE-Net citeDemir2025HUWIE (IEEE Access 2025), we introduce three improvements: (1) multi-scale UDCP, combining dark-channel priors at three window sizes to eliminate block artifacts; (2) T-Hybrid, a transmission-guided fusion that blends a global statistic with per-pixel variation for spatially adaptive weighting; and (3) differential feature enhancement, feeding the fusion module inter-branch residuals instead of raw outputs to restore high-frequency detail at zero parameter cost. On the UIEB benchmark, the improved network retains 0.57M parameters and achieves a PSNR of ((24.61 ± 0.10)),dB (mean over three seeds) with an SSIM of 0.925---a gain of ((+1.10)),dB over the original HUWIE-Net, ranking first in SSIM and second in PSNR among compared CNN methods.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-10420284/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-12">页内定位</a></div></div>
+</div>
+</li>
+</ol></section>
+</section>
+<nav aria-label="日报日期导航" class="daily-nav daily-nav-bottom"><a class="daily-nav-link daily-nav-prev" href="2026-11-30.html">← 前一天 · 2026-11-30</a><a class="daily-nav-home" href="../index.html#daily">📅 日报索引</a><span class="daily-nav-link daily-nav-disabled">后一天 →</span></nav>
+<div class="daily-page-nav" id="daily-enhancement-bottom-nav"><a class="daily-page-nav-link" href="2026-11-30.html">前一天 · 2026-11-30</a><span class="daily-page-nav-link daily-page-nav-disabled">后一天 · 暂无</span><a class="daily-page-nav-link" href="2026-12-01.html">最新一期 · 2026-12-01</a><a class="daily-page-nav-link" href="index.html">日报归档</a><a class="daily-page-nav-link" href="2026-12-01.xml">当日RSS</a><a class="daily-page-nav-link" href="../feed.xml">站点RSS</a><a class="daily-page-nav-link" href="../index.html">主页</a><a class="daily-page-nav-link" href="#summary">今日摘要</a><a class="daily-page-nav-link" href="#papers">今日文献</a></div><div class="daily-footer">
+          本页由文献追踪系统自动生成，仅保留 AI × 物理 / 化学 / 材料主线相关文献，并按专题重新整理，方便快速筛选与深度阅读。
+        </div>
+</article>
+<aside class="daily-toc">
+<div class="daily-toc-card">
+<div class="daily-toc-title">目录</div>
+<a href="#summary"><span>今日摘要</span><span>01</span></a>
+<a href="#core-focus"><span>🎯 核心关注</span><span>2</span></a>
+<a href="#papers"><span>今日文献</span><span>📚</span></a>
+<div class="daily-sidebar-block">
+<div class="daily-sidebar-title">专题分布</div>
+<div class="daily-sidebar-stats"><div class="daily-sidebar-fact"><span>文献总数</span><strong>12</strong></div><div class="daily-sidebar-fact"><span>含图深析</span><strong>0</strong></div><div class="daily-sidebar-fact"><span>期刊数</span><strong>1</strong></div></div>
+</div>
+<div class="daily-sidebar-block" id="daily-enhancement-outline"><div class="daily-sidebar-title">单页目录</div><div class="daily-outline-scroll"><div class="daily-outline-group"><a class="daily-outline-group-title" href="#papers">今日文献</a><div class="daily-outline-list"><a class="daily-outline-link" href="#paper-1">通过加速现象和双定时探测器尺度对德布罗意-玻姆导频波的扩展<span class="daily-outline-meta">01</span></a><a class="daily-outline-link" href="#paper-2">磁性深共晶溶剂和离子液体：分离和萃取技术的绿色介质<span class="daily-outline-meta">02</span></a><a class="daily-outline-link" href="#paper-3">SimCert：经过训练的量子 NLP 文本分类器的经典可仿真性审核<span class="daily-outline-meta">03</span></a><a class="daily-outline-link" href="#paper-4">倾斜离心磁层的内边缘：渐近公式和 Hα 发射峰的界限<span class="daily-outline-meta">04</span></a><a class="daily-outline-link" href="#paper-5">使用线束电极研究 Ni 含量对 Cu-Ni 合金界面腐蚀行为的影响<span class="daily-outline-meta">05</span></a><a class="daily-outline-link" href="#paper-6">丙烯酸功能化碳量子点，用于四环素的荧光和纸基检测以及智能手机辅助定量<span class="daily-outline-meta">06</span></a><a class="daily-outline-link" href="#paper-7">ESP32MatrixVM：可重新配置的状态矩阵虚拟机，用于 ESP32 传感器节点的确定性、低延迟 Web 编程<span class="daily-outline-meta">07</span></a><a class="daily-outline-link" href="#paper-8">使用体外双培养和三培养细胞系统暴露于人体细胞后恩尼亚汀和白僵菌素鸡尾酒效应：细胞毒性和代谢命运<span class="daily-outline-meta">08</span></a><a class="daily-outline-link" href="#paper-9">自动 Web 应用程序漏洞扫描器<span class="daily-outline-meta">09</span></a><a class="daily-outline-link" href="#paper-10">通过桌面应用程序的用户界面进行设计输入的缓存可访问性树控制和代码强制验证<span class="daily-outline-meta">10</span></a><a class="daily-outline-link" href="#paper-11">通过整合地震构造约束和多源地球科学数据来空间预测最大地震震级的物理信息机器学习框架<span class="daily-outline-meta">11</span></a><a class="daily-outline-link" href="#paper-12">HUWIE-Net：基于物理的多尺度融合，用于轻量级水下图像增强<span class="daily-outline-meta">12</span></a></div></div></div></div><div class="daily-sidebar-block" id="daily-enhancement-sidebar-nav"><div class="daily-sidebar-title">日期跳转</div><div class="daily-page-nav" id="daily-sidebar-nav-inner"><a class="daily-page-nav-link" href="2026-11-30.html">前一天 · 2026-11-30</a><span class="daily-page-nav-link daily-page-nav-disabled">后一天 · 暂无</span><a class="daily-page-nav-link" href="2026-12-01.html">最新一期 · 2026-12-01</a><a class="daily-page-nav-link" href="index.html">日报归档</a><a class="daily-page-nav-link" href="2026-12-01.xml">当日RSS</a><a class="daily-page-nav-link" href="../feed.xml">站点RSS</a><a class="daily-page-nav-link" href="../index.html">主页</a><a class="daily-page-nav-link" href="#summary">今日摘要</a><a class="daily-page-nav-link" href="#papers">今日文献</a></div></div><div class="daily-sidebar-block">
+<div class="daily-sidebar-title">阅读建议</div>
+<ul class="insight-note-list">
+<li class="insight-note-item">含「📊 含图深析」徽标的条目可点开看信息图、中文要素与深度分析。</li>
+<li class="insight-note-item">明显偏离主线的医学、教育等内容已自动剔除。</li>
+<li class="insight-note-item">若需回看历史日报，可从日报索引页按日期倒序进入。</li>
+</ul>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<script>
+    const THEME_KEY = 'literature_theme';
+
+    function initTheme() {
+      const theme = localStorage.getItem(THEME_KEY) || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      updateThemeButton();
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
+      localStorage.setItem(THEME_KEY, next);
+      document.documentElement.setAttribute('data-theme', next);
+      updateThemeButton();
+    }
+
+    function updateThemeButton() {
+      const btn = document.getElementById('themeToggle');
+      const theme = document.documentElement.getAttribute('data-theme') || 'light';
+      if (btn) btn.textContent = theme === 'light' ? '🌙' : '☀️';
+    }
+
+    initTheme();
+  </script>
+</body>
+</html>
