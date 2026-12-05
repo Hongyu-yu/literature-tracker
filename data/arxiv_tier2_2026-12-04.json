@@ -28,35 +28,35 @@
   },
   {
     "title": "SpeedForce: Hardware-Aligned Message Passing for Neural Network Interatomic Potentials",
-    "title_zh": "文献研究：SpeedForce: Hardware-Aligned Message Passing for Neural Network Interatomic Potentials",
-    "summary": "We introduce SpeedForce, a highly efficient neural network interatomic potential (NNIP) for molecular dynamics that is up to 72.7× faster at calculating energies and atomic forces than leading NNIPs,…",
+    "title_zh": "SpeedForce：神经网络原子间势的硬件对齐消息传递",
+    "summary": "我们推出 SpeedForce，这是一种用于分子动力学的高效神经网络原子间势能 (NNIP)，其计算能量和原子力的速度比领先的 NNIP 快 72.7 倍，并且具有相当或更好的精度。分子动力学广泛应用于化学、材料科学和生物物理学。它对能量和力的重复评估使得每次评估的成本至关重要。在 NNIP 中，这种成本主要由消息传递决定，消息传递通常会生成大量的中间每边张量。在全局内存中写入和重新读取这些张量以进行聚合可能会造成主要的内存瓶颈。",
     "abstract": "arXiv:2612.04770v1 Announce Type: new Abstract: We introduce SpeedForce, a highly efficient neural network interatomic potential (NNIP) for molecular dynamics that is up to 72.7× faster at calculating energies and atomic forces than leading NNIPs, with comparable or better accuracy. Molecular dynamics is widely used in chemistry, materials science, and biophysics. Its repeated evaluation of energies and forces makes per-evaluation cost critical. In NNIPs, this cost is dominated by message passing, which often generates large intermediate per-edge tensors. Writing and rereading these tensors in global memory for aggregation can create a major memory bottleneck. SpeedForce addresses this bottleneck by reducing global memory traffic during message passing and differentiation. Its message-passing block performs dense feature projections once per atom, requiring only simple pairwise operations per message. Messages can then be accumulated directly in on-chip registers, avoiding intermediate message storage in global memory. On a single NVIDIA H100 GPU, SpeedForce achieves up to two orders of magnitude speedup and is able to handle a 412,776-atom system, 8.8× the largest system supported by any baseline. With only 0.94M parameters, it matches or outperforms the best baselines in energy and force prediction across the evaluated Defective Bilayer Graphene, Formate Decomposition, and Zeolite datasets. Together, these improvements enable molecular dynamics simulations at previously impractical system sizes and timescales.",
     "category": "AI×物理",
     "link": "https://arxiv.org/abs/2612.04770",
     "journal": "arXiv"
   },
   {
-    "title": "Nanosecond magnetic dynamics–enabled integration of neuron and dendrite functions in single VC-MTJ device for spiking neural networks",
-    "title_zh": "文献研究：Nanosecond magnetic dynamics–enabled integration of neuron and dendrite functions in single VC-MTJ device for spiking neural networks",
-    "summary": "Science Advances, Volume 12, Issue 49, December 2026.",
-    "abstract": "Science Advances, Volume 12, Issue 49, December 2026.",
-    "category": "磁性·自旋电子学",
-    "link": "https://www.science.org/doi/abs/10.1126/sciadv.aej3160?af=R",
-    "journal": "AAAS: Science Advances: Table of Contents"
-  },
-  {
     "title": "Fourier Neural Operators for Composition-Driven Crystal Structure Discovery",
-    "title_zh": "文献研究：Fourier Neural Operators for Composition-Driven Crystal Structure Discovery",
-    "summary": "Crystalline materials discovery is essential for energy, electronics, and catalysis, but the vast chemical and structural space makes exhaustive screening infeasible. Existing voxel-based methods are…",
+    "title_zh": "用于成分驱动的晶体结构发现的傅立叶神经算子",
+    "summary": "晶体材料的发现对于能源、电子和催化至关重要，但巨大的化学和结构空间使得详尽的筛选变得不可行。现有的基于体素的方法受到三维卷积神经网络的局部感受野和高维变分自动编码器的后验崩溃的限制。在这里，我们开发了一种基于傅立叶神经算子（FNO）的晶体场求解器，它将规定的化学公式和晶格参数映射到周期数密度和电子密度场。通过对全局傅立叶模式进行操作，求解器可以捕获超出传统局部卷积的周期性晶体场中的长程相关性。",
     "abstract": "arXiv:2609.00900v2 Announce Type: replace Abstract: Crystalline materials discovery is essential for energy, electronics, and catalysis, but the vast chemical and structural space makes exhaustive screening infeasible. Existing voxel-based methods are limited by the local receptive fields of three-dimensional convolutional neural networks and the posterior collapse of high-dimensional variational autoencoders. Here, we develop a Fourier Neural Operator (FNO)-based crystal-field solver that maps a prescribed chemical formula and lattice parameters to periodic number-density and electron-density fields. By operating on global Fourier modes, the solver captures long-range correlations in periodic crystal fields beyond conventional local convolutions. Building on this solver, we construct a coupled generation-solving framework in which a conditional variational autoencoder generates diverse candidate lattice parameters in a low-dimensional basis-coefficient space, followed by density-field prediction and atomic reconstruction through peak detection, position optimization, and weight optimization. The reconstructed structures are further screened using voxel-level filtering and machine-learning interatomic-potential relaxation. The framework generates structures not present in the Materials Project across 104 chemical formulas from the test set. Beyond the test set, the framework was applied to 3,000 chemical formulas absent from the training, validation, and test splits and from three reference databases; it produced 29,910 valid structures, of which 24,582 converged under DPA3 relaxation and 18,363 exhibit formation energies below -0.2 eV atom⁻¹. By extending Fourier neural operators to periodic crystal fields and coupling them with composition-conditioned lattice generation, our approach provides a scalable route to crystal structure discovery from prescribed chemical compositions.",
     "category": "AI×物理",
     "link": "https://arxiv.org/abs/2609.00900",
     "journal": "arXiv"
   },
   {
+    "title": "Nanosecond magnetic dynamics–enabled integration of neuron and dendrite functions in single VC-MTJ device for spiking neural networks",
+    "title_zh": "纳秒磁动力学 - 在单个 VC-MTJ 设备中集成神经元和树突功能，用于尖峰神经网络",
+    "summary": "《科学进展》，第 12 卷，第 49 期，2026 年 12 月。",
+    "abstract": "Science Advances, Volume 12, Issue 49, December 2026.",
+    "category": "磁性·自旋电子学",
+    "link": "https://www.science.org/doi/abs/10.1126/sciadv.aej3160?af=R",
+    "journal": "AAAS: Science Advances: Table of Contents"
+  },
+  {
     "title": "Physics-Informed Adaptive Weighted Reconstruction for Drift Error Correction of Magnetic-Array Current Sensors",
-    "title_zh": "文献研究：Physics-Informed Adaptive Weighted Reconstruction for Drift Error Correction of Magnetic-Array Current Sensors",
-    "summary": "Concurrent drift in multiple sensing channels reduces the accuracy of magnetic-array current sensors. This paper presents a physics-informed adaptive weighted reconstruction (PIAWR) method that recove…",
+    "title_zh": "用于磁阵列电流传感器漂移误差校正的物理信息自适应加权重建",
+    "summary": "多个传感通道中的并发漂移会降低磁性阵列电流传感器的精度。本文提出了一种基于物理的自适应加权重建（PIAWR）方法，该方法可以从健康测量中恢复受影响的通道输出。基于主成分分析和平方预测误差的组合搜索可识别漂移通道。局部重建将基于校准的正则化与 Huber 加权相结合。正则化参数是使用健康数据和合成漂移离线选择的，因此在运行期间无需参考电流传感器即可进行校正。八元隧道磁阻阵列的实验涵盖二通道、三通道和五通道漂移。",
     "abstract": "arXiv:2612.05514v1 Announce Type: new Abstract: Concurrent drift in multiple sensing channels reduces the accuracy of magnetic-array current sensors. This paper presents a physics-informed adaptive weighted reconstruction (PIAWR) method that recovers affected channel outputs from healthy measurements. A combinatorial search based on principal component analysis and squared prediction error identifies drifted channels. Local reconstruction combines calibration-based regularization with Huber weighting. The regularization parameter is selected offline using healthy data and synthetic drift, so correction requires no reference current sensor during operation. Experiments on an eight-element tunnel magnetoresistance array cover two-, three- and five-channel drift. PIAWR reduces the current root-mean-square error from 20.6 to 11.2 mA under two-channel drift and from 68.6 to 6.50 mA under five-channel drift, with three healthy channels remaining. Ablation shows that calibration regularization provides most of the improvement, while Huber weighting further reduces the error by 1--3% when a reference channel is contaminated at the selected regularization strength. For drift developing during measurement, the error decreases from 54.99 to 13.44 mA, comparable to Kalman self-calibration. In a staged test using fundamental waveforms synthesized from measured amplitudes and phases with added Gaussian noise, replacing identified channels reduces the fused-current root-mean-square phase error relative to the reference current from 2.00^circ to 0.022^circ. The reconstructed current retains the phase reference provided by the healthy channels.",
     "category": "AI×物理",
     "link": "https://arxiv.org/abs/2612.05514",
@@ -83,7 +83,7 @@
   {
     "title": "Quantum magneto-electric effect: Applying Spin-1 Maxwell Hamiltonian to Viscous Topological Materials",
     "title_zh": "量子磁电效应：将自旋-1麦克斯韦哈密顿量应用于粘性拓扑材料",
-    "summary": "Magneto-electric (ME) materials enable voltage control of magnetism and bianisotropic control of light, yet these functionalities generally rely on the local (long-wavelength) ME response η(ω,0). Rece…",
+    "summary": "磁电 (ME) 材料可以实现磁的电压控制和光的双各向异性控制，但这些功能通常依赖于局部（长波长）ME 响应 η(ω,0)。最近的研究表明，非局域电磁（EM）响应，例如源自霍尔粘度的动量相关陀螺电响应，会导致二维（2D）材料中的拓扑电磁相，但仅具有破坏的时间反转对称性。在这里，我们揭示了空间非局域 ME 响应 η(ω, mathbf k) 可以在 2D ME 材料中产生自旋 1 时间反转不变的拓扑 EM 相，我们将其称为量子磁电效应 (QMEE)。",
     "abstract": "arXiv:2612.04758v1 Announce Type: cross Abstract: Magneto-electric (ME) materials enable voltage control of magnetism and bianisotropic control of light, yet these functionalities generally rely on the local (long-wavelength) ME response η(ω,0). Recent works show that nonlocal electromagnetic (EM) response, such as momentum-dependent gyroelectric response originating from Hall viscosity, leads to topological electromagnetic phases in two dimensional (2D) materials, but only with broken time reversal symmetry. Here, we reveal that the spatially nonlocal ME response η(ω, mathbf k) can give rise to a spin-1 time-reversal-invariant topological EM phase in 2D ME materials, which we refer to as the quantum magneto-electric effect (QMEE). Our theory leverages the Dirac-Maxwell correspondence and applies the spin-1 Maxwell Hamiltonians to uncover the topology of symmetry-enforced degenerate photonic bands in time-reversal-invariant ME materials, analogous to Kramers degenerate electronic bands. We show that the spatial dispersion (nonlocality) of the ME response, which we refer to as the ME viscosity in analogy to the Hall viscosity, introduces a momentum-dependent effective photon mass mₚₕ(k) that opens a topological bandgap without lifting the bulk degeneracy. The degenerate photonic bands carry opposite Chern numbers C_±=±2, leading to non-trivial bulk topology characterized by the parity Chern number Cₚ=2. We further introduce the unique edge signature of this topological electromagnetic phase, a pair of massless helical spin-1 QMEE edge states that connect the bulk band gap and are protected against backscattering. Our results establish the QMEE as the time-reversal-invariant counterpart of the quantum gyroelectric effect and reveal nonlocality as a topological degree of freedom of ME materials, paving the way for robust ME devices.",
     "category": "磁性·自旋电子学",
     "link": "https://arxiv.org/abs/2612.04758",
@@ -96,6 +96,24 @@
     "abstract": "arXiv:2612.06024v1 Announce Type: new Abstract: Altermagnetic quantum materials offer a fertile platform for coupling broken symmetry with nontrivial band topology and spin-dependent transport for spintronic applications. Here, single-crystal synthesis, magnetotransport measurements, and first-principles calculations establish polar tetragonal GdGaSi (I4₁md) as an antiferromagnetic Weyl material exhibiting altermagnetic momentum-dependent spin splitting and a large intrinsic spin Hall response. Electronic structure calculations reveal inversion-symmetry-breaking spin splitting of 146 meV, multiple Weyl points, and nontrivial topological surface states near the Fermi level. Magnetic measurements identify successive antiferromagnetic transitions at T_N = 16.1 K and T'_N = 15.4 K, nearly isotropic susceptibility (χ_c / χₐb approx 1), and field-induced spin reorientations. Symmetry analysis of the AFM1 state (magnetic space group I4₁'m'd; spin-space group Ibar¹4₁¹mbar¹dⁱⁿfty₀₀₁m1) demonstrates that sublattice-exchanging operations (4₀₀₁¹, 4₀₀₁³, m₁bₐᵣ₁₀, m₁₁₀) reverse spin splitting across symmetry-related momenta, generating alternating spin polarization and 90^circ-rotated spin-split Fermi surface sheets that remain robust against spin--orbit coupling. Transport measurements reveal metallic conduction, Fermi surface anisotropy across T_N, and multiband nonlinear Hall transport, while Weyl and spin-split states produce spin Berry-curvature hot spots yielding an intrinsic spin Hall conductivity of 448.6 (hbar/e) S cm⁻¹ at the Fermi level (up to 653 (hbar/e) S cm⁻¹).",
     "category": "磁性·自旋电子学",
     "link": "https://arxiv.org/abs/2612.06024",
+    "journal": "arXiv"
+  },
+  {
+    "title": "Model of the magnon Kerr effect in a highly anisotropic ferromagnet",
+    "title_zh": "高各向异性铁磁体中磁振子克尔效应的模型",
+    "summary": "磁振子克尔效应是一种非线性现象，普遍存在于任何具有有限磁各向异性的铁磁体中。它表现为磁振子色散关系中依赖于磁振子种群的变化。在这里，我们推导了单轴各向异性薄膜的磁振子克尔效应的哈密顿量。我们考虑平行、垂直和与各向异性轴成中间角度的外部场，并确定每种情况下的克尔系数。我们展示了不同磁性材料的非线性如何随磁振子频率和磁性样本体积变化。此外，我们推导了具有这种薄膜磁振子克尔非线性的混合腔-磁振子系统的运动方程，以获得与实验观察相关的光子和磁振子的群体，以及腔体微波传输的散射矩阵项。",
+    "abstract": "arXiv:2609.24959v3 Announce Type: replace Abstract: The magnon Kerr effect is a nonlinear phenomenon that occurs universally in any ferromagnet with finite magnetic anisotropy. It manifests itself as a magnon population-dependent change in the magnon dispersion relation. Here, we derive the Hamiltonian for the magnon Kerr effect for a thin film with uniaxial anisotropy. We consider the external field, parallel, perpendicular, and at an intermediate angle to the anisotropy axis, and determine the Kerr coefficient in each case. We show how the nonlinearity scales for different magnetic materials as a function of magnon frequency and magnetic sample volume. Moreover, we derive the equations of motion for a hybrid cavity-magnon system with such thin-film magnon Kerr nonlinearity, to obtain populations of photons and magnons, and scattering matrix terms for the microwave transmission of the cavity, relevant for experimental observations.",
+    "category": "磁性·自旋电子学",
+    "link": "https://arxiv.org/abs/2609.24959",
+    "journal": "Phys. Rev. B"
+  },
+  {
+    "title": "Magnetic-octupole hyperfine structure along isoelectronic sequences: prospects for quantum logic spectroscopy",
+    "title_zh": "沿等电子序列的磁性八极超精细结构：量子逻辑光谱学的前景",
+    "summary": "已经测量了相对较少的原子核的核磁八极矩，部分原因是它们的提取需要合适电子态的精确光谱和高阶超精细混合的控制。我们建议通过将量子逻辑光谱与超精细结构的射频或微波询问相结合，将这些测量扩展到更高电荷态的离子。具有单个 p 电子或 p 空穴的离子提供了常见的电子结构，其中精细结构跃迁为量子逻辑提供了接口，并且 J=3/2 能级支持八极相互作用。",
+    "abstract": "arXiv:2612.05760v1 Announce Type: new Abstract: Nuclear magnetic-octupole moments have been measured for relatively few nuclei, in part because their extraction requires precision spectroscopy of suitable electronic states and control of higher-order hyperfine mixing. We propose extending these measurements to ions in higher charge states by combining quantum logic spectroscopy with radiofrequency or microwave interrogation of the hyperfine structure. Ions with a single p electron or p hole offer a common electronic structure in which a fine-structure transition provides the interface for quantum logic, and the J=3/2 level supports the octupole interaction. Using screened relativistic calculations across ten isoelectronic sequences, we find that the octupole electronic factor increases with charge while the magnetic-dipole--electric-quadrupole mixing contribution from the fine-structure partner decreases relative to that factor. Comparisons with correlated atomic calculations test the validity of the screened model. From the optical wavelengths and estimated radiative lifetimes, we find candidate ions in 43 elements. These results identify a common experimental strategy for extending magnetic-octupole-moment measurements to a substantially wider range of stable and radioactive nuclei.",
+    "category": "磁性·自旋电子学",
+    "link": "https://arxiv.org/abs/2612.05760",
     "journal": "arXiv"
   },
   {
@@ -136,8 +154,8 @@
   },
   {
     "title": "Moiré trapping of quadrupolar excitons in van der Waals trilayers",
-    "title_zh": "文献研究：Moiré trapping of quadrupolar excitons in van der Waals trilayers",
-    "summary": "Quadrupolar excitons in van der Waals heterostructures - quantum superpositions of anti-aligned dipolar excitons - offer a novel platform to explore exotic many-body physics, with applications to quan…",
+    "title_zh": "范德华三层中四极激子的莫尔捕获",
+    "summary": "范德华异质结构中的四极激子（反排列偶极激子的量子叠加）为探索奇异的多体物理提供了一个新颖的平台，并应用于量子传感和光子器件。然而它们的内部结构、对称性和真实空间定位在很大程度上仍然未知。在这里，我们通过在大尺度原子框架内求解 Bethe-Salpeter 方程，揭示了扭曲 WSe2/WS2/WSe2 三层中四极激子的原子尺度结构。",
     "abstract": "arXiv:2606.16557v2 Announce Type: replace Abstract: Quadrupolar excitons in van der Waals heterostructures - quantum superpositions of anti-aligned dipolar excitons - offer a novel platform to explore exotic many-body physics, with applications to quantum sensing and photonic devices. Yet their internal structure, symmetry, and real-space localisation remain largely unknown. Here, we reveal the atomic-scale structure of quadrupolar excitons in twisted WSe2/WS2/WSe2 trilayers by solving the Bethe-Salpeter equation within a large-scale atomistic framework. We discover that large atomic relaxations at small twist angles give rise to two distinct quadrupolar excitons trapped at moiré lattice sites, differing in the in-plane symmetry of the electron density about the hole: one azimuthally symmetric, with the density maximal at the hole, and one threefold symmetric, with a node at the hole. Moiré trapping, neglected in commonly used models of quadrupolar exciton formation, is critical to their many-exciton phases. Without moiré trapping, quadrupolar excitons transition into anti-parallel dipolar excitons on a bipartite square lattice, while with trapping, the same dipoles are confined to a triangular lattice and experience geometric frustration. Our study uncovers the highly non-trivial nature of quadrupolar excitons, with direct implications for simulating frustrated quantum magnetism in a fully tunable excitonic platform.",
     "category": "磁性·自旋电子学",
     "link": "https://arxiv.org/abs/2606.16557",
@@ -159,24 +177,6 @@
     "abstract": "arXiv:2612.05795v1 Announce Type: new Abstract: Predicting the electronic structure of molecules and materials containing heavy elements requires an accurate treatment of relativistic effects, most notably spin-orbit coupling (SOC). Its ability to lift degeneracies of electronic levels has long been known from the fine structure of atomic spectra; in solids, SOC can split bands by several electronvolts and strongly modify band gaps. Although SOC is routinely included in electronic-structure calculations, efficient formulations are needed for structurally complex systems such as large solvated molecules, interfaces, and disordered cells used in molecular-dynamics simulations. Here, we implement perturbative SOC from Hartwigsen-Goedecker-Hutter (HGH) pseudopotentials in the program CP2K. The SOC matrix elements are evaluated analytically in a Gaussian atomic-orbital basis, and their sparsity enables linear-scaling construction with the number of atoms. Using k-point sampling, we benchmark the method for 88 crystals comprising alkali halides, elemental solids, and compound semiconductors. With the TZV2P-MOLOPT basis, HGH SOC splittings agree with higher-level references with mean absolute deviations below 20 meV and mean relative deviations below 3%. For a slab of Bi₂Te₃, HGH SOC in CP2K reproduces the SOC-induced topological Dirac surface state, with bands above and below the Dirac point agreeing within 15 meV with plane-wave results. We then compute the flat moiré valence bands of twisted bilayer MoTe₂ from a twist angle of θ=3.89^circ (1302 atoms) down to θ=1.25^circ (12 642 atoms). At 3.89^circ, the bands agree with all-electron bands within 1.2 meV, and all-electron calculations at 2.14^circ confirm our results. The approach therefore provides an accurate and computationally efficient treatment of SOC.",
     "category": "拓扑·电子结构",
     "link": "https://arxiv.org/abs/2612.05795",
-    "journal": "arXiv"
-  },
-  {
-    "title": "Beyond Pair Correlations: Compact and Interpretable Neural Wave Functions for Bose Fluids from Kolmogorov-Arnold Networks",
-    "title_zh": "超越成对相关性：来自 Kolmogorov-Arnold 网络的 Bose 流体的紧凑且可解释的神经波函数",
-    "summary": "我们引入了柯尔莫哥洛夫-阿诺德网络 (KAN) 增强型深度集神经量子态 (NQS)，用于在具有周期性边界条件的连续空间中相互作用的玻色子。 ansatz 通过作用于周期性嵌入的成对坐标差的 Deep Sets 架构强制执行玻色置换对称性，使用可学习的 KAN 层对结果函数进行参数化，并结合分析尖点前置因子来捕获奇异交互作用所施加的非分析短距离行为。",
-    "abstract": "arXiv:2612.05785v1 Announce Type: new Abstract: We introduce a Kolmogorov-Arnold Network (KAN) enhanced Deep Sets neural quantum state (NQS) for interacting bosons in continuous space with periodic boundary conditions. The ansatz enforces bosonic permutation symmetry via a Deep Sets architecture acting on periodically embedded pairwise coordinate differences, parametrizes the resulting functions with learnable KAN layers, and incorporates an analytic cusp prefactor to capture the nonanalytic short-distance behavior imposed by singular interactions. We benchmark this ansatz against a Jastrow baseline across a physically complementary set of Hamiltonians: short-range Gaussian pair interactions in one, two, and three spatial dimensions; the integrable Calogero-Sutherland model with a singular long-range core; and an irreducible three-body Gaussian interaction. The KAN-NQS ansatz reproduces near-exact energies and pair-correlation functions for the Gaussian and Calogero-Sutherland benchmarks, validated against exact diagonalization and the exact analytical ground-state energy, respectively. For interactions with many-body character, most notably the three-body potential, it achieves systematically lower variational energies and reduced local-energy variance relative to a parameter-matched Jastrow ansatz, demonstrating that the KAN architecture captures correlations beyond the pair-product level.",
-    "category": "软物质·流体·统计",
-    "link": "https://arxiv.org/abs/2612.05785",
-    "journal": "arXiv"
-  },
-  {
-    "title": "Green's functions for semi-infinite narrow achiral (2m,m) nanoribbons",
-    "title_zh": "半无限窄非手性 (2m,m) 纳米带的格林函数",
-    "summary": "基于Su-Schrieffer-Heeger-Hückel型哈密顿量，推导了萘和芘分子半无限链的格林函数的精确解析表达式，将其视为窄（2m，m）型石墨烯纳米带。这些关系可用于确定“分子线-分子（或分子系统）-分子线”类型结构中的透射系数，其中窄（2m，m）石墨烯纳米带用作分子线。还给出了无限萘和芘低聚物的格林函数的相应解析表达式。",
-    "abstract": "arXiv:2612.04606v1 Announce Type: new Abstract: Based on the Su-Schrieffer-Heeger-Hückel-type Hamiltonian, exact analytical expressions are derived for the Green's functions of semi-infinite chains of naphthalene and pyrene molecules, treated as narrow (2m, m)-type graphene nanoribbons. These relations can be used to determine transmission coefficients in structures of the \"molecular wire - molecule (or molecular system) -molecular wire\" type, where narrow (2m, m) graphene nanoribbons serve as the molecular wires. Corresponding analytical expressions for the Green's functions of infinite naphthalene and pyrene oligomers are also presented.",
-    "category": "其他凝聚态",
-    "link": "https://arxiv.org/abs/2612.04606",
     "journal": "arXiv"
   }
 ]
