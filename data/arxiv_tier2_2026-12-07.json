@@ -1,8 +1,8 @@
 [
   {
     "title": "HyFF: Atomic Foundation Models on the Speed-Accuracy Frontier",
-    "title_zh": "HyFF：速度精度前沿的原子基础模型",
-    "summary": "HyFF 是一系列用于分子和材料模拟的原子基础模型，使用 Hyra 2.0 研究代理开发和训练。 HyFF V1.5 增加了亚毫秒级 Flash 模型以及分子和无机材料的 2440 万参数 Pro 模型。 Flash 使用具有特定于块截止值的笛卡尔等变块。 Pro 使用窄边消息和球形网格更新。",
+    "title_zh": "文献研究：HyFF: Atomic Foundation Models on the Speed-Accuracy Frontier",
+    "summary": "HyFF is a family of atomic foundation models for molecular and materials simulations, developed and trained using the Hyra 2.0 research agent. HyFF V1.5 adds sub-millisecond Flash models and 24.4-mill…",
     "abstract": "arXiv:2612.07616v1 Announce Type: cross Abstract: HyFF is a family of atomic foundation models for molecular and materials simulations, developed and trained using the Hyra 2.0 research agent. HyFF V1.5 adds sub-millisecond Flash models and 24.4-million-parameter Pro models for molecules and inorganic materials. Flash uses Cartesian equivariant blocks with block-specific cutoffs. Pro uses narrow edge messages and spherical-grid updates. On the full OMol25 validation set of 2,762,021 structures and a 2,586-atom molecular dynamics benchmark on one NVIDIA H20, HyFF models form the force and energy speed-accuracy Pareto frontiers among 23 evaluated models. Mol-Pro-V1.5 achieves force and energy mean absolute errors of 4.57 meV/angstrom and 0.357 meV/atom at 15 times the speed of DPA4-Pro. As of 3 December 2026, Mat-Pro-V1.5 ranks first overall on Matbench Discovery with a combined performance score of 0.938, and Mat-Flash-V1.5 has the shortest DynaMat runtime. HyFF also runs a 100 ns simulation of a 58,560-atom membrane protein system and follows bond rearrangement in an enzyme. Code and model weights are available at https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/hyff.",
     "category": "AI×化学·材料",
     "link": "https://arxiv.org/abs/2612.07616",
@@ -36,21 +36,21 @@
     "journal": "arXiv"
   },
   {
+    "title": "Writhe-based polymer link classification using machine learning",
+    "title_zh": "文献研究：Writhe-based polymer link classification using machine learning",
+    "summary": "Unique and rapid classification of knots and links is an open mathematical problem that is relevant to a range of (bio)physical systems, including polymer melts, DNA, and proteins. In this paper, we e…",
+    "abstract": "Unique and rapid classification of knots and links is an open mathematical problem that is relevant to a range of (bio)physical systems, including polymer melts, DNA, and proteins. In this paper, we explore a data-driven approach to the classification problem of link topology. Extending the framework introduced in Sleiman et al. [Soft Matter 20 (1), 71–78 (2024)], we show that a feedforward neural network trained on the writhe density matrix classifies thermally equilibrated configurations of the first six prime links with 97% accuracy. We demonstrate that this accuracy remains high across a range of temperatures and lengths of link components, while rapidly deteriorating with the addition of topology-altering Gaussian noise, a result consistent with either the writhe density matrix containing features sensitive to topology or to the particular physically realizable geometric configurations available to each topological class. Our results show that neural networks based on the writhe density matrix efficiently classify two-component links, establishing machine learning as a promising tool for rapid classification of more complex link topologies, e.g., Borromean rings and multi-component links, as the computational cost of exact numerical calculation of topological invariants becomes prohibitive.",
+    "category": "AI×化学·材料",
+    "link": "https://pubs.aip.org/aip/jcp/article/165/21/214904/3409796/Writhe-based-polymer-link-classification-using",
+    "journal": "The Journal of Chemical Physics Current Issue"
+  },
+  {
     "title": "Charge and spin inconsistencies limit size extrapolation in machine-learned potentials",
     "title_zh": "电荷和自旋不一致限制了机器学习势的尺寸外推",
     "summary": "机器学习的原子间势能保证传统量子力学无法达到的尺度上的电子结构精度。然而，添加远处的中性分子可以改变去除单个电子的预测成本，即使这些分子应该保持中性。使用精确的解离极限，我们确定了九个公共势的尺寸一致性违规：尽管分子电离能量精度约为 0.1 eV，但相对于每个模型自身的整数态能量，对的误差达到几 eV，64 个片段的误差达到数百 eV。复制全局电荷标签会产生线性增长的误差，而虚假稳定分数电荷会产生饱和误差；",
     "abstract": "arXiv:2612.07113v1 Announce Type: cross Abstract: Machine-learned interatomic potentials promise electronic-structure accuracy at scales inaccessible to conventional quantum mechanics. Yet adding distant neutral molecules can alter the predicted cost of removing a single electron, even when those molecules should remain neutral. Using the exact dissociation limit, we identify size-consistency violations across nine public potentials: errors reach several eV for pairs and hundreds of eV for 64 fragments relative to each model's own integer-state energies, despite approximately 0.1 eV molecular ionization-energy accuracy. Copying global charge labels produces linearly growing errors, whereas spuriously stabilizing fractional charges produces errors that saturate; both are quantitatively predictable from isolated molecules and linked to the underestimated energy-slope discontinuity at integer charge. Related inconsistencies distort intermolecular forces, structural relaxation, radical dissociation and solvated phenol ionization, while learned self-consistent defect models return states that never minimize their own grand potential. These findings define physical consistency tests and architectural design requirements beyond accuracy benchmarks.",
     "category": "其他",
     "link": "https://arxiv.org/abs/2612.07113",
-    "journal": "arXiv"
-  },
-  {
-    "title": "Encoding molecular shape and symmetry in rigid-body coarse-grained machine-learned potentials",
-    "title_zh": "在刚体粗粒度机器学习势中编码分子形状和对称性",
-    "summary": "机器学习的原子间势能实现高度精确的原子模拟，但由于粗粒度过程中几何和方向信息的丢失，将这些功能扩展到粗粒度系统仍然具有挑战性。在这项工作中，我们提出了一个通用框架，通过两种互补的方法将分子几何和方向性合并到粗粒度的机器学习势中：基于各向异性密度的描述符（AniSOAP）和对称适应的等变消息传递神经网络（MACE-CG）。使用 Gay-Berne 粒子和苯、甲酰胺和水的粗粒度表示，我们证明显式保留分子各向异性可以大大改善相对于各向同性表示的能量、力和扭矩的预测。",
-    "abstract": "arXiv:2609.01911v2 Announce Type: replace Abstract: Machine-learned interatomic potentials have enabled highly accurate atomistic simulations, but extending these capabilities to coarse-grained systems remains challenging due to the loss of geometric and orientational information during coarse-graining. In this work, we present a generalized framework for incorporating molecular geometry and directionality into coarse-grained machine-learned potentials through two complementary approaches: anisotropic density-based descriptors (AniSOAP) and symmetry-adapted equivariant message-passing neural networks (MACE-CG). Using Gay-Berne particles and coarse-grained representations of benzene, formamide, and water, we demonstrate that explicitly retaining molecular anisotropy substantially improves the prediction of energies, forces, and torques relative to isotropic representations. AniSOAP provides an effective linear baseline when molecular shape is well approximated by ellipsoidal symmetry, while symmetry-adapted MACE-CG enables the incorporation of arbitrary molecular point-group symmetries. For water, whose orientational degrees of freedom are poorly represented by ellipsoidal descriptors alone, symmetry-adapted rigid-body features improve energy, force, and torque prediction by resolving orientational degeneracies inherent to isotropic and moment-of-inertia-based representations. These results show that information loss in coarse-grained modeling is governed not only by mapping resolution but also by the symmetry and geometric information retained in the representation, providing a systematic route toward more expressive and transferable coarse-grained machine-learned potentials.",
-    "category": "其他",
-    "link": "https://arxiv.org/abs/2609.01911",
     "journal": "arXiv"
   },
   {
@@ -61,6 +61,15 @@
     "category": "AI×化学·材料",
     "link": "https://arxiv.org/abs/2612.07458",
     "journal": "arXiv"
+  },
+  {
+    "title": "Reinforcement Learning to Disentangle Multiqubit Quantum States from Partial Observations",
+    "title_zh": "文献研究：Reinforcement Learning to Disentangle Multiqubit Quantum States from Partial Observations",
+    "summary": "Author(s): Pavel Tashev, Stefan Petrov, Matthew T. Diaz, Friederike Metz, Alaina M. Green, Norbert M. Linke, and Marin Bukov Researchers develop a reinforcement learning agent that uses partial observ…",
+    "abstract": "Author(s): Pavel Tashev, Stefan Petrov, Matthew T. Diaz, Friederike Metz, Alaina M. Green, Norbert M. Linke, and Marin Bukov Researchers develop a reinforcement learning agent that uses partial observations to construct short disentangling circuits for multiqubit states. [Phys. Rev. X 16, 041069] Published Mon Dec 07, 2026",
+    "category": "量子信息·计算",
+    "link": "http://link.aps.org/doi/10.1103/byp8-29dg",
+    "journal": "Phys. Rev. X"
   },
   {
     "title": "Training data for machine-learned potentials of tungsten borides at extreme conditions",
@@ -81,13 +90,13 @@
     "journal": "arXiv"
   },
   {
-    "title": "A twist in magnetism: Möbius bands open new possibilities for 3D data storage",
-    "title_zh": "磁性的转变：莫比乌斯带为 3D 数据存储开辟了新的可能性",
-    "summary": "随着社会产生越来越多的数字信息，特别是在人工智能时代，科学家们正在寻找新的方法在更小的空间中存储更多的数据。虽然传统的磁存储技术很大程度上依赖于平面，但进入三维空间可以提供增加存储容量和开发更复杂的信息编码方式的新机会。但科学家如何精确控制复杂三维结构中的磁性呢？",
-    "abstract": "As society generates ever-increasing amounts of digital information, especially in the age of artificial intelligence, scientists are looking for new ways to store more data in smaller spaces. While conventional magnetic storage technologies largely rely on flat surfaces, moving into three dimensions could offer new opportunities to increase storage capacity and develop more sophisticated ways of encoding information. But how can scientists precisely control magnetism in complex three-dimensional structures?",
-    "category": "磁性·自旋电子学",
-    "link": "https://phys.org/news/2026-12-magnetism-mbius-bands-possibilities-3d.html",
-    "journal": "Physics News"
+    "title": "Encoding molecular shape and symmetry in rigid-body coarse-grained machine-learned potentials",
+    "title_zh": "文献研究：Encoding molecular shape and symmetry in rigid-body coarse-grained machine-learned potentials",
+    "summary": "Machine-learned interatomic potentials have enabled highly accurate atomistic simulations, but extending these capabilities to coarse-grained systems remains challenging due to the loss of geometric a…",
+    "abstract": "arXiv:2609.01911v2 Announce Type: replace Abstract: Machine-learned interatomic potentials have enabled highly accurate atomistic simulations, but extending these capabilities to coarse-grained systems remains challenging due to the loss of geometric and orientational information during coarse-graining. In this work, we present a generalized framework for incorporating molecular geometry and directionality into coarse-grained machine-learned potentials through two complementary approaches: anisotropic density-based descriptors (AniSOAP) and symmetry-adapted equivariant message-passing neural networks (MACE-CG). Using Gay-Berne particles and coarse-grained representations of benzene, formamide, and water, we demonstrate that explicitly retaining molecular anisotropy substantially improves the prediction of energies, forces, and torques relative to isotropic representations. AniSOAP provides an effective linear baseline when molecular shape is well approximated by ellipsoidal symmetry, while symmetry-adapted MACE-CG enables the incorporation of arbitrary molecular point-group symmetries. For water, whose orientational degrees of freedom are poorly represented by ellipsoidal descriptors alone, symmetry-adapted rigid-body features improve energy, force, and torque prediction by resolving orientational degeneracies inherent to isotropic and moment-of-inertia-based representations. These results show that information loss in coarse-grained modeling is governed not only by mapping resolution but also by the symmetry and geometric information retained in the representation, providing a systematic route toward more expressive and transferable coarse-grained machine-learned potentials.",
+    "category": "其他",
+    "link": "https://arxiv.org/abs/2609.01911",
+    "journal": "arXiv"
   },
   {
     "title": "Transfer learning of superhard to flexible wide band gap inorganic materials",
@@ -127,12 +136,21 @@
   },
   {
     "title": "Literature-Grounded Bayesian Optimization for Sample-Efficient Molecular and Materials Discovery",
-    "title_zh": "基于文献的贝叶斯优化，用于样本高效的分子和材料发现",
-    "summary": "贝叶斯优化 (BO) 可以通过成本较低的实验找到更好的分子和材料，但它忽略了数十年的化学文献已经知道哪些分子特征驱动目标特性。我们提出基于文献的贝叶斯优化（Literature-BO），它将已发布的知识引导到优化循环中：检索增强的法学硕士挖掘一个语料库，以查找有关哪些可解释描述符驱动目标的经过验证的声明，这些声明重塑了 GP 内核，并通过对仅影响标记数据的候选者进行分区，沿着文献标记的描述符引导获取规则。",
+    "title_zh": "文献研究：Literature-Grounded Bayesian Optimization for Sample-Efficient Molecular and Materials Discovery",
+    "summary": "Bayesian optimisation (BO) can find better molecules and materials from fewer costly experiments, but it ignores what decades of chemical literature already know about which molecular features drive a…",
     "abstract": "arXiv:2612.06661v1 Announce Type: new Abstract: Bayesian optimisation (BO) can find better molecules and materials from fewer costly experiments, but it ignores what decades of chemical literature already know about which molecular features drive a target property. We propose Literature-Grounded Bayesian Optimisation (Literature-BO), which channels that published knowledge into the optimisation loop: a retrieval-augmented LLM mines a corpus for verified claims about which interpretable descriptors drive the target, and those claims reshape the GP kernel and, through a partition of the candidates whose influence the labelled data alone switch on, steer the acquisition rule along the descriptors the literature flags. Across three scarce, expensive-to-label domains (PFAS acute toxicity, polymer membrane CO2 permeability, and FreeSolv hydration free energy) and three local LLMs (Mistral-7B-Instruct, Llama-3.1-8B, Qwen2.5-3B), Literature-BO reaches the highest top-found property value on most of the benchmarks, clearly on the two where the fingerprint surrogate is signal-starved, and level with plain BO on the third, where every GP-based method already sits at the pool optimum. This holds under a strict scarcity constraint that prior LLM-in-BO methods break: obtaining one measured label can take days or weeks, yet existing approaches lean on many oracle queries or long in-context histories, exactly the resource that is unavailable when labels are scarce. Literature-BO's LLM never spends an oracle query; it acts only inside the surrogate and acquisition rule, so Literature-BO keeps exactly the label budget of plain BO. Every claim is kept faithful to a citable passage, so the domain knowledge that enters the loop is grounded and verifiable.",
     "category": "AI×化学·材料",
     "link": "https://arxiv.org/abs/2612.06661",
     "journal": "arXiv"
+  },
+  {
+    "title": "A twist in magnetism: Möbius bands open new possibilities for 3D data storage",
+    "title_zh": "文献研究：A twist in magnetism: Möbius bands open new possibilities for 3D data storage",
+    "summary": "As society generates ever-increasing amounts of digital information, especially in the age of artificial intelligence, scientists are looking for new ways to store more data in smaller spaces. While c…",
+    "abstract": "As society generates ever-increasing amounts of digital information, especially in the age of artificial intelligence, scientists are looking for new ways to store more data in smaller spaces. While conventional magnetic storage technologies largely rely on flat surfaces, moving into three dimensions could offer new opportunities to increase storage capacity and develop more sophisticated ways of encoding information. But how can scientists precisely control magnetism in complex three-dimensional structures?",
+    "category": "磁性·自旋电子学",
+    "link": "https://phys.org/news/2026-12-magnetism-mbius-bands-possibilities-3d.html",
+    "journal": "Physics News"
   },
   {
     "title": "Ab initio calculations of the intrinsic anomalous Hall and Nernst conductivities for itinerant ferromagnets based on quasiparticle self-consistent GW method",
@@ -159,24 +177,6 @@
     "abstract": "arXiv:2612.07705v1 Announce Type: new Abstract: Single crystals of the half-Heusler antimonide HoNiSb were synthesized via the flux method and investigated through magnetization, heat capacity, and electrical transport measurements. HoNiSb undergoes antiferromagnetic ordering at TN = 5 K and shows poor-metallic behavior, contrary to earlier studies on polycrystalline material. Furthermore, an external magnetic field likely induces a reconstruction of its Fermi surface. Density functional theory (DFT) calculations indicate that defects such as Ni interstitials and Ni vacancies have relatively low formation energies, suggesting their favorable formation in single crystals. These point defects substantially modify the electronic structure, thereby affecting the physical properties of the material.",
     "category": "磁性·自旋电子学",
     "link": "https://arxiv.org/abs/2612.07705",
-    "journal": "arXiv"
-  },
-  {
-    "title": "Conditional-mode expansion: Many three-dimensional eigenstates from two-dimensional cross sections",
-    "title_zh": "条件模式展开：二维横截面的许多三维本征态",
-    "summary": "计算三维限制势的许多本征态是量子器件设计的核心，例如门定义的纳米线量子位、硅中的施主、氦上方捕获的电子，以及电子结构理论，它需要一个有效势的多个轨道。迭代特征求解器为这些状态中的每一个付出三维工作，尽管这些状态通常共享它们的横截面并且主要在沿一个轴的运动方面有所不同。我们通过条件模式扩展（CME）来利用这一点，它扩展二维横截面的本征模式中的每个状态，每个切片计算一次这些模式，并在多个级别重用它们。",
-    "abstract": "arXiv:2612.02823v2 Announce Type: replace Abstract: Computing many eigenstates of a three-dimensional confining potential is central to the design of quantum devices, such as gate-defined nanowire qubits, donors in silicon, and electrons trapped above helium, and to electronic-structure theory, which needs many orbitals of one effective potential. Iterative eigensolvers pay three-dimensional work for each of these states, although the states often share their cross sections and differ mainly in their motion along one axis. We exploit this with the conditional-mode expansion (CME), which expands each state in the eigenmodes of the two-dimensional cross section, computes these modes once per slice, and reuses them for many levels. Keeping all couplings between the modes, the CME requires neither a separable potential nor a heavy longitudinal mass and yields variational levels, wave functions, and densities, with ground-state error bounds that need no full-grid solve. For a stretching Morse system, a nanowire, and an atomic chain, it returns many levels up to two orders of magnitude faster than a converged Davidson solver. Because its cost hardly grows with the number of levels, the speed-up increases as more levels are needed. A uniform semiclassical variant moreover yields a three-dimensional wave function that, unlike WKB, remains finite at the turning points.",
-    "category": "量子信息·计算",
-    "link": "https://arxiv.org/abs/2612.02823",
-    "journal": "arXiv"
-  },
-  {
-    "title": "CuO monolayer electronic structure: evolution with doping depending on Coulomb interaction parameters",
-    "title_zh": "CuO 单层电子结构：掺杂演化取决于库仑相互作用参数",
-    "summary": "我们使用具有自旋-自旋和运动学相关函数的广义 Hubbard-I 近似研究了 CuO 单层的能带结构、二维费米面和态密度 (DOS) 的掺杂依赖性。在库仑参数空间 U'd-U'p 中确定了两个具有不同电子结构的区域。在区域 (I) 中，低能激发形成源自 Cu dx2-y2 和 O px,py 轨道的单能带。在区域 (I) 内，价带顶部的色散通过其对自旋相关性强度的影响而强烈依赖于 U'd/U'p 比率。",
-    "abstract": "arXiv:2612.07563v1 Announce Type: new Abstract: We investigate the doping dependence of the band structure, two-dimensional Fermi surface, and density of states (DOS) of a CuO monolayer using the generalized Hubbard-I approximation with spin-spin and kinematic correlation functions. Two regions with distinct electronic structures are identified in the Coulomb parameter space U'd-U'p. In region (I), low-energy excitations form a single band derived from Cu dx2-y2 and O px,py orbitals. Within region (I), the dispersion of the top of the valence band depends strongly on the U'd/U'p ratio through its effect on the strength of spin correlations. At U'd=7 and U'p=4 eV, the valence-band maxima are located at (+/-π,0) and (0,+/-π). At U'd=7 and U'p=4.5 eV, spin correlations lead to substantial reconstruction of the top of the valence band, driving five successive Lifshitz transitions as hole doping increases and transforming the Fermi surface from small hole pockets into an electron-like contour around (π,π). The two van Hove peaks identified in the DOS for this set of Coulomb parameters may provide favorable conditions for superconductivity, although their presence alone does not establish the occurrence of a superconducting state. In region (II), the low-energy electronic structure is dominated by pure Cu d-bands. Hole doping raises the d3z2-r2 band while lowering the dxy and dxz, dyz bands, transforming the FS from three types of hole pockets near (π/2,π/2), (π,0), and (π,π) into a large contour around (0,0).",
-    "category": "拓扑·电子结构",
-    "link": "https://arxiv.org/abs/2612.07563",
     "journal": "arXiv"
   }
 ]
