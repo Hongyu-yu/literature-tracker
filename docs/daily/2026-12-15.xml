@@ -5,16 +5,16 @@
     <link>https://hongyu-yu.github.io/literature-tracker/daily/2026-12-15.html</link>
     <description>2026-12-15 当天筛选出的 AI × 物理 / 化学 / 材料交叉文献 RSS。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 16 Dec 2026 06:12:54 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 18:32:18 GMT</lastBuildDate>
     <atom:link href="https://hongyu-yu.github.io/literature-tracker/daily/2026-12-15.xml" rel="self" type="application/rss+xml"/>
     <item>
-        <title>FUSED: An electron-density foundation model for large-scale materials</title>
+        <title>FUSED：大型材料的电子密度基础模型</title>
         <link>https://arxiv.org/abs/2612.22153</link>
         <description><![CDATA[📚 arXiv
 
 👤 Ning Mao, Gen Zu, Claudia Felser, Yang Zhang
 
-arXiv:2612.22153v1 Announce Type: new Abstract: For large-scale materials, including twisted, incommensurate, and disordered systems, unit cells containing thousands of atoms make density functional theory computationally expensive and sometimes difficult even to reach self-consistency. Machine-learning electronic models have so far generally reached such cells one material at a time, whereas universal models have been benchmarked on small cells. To overcome this limitation, one needs a learned quantity that is sufficiently local to transfer from small cells to large ones, while still correcting the long-range electrostatics, together with a representation whose size is independent of the number of chemical elements. In this work, we introduce the Fully-relativistic Universal Site-resolve…]]></description>
+对于大规模材料，包括扭曲、不通约和无序系统，包含数千个原子的晶胞使得密度泛函理论计算成本高昂，有时甚至难以达到自洽。到目前为止，机器学习电子模型通常一次只研究一种材料，而通用模型则以小型电池为基准。为了克服这一限制，我们需要一个足够局部的学习量，以便从小细胞转移到大细胞，同时仍然校正长程静电，以及其大小与化学元素数量无关的表示。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://arxiv.org/abs/2612.22153</guid>
     </item>
@@ -63,13 +63,13 @@ Half-Heusler 化合物是热电应用的有前途的候选者，其中低晶格�
         <guid isPermaLink="true">https://arxiv.org/abs/2612.20227</guid>
     </item>
     <item>
-        <title>CatHamIP: A Unified Machine Learning Interatomic Potential and Electronic Hamiltonian Model for Heterogeneous Catalysis</title>
+        <title>CatHamIP：用于多相催化的统一机器学习原子间势和电子哈密顿模型</title>
         <link>https://arxiv.org/abs/2612.21401</link>
         <description><![CDATA[📚 arXiv
 
 👤 Taishiro Wakamiya, Atsushi Ishikawa
 
-arXiv:2612.21401v1 Announce Type: new Abstract: We present CatHamIP, a single equivariant graph neural network for heterogeneous catalysis that predicts energy, forces, stress, and spin-polarized Kohn--Sham Hamiltonian matrices of multielement periodic systems in an atomic orbital basis. We pretrained CatHamIP on energies, forces, and stresses from a large-scale density-functional theory (DFT) dataset and on spin-independent Hamiltonian matrices distilled from a general-purpose machine-learning Hamiltonian model, and fine-tuned it on spin-polarized DFT data, mainly for metal surfaces and adsorbates. On surface test structures, CatHamIP predicted adsorption energies, band energies, and d-band centers with accuracy close to that of two standalone models trained separately, one on energy, fo…]]></description>
+我们提出了 CatHamIP，一种用于异质催化的单等变图神经网络，可预测原子轨道基础上多元素周期系统的能量、力、应力和自旋极化 Kohn-Sham 哈密顿矩阵。我们根据大规模密度泛函理论 (DFT) 数据集的能量、力和应力以及从通用机器学习哈密顿模型中提取的自旋无关哈密顿矩阵对 CatHamIP 进行预训练，并根据自旋极化 DFT 数据（主要针对金属表面和吸附物）对其进行微调。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://arxiv.org/abs/2612.21401</guid>
     </item>
@@ -85,46 +85,68 @@ arXiv:2612.21401v1 Announce Type: new Abstract: We present CatHamIP, a single eq
         <guid isPermaLink="true">https://arxiv.org/abs/2612.21899</guid>
     </item>
     <item>
-        <title>MLIP Embeddings Predict Extraordinary Material Properties</title>
+        <title>哈密顿神经网络中不确定性分解的轨迹一致 Dropout</title>
+        <link>https://arxiv.org/abs/2612.19956</link>
+        <description><![CDATA[📚 arXiv
+
+👤 Yuki Tachibana, Stephen J. Roberts
+
+哈密顿神经网络 (HNN) 通过将学习的哈密顿量与辛方案相结合，产生稳定的长期推出。蒙特卡罗 dropout（Fresh-mask MC）与这种每轨迹解释相冲突，因为在蛙跳积分器内重新采样 dropout mask 意味着连续的子步骤遵循不同的子网络，因此单个 MC rollout 不再对应于任何一个采样的哈密顿量。我们提出轨迹一致的 dropout，以固定掩模 MC 的形式实现，其中每次随机推出都会从有限的库中选择一个掩模，并在整个集成路径中重复使用它。]]></description>
+        <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.19956</guid>
+    </item>
+    <item>
+        <title>MLIP 嵌入预测非凡的材料特性</title>
         <link>https://arxiv.org/abs/2612.19415</link>
         <description><![CDATA[📚 arXiv
 
 👤 Luis Carretero López, Nofit Segal, Sathya Edamadaka, Rafael Gómez-Bombarelli
 
-arXiv:2612.19415v1 Announce Type: new Abstract: Extraordinary materials have properties beyond the range of typical training datasets, so discovering them requires predictors that can extrapolate past the labels they were trained on. Here, we test whether the representations learned by machine learning interatomic potentials (MLIPs) support this out-of-support (OOS) prediction. On seven crystal properties, we hold out the largest 5% of labels and compare a pretrained MLIP, probed or finetuned, against training from scratch and against two classical descriptors under the same predictor. Physics-based descriptors are the conventional choice for extrapolation and led earlier tests, yet we find that MLIP embeddings lead on OOS error on every task. Probed, they correctly identify a median 55%…]]></description>
+特殊材料的属性超出了典型训练数据集的范围，因此发现它们需要能够推断出它们所训练的标签的预测器。在这里，我们测试通过机器学习原子间势（MLIP）学习的表示是否支持这种不支持（OOS）预测。在七个晶体特性上，我们保留了最大 5% 的标签，并将经过探测或微调的预训练 MLIP 与从头开始的训练以及同一预测变量下的两个经典描述符进行比较。基于物理的描述符是外推的传统选择，并导致了早期的测试，但我们发现 MLIP 嵌入会导致每个任务出现 OOS 错误。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://arxiv.org/abs/2612.19415</guid>
     </item>
     <item>
-        <title>Distance-Dependent Angular Resolution for Equivariant Interatomic Potentials</title>
+        <title>机器学习的电子密度作为 X 射线和电子晶体学的快速、准确的散射模型</title>
+        <link>https://arxiv.org/abs/2612.20561</link>
+        <description><![CDATA[📚 arXiv
+
+👤 Paolo Pegolo, Joseph W. Abbott, Rok Breznikar, Michele Ceriotti, Birger Dittrich
+
+几种类型的衍射实验取决于电子密度（X 射线衍射）或其产生的静电势（电子衍射）的散射。传统上，结构细化依赖于独立原子近似，它用孤立原子的电荷密度来调整核位置。依赖于电子结构计算预测的电荷密度的方法更准确，但需要耗时的量子计算，或逐案构建原子类型查找表。我们证明，预测各种分子系统基态电子密度的机器学习模型可以实现与基于碎片的量子计算相当或更好的精度，而计算成本仅为其一小部分。我们展示了这种方法在小分子和蛋白质-配体复合物以及 X 射线和电子衍射方面的优势。]]></description>
+        <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.20561</guid>
+    </item>
+    <item>
+        <title>等变原子间势的距离相关角分辨率</title>
         <link>https://arxiv.org/abs/2612.19902</link>
         <description><![CDATA[📚 arXiv
 
 👤 Ansar Khangeldin, Gergo Ignacz, Bernard Ghanem
 
-arXiv:2612.19902v1 Announce Type: new Abstract: Equivariant machine-learned interatomic potentials (MLIPs) typically use the same angular resolution on every edge, regardless of interatomic distance. We introduce radial gates with learnable cutoff radii that adapt angular resolution to interatomic distance within each message-passing block. We further introduce a band mixture-of-experts (Band-MoE) that uses these learned radial cutoffs to route edges deterministically to parameter-sharing experts with different maximum retained degrees. Separately, we also show that a reflection-symmetric simplification of the edge-frame operator can lead to 25.9% parameter reduction. We reach 2.10× batched inference speedup with 50% training memory reduction, while maintaining accuracy close to the noise…]]></description>
+等变机器学习原子间势 (MLIP) 通常在每个边缘上使用相同的角分辨率，而不管原子间距离如何。我们引入了具有可学习截止半径的径向门，其使角分辨率适应每个消息传递块内的原子间距离。我们进一步引入了一种带状专家混合（Band-MoE），它使用这些学习到的径向截止将边缘确定性地路由到具有不同最大保留度的参数共享专家。另外，我们还表明，边缘框架算子的反射对称简化可以导致参数减少 25.9%。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://arxiv.org/abs/2612.19902</guid>
     </item>
     <item>
-        <title>CrystalGenBench: benchmarking crystal generative models for physically viable prototype discovery</title>
+        <title>CrystalGenBench：对晶体生成模型进行基准测试，以发现物理上可行的原型</title>
         <link>https://arxiv.org/abs/2612.22296</link>
         <description><![CDATA[📚 arXiv
 
 👤 Ke-Xin Pang, Ze-Feng Gao, Zhong-Yi Lu, Yan Gao
 
-arXiv:2612.22296v1 Announce Type: new Abstract: Crystal generative models hold the potential to expand materials space, yet their overall capacity to translate plausible sampling into effective materials discovery remains unclear. Here we introduce CrystalGenBench, integrating yield, efficiency, predicted synthesizability, innovation and diversity (YESID) under unified energetic, harmonic-phonon and structural-matching protocols. Twelve representative models spanning major generative paradigms are trained from scratch on 1.16 million Crystoria structures screened for thermodynamic and dynamical viability and evaluated alongside a conventional substitution-relaxation method. Physical and structural evaluation reveals fivefold differences in distinct new prototype counts at comparable mater…]]></description>
+晶体生成模型具有扩展材料空间的潜力，但其将合理采样转化为有效材料发现的整体能力仍不清楚。在这里，我们介绍 CrystalGenBench，在统一的能量、谐波声子和结构匹配协议下集成产量、效率、预测可合成性、创新性和多样性 (YESID)。跨越主要生成范式的 12 个代表性模型在 116 万个 Crystoria 结构上从头开始训练，筛选了热力学和动力学可行性，并与传统的替代松弛方法一起进行了评估。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://arxiv.org/abs/2612.22296</guid>
     </item>
     <item>
-        <title>Graph Neural Networks for Explainable and Uncertainty-Aware Design of Permanent-Magnet Microstructures</title>
+        <title>用于永磁微结构可解释和不确定性感知设计的图神经网络</title>
         <link>https://arxiv.org/abs/2612.22643</link>
         <description><![CDATA[📚 arXiv
 
 👤 Heisam Moustafa, Sebastian Schaffer, Claus O. W. Trost, Alexander Kovacs, Lukas Exl, Harald Oezelt
 
-arXiv:2612.22643v1 Announce Type: new Abstract: Relating the performance of permanent magnets to their microstructure typically relies on expensive micromagnetic simulations. We develop a graph neural network surrogate for an embedded Stoner-Wohlfarth reduced-order model (ESW). We train it on 1612 synthetic microstructures, represented as grain adjacency graphs. All have the material properties of Nd2Fe14B and a non-magnetic intergranular phase. Three independently trained models predict coercivity, maximum energy product, and the applied field at which each grain switches. For coercivity, an R² = 0.97 is achieved on the test set. Gradient-based saliency analysis identifies the magnetocrystalline easy-axis orientation as the dominant feature for all prediction targets. Consistent with thi…]]></description>
+将永磁体的性能与其微观结构联系起来通常依赖于昂贵的微磁模拟。我们为嵌入式 Stoner-Wohlfarth 降阶模型 (ESW) 开发了图神经网络代理。我们在 1612 个合成微观结构（以晶粒邻接图表示）上对其进行训练。全部都具有 Nd2Fe14B 的材料特性和非磁性晶间相。三个独立训练的模型可预测矫顽力、最大能积以及每个晶粒切换的应用场。对于矫顽力，测试集上实现了 R² = 0.97。基于梯度的显着性分析将磁晶易轴方向确定为所有预测目标的主要特征。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://arxiv.org/abs/2612.22643</guid>
     </item>
@@ -140,35 +162,24 @@ arXiv:2612.22643v1 Announce Type: new Abstract: Relating the performance of perm
         <guid isPermaLink="true">https://arxiv.org/abs/2612.20042</guid>
     </item>
     <item>
-        <title>Trajectory-Consistent Dropout for Uncertainty Decomposition in Hamiltonian Neural Networks</title>
-        <link>https://arxiv.org/abs/2612.19956</link>
-        <description><![CDATA[📚 arXiv
-
-👤 Yuki Tachibana, Stephen J. Roberts
-
-arXiv:2612.19956v1 Announce Type: new Abstract: Hamiltonian Neural Networks (HNNs) produce stable long-horizon rollouts by integrating a learned Hamiltonian with a symplectic scheme. Monte Carlo dropout (Fresh-mask MC) conflicts with this per-trajectory interpretation because resampling the dropout mask inside a leapfrog integrator means successive sub-steps follow different subnetworks, so a single MC rollout no longer corresponds to any one sampled Hamiltonian. We propose trajectory-consistent dropout, implemented as Fixed-mask MC, where each stochastic rollout selects one mask from a finite bank and reuses it across the full integration path. This restores a coherent per-rollout Hamiltonian sample and makes uncertainty decomposition operational. Crossing the mask axis with an initial-c…]]></description>
-        <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://arxiv.org/abs/2612.19956</guid>
-    </item>
-    <item>
-        <title>Trustworthy materials discovery from machine learning at a fraction of ab initio cost</title>
+        <title>通过机器学习以极低的从头成本发现值得信赖的材料</title>
         <link>https://arxiv.org/abs/2612.20220</link>
         <description><![CDATA[📚 arXiv
 
 👤 Can Polat, Mustafa Kurban, Erchin Serpedin, Hasan Kurban
 
-arXiv:2612.20220v1 Announce Type: new Abstract: Machine learning now ranks millions of candidate materials and molecules, outpacing ab initio verification. Yet accurate rankings alone cannot determine how to allocate a limited verification budget while controlling false discoveries. Here we introduce AuditMatML, an adaptive conformal framework combining pilot-guided screening with a fresh target-pool audit to control the false discovery rate (FDR). Across an evaluation spanning 1.27 million candidate entries in crystals, catalysts, frameworks, molecules and proteins, AuditMatML achieved state-of-the-art performance in comparison with ten alternatives, attaining the highest mean certified recall among FDR-controlling procedures and reaching 97.7-100% of empirical oracle-screen recall. By a…]]></description>
+机器学习现在可以对数百万种候选材料和分子进行排名，其速度超过了从头开始验证。然而，仅靠准确的排名并不能决定如何在控制错误发现的同时分配有限的验证预算。在这里，我们介绍 AuditMatML，这是一种自适应共形框架，将试点引导筛选与新的目标池审核相结合，以控制错误发现率 (FDR)。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://arxiv.org/abs/2612.20220</guid>
     </item>
     <item>
-        <title>A file-level catalog of cells and test conditions for leakage-aware machine learning on public battery data</title>
+        <title>文件级电池目录和测试条件，用于对公共电池数据进行泄漏感知机器学习</title>
         <link>https://arxiv.org/abs/2612.22685</link>
         <description><![CDATA[📚 arXiv
 
 👤 Emanuele Nicoletti, Fabrizio Pittorino, Wesley Qi Tong Poh, Simon Achatz, Manuel Roveri
 
-arXiv:2612.22685v1 Announce Type: new Abstract: Battery machine learning models learn from public data in which experiments often test several cells under one condition. Such cells form a condition group, and we call them twins. When twins fall on both sides of a split, the test includes conditions already seen in training. Whether this is leakage depends on the claim. Matching a split to the claim, and measuring how many test cells have a twin in training, needs file-level metadata that most public datasets lack. RedoX Battery Hub is a catalog of public battery datasets that provides it. Of 441 experiments, 434 have a specification of their test conditions. A metadata record describes the system, the cells, the tests and the supported tasks. A parser converts the raw files into one schem…]]></description>
+电池机器学习模型从公共数据中学习，其中实验经常在一种条件下测试多个电池。这样的细胞形成一个条件组，我们称它们为双胞胎。当双胞胎在劈叉两侧摔倒时，测试会包括训练中已经见过的情况。这是否是泄漏取决于索赔。将分割与声明相匹配，并测量有多少测试单元在训练中具有双胞胎，需要大多数公共数据集所缺乏的文件级元数据。 RedoX Battery Hub 是提供它的公共电池数据集目录。在 441 个实验中，有 434 个实验详细说明了其测试条件。元数据记录描述系统、单元、测试和支持的任务。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://arxiv.org/abs/2612.22685</guid>
     </item>
@@ -195,24 +206,35 @@ arXiv:2612.22685v1 Announce Type: new Abstract: Battery machine learning models 
         <guid isPermaLink="true">https://arxiv.org/abs/2612.21444</guid>
     </item>
     <item>
-        <title>Learning Electronic Band Structures Across the s, p, and d Blocks with an Empirical Pseudopotential Network</title>
+        <title>使用经验赝势网络学习 s、p 和 d 块的电子能带结构</title>
         <link>https://www.researchsquare.com/article/rs-11667437/latest</link>
         <description><![CDATA[📚 Preprints
 
 👤 Qiang Zhu
 
-Electronic band structures govern how crystals conduct electrons and absorb light. Density-functional theory (DFT) computes them through costly self-consistent iterations, while existing machine-learning models either predict isolated scalar properties or output Hamiltonians that still require DFT solvers. Here we present EpNet, a learned empirical pseudopotential for crystals spanning 63 elements across the s, p and d blocks. An equivariant neural network builds its Hamiltonian from physics-motivated local potentials and nonlocal projectors. Trained solely on band energies, EpNet predicts complete band structures directly from atomic coordinates. On unseen chemical systems, its median errors are 0.061 eV for band energies and 0.102 eV for band gaps. On 600,000 structures from an independ…]]></description>
+电子能带结构控制晶体传导电子和吸收光的方式。密度泛函理论 (DFT) 通过成本高昂的自洽迭代来计算它们，而现有的机器学习模型要么预测孤立的标量属性，要么输出仍需要 DFT 求解器的哈密顿量。在这里，我们提出 EpNet，这是一种学习的晶体经验赝势，跨越 s、p 和 d 块的 63 个元素。等变神经网络根据物理驱动的局部势和非局部投影构建其哈密顿量。 EpNet 仅根据能带能量进行训练，直接从原子坐标预测完整的能带结构。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://www.researchsquare.com/article/rs-11667437/latest</guid>
     </item>
     <item>
-        <title>Tandem Neural Network Enhanced Frequency-Domain Thermoreflectance for Depth-Resolved Thermal Characterization</title>
+        <title>UvSiB：太阳能燃料材料综合计算探索平台</title>
+        <link>https://arxiv.org/abs/2612.22188</link>
+        <description><![CDATA[📚 arXiv
+
+👤 Hossein Mirhosseini, Jan Kloppenburg, Aleksei Egorov, Dang Phuc Vo, Thomas D. Kühne
+
+太阳能燃料材料的计算探索涉及多个相互关联的任务，包括晶体结构生成、相稳定性分析、光学筛选、表面构造和吸附计算。将这些阶段实现为独立的脚本会使数据交换、工作流程管理和再现性变得复杂。在这里，我们介绍 UvSiB，一个开源平台，它将这些任务集成到具有明确来源的可组合工作流程中。 UvSiB 将用于结构生成和机器学习原子间势的可互换接口与可合成性评估和基于委员会的分析相结合，以筛选预测如何依赖于原子间势的选择。]]></description>
+        <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.22188</guid>
+    </item>
+    <item>
+        <title>串联神经网络增强频域热反射，用于深度分辨热表征</title>
         <link>https://arxiv.org/abs/2612.20500</link>
         <description><![CDATA[📚 arXiv
 
 👤 Haobo Yang, Yuhan Yao, Jianfeng Zhang, Jinlei Yang, Jianjian Li, Ronggui Yang 等7位作者
 
-arXiv:2612.20500v1 Announce Type: new Abstract: Spatial mapping of thermal properties is critical for unveiling structure-property relations in energy and functional materials. While in-plane mapping can be performed through scanned or wide-field surface imaging, nonintrusive depth profiling is difficult because the inversion problem is ill-posed: different thermal conductivity distributions can correspond to the same surface-detected signal. Here, we developed an AI-enabled pump-probe method for depth-profiling thermal conductivity by combining the tandem neural network (TNN) with frequency-domain thermoreflectance (FDTR). TNN-FDTR couples the property-reconstruction network with a forward network that calculates thermal phases from the property profile and compares them with experimenta…]]></description>
+热性能的空间映射对于揭示能源和功能材料的结构-性能关系至关重要。虽然可以通过扫描或宽视场表面成像来执行面内测绘，但非侵入式深度剖析很困难，因为反演问题是不适定的：不同的热导率分布可以对应于相同的表面检测信号。在这里，我们通过将串联神经网络 (TNN) 与频域热反射 (FDTR) 相结合，开发了一种支持人工智能的泵浦探针方法，用于深度分析热导率。 TNN-FDTR 将属性重建网络与前向网络相结合，该网络根据属性剖面计算热相并将其与实验数据进行比较以确保一致性。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://arxiv.org/abs/2612.20500</guid>
     </item>
@@ -223,7 +245,7 @@ arXiv:2612.20500v1 Announce Type: new Abstract: Spatial mapping of thermal prope
 
 👤 Rogério Almeida Gouvêa, Anand Babu, Anfal Anjum, Gian-Marco Rignanese
 
-arXiv:2612.22052v1 Announce Type: new Abstract: Evaluating generative models of crystals relies on a distance between structures, but the learned featurisers give distances that cannot be decomposed and representations that cannot be inverted. The augmented average minimum distance (AAMD) framework adds chemistry, a lattice block, and a scale-shape decomposition to the average minimum distance (AMD) while keeping its exact invariances, and resolves every distance into named blocks. Among crystals sharing a formula with training crystals, its metric representation R detects copies with a ROC AUC of 0.93 against StructureMatcher, above the pointwise distance distribution (0.89) and the AMD (0.87), and varies linearly under strain, displacement, and substitution. A decoder reconstructs 64.9%…]]></description>
+评估晶体的生成模型依赖于结构之间的距离，但学习到的特征器给出了无法分解的距离和无法反转的表示。增强平均最小距离（AAMD）框架向平均最小距离（AMD）添加了化学成分、晶格块和尺度形状分解，同时保持其精确的不变性，并将每个距离解析为命名块。在与训练晶体共享公式的晶体中，其度量表示 R 检测到的副本相对于 StructureMatcher 的 ROC AUC 为 0.93，高于点距离分布 (0.89) 和 AMD (0.87)，并且在应变、位移和取代下呈线性变化。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://arxiv.org/abs/2612.22052</guid>
     </item>
@@ -250,33 +272,33 @@ arXiv:2612.22052v1 Announce Type: new Abstract: Evaluating generative models of 
         <guid isPermaLink="true">https://arxiv.org/abs/2612.19501</guid>
     </item>
     <item>
-        <title>Scalable low-energy molecular conformer generation with quantum mechanical accuracy</title>
+        <title>具有量子力学精度的可扩展低能分子构象异构体生成</title>
         <link>https://www.nature.com/articles/s43588-026-01072-z</link>
         <description><![CDATA[📚 Nature Computational Science
 
 👤 Filipp Nikitin, Dylan M. Anstine, Roman Zubatyuk, Saee Gopal Paliwal, Olexandr Isayev
 
-Nature Computational Science, Published online: 15 December 2026; doi:10.1038/s43588-026-01072-z A stereochemistry-aware diffusion model trained on ChEMBL3D generates low-energy molecular conformers with near-quantum-mechanical accuracy.]]></description>
+在 ChEMBL3D 上训练的立体化学感知扩散模型可生成具有接近量子力学精度的低能分子构象异构体。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://www.nature.com/articles/s43588-026-01072-z</guid>
     </item>
     <item>
-        <title>A large-scale parallel implementation of quasi-four-component relativistic density functional theory with numeric atom-centered orbitals</title>
+        <title>具有数值原子中心轨道的准四分量相对论密度泛函理论的大规模并行实现</title>
         <link>https://pubs.aip.org/aip/jcp/article/165/23/234105/3410373/A-large-scale-parallel-implementation-of-quasi</link>
         <description><![CDATA[📚 The Journal of Chemical Physics Current Issue
 
-We present a large-scale parallel implementation of fully relativistic density functional theory (DFT) for both molecules and periodic solids, using the quasi-four-component (Q4C) method and numeric atom-centered orbital basis sets. Our approach employs a domain decomposition method on nonuniform real-space integration grids, which enables order-N integration of the Q4C Hamiltonian matrix elements using efficient, distributed-memory and compute-parallel real-space operations. Next, we build the Hamiltonian and overlap matrices in a two-dimensional block-cyclic distribution layout. The resulting generalized eigenvalue problems are solved with the massively parallel eigenvalue solvers for petaflop applications (ELPA) library. We benchmark memory usage, parallel efficiency, and scalability a…]]></description>
+我们使用准四分量 (Q4C) 方法和数值原子中心轨道基组，提出了针对分子和周期固体的完全相对论密度泛函理论 (DFT) 的大规模并行实现。我们的方法在非均匀实空间积分网格上采用域分解方法，该方法能够使用高效、分布式内存和计算并行实空间操作对 Q4C 哈密顿矩阵元素进行 N 阶积分。接下来，我们在二维块循环分布布局中构建哈密顿矩阵和重叠矩阵。由此产生的广义特征值问题可通过用于 petaflop 应用程序 (ELPA) 库的大规模并行特征值求解器来解决。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://pubs.aip.org/aip/jcp/article/165/23/234105/3410373/A-large-scale-parallel-implementation-of-quasi</guid>
     </item>
     <item>
-        <title>CatalytOne: A Graph-Language Multimodal Model for Catalytic Materials</title>
+        <title>CatalytOne：催化材料的图形语言多模态模型</title>
         <link>https://arxiv.org/abs/2612.20583</link>
         <description><![CDATA[📚 arXiv
 
 👤 Yanjie Li, Jian Xu, Shiming Xiang, Weijun Li, Cheng-lin Liu
 
-arXiv:2612.20583v1 Announce Type: new Abstract: Property prediction and inverse design are two core tasks in data-driven materials discovery, yet existing methods typically model them separately. In mainstream closed-loop inverse design systems, structure generation and property evaluation are often performed by two independent models. Differences in their representation spaces and data distributions may lead to mismatched domains of applicability, introducing distribution shifts and evaluation biases that reduce the reliability and stability of the generation-evaluation process. In this work, we propose CatalytOne, a graph-text multimodal large language model that unifies catalytic material property prediction and CIF-level inverse generation within a shared representation space. Catalyt…]]></description>
+性能预测和逆向设计是数据驱动材料发现的两个核心任务，但现有方法通常对它们进行单独建模。在主流闭环逆向设计系统中，结构生成和性能评估通常由两个独立的模型执行。它们的表示空间和数据分布的差异可能导致适用性领域的不匹配，引入分布变化和评估偏差，从而降低生成评估过程的可靠性和稳定性。在这项工作中，我们提出了 CatalytOne，一种图文本多模态大语言模型，它将催化材料属性预测和 CIF 级逆生成统一在共享表示空间内。 CatalytOne采用两阶段训练策略。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://arxiv.org/abs/2612.20583</guid>
     </item>
@@ -303,13 +325,13 @@ arXiv:2612.20583v1 Announce Type: new Abstract: Property prediction and inverse 
         <guid isPermaLink="true">https://arxiv.org/abs/2612.19444</guid>
     </item>
     <item>
-        <title>From Altermagnetic Multipoles to Charge and Pairing Order</title>
+        <title>从交变磁多极到充电和配对顺序</title>
         <link>https://arxiv.org/abs/2612.22615</link>
         <description><![CDATA[📚 arXiv
 
 👤 Ludovica Zullo, Kirill Parshukov, Andreas P. Schnyder, Giorgio Sangiovanni, Lorenzo Del Re
 
-arXiv:2612.22615v1 Announce Type: new Abstract: Altermagnets exhibit a hierarchy of primary Néel order and secondary magnetic orders with distinct spatial symmetries. Is such a non-conventional structure specific to magnetism, or does this generalize to other kinds of spontaneous broken-symmetry phases? We address this question through the Shiba transformation of a two-dimensional Hubbard model whose secondary magnetic order has d-wave symmetry. Remarkably, the mapping yields uniform s-wave pairing accompanied by a staggered d-wave component, or charge density wave order with secondary charge multipoles, depending on the Néel-vector orientation. Our symmetry analysis establishes these correspondences and shows how Dirac crossings and spin-orbit-induced topological gaps carry over to the d…]]></description>
+交变磁体表现出具有明显空间对称性的初级尼尔级和次级磁级的层次结构。这种非常规结构是磁性所特有的，还是可以推广到其他类型的自发对称破缺相？我们通过二维哈伯德模型的 Shiba 变换来解决这个问题，该模型的二次磁序具有 d 波对称性。值得注意的是，该映射产生均匀的 s 波配对，并伴有交错的 d 波分量，或具有二次电荷多极的电荷密度波阶，具体取决于尼尔矢量方向。我们的对称性分析建立了这些对应关系，并显示了狄拉克穿越和自旋轨道引起的拓扑间隙如何延续到双光谱。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://arxiv.org/abs/2612.22615</guid>
     </item>
@@ -323,6 +345,17 @@ arXiv:2612.22615v1 Announce Type: new Abstract: Altermagnets exhibit a hierarchy
 含有相同重元素的晶体的本征自旋霍尔电导率 (SHC) 可能存在几个数量级的差异。我们研究了在没有自旋轨道耦合的情况下计算的传统电子结构的哪些特征预测了 110 个非磁性含 Pt 晶体的这种变化。我们根据 63 个组成、结构、能带和态密度 (DOS) 描述符训练随机森林。在重复的嵌套交叉验证中，完整模型预测费米能级的最大绝对 SHC 张量分量，对数目标上的 R²=0.863。单独的 DOS 给出的 R2=0.844，而单独的成分和结构的 R2=0.383。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://arxiv.org/abs/2612.21864</guid>
+    </item>
+    <item>
+        <title>Fe₁₊δSe 的间隙 Fe 调谐电子和磁性景观</title>
+        <link>https://arxiv.org/abs/2612.22484</link>
+        <description><![CDATA[📚 arXiv
+
+👤 Jing Jiang, Yu-Qi Wang, Jun Fan, Zi-Feng Pan, Zhong-Yi Lu, Kai Liu
+
+最近的一项实验报告了 Fe1.11Se 在 30 K 下的常压超导性 [M.杨等人，J. Am。化学。苏克。 148, 6695 (2026)]，挑战了传统观点，即即使 3% 过量的 Fe 也会抑制块状 FeSe 的超导性。]]></description>
+        <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.22484</guid>
     </item>
     <item>
         <title>层状变磁金属中的长寿自旋恶魔</title>
@@ -402,17 +435,6 @@ arXiv:2612.22615v1 Announce Type: new Abstract: Altermagnets exhibit a hierarchy
         <guid isPermaLink="true">https://arxiv.org/abs/2612.19272</guid>
     </item>
     <item>
-        <title>Interstitial Fe tuned electronic and magnetic landscape of Fe₁₊δSe</title>
-        <link>https://arxiv.org/abs/2612.22484</link>
-        <description><![CDATA[📚 arXiv
-
-👤 Jing Jiang, Yu-Qi Wang, Jun Fan, Zi-Feng Pan, Zhong-Yi Lu, Kai Liu
-
-arXiv:2612.22484v1 Announce Type: new Abstract: A recent experiment reported ambient-pressure superconductivity at 30 K in Fe₁.₁₁Se [M. Yang et al., J. Am. Chem. Soc. 148, 6695 (2026)], challenging the conventional view that even 3% excess Fe suppresses superconductivity in bulk FeSe. To clarify the relationship between interstitial Fe concentration and superconductivity in Fe₁₊δSe, we systematically investigate its electronic and magnetic structures for δ = 0, 0.0625, 0.1250, and 0.1875 via a closed-loop workflow combining density functional theory (DFT) and an effective Heisenberg spin model, where the DFT-parameterized model enumerates candidate magnetic configurations prior to DFT verification. This approach uncovers a previously unidentified mixed-dimer antiferromagnetic (AFM) state…]]></description>
-        <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://arxiv.org/abs/2612.22484</guid>
-    </item>
-    <item>
         <title>3d 金属中斯托纳温度的强烈构型依赖性</title>
         <link>https://arxiv.org/abs/2612.19740</link>
         <description><![CDATA[📚 arXiv
@@ -468,13 +490,13 @@ arXiv:2612.22484v1 Announce Type: new Abstract: A recent experiment reported amb
         <guid isPermaLink="true">https://arxiv.org/abs/2612.19964</guid>
     </item>
     <item>
-        <title>CrB4: An Ambient-Pressure Candidate for Unconventional Superconductivity Promoted by Altermagnetic Spin Fluctuations</title>
+        <title>CrB4：交变磁自旋涨落促进的非常规超导的环境压力候选者</title>
         <link>https://arxiv.org/abs/2612.22064</link>
         <description><![CDATA[📚 arXiv
 
 👤 Shu-Xiang Qiao, Peng-Jie Guo, Yi-Yan Wang, Ze-Feng Gao, Miao Gao, Zhong-Yi Lu
 
-arXiv:2612.22064v1 Announce Type: new Abstract: The search for new unconventional superconductors remains a central topic in condensed-matter physics. Recently, altermagnetism-a magnetic phase that combines the spin splitting characteristic of ferromagnets with the zero net magnetization of antiferromagnets-has been theoretically proposed and experimentally established, raising the important question of whether altermagnetic spin fluctuations can promote unconventional superconductivity. Although this mechanism has been explored in the Lieb lattice model and high-pressure MnB4, identifying a real material that can host superconductivity promoted by altermagnetic spin fluctuations at ambient pressure remains a major challenge. Here, we identify orthorhombic CrB4 as a promising ambient-pres…]]></description>
+寻找新的非常规超导体仍然是凝聚态物理学的中心主题。最近，交变磁性——一种结合了铁磁体的自旋分裂特性和反铁磁体的零净磁化强度的磁相——在理论上被提出并在实验上建立，提出了交变磁自旋涨落是否可以促进非常规超导的重要问题。尽管这种机制已经在 Lieb 晶格模型和高压 MnB4 中得到了探索，但识别出一种真正的材料，可以在环境压力下通过交磁自旋涨落促进超导性仍然是一个重大挑战。在这里，我们确定斜方 CrB4 是一种有前途的环境压力候选材料。第一性原理计算揭示了晶胞内的交变磁不稳定性。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://arxiv.org/abs/2612.22064</guid>
     </item>
@@ -490,13 +512,13 @@ arXiv:2612.22064v1 Announce Type: new Abstract: The search for new unconventiona
         <guid isPermaLink="true">https://arxiv.org/abs/2612.19807</guid>
     </item>
     <item>
-        <title>Detection of Competing Antiferromagnetic Interlayer Coupling in Bulk Ferromagnetic CrSiTe3 via ESR</title>
+        <title>通过 ESR 检测块体铁磁 CrSiTe3 中的竞争反铁磁层间耦合</title>
         <link>https://arxiv.org/abs/2612.22398</link>
         <description><![CDATA[📚 arXiv
 
 👤 Shibnath Mandal, Oleksii Laguta, Soumik Das, Ulkar Jabbarli, Zdenek Sofer, Magdalena Birowska 等8位作者
 
-arXiv:2612.22398v1 Announce Type: new Abstract: Low-energy interlayer exchange coupling plays a crucial role in stabilizing long- range magnetic order in two-dimensional (2D) van der Waals magnets. Among this class of materials, bulk ferromagnetic CrSiTe3 is particularly notable for its crossover from 2D short-range spin correlations to three-dimensional (3D) long-range magnetic order driven by weak interlayer interactions, although the nature of this coupling remains elusive. Here, we employ high-resolution electron spin resonance (ESR) spec- troscopy up to 300 GHz to investigate the spin dynamics across the magnetic transition. Temperature-dependent ESR measurements reveal the emergence of an additional res- onance mode at approximately 50 K, above the bulk Curie temperature, appearing…]]></description>
+低能层间交换耦合在稳定二维（2D）范德华磁体中的长程磁序方面发挥着至关重要的作用。在此类材料中，大块铁磁 CrSiTe3 因其从 2D 短程自旋关联到由弱层间相互作用驱动的三维 (3D) 长程磁序的交叉而特别引人注目，尽管这种耦合的本质仍然难以捉摸。在这里，我们采用高达 300 GHz 的高分辨率电子自旋共振 (ESR) 光谱来研究磁跃迁过程中的自旋动力学。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://arxiv.org/abs/2612.22398</guid>
     </item>
@@ -556,13 +578,13 @@ arXiv:2612.22398v1 Announce Type: new Abstract: Low-energy interlayer exchange c
         <guid isPermaLink="true">https://arxiv.org/abs/2612.21333</guid>
     </item>
     <item>
-        <title>Floquet engineering of Chern topology in altermagnetic mirror Chern insulators</title>
+        <title>互磁镜陈绝缘子中陈拓扑的Floquet工程</title>
         <link>https://arxiv.org/abs/2612.22071</link>
         <description><![CDATA[📚 arXiv
 
 👤 Mohammad Shafiei, Hosein Cheraghchi, Milorad V. Milošević
 
-arXiv:2612.22071v1 Announce Type: new Abstract: We investigate the Floquet engineering of Chern topology in two-dimensional altermagnetic mirror Chern insulators under high-frequency, off-resonant driving. Using monolayer Tc₂Cl₂O as a representative system, we identify two distinct gap-closing mechanisms: a polarization-dependent reversal of the effective spin-orbit coupling, which reverses the topological mass at the Weyl-derived valleys, and the collapse of the renormalized mass, which drives the merger and gapping of the Weyl-derived valleys. The drive breaks the symmetry enforcing opposite sector Chern numbers, allowing inequivalent Floquet renormalization and sector-dependent transitions while preserving mirror-sector decoupling. As a result, increasing the drive amplitude produces a…]]></description>
+我们研究了高频非谐振驱动下二维互变磁镜陈绝缘体中陈拓扑的 Floquet 工程。使用单层 Tc2Cl2O 作为代表性系统，我们确定了两种不同的间隙闭合机制：有效自旋轨道耦合的偏振相关反转，它反转了外尔衍生谷的拓扑质量，以及重整化质量的崩溃，驱动了外尔衍生谷的合并和间隙。该驱动器打破了强制相反扇区陈数的对称性，允许不等价的 Floquet 重整化和扇区相关转换，同时保留镜像扇区解耦。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://arxiv.org/abs/2612.22071</guid>
     </item>
@@ -732,24 +754,24 @@ arXiv:2612.22071v1 Announce Type: new Abstract: We investigate the Floquet engin
         <guid isPermaLink="true">https://arxiv.org/abs/2612.19466</guid>
     </item>
     <item>
-        <title>Insights into the Electronic Structure and Nonlinear Optical Properties of L-Threoninium p-toluenesulfonate monohydrate (LTPTM)</title>
+        <title>深入了解 L-苏氨酸对甲苯磺酸盐一水合物 (LTPTM) 的电子结构和非线性光学性质</title>
         <link>https://www.researchsquare.com/article/rs-11955982/latest</link>
         <description><![CDATA[📚 Preprints
 
 👤 Suminda Dalal
 
-L-threoninium p-toluenesulfonate monohydrate (LTPTM) is a non-centrosymmetric organic crystal that has attracted interest for its nonlinear optical properties. Its previously reported second-harmonic generation (SHG) efficiency, approximately 0.77 times that of potassium dihydrogen phosphate (KDP), highlights its potential as a material for nonlinear optical applications. In the present study, density functional theory (DFT) and time-dependent DFT (TD-DFT) calculations at the B3LYP/6-311G(d,p) level are employed to investigate its molecular geometry, electronic structure and optical response. The frontier molecular orbital analysis reveals a HOMO–LUMO energy gap of 6.09 eV, with the principal orbital contributions predominantly localized on the p-toluenesulfonate moiety. The calculated me…]]></description>
+L-苏氨酸对甲苯磺酸盐一水合物（LTPTM）是一种非中心对称有机晶体，因其非线性光学性质而引起人们的兴趣。其先前报道的二次谐波产生（SHG）效率约为磷酸二氢钾（KDP）的0.77倍，凸显了其作为非线性光学应用材料的潜力。在本研究中，采用B3LYP/6-311G(d,p)水平的密度泛函理论（DFT）和瞬态DFT（TD-DFT）计算来研究其分子几何结构、电子结构和光学响应。前沿分子轨道分析揭示了 HOMO-LUMO 能隙为 6.09 eV，主要轨道贡献主要集中在对甲苯磺酸盐部分。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://www.researchsquare.com/article/rs-11955982/latest</guid>
     </item>
     <item>
-        <title>Benchmarking Charge-Aware Neuroevolution Potentials for Reactive Molecular Dynamics at Graphite-Electrolyte Interfaces</title>
+        <title>石墨-电解质界面反应分子动力学的电荷感知神经进化潜力基准测试</title>
         <link>https://arxiv.org/abs/2612.20012</link>
         <description><![CDATA[📚 arXiv
 
 👤 Daniil S. Alekseev, Ilya V. Chepkasov, Alexander G. Kvashnin, Alexey S. Galushko, Viktor S. Baidyshev, Mikhail N. Khrizanforov 等8位作者
 
-arXiv:2612.20012v1 Announce Type: new Abstract: Modeling early solid-electrolyte interphase formation on graphite requires interatomic potentials that suppress unphysical charge leakage across the electrolyte while capturing electron transfer and bond-breaking energetics at lithiated interfaces. Building on qNEP's long-range electrostatics in GPUMD, we implemented GPU-accelerated global and split-charge equilibration (QEq and SQE) for the neuroevolution potential (NEP) in GPUMD, at 6-37 times the cost of short-range NEP at 4380 atoms (8.8 and 55ms/step for learned QEq and SQE) and tested up to 35 040 atoms. A 30 ns simulation with tabulated NEP-QEq sampled primary ethyl methyl carbonate cleavage and secondary H transfer between fragments, yet on 28 common reaction paths the trajectory pot…]]></description>
+对石墨上早期固体电解质界面形成进行建模需要原子间势来抑制电解质中的非物理电荷泄漏，同时捕获锂化界面处的电子转移和键断裂能量。基于 GPUMD 中 qNEP 的远程静电学，我们在 GPUMD 中针对神经进化势 (NEP) 实现了 GPU 加速的全局和分裂电荷平衡（QEq 和 SQE），其成本是 4380 个原子的短程 NEP 的 6-37 倍（学习的 QEq 和 SQE 为 8.8 和 55 毫秒/步），并测试了多达 35 040 个原子。]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://arxiv.org/abs/2612.20012</guid>
     </item>
@@ -765,37 +787,15 @@ Grotthuss 机制通过重组氢键网络来传输多余的质子，但其对水-
         <guid isPermaLink="true">https://arxiv.org/abs/2612.20132</guid>
     </item>
     <item>
-        <title>UvSiB: a platform for integrated computational exploration of solar-fuel materials</title>
-        <link>https://arxiv.org/abs/2612.22188</link>
+        <title>Thermodynamic and Orientational Properties of Field-Dressed Polar Linear Rigid Rotors</title>
+        <link>https://arxiv.org/abs/2612.20048</link>
         <description><![CDATA[📚 arXiv
 
-👤 Hossein Mirhosseini, Jan Kloppenburg, Aleksei Egorov, Dang Phuc Vo, Thomas D. Kühne
+👤 Tapas Sahoo
 
-arXiv:2612.22188v1 Announce Type: new Abstract: Computational exploration of solar-fuel materials involves multiple interconnected tasks, including crystal-structure generation, phase-stability analysis, optical screening, surface construction, and adsorption calculations. Implementing these stages as independent scripts complicates data exchange, workflow management, and reproducibility. Here, we present UvSiB, an open-source platform that integrates these tasks into composable workflows with explicit provenance. UvSiB combines interchangeable interfaces for structure generation and machine-learned interatomic potentials with synthesizability assessment and committee-based analysis of how screening predictions depend on the choice of interatomic potential. It provides reusable infrastruc…]]></description>
+arXiv:2612.20048v1 Announce Type: new Abstract: An exact quantum-statistical investigation is presented of polar linear rigid rotors subjected to a static electric field. The field-dressed rotational Hamiltonian is numerically diagonalized in a spherical-harmonic basis, and the resulting eigenvalues and eigenfunctions are employed to evaluate the rotational heat capacity, thermal dipole orientation, and angular probability density. The rotational heat capacity exhibits a characteristic non-monotonic temperature dependence, featuring a Schottky-type maximum that shifts systematically toward lower temperatures along the molecular series from HF to HI. The thermal dipole orientation increases with electric-field strength and decreases with temperature. Below approximately 12K, the molecular…]]></description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://arxiv.org/abs/2612.22188</guid>
-    </item>
-    <item>
-        <title>Machine learned semilocal model for exact exchange: Energies and optimized effective potentials</title>
-        <link>https://arxiv.org/abs/2612.22603</link>
-        <description><![CDATA[📚 arXiv
-
-👤 Qihao Cheng, Victor Fung, Andrew J. Medford, Phanish Suryanarayana
-
-arXiv:2612.22603v1 Announce Type: new Abstract: We present a machine learned semilocal model for exact exchange within the optimized effective potential (OEP) framework. In particular, we model the exact exchange energy at the level of the meta-generalized gradient approximation, and determine its parameters using a loss function that includes both the energy and the OEP exchange potential, with the contribution from the latter defined in terms of the density response. Considering the PBE0 hybrid functional as a representative example, we train the model on all-electron calculations for spherical atoms, wherein the OEP exchange potentials are verified against an asymptotic analysis that accounts for nearly degenerate outermost subshells. We find in self-consistent calculations that the mo…]]></description>
-        <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://arxiv.org/abs/2612.22603</guid>
-    </item>
-    <item>
-        <title>Machine-learned electron density as a fast and accurate scattering model for X-ray and electron crystallography</title>
-        <link>https://arxiv.org/abs/2612.20561</link>
-        <description><![CDATA[📚 arXiv
-
-👤 Paolo Pegolo, Joseph W. Abbott, Rok Breznikar, Michele Ceriotti, Birger Dittrich
-
-arXiv:2612.20561v1 Announce Type: new Abstract: Several types of diffraction experiments depend on scattering from the electron density (X-ray diffraction) or from the electrostatic potential generated by it (electron diffraction). Traditionally, structural refinement relies on an independent atom approximation, which dresses nuclear positions with the charge density of isolated atoms. Approaches that rely on the charge density predicted by electronic-structure calculations are more accurate, but require time-consuming quantum calculations, or the case-by-case construction of lookup tables of atom types. We show that a machine-learning model that predicts the ground-state electron density for a broad range of molecular systems makes it possible to achieve an accuracy on par with or better…]]></description>
-        <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://arxiv.org/abs/2612.20561</guid>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.20048</guid>
     </item>
 </channel>
 </rss>

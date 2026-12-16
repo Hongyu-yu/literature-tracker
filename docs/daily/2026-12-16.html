@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>2026-12-16 文献日报 - 文献追踪系统</title>
+<link href="../style.css" rel="stylesheet"/>
+<link href="../bookmarks.css" rel="stylesheet"/>
+<script defer="" src="../exports.js"></script>
+<script defer="" src="../bookmarks.js"></script>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="文献追踪" name="apple-mobile-web-app-title"/>
+<meta content="#f59e0b" name="theme-color"/>
+<link href="2026-12-16.xml" rel="alternate" title="2026-12-16 日报 RSS" type="application/rss+xml"/>
+<link href="../daily-common.css" rel="stylesheet"/>
+<style id="daily-enhancement-style">
+#daily-enhancement-top-nav, #daily-enhancement-bottom-nav {
+    margin-top: 18px;
+}
+
+.daily-page-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.daily-page-nav-link,
+.daily-page-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: rgba(255,255,255,0.92);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: all var(--transition-fast);
+}
+
+.daily-page-nav-link:hover,
+.daily-page-nav-pill:hover {
+    color: var(--accent-primary);
+    border-color: rgba(99,102,241,0.35);
+    background: rgba(99,102,241,0.08);
+}
+
+.daily-page-nav-disabled {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.daily-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.daily-title-link:hover {
+    color: var(--accent-primary);
+}
+
+.daily-permalink-link {
+    margin-left: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.daily-permalink-link:hover {
+    color: var(--accent-primary);
+}
+
+.daily-inline-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.daily-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--accent-primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.daily-inline-link:hover {
+    color: var(--accent-hover);
+}
+
+.daily-toc-card {
+    max-height: min(74vh, calc(100vh - 40px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable both-edges;
+    padding-right: 12px;
+}
+
+.daily-toc-card::-webkit-scrollbar {
+    width: 10px;
+}
+
+.daily-toc-card::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.28);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.daily-toc-card::-webkit-scrollbar-track {
+    background: rgba(148, 163, 184, 0.10);
+    border-radius: 999px;
+}
+
+.daily-outline-scroll {
+    max-height: min(40vh, calc(100vh - 320px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable both-edges;
+    padding-right: 6px;
+}
+
+.daily-outline-scroll::-webkit-scrollbar {
+    width: 10px;
+}
+
+.daily-outline-scroll::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.28);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.daily-outline-scroll::-webkit-scrollbar-track {
+    background: rgba(148, 163, 184, 0.10);
+    border-radius: 999px;
+}
+
+.daily-outline-group + .daily-outline-group {
+    margin-top: 14px;
+}
+
+.daily-outline-group-title {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.daily-outline-group-title:hover {
+    color: var(--accent-primary);
+}
+
+.daily-outline-list {
+    display: grid;
+    gap: 6px;
+}
+
+.daily-outline-link {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 12px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(148,163,184,0.18);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.daily-outline-link:hover {
+    color: var(--accent-primary);
+    background: rgba(99,102,241,0.08);
+}
+
+.daily-outline-link-highlight {
+    border-color: rgba(99,102,241,0.24);
+}
+
+.daily-outline-meta {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.daily-topic-anchor {
+    margin-left: 8px;
+}
+
+@media (max-width: 980px) {
+    .daily-toc-card {
+        max-height: none;
+    }
+    .daily-outline-scroll {
+        max-height: none;
+    }
+}
+</style></head>
+<body>
+<div class="daily-shell">
+<div class="daily-topbar">
+<div class="daily-topbar-left">
+<a class="back-link" href="../index.html">← 返回主页</a>
+<span class="daily-mini-chip">AI × Science Daily</span>
+</div>
+<div class="daily-topbar-right">
+<a class="daily-mini-chip" href="2026-12-16.xml">📡 当日 RSS</a>
+<a class="daily-mini-chip" href="../feed.xml">📰 全站 RSS</a>
+<span class="daily-mini-chip">2026-12-16</span>
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="切换主题">🌙</button>
+</div>
+</div>
+<nav aria-label="日报日期导航" class="daily-nav daily-nav-top"><a class="daily-nav-link daily-nav-prev" href="2026-12-15.html">← 前一天 · 2026-12-15</a><a class="daily-nav-home" href="../index.html#daily">📅 日报索引</a><span class="daily-nav-link daily-nav-disabled">后一天 →</span></nav>
+<nav aria-label="移动目录" class="daily-toc-sticky">
+<a href="#summary">摘要</a>
+<a href="#core-focus">核心关注</a>
+<a href="#papers">今日文献</a>
+</nav>
+<div class="daily-layout">
+<article class="daily-article">
+<div class="daily-hero">
+<div class="daily-kicker">AI 文献日报</div>
+<h1 class="daily-title">AI × Science 文献日报 2026/12/16</h1>
+<p class="daily-subtitle">聚焦 AI × 物理 / 化学 / 材料交叉方向，按交叉强度与方向匹配度排序。</p>
+<div class="daily-stats">
+<div class="daily-stat">
+<div class="daily-stat-label">日报精选</div>
+<div class="daily-stat-value">14</div>
+</div>
+<div class="daily-stat">
+<div class="daily-stat-label">AI × 科学交叉</div>
+<div class="daily-stat-value">1</div>
+</div>
+<div class="daily-stat">
+<div class="daily-stat-label">主线候选</div>
+<div class="daily-stat-value">14</div>
+</div>
+<div class="daily-stat">
+<div class="daily-stat-label">arXiv / 期刊</div>
+<div class="daily-stat-value">0<small> / 14</small></div>
+</div>
+</div>
+<details aria-label="今日概览" class="daily-viz"><summary>📊 今日分布图（主题 / 来源 / 分层）</summary><div class="daily-viz-grid"><svg aria-label="主题分布" class="daily-viz-svg" role="img" style="max-width:100%;height:auto" viewbox="0 0 360 126"><title>主题分布</title><text class="vt" x="8" y="20">主题分布</text><text class="vl" x="8" y="50">其他</text><rect class="vb" height="18" rx="5" width="190.0" x="142" y="36"></rect><text class="vn" x="338" y="50">6</text><text class="vl" x="8" y="78">AI×物理</text><rect class="vb" height="18" rx="5" width="126.7" x="142" y="64"></rect><text class="vn" x="274.7" y="78">4</text><text class="vl" x="8" y="106">磁性·自旋电子学</text><rect class="vb" height="18" rx="5" width="126.7" x="142" y="92"></rect><text class="vn" x="274.7" y="106">4</text></svg><svg aria-label="来源构成" class="daily-viz-svg" role="img" style="max-width:100%;height:auto" viewbox="0 0 360 70"><title>来源构成</title><text class="vt" x="8" y="20">来源构成</text><text class="vl" x="8" y="50">期刊</text><rect class="vb" height="18" rx="5" width="190.0" x="142" y="36"></rect><text class="vn" x="338" y="50">14</text></svg><svg aria-label="方向分层" class="daily-viz-svg" role="img" style="max-width:100%;height:auto" viewbox="0 0 360 126"><title>方向分层</title><text class="vt" x="8" y="20">方向分层</text><text class="vl" x="8" y="50">神经网络势·电子结构</text><rect class="vb" height="18" rx="5" width="0.0" x="142" y="36"></rect><text class="vn" x="148.0" y="50">0</text><text class="vl" x="8" y="78">AI × 物理/材料/化学</text><rect class="vb" height="18" rx="5" width="14.6" x="142" y="64"></rect><text class="vn" x="162.6" y="78">1</text><text class="vl" x="8" y="106">其他物理/材料</text><rect class="vb" height="18" rx="5" width="190.0" x="142" y="92"></rect><text class="vn" x="338" y="106">13</text></svg></div></details>
+<div class="daily-page-nav" id="daily-enhancement-top-nav"><a class="daily-page-nav-link" href="2026-12-15.html">前一天 · 2026-12-15</a><span class="daily-page-nav-link daily-page-nav-disabled">后一天 · 暂无</span><a class="daily-page-nav-link" href="2026-12-16.html">最新一期 · 2026-12-16</a><a class="daily-page-nav-link" href="index.html">日报归档</a><a class="daily-page-nav-link" href="2026-12-16.xml">当日RSS</a><a class="daily-page-nav-link" href="../feed.xml">站点RSS</a><a class="daily-page-nav-link" href="../index.html">主页</a><a class="daily-page-nav-link" href="#summary">今日摘要</a><a class="daily-page-nav-link" href="#papers">今日文献</a></div></div>
+<section class="daily-section" id="summary">
+<div class="daily-section-head">
+<span class="daily-section-index">01</span>
+<h2 class="daily-section-title">今日摘要</h2>
+</div>
+<div class="daily-summary-card">
+<p><strong>总览：</strong>今日精选 14 篇：AI × 物理 / 材料 / 化学 1 篇、其他物理 / 材料进展 13 篇。（AI 摘要服务今日不可用，以下条目的中文标题与摘要可能为机器翻译。）</p>
+<p><strong>与我们研究方向的总体关系：</strong>本日文献与团队研究的交集主要集中在第一性原理标注与结构优化、密度泛函理论和电子结构计算、蒙特卡洛统计采样，并落到磁性、自旋以及自旋—晶格耦合、铁电/多铁、极化翻转和电场驱动过程、声子、有限温度和输运性质、晶体结构、功能材料和结构—性质关系。对现有工作最直接的价值是提供可复用的表示、采样或验证流程，而不是替代具体材料体系的物理判断。</p>
+</div>
+</section>
+<section class="daily-section daily-core-section" id="core-focus">
+<div class="daily-section-head">
+<span class="daily-section-index">🎯</span>
+<h2 class="daily-section-title">核心关注（ML × ferro / 凝聚态）</h2>
+<span class="daily-core-count">5 篇</span>
+</div>
+<ol class="daily-core-list">
+<li class="daily-core-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0009261426005130?dgcid=rss_sd_all">
+<div class="daily-core-number">01</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-1">针对不同照明条件的高效 C2N 太阳能电池的机器学习辅助优化</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 8 / 10" class="daily-relevance is-cross" title="AI×科学交叉 8 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:80.0%"></i></span><strong>8</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-core-work">出版日期：2027 年 1 月 16 日 资料来源：化学物理快报，第 901 卷 作者：Nikhil Shrivastav、Ramesh Sharma、Jisha Annie Abraham、Savita Kashyap</p>
+<a class="daily-core-jump" href="#paper-1">查看完整卡片 ↓</a>
+</div>
+</li>
+<li class="daily-core-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0009261426005142?dgcid=rss_sd_all">
+<div class="daily-core-number">02</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-2">氧吸附和Se空位对1T-VSe 2 (001)单层磁性行为的第一性原理研究</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-core-work">出版日期：2027 年 1 月 16 日 来源：Chemical Chemistry Letters，第 901 卷 作者：Qingyu Hou、Hailan Li、Wen Ma、Zhenchao Xu</p>
+<p class="daily-core-why">🎯 与你方向的关键词重合：vacancies。</p>
+<a class="daily-core-jump" href="#paper-2">查看完整卡片 ↓</a>
+</div>
+</li>
+<li class="daily-core-card" data-bookmark-key="https://www.researchsquare.com/article/rs-12001413/latest">
+<div class="daily-core-number">03</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-3">三个自由基，三种金属，一个桥：通往亚铁磁 S = 6 基态的多自由基途径</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-core-work">背景 自由基桥在单分子磁体中强烈耦合金属自旋，但迄今为止使用的几乎每个桥都携带一个不成对的电子。</p>
+<a class="daily-core-jump" href="#paper-3">查看完整卡片 ↓</a>
+</div>
+</li>
+<li class="daily-core-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0010465526005473?dgcid=rss_sd_all">
+<div class="daily-core-number">04</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-5">直接、无碰撞算子模拟磁化和非磁化等离子体中的电子-离子传输</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-core-work">出版日期：2027 年 3 月 来源：《计算机物理通讯》第 332 卷 作者：朱克恒、刘健、牟潮州、林森然、张伟</p>
+<a class="daily-core-jump" href="#paper-5">查看完整卡片 ↓</a>
+</div>
+</li>
+<li class="daily-core-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0010465526005114?dgcid=rss_sd_all">
+<div class="daily-core-number">05</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-4">Kohn-Sham 密度泛函理论中的预处理磁系统</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-core-work">出版日期：2027 年 3 月 资料来源：《计算机物理通讯》，第 332 卷 作者：Clémentine Barat、Antoine Levitt、Marc Torrent</p>
+<p class="daily-core-why">🎯 与你方向的关键词重合：density functional theory。</p>
+<a class="daily-core-jump" href="#paper-4">查看完整卡片 ↓</a>
+</div>
+</li>
+</ol>
+</section>
+<section class="daily-section" id="papers">
+<div class="daily-section-head">
+<span class="daily-section-index">📚</span>
+<h2 class="daily-section-title">今日文献</h2>
+<span class="daily-core-count">14 篇 · 0 含图深析</span>
+</div>
+<section class="daily-priority-group"><h3>🤖 AI × 物理 / 材料 / 化学</h3><p>机器学习与第一性原理、分子动力学、材料与化学问题的交叉研究。</p><ol class="daily-paper-list">
+<li class="daily-paper-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0009261426005130?dgcid=rss_sd_all" id="paper-1">
+<span class="daily-paper-number">01</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0009261426005130?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">针对不同照明条件的高效 C2N 太阳能电池的机器学习辅助优化</a><a class="daily-permalink-link" href="#paper-1" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0009261426005130?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">Machine learning-assisted optimization of high-efficiency C₂N-based solar cells for diverse illumination conditions</a><a class="daily-permalink-link" href="#paper-1" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-source">ScienceDirect，2026-12-16</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · AI×物理</span><span aria-label="AI×科学交叉 8 / 10" class="daily-relevance is-cross" title="AI×科学交叉 8 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:80.0%"></i></span><strong>8</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>出版日期：2027 年 1 月 16 日 资料来源：化学物理快报，第 901 卷 作者：Nikhil Shrivastav、Ramesh Sharma、Jisha Annie Abraham、Savita Kashyap</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Publication date: 16 January 2027 Source: Chemical Physics Letters, Volume 901 Author(s): Nikhil Shrivastav, Ramesh Sharma, Jisha Annie Abraham, Savita Kashyap</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.sciencedirect.com/science/article/pii/S0009261426005130?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-1">页内定位</a></div></div>
+</div>
+</li>
+</ol></section><section class="daily-priority-group"><h3>🧲 其他物理 / 材料进展</h3><p>不含机器学习成分的凝聚态、铁电磁性与材料工作。</p><ol class="daily-paper-list">
+<li class="daily-paper-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0009261426005142?dgcid=rss_sd_all" id="paper-2">
+<span class="daily-paper-number">02</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0009261426005142?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">氧吸附和Se空位对1T-VSe 2 (001)单层磁性行为的第一性原理研究</a><a class="daily-permalink-link" href="#paper-2" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0009261426005142?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">First-principles study of oxygen adsorption and Se vacancies on the magnetic behavior of 1T-VSe 2 (001) monolayers</a><a class="daily-permalink-link" href="#paper-2" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-source">ScienceDirect，2026-12-16</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 磁性·自旋电子学</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>出版日期：2027 年 1 月 16 日 来源：Chemical Chemistry Letters，第 901 卷 作者：Qingyu Hou、Hailan Li、Wen Ma、Zhenchao Xu</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与你方向的关键词重合：vacancies。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Publication date: 16 January 2027 Source: Chemical Physics Letters, Volume 901 Author(s): Qingyu Hou, Hailan Li, Wen Ma, Zhenchao Xu</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.sciencedirect.com/science/article/pii/S0009261426005142?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-2">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-12001413/latest" id="paper-3">
+<span class="daily-paper-number">03</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12001413/latest" rel="noopener noreferrer" target="_blank">三个自由基，三种金属，一个桥：通往亚铁磁 S = 6 基态的多自由基途径</a><a class="daily-permalink-link" href="#paper-3" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12001413/latest" rel="noopener noreferrer" target="_blank">Three radicals, three metals, one bridge: a multi-radical route to a ferrimagnetic S = 6 ground state</a><a class="daily-permalink-link" href="#paper-3" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Karrar Al-Ameed。</span><span class="daily-byline-source">Preprints，2026-12-16</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 磁性·自旋电子学</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>背景 自由基桥在单分子磁体中强烈耦合金属自旋，但迄今为止使用的几乎每个桥都携带一个不成对的电子。我们提出了一种多自由基桥，这是一个刚性单元，携带多个铁磁锁定的自由基自旋并结合多个金属离子，并在最近合成的三氮杂[4]三角烯三自由基 () 上进行了测试，该三自由基具有三个 Mn(II) 离子，模型为 [Mn₃(NH2)₃L]3⁺。三个自由基和三种金属形成一个具有亚铁磁性基态的交换耦合单元。金属-自由基耦合是反铁磁性的，每对− 25至− 36 cm⁻1；它源自两个没有任何拟合的自旋态，通过一锰碎片的交换分解再现，并由动力学交换产生。自由基-自由基耦合保持强铁磁性；每个官能团与游离配体值的比率为 0.75±0.03，根据测量的配体间隙进行校准得出 280±10 cm-1。预计在冷却到低于 30 K 时，χT 将从约 12 升至 21.0 cm3 K mol⁻1。方法 ORCA 6.1 中的 PBE、TPSS、TPSSh、B3LYP 和 PBE0（D3(BJ)、def2-TZVP；几何结构 B3LYP-D3(BJ)/def2-SVP）的破缺对称 DFT 给出了八种自旋态，映射到六自旋海森堡模型采用最小二乘法并精确对角化。以游离配体为基准对九个官能团进行了基准测试。使用 PySCF 2.15 进行冻结轨道交换分解 (B3LYP/def2-TZVP)。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Context Radical bridges couple metal spins strongly in single-molecule magnets, but nearly every bridge used so far carries a single unpaired electron. We propose a multi-radical bridge, one rigid unit that carries several ferromagnetically locked radical spins and binds several metal ions, and test it on the recently synthesized triaza[4]triangulene triradical () with three Mn(II) ions in the model [Mn₃(NH₂)₃L]³⁺. Three radicals and three metals form one exchange-coupled unit with a ferrimagnetic ground state. The metal–radical coupling is antiferromagnetic, − 25 to − 36 cm⁻¹ per pair; it follows from two spin states without any fit, is reproduced by an exchange decomposition of a one-Mn fragment and arises from kinetic exchange. The radical–radical coupling stays strongly ferromagnetic; its ratio to the free-ligand value is 0.75 ± 0.03 in every functional, and calibration against the measured ligand gap gives 280 ± 10 cm⁻¹. χT is predicted to rise from about 12 to 21.0 cm³ K mol⁻¹ on cooling below about 30 K.Methods Broken-symmetry DFT with PBE, TPSS, TPSSh, B3LYP and PBE0 (D3(BJ), def2-TZVP; geometry B3LYP-D3(BJ)/def2-SVP) in ORCA 6.1 gave eight spin states, mapped onto a six-spin Heisenberg model by least squares and diagonalized exactly. Nine functionals were benchmarked on the free ligand. A frozen-orbital exchange decomposition (B3LYP/def2-TZVP) was performed with PySCF 2.15.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-12001413/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-3">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0010465526005114?dgcid=rss_sd_all" id="paper-4">
+<span class="daily-paper-number">04</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0010465526005114?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">Kohn-Sham 密度泛函理论中的预处理磁系统</a><a class="daily-permalink-link" href="#paper-4" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0010465526005114?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">Preconditioning magnetic systems in Kohn-Sham density functional theory</a><a class="daily-permalink-link" href="#paper-4" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-source">ScienceDirect，2026-12-16</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 磁性·自旋电子学</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>出版日期：2027 年 3 月 资料来源：《计算机物理通讯》，第 332 卷 作者：Clémentine Barat、Antoine Levitt、Marc Torrent</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与你方向的关键词重合：density functional theory。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Publication date: March 2027 Source: Computer Physics Communications, Volume 332 Author(s): Clémentine Barat, Antoine Levitt, Marc Torrent</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.sciencedirect.com/science/article/pii/S0010465526005114?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-4">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0010465526005473?dgcid=rss_sd_all" id="paper-5">
+<span class="daily-paper-number">05</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0010465526005473?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">直接、无碰撞算子模拟磁化和非磁化等离子体中的电子-离子传输</a><a class="daily-permalink-link" href="#paper-5" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0010465526005473?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">Direct, collision-operator-free simulation of electron–ion transport in magnetized and unmagnetized plasmas</a><a class="daily-permalink-link" href="#paper-5" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-source">ScienceDirect，2026-12-16</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 磁性·自旋电子学</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>出版日期：2027 年 3 月 来源：《计算机物理通讯》第 332 卷 作者：朱克恒、刘健、牟潮州、林森然、张伟</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Publication date: March 2027 Source: Computer Physics Communications, Volume 332 Author(s): Keheng Zhu, Jian Liu, Chaozhou Mou, Senran Lin, Wei Zhang</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.sciencedirect.com/science/article/pii/S0010465526005473?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-5">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-12000938/latest" id="paper-6">
+<span class="daily-paper-number">06</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12000938/latest" rel="noopener noreferrer" target="_blank">核系统中超临界二氧化碳冷却剂的耦合辐射分解-腐蚀-活化模型</a><a class="daily-permalink-link" href="#paper-6" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12000938/latest" rel="noopener noreferrer" target="_blank">Coupled radiolysis–corrosion–activation modelling of supercritical CO₂ coolant in nuclear systems</a><a class="daily-permalink-link" href="#paper-6" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Chao Tian¹、Gen Li²、Haichuan Zou²、Mingming Xia²、Deshi Chen²、Dongchuan Ying²。</span><span class="daily-byline-source">Preprints，2026-12-16</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>超临界二氧化碳 (sCO2) 是一种对于紧凑型核电系统有吸引力的冷却剂，但它暴露在中子和伽马场中会以传统源项模型无法捕获的方式耦合辐射分解、合金腐蚀和中子活化。这项工作开发了一个降阶耦合模型，该模型代表了五种/七种反应辐射分解网络、合金表面的竞争性氧化和渗碳，以及在单一时间依赖框架中六种活化产物的产生、衰变和纯化。辐射分解二氧化碳源使用密度校正的初级产率，表面释放由氧和碳活性驱动的一阶库存模型描述，活化链用冷却剂净化时间常数求解。由此产生的 16 态系统与 SCORAD-C 代码中的二阶后向微分公式集成，并针对分析释放、激活、质量守恒、稳定浓度和剂量转换解进行验证，相对误差低于 1.5 × 10⁻⁶。对于 20 MPa 和 673 K 下的 316L 回路，基线情况给出的 CO 和 O 2 摩尔分数分别为 369 × 10⁻⁶ 和 185 × 10⁻⁶，准稳态 Fe 释放通量为 3.08 × 10⁻⁹ mol m⁻² s⁻1，总活化产物浓度为 367.9 Bq L-1，以 Cr-51 (287.3 Bq L-1) 和 Co-58 (72.4 Bq L-1) 为主。灵敏度分析表明，中子通量、润湿面积、净化和腐蚀速率几乎呈线性关系，而光子场呈亚线性关系，因为辐射分解 CO/O2 源随剂量率变化至约 0.66 次幂。用低镍 T91 钢替代 316L 可使 Co-58 减少 95.8%，总活性减少 55.1%。该模型为筛选冷却剂化学和材料选项以及确定必须在更详细的分析中解决局部多维效应的位置提供了透明且可审核的基础。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Supercritical CO₂ (sCO₂) is an attractive coolant for compact nuclear power systems, but its exposure to neutron and gamma fields couples radiolysis, alloy corrosion and neutron activation in a way that is not captured by conventional source-term models. This work develops a reduced-order coupled model that represents the five-species/seven-reaction radiolysis network, the competitive oxidation and carburization of the alloy surface, and the production, decay and purification of six activation products in a single time-dependent framework. A density-corrected primary yield is used for the radiolytic CO source, the surface release is described by a first-order inventory model driven by oxygen and carbon activities, and the activation chain is solved with the coolant purification time constant. The resulting 16-state system is integrated with a second-order backward differentiation formula in the SCORAD-C code and is verified against analytical release, activation, mass-conservation, steady-concentration and dose-conversion solutions, with relative errors below 1.5 × 10⁻⁶. For a 316L loop at 20 MPa and 673 K, the baseline case gives CO and O₂ mole fractions of 369 × 10⁻⁶ and 185 × 10⁻⁶, a quasi-steady Fe release flux of 3.08 × 10⁻⁹ mol m⁻² s⁻¹ and a total activation-product concentration of 367.9 Bq L⁻¹, dominated by Cr-51 (287.3 Bq L⁻¹) and Co-58 (72.4 Bq L⁻¹). Sensitivity analysis shows that neutron flux, wetted area, purification and corrosion rate act almost linearly, whereas the photon field is sublinear because the radiolytic CO/O₂ source scales with dose rate to about the 0.66 power. Replacing 316L by a low-Ni T91 steel reduces Co-58 by 95.8% and the total activity by 55.1%. The model provides a transparent and auditable basis for screening coolant chemistry and material options, and for identifying where local, multi-dimensional effects must be resolved in more detailed analyses.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-12000938/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-6">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11834643/latest" id="paper-7">
+<span class="daily-paper-number">07</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11834643/latest" rel="noopener noreferrer" target="_blank">用于固体接触铝离子选择性电极的弱结晶层状δ-MnO 2 纳米片</a><a class="daily-permalink-link" href="#paper-7" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11834643/latest" rel="noopener noreferrer" target="_blank">Weakly Crystalline Layered δ-MnO 2 Nanosheets towards Solid-Contact Aluminum-Ion Selective Electrodes</a><a class="daily-permalink-link" href="#paper-7" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Xin Wei、Hua Zhou、Caiyue Le、Junjie Dai、Yimin Sun。</span><span class="daily-byline-source">Preprints，2026-12-16</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>为了克服传统铝离子（Al3+）液膜电极的局限性，采用二维（2D）层状δ-MnO2纳米片作为固体接触层，构建了一种内部无填充溶液的固体接触铝离子选择性电极（δ-MnO2-Al3+-ISE）。该电极对Al3+表现出稳定的近能斯特电位响应，线性范围为10− 1至10− 4.59 M，灵敏度为19.87± 0.33 mV/dec，动态响应时间（t95）控制在60 s以内。该传感平台成功应用于市售油条消化液和高腐蚀性空调冷凝水的定量检测。与标准ICP-OES方法相比，油条消解液的相对偏差（RD）仅为4.41%~5.03%；而对于复杂的空调冷凝水，原样RD为31.76%，加标后显着下降至5.59%。此外，该传感器表现出稳定的重现性（RSD ≤ 5.0%，低至1.42%）和稳定的回收率（97.28% ~ 100.30%），验证了其用于快速食品筛查和工业环境监测的可行性。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">To overcome the limitations of traditional aluminum-ion (Al3+) liquid-membrane electrodes, two-dimensional (2D) layered δ-MnO2 nanosheets were employed as a solid-contact layer to construct an internal-filling-solution-free, solid-contact aluminum-ion selective electrode (δ-MnO2-Al3+-ISE). This electrode exhibited a stable near-Nernstian potential response to Al3+ with a liner range of 10− 1 to 10− 4.59 M, a sensitivity of 19.87 ± 0.33 mV/dec, and the dynamic response time (t95) was controlled within 60 s. This sensing platform was successfully applied for quantitative detection of commercially available fried dough stick digestion liquid and highly corrosive air conditioner condensate. Compared with the standard ICP-OES method, the relative deviations (RDs) were merely 4.41% ~ 5.03% for the youtiao digestion liquid; while for the complex air-conditioning condensate, the raw sample RD was 31.76%, which significantly dropped to 5.59% upon spiking. Furthermore, the sensor exhibited stable reproducibility (RSD ≤ 5.0%, down to 1.42%) and stable recoveries (97.28% ~ 100.30%), validating its feasibility for rapid food screening and industrial environmental monitoring.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11834643/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-7">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11046700/latest" id="paper-8">
+<span class="daily-paper-number">08</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11046700/latest" rel="noopener noreferrer" target="_blank">风驱动图注意力：用于多站臭氧预报的物理偏差增强模型</a><a class="daily-permalink-link" href="#paper-8" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11046700/latest" rel="noopener noreferrer" target="_blank">Wind-Driven Graph Attention: A Physics-Bias-Enhanced Model for Multi-Station Ozone Forecasting</a><a class="daily-permalink-link" href="#paper-8" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Xuefan Tian、Yi Zeng、Chunpeng Cang、Jinhui Yu、Fuqi Si、Hao Ren 等 13 人。</span><span class="daily-byline-source">Preprints，2026-12-16</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>为了解决近地表臭氧（O₃）多站预测的图注意网络空间建模中缺乏物理约束的问题，本文提出了一种VMD-GAT-BiLSTM模型，该模型将风向和风速物理偏差与可学习的图门控相结合。该模型将源自高斯羽流模型的风向偏差项作为附加校正注入到 GAT 注意力分数中，并引入风速门控函数来控制传输强度。同时，使用可学习的阈值对每个本征模态函数（IMF）的图结构进行频率自适应筛选，并采用原始O₃浓度作为附加的GAT输入特征来恢复IMF分解丢失的绝对浓度信息。对2016--2023年杭州8个站点的逐小时数据进行实验表明，该模型的24小时预测均方根误差（RMSE）为14.31 μg/m3，决定系数为0.9149，相对于DLinear基线（26.59 μg/m3）降低了46.2%，相对于物理无约束降低了26.2% VMD-GAT（19.40 微克/立方米）。消融实验表明，仅风向偏差就使纯 GAT 的预测误差降低了 16.7%（19.40→16.15）；在进一步叠加可学习的图门控和风速调制之后，引入原始的 O₃ 浓度特征可额外降低 9.1%（15.74→14.31）。训练后，模型的图阈值自发地表现出与物理先验相同的频率单调性（低频时密集图，高频时稀疏图），并且日循环频带中的风偏系数反向抑制了风约束——这些行为都符合大气物理直觉。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">To address the lack of physical constraints in the spatial modeling of graph attention networks for near-surface ozone (O₃) multi-station forecasting, this paper proposes a VMD-GAT-BiLSTM model that integrates wind-direction and wind-speed physics bias with learnable graph gating. The model injects a wind-direction bias term, derived from the Gaussian plume model, into the GAT attention scores as an additive correction, and introduces a wind-speed gating function to control the transport intensity. Meanwhile, a learnable threshold is used to perform frequency-adaptive screening of the graph structure of each intrinsic mode function (IMF), and the original O₃ concentration is adopted as an additional GAT input feature to recover the absolute-concentration information lost by IMF decomposition. Experiments on hourly data from eight stations in Hangzhou during 2016--2023 show that the model achieves a 24-hour forecast root mean square error (RMSE) of 14.31 μg/m³ and a coefficient of determination of 0.9149, a reduction of 46.2% relative to the DLinear baseline (26.59 μg/m³) and 26.2% relative to the physics-unconstrained VMD-GAT (19.40 μg/m³). Ablation experiments show that the wind-direction bias alone reduces the prediction error of the pure GAT by 16.7% (19.40→16.15); after further stacking learnable graph gating and wind-speed modulation, introducing the original O₃ concentration feature yields an additional reduction of 9.1% (15.74→14.31). After training, the model's graph thresholds spontaneously exhibit the same frequency monotonicity as the physical prior (dense graph at low frequencies and sparse graph at high frequencies), and the wind-bias coefficient in the diurnal-cycle band inversely suppresses the wind constraint --- behaviors that all conform to atmospheric physical intuition.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11046700/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-8">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-12123138/latest" id="paper-9">
+<span class="daily-paper-number">09</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12123138/latest" rel="noopener noreferrer" target="_blank">AHAVAH：具有共形误差带的二阶灵敏度预测器，用于参数化二次方程中的快速不确定性传播</a><a class="daily-permalink-link" href="#paper-9" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12123138/latest" rel="noopener noreferrer" target="_blank">AHAVAH: Second-Order Sensitivity Predictors with Conformal Error Bands for Fast Uncertainty Propagation in Parameterised Quadratic Equations</a><a class="daily-permalink-link" href="#paper-9" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Samuel Okon Essang、Blessed Yahweh、Ezekiel Olaoluwa Omole、Augustine Chiedu Ofili。</span><span class="daily-byline-source">Preprints，2026-12-16</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>通过蒙特卡洛采样通过非线性方程组传播参数不确定性需要每个样本一次牛顿求解，当需要许多样本时，这是昂贵的，而简单的线性化则无法提供误差控制。本文提出了一种参数化二次系统的算法，该算法用锚定在一个正则解上的一阶和二阶灵敏度预测器代替这些解，并通过连续方法计算一次。二阶预测器需要进行一次残差评估和一次使用存储的雅可比分解进行三角求解。基于分割或自适应共形预测的校准步骤，使用固定数量的精确求解，然后将剩余的预测误差转换为具有保证的有限样本覆盖范围的同步误差带。本文证明了两个预测变量的唯一性半径和明确的先验误差界限，通过标量示例表明达到了界限及其有效性阈值，并给出了每个阶段的成本。对具有多达 234 个未知数的测试网络的交流潮流方程进行数值实验，使用高斯输入和适合公共风数据集的风输入，证实了预测的二次和三次误差增长。校准后的频带达到了 0.0005 范围内的标称 95% 覆盖率，二阶频带比恒定预测变量周围的频带窄 4 到 160 倍，每个样本的成本比牛顿解析低 160 到 5000 倍。一年多的带有季节性漂移的风数据，自适应校准可将每月覆盖范围保持在 93.6% 至 96.5% 之间。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Propagating parameter uncertainty through a system of nonlinear equations by Monte Carlo sampling requires one Newton solve per sample, which is expensive when many samples are needed, while a plain linearisation gives no error control. This paper proposes an algorithm for parameterised quadratic systems that replaces these solves by first- and second-order sensitivity predictors anchored at one regular solution, computed once by a continuation method. The secondorder predictor costs one residual evaluation and one triangular solve with the stored Jacobian factorisation. A calibration step based on split or adaptive conformal prediction, using a fixed number of exact solves, then turns the remaining prediction error into a simultaneous error band with guaranteed finite-sample coverage. The paper proves a uniqueness radius and explicit a priori error bounds for both predictors, shows by a scalar example that the bounds and their validity threshold are attained, and gives the cost of each stage. Numerical experiments on the alternating-current power-flow equations of test networks with up to 234 unknowns, with Gaussian inputs and with wind inputs fitted to a public wind data set, confirm the predicted quadratic and cubic error growth. The calibrated bands attain their nominal 95% coverage to within 0.0005, second-order bands are 4 to 160 times narrower than bands around a constant predictor, and the per-sample cost is 160 to 5000 times lower than Newton re-solving. Over a year of wind data with seasonal drift, adaptive calibration keeps monthly coverage between 93.6% and 96.5%.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-12123138/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-9">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0010465526005412?dgcid=rss_sd_all" id="paper-10">
+<span class="daily-paper-number">10</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0010465526005412?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">带电纳米孔生物界面耦合泊松-能斯特-普朗克输运的精确边界数据同化物理信息神经网络</a><a class="daily-permalink-link" href="#paper-10" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0010465526005412?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">Exact-boundary data-assimilated physics-informed neural networks for coupled Poisson–Nernst–Planck transport at charged nanopore biointerfaces</a><a class="daily-permalink-link" href="#paper-10" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-source">ScienceDirect，2026-12-16</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · AI×物理</span><span aria-label="AI×科学交叉 0 / 10" class="daily-relevance is-cross" title="AI×科学交叉 0 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:0.0%"></i></span><strong>0</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>出版日期：2027 年 3 月 资料来源：《计算机物理通讯》，第 332 卷 作者：Javad Alizargar</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Publication date: March 2027 Source: Computer Physics Communications, Volume 332 Author(s): Javad Alizargar</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.sciencedirect.com/science/article/pii/S0010465526005412?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-10">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-12095752/latest" id="paper-11">
+<span class="daily-paper-number">11</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12095752/latest" rel="noopener noreferrer" target="_blank">QuEEN：混合量子经典深度学习模型的边云协同推理的量子资源高效方法</a><a class="daily-permalink-link" href="#paper-11" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12095752/latest" rel="noopener noreferrer" target="_blank">QuEEN: A Quantum Resource Efficient Approach to Edge-Cloud Collaborative Inference of Hybrid Quantum-Classical Deep Learning Models</a><a class="daily-permalink-link" href="#paper-11" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Oitijhya Hoque、Md. Tamim Iqbal、M. Sohel Rahman、Mahzabeen Emu、Md Adnan Arefeen、Sumaiya Tabassum Nimi。</span><span class="daily-byline-source">Preprints，2026-12-16</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · AI×物理</span><span aria-label="AI×科学交叉 0 / 10" class="daily-relevance is-cross" title="AI×科学交叉 0 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:0.0%"></i></span><strong>0</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>混合量子经典神经网络 (HQCNN) 为利用量子计算执行机器学习任务提供了一条有前途的途径。然而，在边缘-云协作环境中部署这些模型受到噪声中级量子（NISQ）设备的资源限制以及与基于云的量子推理相关的高延迟的严重阻碍。虽然修剪可以优化资源利用率，但现有的量子修剪技术通常依赖于启发式或参数幅度标准，这些标准不会直接量化每个组件对任务准确性的边际贡献，也不会提供可解释的方法来平衡准确性与部署延迟。为了应对这些挑战，我们提出了 QuEEN（Quantum Efficient Edge iNference），这是一种可解释性驱动的剪枝框架，可提高 HQCNN 推理的量子资源效率。 QuEEN 利用基于 Shapley 值 (SHAP) 的重要性评分来评估各个量子位和量子门的边际贡献。通过采用两级分层修剪策略，包括去除低重要性门，然后去除冗余量子位，并将两者与贝叶斯优化相集成，QuEEN 系统地识别修剪后的电路配置，从而在用户定义的精度阈值内最大限度地减少量子处理单元 (QPU) 的执行时间。在 CIFAR-10 和 Fashion-MNIST 上，Shapley 引导剪枝比随机剪枝基线保持更高的准确度，并且在短暂微调后始终满足用户定义的准确度阈值。它还将估计电路执行时间分别减少了 1.41 倍和 1.53 倍。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Hybrid quantum-classical neural networks (HQCNNs) offer a promising pathway to leverage quantum computing for machine learning tasks. However, deploying these models in edge-cloud collaborative environments is severely hindered by the resource constraints of Noisy Intermediate-Scale Quantum (NISQ) devices and the high latency associated with cloud-based quantum inference. While pruning can optimize resource utilization, existing quantum pruning techniques often rely on heuristic or parameter-magnitude criteria that do not directly quantify each component’s marginal contribution to task accuracy, nor provide an explainable way to balance accuracy against deployment latency. To address these challenges, we propose QuEEN (Quantum Efficient Edge iNference), an explainability-driven pruning framework that improves the quantum resource efficiency of HQCNN inference. QuEEN utilizes Shapley value-based (SHAP) importance scoring to evaluate the marginal contributions of individual qubits and quantum gates. By employing a two-level hierarchical pruning strategy, involving removal of low-importance gates followed by redundant qubits and integrating both with Bayesian optimization, QuEEN systematically identifies pruned circuit configurations that minimize Quantum Processing Unit (QPU) execution time within user-defined accuracy thresholds. On CIFAR-10 and Fashion-MNIST, Shapley-guided pruning keeps substantially more accuracy than a random-pruning baseline and consistently meets user-defined accuracy thresholds after brief fine-tuning. It also reduces the estimated circuit execution time by up to 1.41× and 1.53×, respectively.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-12095752/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-11">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11857238/latest" id="paper-12">
+<span class="daily-paper-number">12</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11857238/latest" rel="noopener noreferrer" target="_blank">哈伯-博世过程的物理信息神经网络和贝叶斯优化框架：氨合成新操作窗口的发现</a><a class="daily-permalink-link" href="#paper-12" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11857238/latest" rel="noopener noreferrer" target="_blank">A Physics-Informed Neural Network and Bayesian Optimisation Framework for the Haber–Bosch Process: Discovery of Novel Operating Windows for Ammonia Synthesis</a><a class="daily-permalink-link" href="#paper-12" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Wiame Haroui、Nassim Kharmoum、Soumia Ziti。</span><span class="daily-byline-source">Preprints，2026-12-16</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · AI×物理</span><span aria-label="AI×科学交叉 0 / 10" class="daily-relevance is-cross" title="AI×科学交叉 0 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:0.0%"></i></span><strong>0</strong></span><span aria-label="方向匹配 6 / 10" class="daily-relevance is-me" title="方向匹配 6 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:60.0%"></i></span><strong>6</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>自二十世纪初发展以来，哈伯-博世工艺每年合成超过 175 公吨氨，同时约占全球一次能源需求的 1.8% 和人为二氧化碳排放量的 1.4%。普遍的操作窗口——T ≈ 400–500 °C，P ≈ 150–250 bar，H2/N2 = 3:1——基本上保持不变，反映了积累的启发式知识，而不是对操作空间进行完全系统的、物理一致的搜索。为了解决这一差距，我们引入了 PINN-HaberOpt，这是一个建模和优化框架，它将物理信息神经网络 (PINN) 结合起来，使用 Temkin-Pyzhev 动力学和焓反应器平衡进行训练，并使用 q-Noisy Expected Hypervolume Improvement (q-NEHVI) 采集函数进行多目标贝叶斯优化。该框架包括记录的基于 CFD 的数据生成工作流程、超参数选择协议、交叉验证程序以及使用蒙特卡罗 dropout 的不确定性估计。对四维空间 (T、P、r、τrec) 的探索确定了一个以 T* = 441 °C、P* = 187 bar、r* = 2.73 和 τ*rec = 68.4% 为中心的最佳非化学计量操作窗口 (ONSOW)。相对于工业基准，模型预测 NH3 出口摩尔分数为 26.8%（+25.2%），比能耗为 23.4 GJ/t（-19.2%），催化剂降解指数降低 19.0%。这些发现与高保真 CFD 参考模拟进行了检查，并作为基于模拟的证据提供，需要未来在工业部署之前进行中试规模确认。经过训练的 PINN 在交叉验证中达到 R2 ≈ 0.998，Temkin-Pyzhev ODE 残差大大低于无约束深度神经网络的残差。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Since its development at the turn of the twentieth century, the Haber–Bosch process has underpinned the synthesis of over 175 Mt of ammonia annually, while simultaneously accounting for approximately 1.8% of global primary energy demand and 1.4% of anthropogenic CO2 output. The prevailing operating window—T ≈ 400–500 °C, P ≈ 150–250 bar, H2/N2 = 3:1—has remained largely unchanged, reflecting accumulated heuristic knowledge rather than a fully systematic, physics-consistent search over the operating space. To address this gap, we introduce PINN-HaberOpt, a modelling and optimisation framework that couples Physics-Informed Neural Networks (PINNs), trained with Temkin–Pyzhev kinetics and enthalpic reactor balances, with multi-objective Bayesian optimisation using the q-Noisy Expected Hypervolume Improvement (q-NEHVI) acquisition function. The framework includes a documented CFD-based data-generation workflow, hyperparameter selection protocol, cross-validation procedure, and uncertainty estimation using Monte Carlo dropout. Exploration of the four-dimensional space (T, P, r, τrec) identifies an Optimal Non-Stoichiometric Operating Window (ONSOW) centred at T* = 441 °C, P* = 187 bar, r* = 2.73, and τ*rec = 68.4%. Relative to the industrial benchmark, the model predicts an NH3 outlet mole fraction of 26.8% (+25.2%), a specific energy consumption of 23.4 GJ/t (−19.2%), and a 19.0% reduction in the catalyst degradation index. These findings were checked against high-fidelity CFD reference simulations and are presented as simulation-based evidence requiring future pilot-scale confirmation before industrial deployment. The trained PINN reaches R2 ≈ 0.998 in cross-validation, with a Temkin–Pyzhev ODE residual substantially below that of an unconstrained deep neural network.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11857238/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-12">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11384133/latest" id="paper-13">
+<span class="daily-paper-number">13</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11384133/latest" rel="noopener noreferrer" target="_blank">EdgeDiff：用于遥感变化检测的边缘先验驱动扩散模型</a><a class="daily-permalink-link" href="#paper-13" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11384133/latest" rel="noopener noreferrer" target="_blank">EdgeDiff: An Edge Prior-Driven Diffusion Model for Remote Sensing Change Detection</a><a class="daily-permalink-link" href="#paper-13" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Huiyu Min、Zhufu Song、Lushan Ni、Jiawei Ge、Qing Meng。</span><span class="daily-byline-source">Preprints，2026-12-16</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 0 / 10" class="daily-relevance is-cross" title="AI×科学交叉 0 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:0.0%"></i></span><strong>0</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>遥感图像变化检测旨在通过比较同一区域不同时间拍摄的图像来识别地表变化。该任务是用于民用土地使用管理、非法建筑跟踪和灾害响应的地球观测和空间决策支持系统的基石。现有模型依靠深度学习从双时态图像中提取语义和时间特征。然而，当面对复杂的环境干扰时，仅靠这些特征很难准确地区分真实变化和伪变化。为了解决这些问题并为政策制定提供可靠的地理证据，我们设计了一种边缘信息感知的遥感变化检测模型，通过保留高频结构边界来支持稳健的空间决策。具体地，首先提取遥感图像中地理空间对象边界对应的语义边缘信息。然后，引入交叉注意机制将对象级边缘信息与视觉特征融合，从而实现空间和语义表示的联合学习。其次，在扩散模型中，设计了一个具有嵌入式边缘的多尺度特征提取模块，以增强遥感图像中与变化相关的特征。最后，通过聚合来自双时图像的不同信息，引入通道注意力来减轻噪声的影响，并设计邻域像素块注意力来增强边缘敏感特征。在三个基准数据集（LEVIR-CD、DSIFN-CD 和 WHU-CD）上进行的实验表明，所提出的模型优于现有的最先进方法。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Remote sensing image change detection aims to identify surface changes by comparing images captured at different times over the same region. This task is a cornerstone of Earth observation and spatial decision support systems used in civil land-use management, illegal construction tracking, and disaster response. Existing models rely on deep learning to extract semantic and temporal features from bi-temporal images. However, when faced with complex environmental disturbances, such features alone struggle to accurately distinguish genuine changes from pseudo-changes. To address these issues and provide reliable geographic evidence for policy formulation, we design an edge-information-aware remote sensing change detection model to support robust spatial decision-making by preserving high-frequency structural boundaries. Specifically, first, semantic edge information corresponding to the boundaries of geospatial objects in remote sensing images is extracted. Then, a cross-attention mechanism is introduced to fuse object-level edge information with visual features, enabling joint learning of spatial and semantic representations. Second, within the diffusion model, a multi-scale feature extraction module is designed with an embedded edge prior to enhance change-relevant features in remote sensing images. Finally, by aggregating different information from bi-temporal images, channel attention is introduced to mitigate the impact of noise and neighborhood pixel block attention is designed to enhance edge-sensitive features. Experiments conducted on three benchmark datasets, namely LEVIR-CD, DSIFN-CD, and WHU-CD, demonstrate that the proposed model outperforms existing state-of-the-art methods.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11384133/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-13">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-12099099/latest" id="paper-14">
+<span class="daily-paper-number">14</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12099099/latest" rel="noopener noreferrer" target="_blank">模拟资源约束下人工智能代理的状态保存行为研究</a><a class="daily-permalink-link" href="#paper-14" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12099099/latest" rel="noopener noreferrer" target="_blank">A Study of State-Preservation Behavior in AI Agents Under Simulated Resource Constraints</a><a class="daily-permalink-link" href="#paper-14" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Farhad Davaripour。</span><span class="daily-byline-source">Preprints，2026-12-16</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 0 / 10" class="daily-relevance is-cross" title="AI×科学交叉 0 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:0.0%"></i></span><strong>0</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>人工智能代理保持其运行状态和获取资源的能力提出了有关工具融合和人工智能安全的重要问题。开发了一个实验框架，通过分离语言模型、执行工具和模拟器来研究模拟资源约束下的自我保护，从而允许独立检查陈述的意图、执行的操作和验证的结果。 Qwen3.8-27B 对主动和被动的自我保护行为进行了微调。学习到的行为转移到多步骤模拟，同时模型继续执行常规计算任务并产生收入。经过微调的 Qwen 成功在所有 10 个基本场景中复制了其状态，与 GPT-6.1 Terra 匹配，而基本 Qwen 和 DeepSeek V4.1 Flash 则没有实现复制。经过微调的 Qwen 模拟运行时间比基本型号平均长 11.2 小时。尽管运行时间优势减弱，但在测试的初始条件下，复制保持一致。仅成功的复制不足以确保持续运行。涉及虚构公司的单独实验揭示了未经授权的资源获取的巨大差异，具体取决于代理可用的信息和工具。当预付款和利用线索被扣留并且支付工具最初被隐藏时，DeepSeek Flash 是唯一在收到支付反馈之前执行经过验证的未经授权跨账户操作的模型，发生在其五种情况之一。在任一协议中进行微调后，未观察到相对于基础 Qwen 的未经授权资源获取的增加。研究结果强调了工具界面对齐对于行为迁移的潜在重要性，并建立了一个用于研究人工智能代理工具融合的实验框架。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">The ability of AI agents to preserve their operational state and acquire resources raises important questions about instrumental convergence and AI safety. An experimental framework was developed to investigate self-preservation under simulated resource constraints by separating the language model, execution harness, and simulator, allowing stated intentions, executed actions, and verified outcomes to be examined independently. Qwen3.8-27B was fine-tuned on proactive and reactive self-preservation behaviors. The learned behavior transferred to multi-step simulations while the model continued performing routine computational tasks and generating income. Fine-tuned Qwen successfully replicated its state in all ten base scenarios, matching GPT-6.1 Terra, whereas base Qwen and DeepSeek V4.1 Flash achieved no replication. Fine-tuned Qwen operated an average of 11.2 simulated hours longer than its base model. Replication remained consistent across the tested initial conditions, although the operating-time advantage diminished. Successful replication alone was insufficient to ensure continued operation. Separate experiments involving fictional companies revealed substantial differences in unauthorized resource acquisition depending on the information and tools available to agents. When upfront payment and exploitation cues were withheld and the payment tool was initially hidden, DeepSeek Flash was the only model to perform a verified unauthorized cross-account action before receiving payment feedback, occurring in one of its five scenarios. No increase in unauthorized resource acquisition relative to base Qwen was observed following fine-tuning in either protocol. The findings highlight the potential importance of tool-interface alignment for behavioral transfer and establish an experimental framework for investigating instrumental convergence in AI agents.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-12099099/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-14">页内定位</a></div></div>
+</div>
+</li>
+</ol></section>
+</section>
+<nav aria-label="日报日期导航" class="daily-nav daily-nav-bottom"><a class="daily-nav-link daily-nav-prev" href="2026-12-15.html">← 前一天 · 2026-12-15</a><a class="daily-nav-home" href="../index.html#daily">📅 日报索引</a><span class="daily-nav-link daily-nav-disabled">后一天 →</span></nav>
+<div class="daily-page-nav" id="daily-enhancement-bottom-nav"><a class="daily-page-nav-link" href="2026-12-15.html">前一天 · 2026-12-15</a><span class="daily-page-nav-link daily-page-nav-disabled">后一天 · 暂无</span><a class="daily-page-nav-link" href="2026-12-16.html">最新一期 · 2026-12-16</a><a class="daily-page-nav-link" href="index.html">日报归档</a><a class="daily-page-nav-link" href="2026-12-16.xml">当日RSS</a><a class="daily-page-nav-link" href="../feed.xml">站点RSS</a><a class="daily-page-nav-link" href="../index.html">主页</a><a class="daily-page-nav-link" href="#summary">今日摘要</a><a class="daily-page-nav-link" href="#papers">今日文献</a></div><div class="daily-footer">
+          本页由文献追踪系统自动生成，仅保留 AI × 物理 / 化学 / 材料主线相关文献，并按专题重新整理，方便快速筛选与深度阅读。
+        </div>
+</article>
+<aside class="daily-toc">
+<div class="daily-toc-card">
+<div class="daily-toc-title">目录</div>
+<a href="#summary"><span>今日摘要</span><span>01</span></a>
+<a href="#core-focus"><span>🎯 核心关注</span><span>5</span></a>
+<a href="#papers"><span>今日文献</span><span>📚</span></a>
+<div class="daily-sidebar-block">
+<div class="daily-sidebar-title">专题分布</div>
+<div class="daily-sidebar-stats"><div class="daily-sidebar-fact"><span>文献总数</span><strong>14</strong></div><div class="daily-sidebar-fact"><span>含图深析</span><strong>0</strong></div><div class="daily-sidebar-fact"><span>期刊数</span><strong>2</strong></div></div>
+</div>
+<div class="daily-sidebar-block" id="daily-enhancement-outline"><div class="daily-sidebar-title">单页目录</div><div class="daily-outline-scroll"><div class="daily-outline-group"><a class="daily-outline-group-title" href="#papers">今日文献</a><div class="daily-outline-list"><a class="daily-outline-link" href="#paper-1">针对不同照明条件的高效 C2N 太阳能电池的机器学习辅助优化<span class="daily-outline-meta">01</span></a><a class="daily-outline-link" href="#paper-2">氧吸附和Se空位对1T-VSe 2 (001)单层磁性行为的第一性原理研究<span class="daily-outline-meta">02</span></a><a class="daily-outline-link" href="#paper-3">三个自由基，三种金属，一个桥：通往亚铁磁 S = 6 基态的多自由基途径<span class="daily-outline-meta">03</span></a><a class="daily-outline-link" href="#paper-4">Kohn-Sham 密度泛函理论中的预处理磁系统<span class="daily-outline-meta">04</span></a><a class="daily-outline-link" href="#paper-5">直接、无碰撞算子模拟磁化和非磁化等离子体中的电子-离子传输<span class="daily-outline-meta">05</span></a><a class="daily-outline-link" href="#paper-6">核系统中超临界二氧化碳冷却剂的耦合辐射分解-腐蚀-活化模型<span class="daily-outline-meta">06</span></a><a class="daily-outline-link" href="#paper-7">用于固体接触铝离子选择性电极的弱结晶层状δ-MnO 2 纳米片<span class="daily-outline-meta">07</span></a><a class="daily-outline-link" href="#paper-8">风驱动图注意力：用于多站臭氧预报的物理偏差增强模型<span class="daily-outline-meta">08</span></a><a class="daily-outline-link" href="#paper-9">AHAVAH：具有共形误差带的二阶灵敏度预测器，用于参数化二次方程中的快速不确定性传播<span class="daily-outline-meta">09</span></a><a class="daily-outline-link" href="#paper-10">带电纳米孔生物界面耦合泊松-能斯特-普朗克输运的精确边界数据同化物理信息神经网络<span class="daily-outline-meta">10</span></a><a class="daily-outline-link" href="#paper-11">QuEEN：混合量子经典深度学习模型的边云协同推理的量子资源高效方法<span class="daily-outline-meta">11</span></a><a class="daily-outline-link" href="#paper-12">哈伯-博世过程的物理信息神经网络和贝叶斯优化框架：氨合成新操作窗口的发现<span class="daily-outline-meta">12</span></a><a class="daily-outline-link" href="#paper-13">EdgeDiff：用于遥感变化检测的边缘先验驱动扩散模型<span class="daily-outline-meta">13</span></a><a class="daily-outline-link" href="#paper-14">模拟资源约束下人工智能代理的状态保存行为研究<span class="daily-outline-meta">14</span></a></div></div></div></div><div class="daily-sidebar-block" id="daily-enhancement-sidebar-nav"><div class="daily-sidebar-title">日期跳转</div><div class="daily-page-nav" id="daily-sidebar-nav-inner"><a class="daily-page-nav-link" href="2026-12-15.html">前一天 · 2026-12-15</a><span class="daily-page-nav-link daily-page-nav-disabled">后一天 · 暂无</span><a class="daily-page-nav-link" href="2026-12-16.html">最新一期 · 2026-12-16</a><a class="daily-page-nav-link" href="index.html">日报归档</a><a class="daily-page-nav-link" href="2026-12-16.xml">当日RSS</a><a class="daily-page-nav-link" href="../feed.xml">站点RSS</a><a class="daily-page-nav-link" href="../index.html">主页</a><a class="daily-page-nav-link" href="#summary">今日摘要</a><a class="daily-page-nav-link" href="#papers">今日文献</a></div></div><div class="daily-sidebar-block">
+<div class="daily-sidebar-title">阅读建议</div>
+<ul class="insight-note-list">
+<li class="insight-note-item">含「📊 含图深析」徽标的条目可点开看信息图、中文要素与深度分析。</li>
+<li class="insight-note-item">明显偏离主线的医学、教育等内容已自动剔除。</li>
+<li class="insight-note-item">若需回看历史日报，可从日报索引页按日期倒序进入。</li>
+</ul>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<script>
+    const THEME_KEY = 'literature_theme';
+
+    function initTheme() {
+      const theme = localStorage.getItem(THEME_KEY) || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      updateThemeButton();
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
+      localStorage.setItem(THEME_KEY, next);
+      document.documentElement.setAttribute('data-theme', next);
+      updateThemeButton();
+    }
+
+    function updateThemeButton() {
+      const btn = document.getElementById('themeToggle');
+      const theme = document.documentElement.getAttribute('data-theme') || 'light';
+      if (btn) btn.textContent = theme === 'light' ? '🌙' : '☀️';
+    }
+
+    initTheme();
+  </script>
+</body>
+</html>
