@@ -1,23 +1,5 @@
 [
   {
-    "title": "Machine-learning inference of high-order moiré modulations in van der Waals heterostructures",
-    "title_zh": "范德华异质结构中高阶莫尔条纹调制的机器学习推断",
-    "summary": "莫尔超晶格是在堆叠二维材料中设计涌现量子现象的强大工具。当几种固有长度尺度共存时，例如不同的原子晶格或电荷密度波相，所产生的空间图案通常显示复杂的高阶莫尔调制，其识别和解释仍然具有挑战性。在这里，我们介绍了一种通用方法来表征 vdW 异质结构中出现的空间调制的层次结构。平面波形式描述了初级晶格波矢如何组合成高阶周期性，所有阶的权重由两个物理参数设置：非线性响应的强度和层间耦合。",
-    "abstract": "arXiv:2612.24694v1 Announce Type: new Abstract: Moiré superlattices serve as a powerful tool for engineering emergent quantum phenomena in stacked two-dimensional materials. When several intrinsic length scales coexist, such as different atomic lattices or charge density wave phases, the resulting spatial patterns often display complex higher-order moiré modulations whose identification and interpretation remain challenging. Here, we introduce a general methodology to characterize the hierarchy of spatial modulations that emerge in vdW heterostructures. A plane-wave formalism captures how primary lattice wavevectors combine into higher-order periodicities, with the weights of all orders set by two physical parameters: the strength of the nonlinear response and the interlayer coupling. We implement it in the open-source package emphmylattice, which computes the exact Fourier spectrum of the model, and combine it with neural networks trained on synthetic scanning tunneling microscopy (STM) images to infer the parameters of the model directly from measured scans. Applied to STM images of epitaxially grown vdW heterostructures, the framework uncovers the high-order moiré modulations arising from the interplay of multiple length scales, enabling automated fine characterization of moiré-engineered materials.",
-    "category": "AI×物理",
-    "link": "https://arxiv.org/abs/2612.24694",
-    "journal": "arXiv"
-  },
-  {
-    "title": "Trained classically, deployed on 100-qubit processors: quantum generative models for spin-ensemble thermometry",
-    "title_zh": "经过经典训练，部署在 100 量子位处理器上：用于自旋系综测温的量子生成模型",
-    "summary": "我们提出了一种量子生成模型，该模型可以在相互作用的自旋系综的概率分布的总变异距离上进行有效的训练。我们考虑由对应于瞬时量子多项式时间（IQP）电路的动态序列修饰的有效哈密顿量的热状态。我们表明，所有旋转职业都是通过封闭形式关系高精度学习的，并保证了完全分布。我们证明，可以通过在量子处理器上大规模部署学习模型来增强数据集。运行具有多达 102 个超导量子位的电路，我们在云运行时大约 10 秒内生成 10⁶ 样本，并将所有 102 个占用恢复到均方根 0.004 以内。",
-    "abstract": "arXiv:2612.23165v1 Announce Type: cross Abstract: We propose a quantum generative model that is trained efficiently in total variation distance on probability distributions of interacting spin ensembles. We consider the thermal state of an effective Hamiltonian dressed by a dynamical sequence that corresponds to an instantaneous quantum polynomial-time (IQP) circuit. We show that all spin occupations are learned to high accuracy through a closed-form relation, with guarantees for the full distribution. We demonstrate that datasets can be augmented by deploying the learned model on quantum processors at scale. Running circuits with up to 102 superconducting qubits, we generate 10⁶ samples within about ten seconds of cloud runtime and recover all 102 occupations to within 0.004 in the root mean square. From the dynamics of 100 interacting qubits we also learn 153 couplings with a median error of 5%. Classical samplers do not keep up at larger scale. For IQP graphs of degree 20 on 100 qubits we estimate that exact sampling of 10⁴ bitstrings takes 16 years on an exascale computer, and spoofers fitted to low-order correlations stay at a total variation distance of 0.3 from a 24-qubit model at occupations of one percent. We propose applications in which a model learned with few shots from real molecular or spin ensembles generates larger synthetic datasets and predicts unmeasured correlations and rare collective events, from nuclear-spin thermometry to the characterization of defects.",
-    "category": "AI×物理",
-    "link": "https://arxiv.org/abs/2612.23165",
-    "journal": "arXiv"
-  },
-  {
     "title": "FACTO-ACKS2: A charge-density-informed machine learning interatomic potential for reactive electrode-electrolyte interfaces",
     "title_zh": "FACTO-ACKS2：用于反应性电极-电解质界面的基于电荷密度的机器学习原子间势",
     "summary": "机器学习原子间势（MLIP）对散装材料具有相当先进的原子模拟，但其在锂离子电池固体电解质界面（SEI）中的应用仍然具有挑战性。电化学反应涉及电荷转移、界面极化和可变的离子电荷态，因此需要明确的长程静电相互作用公式，而现有的静电 MLIP 依赖于任意部分电荷分配或依赖于潜电荷，而没有自洽电荷平衡。",
@@ -37,12 +19,21 @@
   },
   {
     "title": "Spintronic Infomorphic Computing Driven by Physical Interactions for Probabilistic Artificial Intelligence",
-    "title_zh": "由物理交互驱动的自旋电子信息形态计算用于概率人工智能",
-    "summary": "概率人工智能，从生成模型到不确定性感知决策，越来越依赖于随机单元，其响应不仅取决于个体输入，还取决于它们之间的相互作用。信息形态计算建立在这种交互的基础上，使用部分信息分解从不同的信息流构建神经元级学习目标，为本地化和可解释的机器学习提供了一条原则性的途径。然而，缺乏将不同输入集成到非线性、可调随机响应中的设备原生原语仍然是一个关键瓶颈，限制了其软件的算法优势。",
+    "title_zh": "文献研究：Spintronic Infomorphic Computing Driven by Physical Interactions for Probabilistic Artificial Intelligence",
+    "summary": "Probabilistic artificial intelligence, from generative modelling to uncertainty-aware decision-making, increasingly relies on stochastic units whose responses depend not only on individual inputs but…",
     "abstract": "Probabilistic artificial intelligence, from generative modelling to uncertainty-aware decision-making, increasingly relies on stochastic units whose responses depend not only on individual inputs but on interactions between them. Infomorphic computing builds on such interactions, using partial information decomposition to construct neuron-level learning objectives from distinct information streams, offering a principled route to localized and interpretable machine learning. However, the lack of device-native primitives that integrate distinct inputs into a nonlinear, tunable stochastic response remains a critical bottleneck, confining its algorithmic advantages to software. Here, we demonstrate, to our knowledge, the first physical infomorphic neuron using CMOS-compatible voltage-gated spin-orbit-torque magnetic tunnel junctions (VGSOT-MTJs). We show that the intrinsic coupling between spin-orbit torque (SOT) and gate-voltage (VG) control provides a device-native computational primitive, which we term coupled dual-input probabilistic activation. The SOT current serves as the receptive input and the gate voltage as the contextual input, jointly modulating the MTJ switching probability to produce a probabilistic binary output. Using activation characteristics measured on a proof-of-concept hardware platform, we build spintronic infomorphic neural networks capable of supervised learning, unsupervised learning, and associative memory with fully local updates. We further show that this SOT-VG coupling, rather than stochasticity alone, is essential for infomorphic learning. At the device level, the VGSOT-MTJ supports write operations down to 0.8 ns with ~ 11 pJ, corresponding to ~ 65-fold lower energy and ~ 25-fold higher speed than an FPGA implementation of the same function. By harnessing physical interactions in spintronic devices to realize coupled dual-input probabilistic activation, this work opens a route toward localized and interpretable probabilistic artificial intelligence.",
     "category": "AI×物理",
     "link": "https://www.researchsquare.com/article/rs-11944694/latest",
     "journal": "Preprints"
+  },
+  {
+    "title": "Machine-learning inference of high-order moiré modulations in van der Waals heterostructures",
+    "title_zh": "文献研究：Machine-learning inference of high-order moiré modulations in van der Waals heterostructures",
+    "summary": "Moiré superlattices serve as a powerful tool for engineering emergent quantum phenomena in stacked two-dimensional materials. When several intrinsic length scales coexist, such as different atomic lat…",
+    "abstract": "arXiv:2612.24694v1 Announce Type: new Abstract: Moiré superlattices serve as a powerful tool for engineering emergent quantum phenomena in stacked two-dimensional materials. When several intrinsic length scales coexist, such as different atomic lattices or charge density wave phases, the resulting spatial patterns often display complex higher-order moiré modulations whose identification and interpretation remain challenging. Here, we introduce a general methodology to characterize the hierarchy of spatial modulations that emerge in vdW heterostructures. A plane-wave formalism captures how primary lattice wavevectors combine into higher-order periodicities, with the weights of all orders set by two physical parameters: the strength of the nonlinear response and the interlayer coupling. We implement it in the open-source package emphmylattice, which computes the exact Fourier spectrum of the model, and combine it with neural networks trained on synthetic scanning tunneling microscopy (STM) images to infer the parameters of the model directly from measured scans. Applied to STM images of epitaxially grown vdW heterostructures, the framework uncovers the high-order moiré modulations arising from the interplay of multiple length scales, enabling automated fine characterization of moiré-engineered materials.",
+    "category": "AI×物理",
+    "link": "https://arxiv.org/abs/2612.24694",
+    "journal": "arXiv"
   },
   {
     "title": "Machine-learning-assisted inverse design of domain-wall trajectories in an ultracold gas",
@@ -60,6 +51,15 @@
     "abstract": "arXiv:2612.23727v1 Announce Type: new Abstract: Rhombohedral (ABC) graphene and its moiré heterostructures offer platforms for correlated and topological quantum phenomena. Studying these phenomena in hexagonal boron nitride (hBN)-encapsulated graphene devices requires preserving ABC stacking. However, fabrication-induced mechanical deformation can alter stacking order, necessitating repeated verification. Raman mapping enables nondestructive stacking evaluation, but repeated high signal-to-noise ratio (S/N) measurements are time-consuming. Here, we develop a convolutional neural network (CNN) approach to estimate stacking-sensitive Raman 2D-band skewness from short-acquisition, low-S/N spectra. Evaluation using measured high-S/N spectra with added simulated Gaussian noise showed that incorporating neighboring spectra improved estimation accuracy at moderate to high noise levels, whereas further expanding the spatial input provided no consistent benefit. We validated the approach using independent short-acquisition measurements on bare and hBN-encapsulated trilayer graphene, with the latter retained on polypropylene carbonate/polydimethylsiloxane stamps. With approximately tenfold shorter spectral acquisition times per measurement point, a central-spectrum CNN (C1) reduced mean absolute errors (MAEs) relative to direct calculation by 28.9% and 34.4%, respectively. Incorporating neighboring spectra using a CNN with a 3 × 3 spatial input patch (C3) further reduced MAEs by 15.5% and 9.4% relative to C1. Sensitivity and input-replacement analyses supported the contributions of selected 2D-band Raman-shift channels and neighboring spectra to estimation accuracy. These findings demonstrate the feasibility of CNN-assisted skewness estimation, with C3 achieving mean MAEs close to those between repeated high-S/N measurements. This approach could facilitate more efficient verification of ABC-stacked regions during fabrication.",
     "category": "AI×物理",
     "link": "https://arxiv.org/abs/2612.23727",
+    "journal": "arXiv"
+  },
+  {
+    "title": "Trained classically, deployed on 100-qubit processors: quantum generative models for spin-ensemble thermometry",
+    "title_zh": "文献研究：Trained classically, deployed on 100-qubit processors: quantum generative models for spin-ensemble thermometry",
+    "summary": "We propose a quantum generative model that is trained efficiently in total variation distance on probability distributions of interacting spin ensembles. We consider the thermal state of an effective…",
+    "abstract": "arXiv:2612.23165v1 Announce Type: cross Abstract: We propose a quantum generative model that is trained efficiently in total variation distance on probability distributions of interacting spin ensembles. We consider the thermal state of an effective Hamiltonian dressed by a dynamical sequence that corresponds to an instantaneous quantum polynomial-time (IQP) circuit. We show that all spin occupations are learned to high accuracy through a closed-form relation, with guarantees for the full distribution. We demonstrate that datasets can be augmented by deploying the learned model on quantum processors at scale. Running circuits with up to 102 superconducting qubits, we generate 10⁶ samples within about ten seconds of cloud runtime and recover all 102 occupations to within 0.004 in the root mean square. From the dynamics of 100 interacting qubits we also learn 153 couplings with a median error of 5%. Classical samplers do not keep up at larger scale. For IQP graphs of degree 20 on 100 qubits we estimate that exact sampling of 10⁴ bitstrings takes 16 years on an exascale computer, and spoofers fitted to low-order correlations stay at a total variation distance of 0.3 from a 24-qubit model at occupations of one percent. We propose applications in which a model learned with few shots from real molecular or spin ensembles generates larger synthetic datasets and predicts unmeasured correlations and rare collective events, from nuclear-spin thermometry to the characterization of defects.",
+    "category": "AI×物理",
+    "link": "https://arxiv.org/abs/2612.23165",
     "journal": "arXiv"
   },
   {
@@ -82,12 +82,21 @@
   },
   {
     "title": "Accelerated thermomechanics of polycrystals with symmetry-aware machine learning",
-    "title_zh": "通过对称感知机器学习加速多晶热力学",
-    "summary": "预测多晶陶瓷的整体热机械响应对于高温环境下的工程应用至关重要。多晶的有效响应受到晶粒内各向异性弹性和热传导以及晶界热阻的影响。多晶的直接微观结构解析模拟计算量大，并且不提供响应对微观结构或施加载荷的函数依赖性。由于这些缺陷，图神经网络（GNN）已成为此类模拟的有效替代品。然而，现有的 GNN 方法没有利用组成晶体的对称性，因此必须从数据中学习，但会牺牲数据效率。此外，在适当的对称群下不能保证不变性。",
+    "title_zh": "文献研究：Accelerated thermomechanics of polycrystals with symmetry-aware machine learning",
+    "summary": "Predicting the bulk thermomechanical response of polycrystalline ceramics is critical for engineering applications in high-temperature environments. The effective response of a polycrystal is influenc…",
     "abstract": "arXiv:2612.23354v1 Announce Type: cross Abstract: Predicting the bulk thermomechanical response of polycrystalline ceramics is critical for engineering applications in high-temperature environments. The effective response of a polycrystal is influenced by the anisotropic elasticity and heat conduction within its grains, and the thermal resistance of its grain boundaries. Direct microstructure-resolving simulations of polycrystals are computationally expensive and do not provide a functional dependence of the response on the microstructure or applied loading. Motivated by these deficiencies, graph neural networks (GNN) have emerged as efficient surrogates for such simulations. However, existing GNN approaches do not exploit the symmetry of the constituent crystals, which must therefore be learned from the data at the expense of data efficiency. Further, there is no guarantee of invariance under the appropriate symmetry group. In this work, we propose and compare strategies for incorporating relevant symmetries into GNN surrogates of polycrystals through several inductive and observation biases. Using the variational principles of elasticity and heat conduction, we decompose the polycrystal response into contributions of the individual grains and grain boundaries, and use these as the predictive targets. We demonstrate our approach on cubic and hexagonal polycrystalline silicon carbide, a standard high-temperature ceramic. Models with symmetry as an inductive bias outperform those that learn it from data augmentation, particularly in the low-data regime. Though they are trained only on the local contributions, the surrogates recover the effective stiffness and conductivity tensors to within 1.5% of direct simulation on average. Our framework makes it feasible to explore various tasks that would be prohibitively expensive with direct simulation.",
     "category": "AI×化学·材料",
     "link": "https://arxiv.org/abs/2612.23354",
     "journal": "arXiv"
+  },
+  {
+    "title": "Tailoring germanium heterostructures for quantum devices with machine learning",
+    "title_zh": "文献研究：Tailoring germanium heterostructures for quantum devices with machine learning",
+    "summary": "Author(s): Patrick Del Vecchio, Kevin Rossi, Giordano Scappucci, and Stefano Bosco Germanium (Ge) quantum wells are emerging as versatile platforms for quantum devices, supporting high-quality spin qu…",
+    "abstract": "Author(s): Patrick Del Vecchio, Kevin Rossi, Giordano Scappucci, and Stefano Bosco Germanium (Ge) quantum wells are emerging as versatile platforms for quantum devices, supporting high-quality spin qubits and integration with superconducting leads. These applications benefit from strong intrinsic spin-orbit interaction (SOI), enabling efficient electrical control and engineering o… [Phys. Rev. Applied 26, 064042] Published Wed Dec 16, 2026",
+    "category": "AI×物理",
+    "link": "http://link.aps.org/doi/10.1103/r1v9-mff5",
+    "journal": "Phys. Rev. Applied"
   },
   {
     "title": "Chemical clue leads custom AI model to new family of superconductors",
@@ -108,18 +117,9 @@
     "journal": "arXiv"
   },
   {
-    "title": "Topological invariant of periodic many-body wave function from charge-pumping simulation",
-    "title_zh": "电荷泵模拟周期性多体波函数的拓扑不变量",
-    "summary": "作者：陈浩翔、钱玉兵、任伟洛、李翔和陈吉 多体拓扑量子态承载着奇异的量子现象，处于开发下一代量子技术的前沿。最近新兴的神经网络波函数方法已经将自己确立为访问这些状态的强大计算框架，使...... [Phys。修订版 B 114，L351109] 2026 年 12 月 16 日星期三发布",
-    "abstract": "Author(s): Haoxiang Chen, Yubing Qian, Weiluo Ren, Xiang Li, and Ji Chen Many-body topological quantum states host exotic quantum phenomena and lie at the forefront of developing next-generation quantum technologies. Recently emerging neural network wave-function methods have established themselves as a powerful computational framework for accessing these states, enablin… [Phys. Rev. B 114, L351109] Published Wed Dec 16, 2026",
-    "category": "AI×物理",
-    "link": "http://link.aps.org/doi/10.1103/b1vg-t3yp",
-    "journal": "Phys. Rev. B"
-  },
-  {
     "title": "Don't Open the Box: Evolving Matter in Latent Space with Self-Consistent Electro-Atomic World Models",
-    "title_zh": "不要打开盒子：具有自洽电原子世界模型的潜在空间中演化的物质",
-    "summary": "传统的原子模拟反复“打开盒子”：每个飞秒将物质投影到真实空间坐标上，重建图形，并重新计算基态电子或静态描述符。在这里，我们在对称性和守恒性潜在流形中不断演化物质，仅根据需要解码坐标、密度、能带或涡旋。在电子核心，变分自洽电原子描述符最小化了推理时的严格凸 O(3) 等变多极能量——强制执行赫尔曼-费曼力、斯特恩海默伴随物和声子软化赫斯矩阵——而供需损失则防止极秩崩溃。",
+    "title_zh": "文献研究：Don't Open the Box: Evolving Matter in Latent Space with Self-Consistent Electro-Atomic World Models",
+    "summary": "Conventional atomistic simulations repeatedly \"open the box\": each femtosecond projects matter onto real-space coordinates, rebuilds graphs, and recomputes ground-state electrons or static descriptors…",
     "abstract": "arXiv:2612.24987v1 Announce Type: cross Abstract: Conventional atomistic simulations repeatedly \"open the box\": each femtosecond projects matter onto real-space coordinates, rebuilds graphs, and recomputes ground-state electrons or static descriptors. Here we evolve matter continuously in symmetry- and conservation-preserving latent manifolds, decoding coordinates, densities, bands, or vortices only on demand. At the electronic core, variational self-consistent electro-atomic descriptors minimize a strictly convex O(3)-equivariant multipole energy at inference--enforcing Hellmann-Feynman forces, Sternheimer adjoints, and phonon-softening Hessians--while a supply-demand loss prevents polar rank collapse. On deformed megabar hydrides, test-time relaxation cuts deformation-density error nearly fourfold (to 0.55%) and lowers fixed-density near-Fermi band error from 52 to 8 meV. Across four regimes, device-resident adiabatic dynamics on C²-blended charts removes switching jumps and accelerates crystal MD by 53--60×; electronic-bath coupling conserves non-adiabatic energy to 0.02 meV/atom and matches the ultrafast electron-diffraction plateau in laser-heated fcc Al; one-pass bidirectional inference proposes ion-migration and catalytic paths with 13--50× fewer force calls than climbing-image NEB; and a U(1) complex-symplectic field models superfluid ⁴He, conserving particle number to machine precision, recovering the roton minimum without dispersion labels, accelerating 3D dynamics by 68×, and capturing Ag dopants in quantized vortex cores. Decoupling symmetry-preserving evolution representations from on-demand real-space observation--while pairing internal invariants with external readouts to pinpoint physical boundaries--establishes a general blueprint for microscopic world models across condensed matter, chemical kinetics, and quantum fluids.",
     "category": "软物质·流体·统计",
     "link": "https://arxiv.org/abs/2612.24987",
@@ -127,8 +127,8 @@
   },
   {
     "title": "Dispersion Programming of Three-Dimensional Architected Metamaterials",
-    "title_zh": "三维超材料的色散规划",
-    "summary": "弹性超材料解锁了超出其成分的波操纵功能，包括带隙、极端各向异性和定制的群速度。直接编程色散关系将单位单元结构与波传播联系起来，但识别具有规定的纵向和横向响应的三维结构仍然具有挑战性。在这里，我们介绍 GraphPhononic，一种基于图的自回归框架，它设计桁架超材料以匹配沿主传播方向的成对声色散分支。物理条件图神经代理结合了低保真均质化的长波长波速估计，并从大约 5,000 个高保真有限元响应中学习校正和有限波长分支形状。",
+    "title_zh": "文献研究：Dispersion Programming of Three-Dimensional Architected Metamaterials",
+    "summary": "Elastic metamaterials unlock wave-manipulation functionalities beyond those of their constituents, including bandgaps, extreme anisotropy and tailored group velocities. Directly programming dispersion…",
     "abstract": "arXiv:2612.22989v1 Announce Type: cross Abstract: Elastic metamaterials unlock wave-manipulation functionalities beyond those of their constituents, including bandgaps, extreme anisotropy and tailored group velocities. Directly programming dispersion relations connects unit-cell architecture to wave propagation, but identifying three-dimensional structures with prescribed longitudinal and transverse responses remains challenging. Here, we introduce GraphPhononic, an autoregressive graph-based framework that designs truss metamaterials to match paired acoustic dispersion branches along a principal propagation direction. A physics-conditioned graph neural surrogate incorporates long-wavelength wave-speed estimates from low-fidelity homogenization and learns corrections and finite-wavelength branch shapes from approximately 5,000 high-fidelity finite-element responses. Physics conditioning reduces wave-speed prediction errors by 50-60 % for unseen architectures outside the training density range. With an error of approximately 6% on unseen paired target polarizations, we demonstrate selective tuning of either polarization while preserving the companion response. Dispersion shaping further tunes the transition toward nearly flat branches under prescribed long-wavelength wave-speed targets, producing plateaus at different frequencies with reduced group velocity for both polarizations. Normalized dispersion targets enable scale-agnostic and largely material-agnostic inverse design. These results extend dispersion engineering beyond scalar bandgap metrics, opening routes to architected materials that harness tailored longitudinal and transverse wave propagation for impedance matching, mode conversion, energy harvesting and super-resolution imaging.",
     "category": "AI×物理",
     "link": "https://arxiv.org/abs/2612.22989",
@@ -136,8 +136,8 @@
   },
   {
     "title": "The fate of a grain boundary is governed by its network environment",
-    "title_zh": "晶界的命运由其网络环境决定",
-    "summary": "多晶材料的许多特性源自加工过程中演化的相互作用的晶界网络。尽管晶粒生长的模型和理论已经取得了相当大的进步，但仍然很难确定真正的晶界网络的哪些特征控制着它们的演化。在这里，我们直接在包含 20,000 多个跟踪晶界的四维（三维空间和时间分辨）同步加速器衍射对比 X 射线断层扫描数据上训练具有拓扑感知物理约束的图神经网络，以预测单个晶界在退火时是否持续、出现或消失。该模型正确分类了超过 84% 的拓扑事件，并成功转移到新的实验条件。",
+    "title_zh": "文献研究：The fate of a grain boundary is governed by its network environment",
+    "summary": "Polycrystalline materials derive many of their properties from networks of interacting grain boundaries that evolve during processing. Although models and theories of grain growth have advanced consid…",
     "abstract": "arXiv:2612.24899v1 Announce Type: new Abstract: Polycrystalline materials derive many of their properties from networks of interacting grain boundaries that evolve during processing. Although models and theories of grain growth have advanced considerably, it remains difficult to determine which features of real grain-boundary networks control their evolution. Here we train a graph neural network with topology-aware physical constraints directly on four-dimensional (three-dimensional space- and time-resolved) synchrotron diffraction contrast x-ray tomography data comprising more than 20,000 tracked grain boundaries to predict whether individual boundaries persist, appear, or disappear upon annealing. The model correctly classifies over 84% of topological events and transfers successfully to new experimental conditions. Analysis of the trained model reveals that the fate of a boundary is governed by network environment rather than by boundary properties alone. Comparison with phase-field simulations further identifies which descriptors are missing from current grain-growth models, providing a roadmap for incorporating experimentally-observed network effects into predictive theories of microstructure evolution.",
     "category": "AI×化学·材料",
     "link": "https://arxiv.org/abs/2612.24899",
@@ -163,20 +163,20 @@
   },
   {
     "title": "Resolving hidden rotational coherence in x-ray-excited molecules from a final-state snapshot",
-    "title_zh": "从最终状态快照中解析 X 射线激发分子中隐藏的旋转相干性",
-    "summary": "由于俄歇衰变，分子中的飞秒核心激发态本质上是短暂的，从而妨碍了对 X 射线自由电子激光器驱动的相干核动力学的直接时间分辨观测。在这里，我们引入了建筑物理嵌入（APE），这是一种物理约束的机器学习框架，它从单个最终状态旋转分布重建完全依赖时间的旋转种群演化，推理时不需要动力学方程。 APE 使用 CO 作为原型系统，将热平均信号分解为其纯相干成分，揭示了先前隐藏在非相干平均下的两层旋转物理。",
+    "title_zh": "文献研究：Resolving hidden rotational coherence in x-ray-excited molecules from a final-state snapshot",
+    "summary": "Femtosecond core-excited states in molecules are intrinsically short-lived due to Auger decay, precluding direct time-resolved observation of coherent nuclear dynamics driven by x-ray free-electron la…",
     "abstract": "Femtosecond core-excited states in molecules are intrinsically short-lived due to Auger decay, precluding direct time-resolved observation of coherent nuclear dynamics driven by x-ray free-electron lasers. Here, we introduce Architectural Physics Embedding (APE), a physics-constrained machine learning framework that reconstructs full time-dependent rotational population evolution from a single final-state rotational distribution, requiring no dynamical equations at inference. Using CO as a prototypical system, APE disentangles the thermally averaged signal into its pure coherent constituents, unveiling two layers of rotational physics previously buried under incoherent averaging. The distinct effective Rabi frequencies and dephasing envelopes of even- and odd-parity initial manifolds become quantitatively resolved, exposing that the two parity channels evolve with markedly different coherent signatures. More importantly, the reconstructed state-resolved trajectories reveal strongly J -dependent rotational decoherence, indicating that rotational energy dispersion contributes significantly to dephasing alongside the electronic Auger lifetime—suggesting the rotational structure itself sets a key limit on the visibility of x-ray-driven Rabi oscillations. APE achieves sub-percent fidelity, robustly tolerates 10% input noise, and yields fully interpretable intermediate outputs. This work provides a single-shot route to uncovering hidden coherent quantum pathways in ultrafast x-ray molecular spectroscopy. Crucially, the identified rotational-dephasing limit—which emerges purely from the state-resolved inversion—is structurally inaccessible to conventional pump–probe or fitting-based approaches, underscoring that physics-embedded inversion can reveal coherence dynamics otherwise buried in thermally averaged observables.",
     "category": "AI×物理",
     "link": "https://pubs.aip.org/aip/jcp/article/165/23/234304/3410517/Resolving-hidden-rotational-coherence-in-x-ray",
     "journal": "The Journal of Chemical Physics Current Issue"
   },
   {
-    "title": "A multirate neural constitutive framework with elastic bridging for accelerated crystal plasticity finite element simulations",
-    "title_zh": "用于加速晶体塑性有限元模拟的具有弹性桥接的多速率神经本构框架",
-    "summary": "频繁的非线性本构更新使得晶体塑性有限元法 (CPFEM) 的计算成本昂贵。本研究提出了使用滑移系统结构感知（SSA）神经网络的体心立方（BCC）多晶的多速率闭环替代本构框架。粒度均值和标准差为训练和初始化提供了紧凑的状态表示，而每个材料点独立于本地加载更新其状态。完全替代更新按规定的时间间隔进行，而弹性桥接通过在每个干预的显式增量处弹性地推进压力来维持压力反馈。与 CPFEM 相比，该框架再现了累积滑移分布和演化的主要模式以及代表性体积元（RVE）应力场的空间模式。",
-    "abstract": "Frequent nonlinear constitutive updates make the crystal plasticity finite element method (CPFEM) computationally expensive. This study presents a multirate closed loop surrogate constitutive framework for body centered cubic (BCC) polycrystals using slip system structure aware (SSA) neural networks. Grain means and standard deviations provide a compact state representation for training and initialization, while each material point updates its state independently from local loading. Full surrogate updates occur at prescribed intervals, while elastic bridging maintains stress feedback by advancing stress elastically at each intervening explicit increment. Compared with CPFEM, the framework reproduces the main patterns in the distribution and evolution of accumulated slip and the spatial patterns of the representative volume element (RVE) stress fields. Median relative errors in grain stress histories are 3.39%–6.95% for the four monotonic paths and 20.63%–26.71% for the three complex paths. Relative errors in complete macroscopic stress histories over all six components are below 3.53% for monotonic loading and range from 10.55% to 17.70% for complex loading. In controlled recursive comparisons, standard deviation channels reduce the average relative error in mean stress histories by 50.69% across ten development paths. Full RVE jobs achieve a speedup of up to 19.52 on one CPU without changing the spatial discretization.",
-    "category": "AI×化学·材料",
-    "link": "https://www.researchsquare.com/article/rs-11980003/latest",
-    "journal": "Preprints"
+    "title": "Topological invariant of periodic many-body wave function from charge-pumping simulation",
+    "title_zh": "文献研究：Topological invariant of periodic many-body wave function from charge-pumping simulation",
+    "summary": "Author(s): Haoxiang Chen, Yubing Qian, Weiluo Ren, Xiang Li, and Ji Chen Many-body topological quantum states host exotic quantum phenomena and lie at the forefront of developing next-generation quant…",
+    "abstract": "Author(s): Haoxiang Chen, Yubing Qian, Weiluo Ren, Xiang Li, and Ji Chen Many-body topological quantum states host exotic quantum phenomena and lie at the forefront of developing next-generation quantum technologies. Recently emerging neural network wave-function methods have established themselves as a powerful computational framework for accessing these states, enablin… [Phys. Rev. B 114, L351109] Published Wed Dec 16, 2026",
+    "category": "AI×物理",
+    "link": "http://link.aps.org/doi/10.1103/b1vg-t3yp",
+    "journal": "Phys. Rev. B"
   }
 ]
