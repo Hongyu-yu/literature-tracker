@@ -40,6 +40,27 @@ def test_send_weekly_email_uses_existing_html_and_all_recipients():
         assert 'href="https://example.test/style.css"' in body
 
 
+def test_default_week_start_matches_weekly_generator():
+    root = tempfile.mkdtemp()
+    os.makedirs(os.path.join(root, "docs", "weekly"))
+    with open(os.path.join(root, "docs", "weekly", "2026-12-07.html"), "w", encoding="utf-8") as f:
+        f.write("<html><body>上周完整周报</body></html>")
+    smtp = mock.MagicMock()
+    smtp.__enter__.return_value = smtp
+    cwd = os.getcwd()
+    try:
+        os.chdir(root)
+        with mock.patch.object(weekly_email, "EMAIL_CONFIG", _config()), \
+             mock.patch.object(weekly_email, "default_week_start", return_value="2026-12-07"), \
+             mock.patch("email_notifier.smtplib.SMTP_SSL", return_value=smtp):
+            assert weekly_email.send_weekly_email()
+    finally:
+        os.chdir(cwd)
+    assert smtp.sendmail.call_count == 2
+    message = message_from_string(smtp.sendmail.call_args.args[2])
+    assert str(make_header(decode_header(message["Subject"]))) == "🔬 文献追踪周报 · 2026-12-07"
+
+
 def test_send_weekly_email_missing_report_is_soft():
     with mock.patch.object(weekly_email, "EMAIL_CONFIG", _config()), \
          mock.patch("email_notifier.smtplib.SMTP_SSL") as smtp_ssl:

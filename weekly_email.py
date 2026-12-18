@@ -1,11 +1,11 @@
 """发送已生成的周报 HTML，复用日报的 SMTP 与多收件人机制。"""
 
-from datetime import datetime, timedelta
 import os
 
 from config import EMAIL_CONFIG
 from daily_email import DEFAULT_SITE_BASE
 from email_notifier import EmailNotifier
+from weekly_summary import default_week_start
 
 
 def send_weekly_email(week_start: str | None = None, *, html_path: str | None = None,
@@ -13,8 +13,7 @@ def send_weekly_email(week_start: str | None = None, *, html_path: str | None = 
     if str(os.environ.get("EMAIL_ENABLED", "1")).strip().lower() in ("0", "false", "no", "off"):
         print("⏭️ 每周邮件已关闭(EMAIL_ENABLED=0)")
         return False
-    today = datetime.now()
-    week_start = week_start or (today - timedelta(days=today.weekday())).strftime("%Y-%m-%d")
+    week_start = week_start or default_week_start()
     html_path = html_path or os.path.join("docs", "weekly", f"{week_start}.html")
     config = EMAIL_CONFIG or {}
     recipients = config.get("recipients") or ([config["recipient"]] if config.get("recipient") else [])
