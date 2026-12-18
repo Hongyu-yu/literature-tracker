@@ -13,7 +13,7 @@ from urllib.parse import urlparse
 from config import EMAIL_CONFIG
 from email_notifier import EmailNotifier
 from focus_core import classify_taxonomy, priority_tier
-from focus_filter import focus_priority
+from focus_filter import focus_priority, is_magnetic
 from cross_relevance import effective_cross_score, is_cross_item
 from link_utils import normalize_link
 from research_context import byline_parts, card_sections, pick_summary
@@ -110,7 +110,14 @@ def build_daily_email_html(summary: Dict[str, Any], day_str: str, site_base: str
         other_max = max(0, int(os.environ.get("EMAIL_OTHER_MAX", "15")))
     except (TypeError, ValueError):
         other_max = 15
+    try:
+        magnetic_max = max(0, int(os.environ.get("EMAIL_MAGNETIC_MAX", "12")))
+    except (TypeError, ValueError):
+        magnetic_max = 12
     main_items, other_items, promoted = _split_sections(items, item_max)
+    magnetic_items = [item for item in other_items if is_magnetic(item)]
+    magnetic_ids = {id(item) for item in magnetic_items}
+    other_items = [item for item in other_items if id(item) not in magnetic_ids]
 
     cards = []
     posters = 0
@@ -165,6 +172,24 @@ def build_daily_email_html(summary: Dict[str, Any], day_str: str, site_base: str
         )
     content = "".join(cards) if cards else '<p style="padding:20px">今日暂无目标方向文献。</p>'
 
+    # 非 AI 磁性文献独立展示，避免混在超导、结构等“其他进展”里被忽略。
+    magnetic_html = ""
+    if magnetic_items and magnetic_max > 0:
+        rows = "".join(
+            f'<li style="margin:8px 0"><a href="{_safe_url(it.get("link"))}" style="color:#7c2d12">'
+            f'{escape(str(it.get("title_zh") or it.get("title") or it.get("title_en") or "未命名文献"))}</a>'
+            f'<span style="color:#9ca3af;font-size:12px"> · {escape(str(it.get("journal") or ""))}</span></li>'
+            for it in magnetic_items[:magnetic_max]
+        )
+        more = (f'<p style="color:#9ca3af;font-size:12px;margin:6px 0 0">另有 '
+                f'{len(magnetic_items) - magnetic_max} 篇磁性文献见完整日报。</p>') if len(magnetic_items) > magnetic_max else ""
+        magnetic_html = (
+            '<div style="border-top:1px solid #e5e7eb;margin-top:26px;padding-top:14px">'
+            '<h3 style="font-size:16px;color:#7c2d12;margin:0 0 8px">🧲 磁性重要文献（非 AI）</h3>'
+            '<p style="color:#9ca3af;font-size:12px;margin:0 0 8px">按日报关注优先级筛选，包含标题与期刊。</p>'
+            f'<ul style="padding-left:20px;margin:0">{rows}</ul>{more}</div>'
+        )
+
     # 「其他值得一看」：不含机器学习成分的纯物理/纯材料工作压成紧凑标题清单。
     # 邮件客户端没有 JS，折叠只能做成短清单；刻意不用「阅读原文」四个字，
     # 那是主区卡片的标记（test_daily_email 用它数卡片数）。
@@ -193,10 +218,12 @@ def build_daily_email_html(summary: Dict[str, Any], day_str: str, site_base: str
     tally = (f"共 {len(items)} 篇，今日没有 AI×科学交叉方向的文献，先列前 {n_cross} 篇"
              if promoted else
              f"共 {len(items)} 篇，其中 AI×物理/材料/化学交叉 {n_cross} 篇")
+    if magnetic_items:
+        tally += f"，非 AI 磁性 {len(magnetic_items)} 篇"
     html = (
         '<!doctype html><html><body style="font-family:Arial,sans-serif;color:#1f2937;max-width:680px;margin:auto">'
         f'<div style="background:#4f46e5;color:white;padding:22px;border-radius:14px"><h1 style="margin:0">📚 每日文献日报 · {escape(day_str)}</h1>'
-        f'<p style="margin-bottom:0">今日概览：{overview}（{tally}）</p></div>{content}{other_html}'
+        f'<p style="margin-bottom:0">今日概览：{overview}（{tally}）</p></div>{content}{magnetic_html}{other_html}'
         f'<p style="text-align:center;margin:28px"><a href="{daily_url}" style="display:inline-block;background:#f59e0b;color:#111827;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:700">查看完整图文日报</a></p>'
         '<p style="color:#6b7280;font-size:12px;text-align:center">海报无法显示时，请点击论文链接或完整日报查看。</p></body></html>'
     )

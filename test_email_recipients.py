@@ -10,6 +10,7 @@ import config
 
 def test_parse_recipients_splits_comma_semicolon_and_whitespace():
     assert config._parse_recipients("a@x.com, b@y.com; c@z.com", []) == ["a@x.com", "b@y.com", "c@z.com"]
+    assert config._parse_recipients("a@x.com；b@y.com，c@z.com", []) == ["a@x.com", "b@y.com", "c@z.com"]
 
 
 def test_parse_recipients_dedupes_preserving_order_and_drops_junk():
@@ -43,7 +44,12 @@ def test_default_recipient_is_kept_when_env_absent():
         reloaded = importlib.reload(config)
         try:
             assert reloaded.EMAIL_CONFIG["recipients"] == reloaded.DEFAULT_EMAIL_RECIPIENTS
-            assert "594836947@qq.com" in reloaded.EMAIL_CONFIG["recipients"]
+            assert reloaded.EMAIL_CONFIG["recipients"] == [
+                "594836947@qq.com",
+                "huyinze4664@gmail.com",
+                "pigmike6@gmail.com",
+                "23300190005@m.fudan.edu.cn",
+            ]
         finally:
             importlib.reload(config)
 

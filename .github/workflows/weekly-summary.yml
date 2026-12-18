@@ -43,13 +43,11 @@ jobs:
         run: |
           python weekly_summary.py
         env:
-          AI_API_KEY: ${{ secrets.AI_API_KEY }}
-          AI_PROVIDER: ${{ secrets.AI_PROVIDER }}
-          AI_MODEL: ${{ secrets.AI_MODEL }}
-          AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
-          KIMI_API_KEY: ${{ secrets.KIMI_API_KEY }}
-          KIMI_BASE_URL: ${{ secrets.KIMI_BASE_URL }}
-          OPENROUTER_BASE_URL: ${{ secrets.AI_BASE_URL }}
+          AI_API_KEY: ${{ secrets.KIMI_API_KEY }}
+          AI_PROVIDER: kimi
+          AI_MODEL: k3.1-pro
+          KIMI_BASE_URL: https://api.kimi.com/coding
+          AI_REASONING_EFFORT: low
           # 同上一步：weekly 的 overview/trends/outlook 与逐篇分析同样是长 JSON，
           # OpenRouterProvider 默认 4096 装不下（weekly_summary.py:940 的注释已记过这个坑）
           AI_MAX_TOKENS: "16384"
@@ -58,6 +56,15 @@ jobs:
           # AI_CROSS_WEEKLY_MAX 每周最多给多少篇非顶刊候选打分（0 = 关掉，退回规则兜底=更严）
           STRONG_MIN_SCORE: ${{ vars.STRONG_MIN_SCORE || '7' }}
           AI_CROSS_WEEKLY_MAX: ${{ vars.AI_CROSS_WEEKLY_MAX || '400' }}
+
+      - name: Send weekly summary email
+        continue-on-error: true
+        env:
+          EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+          EMAIL_RECIPIENTS: ${{ secrets.EMAIL_RECIPIENTS }}
+          EMAIL_ENABLED: ${{ vars.EMAIL_ENABLED || '1' }}
+        run: python weekly_email.py
 
       - name: Commit and push changes
         run: |

@@ -16,10 +16,10 @@
    ```python
    # AI配置
    AI_CONFIG = {
-       "provider": "openrouter",  # gemini, openrouter, siliconflow, groq, deepseek
+       "provider": "kimi",  # Kimi Code 订阅；也支持 aigw、gemini、openrouter
        "api_key": "YOUR_API_KEY_HERE",  # 在这里填入你的API密钥
-       "base_url": "https://supercodex.space/v1",  # 可填写根 URL，程序会自动补全 /chat/completions
-       "model": "gpt-5.4(auto)",  # OpenAI-compatible 模型（provider=openrouter 时生效）
+       "base_url": "https://api.kimi.com/coding",
+       "model": "k3.1-pro",
    }
    ```
 
@@ -31,14 +31,18 @@
 ## 支持的配置项
 
 ### AI配置 (AI_CONFIG)
-- `provider`: AI服务提供商（"gemini", "openrouter", "siliconflow", "groq", "deepseek"）
-- `api_key`: API密钥
-- `base_url`: OpenAI-compatible 接口地址；既可填完整的 `/chat/completions`，也可只填根路径（如 `https://supercodex.space/v1`）
-- `model`: 模型名称（如 `gpt-5.4(auto)`，或 Gemini 的 model id）
+- `provider`: AI服务提供商（默认 `kimi`，也支持 `aigw`、`gemini`、`openrouter`）
+- `api_key`: API密钥；GitHub Actions 文本 AI 使用 `KIMI_API_KEY`
+- `base_url`: Kimi Code 订阅为 `https://api.kimi.com/coding`
+- `model`: Kimi Code 订阅模型 ID（当前 `k3.1-pro`）
+- GitHub Actions 固定 `AI_REASONING_EFFORT=low`，请求使用顶层 `reasoning_effort`
 
 ### 邮件配置 (EMAIL_CONFIG)
-- `sender_email`: 发件人邮箱
-- `sender_password`: 发件人密码
+- `sender_email`: 发件人邮箱（GitHub Secret `EMAIL_SENDER`）
+- `sender_password`: 发件人密码/授权码（GitHub Secret `EMAIL_PASSWORD`）
+- `recipients`: 可选收件人列表；也可用 `EMAIL_RECIPIENTS` 以逗号或分号覆盖默认值
+- 默认日报/周报收件人为 `594836947@qq.com`、`huyinze4664@gmail.com`、
+  `pigmike6@gmail.com`、`23300190005@m.fudan.edu.cn`
 
 ### 微信推送配置 (WECHAT_CONFIG)
 - `enabled`: 是否启用微信推送（True/False）
@@ -62,10 +66,10 @@
 
 # AI配置
 AI_CONFIG = {
-    "provider": "openrouter",
+    "provider": "kimi",
     "api_key": "sk-REPLACE_ME",
-    "base_url": "https://supercodex.space/v1",
-    "model": "gpt-5.4(auto)",
+    "base_url": "https://api.kimi.com/coding",
+    "model": "k3.1-pro",
 }
 
 # 邮件配置（可选）

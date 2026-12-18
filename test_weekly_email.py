@@ -1,0 +1,47 @@
+import os
+import tempfile
+from email import message_from_string
+from email.header import decode_header, make_header
+from unittest import mock
+
+import weekly_email
+
+
+def _config():
+    return {
+        "recipients": ["one@example.com", "two@example.com"],
+        "smtp_server": "smtp.qq.com",
+        "smtp_port": 465,
+        "sender_email": "sender@qq.com",
+        "sender_password": "test-secret",
+    }
+
+
+def test_send_weekly_email_uses_existing_html_and_all_recipients():
+    root = tempfile.mkdtemp()
+    path = os.path.join(root, "weekly.html")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write('<html><head><link href="../style.css"></head><body>本周磁性进展</body></html>')
+    smtp = mock.MagicMock()
+    smtp.__enter__.return_value = smtp
+    with mock.patch.object(weekly_email, "EMAIL_CONFIG", _config()), \
+         mock.patch("email_notifier.smtplib.SMTP_SSL", return_value=smtp) as smtp_ssl:
+        assert weekly_email.send_weekly_email("2026-12-14", html_path=path, site_base="https://example.test")
+    assert smtp_ssl.call_count == 1
+    assert smtp.sendmail.call_count == 2
+    for call, recipient in zip(smtp.sendmail.call_args_list, _config()["recipients"]):
+        assert call.args[1] == recipient
+        message = call.args[2]
+        parsed = message_from_string(message)
+        assert str(make_header(decode_header(parsed["Subject"]))) == "🔬 文献追踪周报 · 2026-12-14"
+        html_part = next(part for part in parsed.walk() if part.get_content_type() == "text/html")
+        body = html_part.get_payload(decode=True).decode(html_part.get_content_charset())
+        assert "本周磁性进展" in body
+        assert 'href="https://example.test/style.css"' in body
+
+
+def test_send_weekly_email_missing_report_is_soft():
+    with mock.patch.object(weekly_email, "EMAIL_CONFIG", _config()), \
+         mock.patch("email_notifier.smtplib.SMTP_SSL") as smtp_ssl:
+        assert weekly_email.send_weekly_email("2026-12-14", html_path="/missing/weekly.html") is False
+    smtp_ssl.assert_not_called()

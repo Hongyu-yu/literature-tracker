@@ -197,6 +197,42 @@ def test_long_json_ai_steps_set_ai_max_tokens():
     assert checked >= 4, f"只检查到 {checked} 个生成步骤，锚点可能已经漂移"
 
 
+def test_text_ai_steps_use_kimi_k31_low_effort():
+    scripts = (
+        "run_optimized_sync.py", "generate_daily_pages.py", "run_deep.py",
+        "weekly_summary.py", "backfill_zh.py", "update_focus_profile.py",
+    )
+    checked = 0
+    for path in WORKFLOWS:
+        wf = _load(path)
+        for job_name, job in _jobs(wf):
+            for step in _steps(job):
+                run = str(step.get("run") or "")
+                if not any(script in run for script in scripts) or "--rerender-only" in run:
+                    continue
+                env = step.get("env") or {}
+                checked += 1
+                label = f"{os.path.basename(path)} / {job_name} / {step.get('name') or '?'}"
+                assert env.get("AI_API_KEY") == "${{ secrets.KIMI_API_KEY }}", label
+                assert env.get("AI_PROVIDER") == "kimi", label
+                assert env.get("AI_MODEL") == "k3.1-pro", label
+                assert env.get("KIMI_BASE_URL") == "https://api.kimi.com/coding", label
+                assert env.get("AI_REASONING_EFFORT") == "low", label
+    assert checked >= 8, f"只检查到 {checked} 个文本 AI 步骤，锚点可能已经漂移"
+
+
+def test_weekly_workflow_sends_email():
+    path = os.path.join(BASE_DIR, ".github", "workflows", "weekly-summary.yml")
+    wf = _load(path)
+    steps = [step for job_name, job in _jobs(wf) for step in _steps(job)
+             if "weekly_email.py" in str(step.get("run") or "")]
+    assert len(steps) == 1
+    env = steps[0].get("env") or {}
+    assert env.get("EMAIL_SENDER") == "${{ secrets.EMAIL_SENDER }}"
+    assert env.get("EMAIL_PASSWORD") == "${{ secrets.EMAIL_PASSWORD }}"
+    assert env.get("EMAIL_RECIPIENTS") == "${{ secrets.EMAIL_RECIPIENTS }}"
+
+
 def test_cross_min_score_is_consistent_within_a_job():
     """同一个 job 里，页面生成与发信两步的 CROSS_MIN_SCORE 必须一致。
 

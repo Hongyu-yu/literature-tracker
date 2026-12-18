@@ -166,13 +166,13 @@ class GeminiProvider(AIProvider):
             time.sleep(min(sleep_s, max(1.0, (wait_max_seconds - elapsed) if wait_max_seconds > 0 else sleep_s)))
 
 class KimiClaudeCodeProvider(AIProvider):
-    """Kimi-for-Coding endpoint (Anthropic Messages protocol, Claude Code client spoofing).
+    """Kimi Code 订阅接口（Anthropic Messages 协议）。
 
     Base URL defaults to https://api.kimi.com/coding; endpoint is {base_url}/v1/messages.
     """
 
     DEFAULT_BASE_URL = "https://api.kimi.com/coding"
-    DEFAULT_MODEL = "kimi-k2-turbo-preview"
+    DEFAULT_MODEL = "k3.1-pro"
 
     def __init__(self, api_key: str, model: str = None):
         self.api_key = (api_key or "").strip()
@@ -198,18 +198,13 @@ class KimiClaudeCodeProvider(AIProvider):
         self.max_retries = int(os.environ.get("AI_MAX_RETRIES", "3"))
 
     def _headers(self) -> Dict[str, str]:
-        # Header recipe verified against api.kimi.com/coding on 2026-04-15.
-        # Spoofs a Claude Code CLI client (required by the endpoint).
         return {
             "Content-Type": "application/json",
             "Authorization": f"Bearer {self.api_key}",
             "x-api-key": self.api_key,
             "anthropic-version": "2023-06-01",
             "anthropic-beta": "prompt-caching-2024-07-31",
-            "user-agent": os.environ.get("KIMI_USER_AGENT", "claude-cli/1.0.60 (external, cli)"),
-            "x-app": "cli",
-            "x-stainless-lang": "js",
-            "x-stainless-package-version": "0.60.0",
+            "user-agent": os.environ.get("KIMI_USER_AGENT", "literature-tracker/1.0 (GitHub Actions)"),
         }
 
     def call_api(self, prompt: str) -> str:
@@ -227,7 +222,7 @@ class KimiClaudeCodeProvider(AIProvider):
         payload: Dict[str, Any] = {
             "model": self.model,
             "max_tokens": int(os.environ.get("AI_MAX_TOKENS", "8192")),
-            "temperature": 0.2,
+            "reasoning_effort": os.environ.get("AI_REASONING_EFFORT", "low").strip().lower(),
             "system": system_prompt,
             "messages": [{"role": "user", "content": prompt}],
         }

@@ -95,7 +95,7 @@ class EmailNotifier:
         msg["From"] = self.sender_email
         msg["To"] = recipient
         self._apply_standard_headers(msg)
-        msg.attach(MIMEText("请使用支持 HTML 的邮件客户端查看每日文献日报。", "plain", "utf-8"))
+        msg.attach(MIMEText("请使用支持 HTML 的邮件客户端查看文献报告。", "plain", "utf-8"))
         msg.attach(MIMEText(html_content, "html", "utf-8"))
         return msg
 

@@ -47,7 +47,7 @@ RSS 源 ──run_optimized_sync.py──▶ data/(history.json、index.json 等
 |---|---|---|
 | fetch.yml | 00:00、12:00 + 手动 | 抓取→筛选→富化→日报,提交并自部署 |
 | generate-deep.yml | 06:30 + 手动 | APS/arXiv 深读、海报、重渲染日报、发日报邮件 |
-| weekly-summary.yml | 周日 01:00 + 手动 | 周报(01:00 为错峰 fetch,勿改回 00:00) |
+| weekly-summary.yml | 周日 01:00 + 手动 | 周报与周报邮件(01:00 为错峰 fetch,勿改回 00:00) |
 | deploy-on-push.yml | push main | 其余推送的 Pages 部署(消息前缀过滤自动提交) |
 | smoke.yml | push/PR | py_compile + run_tests.py + 脚本式测试 |
 | backfill-daily / backfill-weekly / backfill-zh | 手动 | 历史回填 |
@@ -85,8 +85,10 @@ python3 test_daily_pages_render.py   # 脚本式测试(断言在 main() 里),逐
 ## 配置
 
 - `config.py`:RSS 源、关键词、邮件;敏感项放 `config.local.py`(已 gitignore)
-- AI 相关环境变量(CI Secrets):`AI_PROVIDER/AI_MODEL/AI_API_KEY/AI_BASE_URL`、
-  `KIMI_*`、`NOTION_*`、`TG_LIT_*`、`APS_HTTP_*`(私有全文源)
+- 文本 AI 在 Actions 固定使用 `KIMI_API_KEY` + `k3.1-pro` + `AI_REASONING_EFFORT=low`，
+  Base URL 为 `https://api.kimi.com/coding`；其他环境变量:`NOTION_*`、`TG_LIT_*`、
+  `APS_HTTP_*`(私有全文源)。邮件使用 `EMAIL_SENDER/EMAIL_PASSWORD`，默认收件人见
+  `config.py`，可用 `EMAIL_RECIPIENTS` 覆盖。
 - 细节见 [README_CONFIG.md](README_CONFIG.md) 与 [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)
 
 ## 目录结构

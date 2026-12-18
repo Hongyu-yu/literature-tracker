@@ -54,13 +54,11 @@ jobs:
 
       - name: Generate daily pages
         env:
-          AI_API_KEY: ${{ secrets.AI_API_KEY }}
-          AI_PROVIDER: ${{ secrets.AI_PROVIDER }}
-          AI_MODEL: ${{ secrets.AI_MODEL }}
-          AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
-          OPENROUTER_BASE_URL: ${{ secrets.AI_BASE_URL }}
-          KIMI_API_KEY: ${{ secrets.KIMI_API_KEY }}
-          KIMI_BASE_URL: ${{ secrets.KIMI_BASE_URL }}
+          AI_API_KEY: ${{ secrets.KIMI_API_KEY }}
+          AI_PROVIDER: kimi
+          AI_MODEL: k3.1-pro
+          KIMI_BASE_URL: https://api.kimi.com/coding
+          AI_REASONING_EFFORT: low
           AI_RESPONSE_JSON: "1"
           # 同 fetch.yml：批量输出远超 OpenRouterProvider 的 4096 默认值
           AI_MAX_TOKENS: "16384"

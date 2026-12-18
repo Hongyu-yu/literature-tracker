@@ -41,6 +41,15 @@ DAILY_PHYSICS_TERMS: Tuple[str, ...] = (
     'photonic crystal', 'electron tomography',
 )
 
+MAGNETIC_TERMS: Tuple[str, ...] = (
+    'magnetic', 'magnetism', 'magnetization', 'magnetoelectric', 'magnetoresistance',
+    'ferromagnet', 'antiferromagnet', 'ferrimagnet', 'altermagnet', 'multiferroic',
+    'spin', 'magnon', 'skyrmion', 'spintronics', 'spintronic', 'curie temperature',
+    'neel temperature', 'néel temperature', 'exchange interaction',
+    '磁性', '磁化', '磁电', '磁阻', '铁磁', '反铁磁', '亚铁磁', '交错磁', '多铁',
+    '自旋', '磁振子', '斯格明子', '自旋电子学', '居里温度', '奈尔温度', '交换相互作用',
+)
+
 CHEMISTRY_TERMS: Tuple[str, ...] = (
     'chemical', 'chemistry', 'molecule', 'molecular', 'catalyst', 'catalysis', 'electrochem',
     'reaction mechanism', 'reaction network', 'spectroscopy', 'photochemistry', 'surface chemistry',
@@ -271,6 +280,10 @@ def analyze_focus(item: Mapping[str, Any]) -> Dict[str, bool]:
 
 def is_target_domain(item: Mapping[str, Any]) -> bool:
     return analyze_focus(item)['target_domain']
+
+
+def is_magnetic(item: Mapping[str, Any]) -> bool:
+    return not analyze_focus(item)['hard_offtopic'] and _has_any(_item_text(item), MAGNETIC_TERMS)
 
 
 def is_hard_offtopic(item: Mapping[str, Any]) -> bool:

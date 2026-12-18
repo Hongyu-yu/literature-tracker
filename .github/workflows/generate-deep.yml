@@ -79,10 +79,11 @@ jobs:
       # corrected arxiv_tier2_<date>.json candidates that run_deep then enriches SAME run.
       - name: Generate daily pages (writes tier2 candidates)
         env:
-          AI_API_KEY: ${{ secrets.AI_API_KEY }}
-          AI_PROVIDER: aigw
-          AI_MODEL: gpt-5.5
-          AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
+          AI_API_KEY: ${{ secrets.KIMI_API_KEY }}
+          AI_PROVIDER: kimi
+          AI_MODEL: k3.1-pro
+          KIMI_BASE_URL: https://api.kimi.com/coding
+          AI_REASONING_EFFORT: low
           AI_TIMEOUT_SECONDS: "300"
           AI_RESPONSE_JSON: "1"
           # 日报/周报的每篇输出 = 中文标题 + 摘要 + 亮点 + method_point/related_work/
@@ -110,10 +111,11 @@ jobs:
       # sole writer of arxiv_core_<date>.json (deep_analysis/image/poster_elements) — no clobber.
       - name: Run deep pipeline (enrich arxiv_core/aps)
         env:
-          AI_API_KEY: ${{ secrets.AI_API_KEY }}
-          AI_PROVIDER: aigw
-          AI_MODEL: gpt-5.5
-          AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
+          AI_API_KEY: ${{ secrets.KIMI_API_KEY }}
+          AI_PROVIDER: kimi
+          AI_MODEL: k3.1-pro
+          KIMI_BASE_URL: https://api.kimi.com/coding
+          AI_REASONING_EFFORT: low
           IMAGE_API_KEY: ${{ secrets.AI_API_KEY }}
           IMAGE_API_BASE: ${{ secrets.AI_BASE_URL }}
           APS_HTTP_BASE: ${{ secrets.APS_HTTP_BASE }}
@@ -130,10 +132,11 @@ jobs:
         run: python run_deep.py
       - name: Backfill daily Top-12 posters
         env:
-          AI_API_KEY: ${{ secrets.AI_API_KEY }}
-          AI_PROVIDER: aigw
-          AI_MODEL: gpt-5.5
-          AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
+          AI_API_KEY: ${{ secrets.KIMI_API_KEY }}
+          AI_PROVIDER: kimi
+          AI_MODEL: k3.1-pro
+          KIMI_BASE_URL: https://api.kimi.com/coding
+          AI_REASONING_EFFORT: low
           IMAGE_API_KEY: ${{ secrets.AI_API_KEY }}
           IMAGE_API_BASE: ${{ secrets.AI_BASE_URL }}
           IMAGE_TIMEOUT_SECONDS: "600"
@@ -144,10 +147,11 @@ jobs:
       # 这步扫「有深读但缺图」的条目，复用已存 elements 只补图(不重跑深读)，限量防超时。
       - name: Backfill missing posters (image-only, reuse cached elements)
         env:
-          AI_API_KEY: ${{ secrets.AI_API_KEY }}
-          AI_PROVIDER: aigw
-          AI_MODEL: gpt-5.5
-          AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
+          AI_API_KEY: ${{ secrets.KIMI_API_KEY }}
+          AI_PROVIDER: kimi
+          AI_MODEL: k3.1-pro
+          KIMI_BASE_URL: https://api.kimi.com/coding
+          AI_REASONING_EFFORT: low
           IMAGE_API_KEY: ${{ secrets.AI_API_KEY }}
           IMAGE_API_BASE: ${{ secrets.AI_BASE_URL }}
           IMAGE_TIMEOUT_SECONDS: "600"

@@ -183,7 +183,7 @@ def _parse_recipients(raw, default: list) -> list:
     if isinstance(raw, (list, tuple, set)):
         parts = [str(x) for x in raw]
     else:
-        parts = re.split(r"[,;\s]+", str(raw or ""))
+        parts = re.split(r"[,;，；\s]+", str(raw or ""))
     seen, out = set(), []
     for part in parts:
         addr = part.strip().strip("<>").strip()
@@ -199,7 +199,12 @@ def _parse_recipients(raw, default: list) -> list:
 _local_email_config = _LOCAL_CONFIG.get("EMAIL_CONFIG", {}) or {}
 
 # 默认收件人；用 EMAIL_RECIPIENTS 环境变量/Secret 覆盖（逗号分隔，可配多个）
-DEFAULT_EMAIL_RECIPIENTS = ["594836947@qq.com"]
+DEFAULT_EMAIL_RECIPIENTS = [
+    "594836947@qq.com",
+    "huyinze4664@gmail.com",
+    "pigmike6@gmail.com",
+    "23300190005@m.fudan.edu.cn",
+]
 
 EMAIL_CONFIG = {
     # 多收件人：EMAIL_RECIPIENTS > config.local.py > 代码默认值
@@ -232,13 +237,11 @@ _local_ai_config = _LOCAL_CONFIG.get("AI_CONFIG", {}) or {}
 
 AI_CONFIG = {
     "enabled": True,
-    # provider 可选: aigw（默认，OpenAI-compatible gateway）、kimi、gemini、openrouter
-    # Fallback / 回退 Kimi 配置: 将下行改为 "kimi" 即可切回
-    # "provider": _local_ai_config.get("provider") or os.environ.get("AI_PROVIDER", "kimi"),
+    # provider 可选: kimi（默认，Kimi Code 订阅）、aigw、gemini、openrouter
     # 注意用 `or` 而不是 os.environ.get(key, default)：GitHub 对**已声明但为空**的
     # secret 会注入空字符串，此时 key 是存在的，get 的默认值根本不会生效，
     # provider 会变成 ""，build_provider 于是走到完全不同的客户端上。
-    "provider": _local_ai_config.get("provider") or (os.environ.get("AI_PROVIDER") or "").strip() or "aigw",
+    "provider": _local_ai_config.get("provider") or (os.environ.get("AI_PROVIDER") or "").strip() or "kimi",
     # API key：优先 AI_API_KEY，其次 KIMI_API_KEY，再其次 GEMINI_API_KEY（运行时注入，不可硬编码）
     "api_key": (
         _local_ai_config.get("api_key")
@@ -247,16 +250,11 @@ AI_CONFIG = {
         or os.environ.get("GEMINI_API_KEY")
         or ""
     ),
-    # model：aigw 默认 gpt-5.5
-    # Fallback / 回退 Kimi 配置: "kimi-k2-turbo-preview"
-    # "model": _local_ai_config.get("model") or os.environ.get("AI_MODEL", "kimi-k2-turbo-preview"),
-    "model": _local_ai_config.get("model") or (os.environ.get("AI_MODEL") or "").strip() or "gpt-5.5",
-    # base_url：aigw gateway；切回 Kimi 时可删除此行（Kimi 用 KIMI_BASE_URL）
-    # Fallback / 回退: "https://supercodex.space/v1"
+    "model": _local_ai_config.get("model") or (os.environ.get("AI_MODEL") or "").strip() or "k3.1-pro",
     "base_url": (_local_ai_config.get("base_url")
                  or (os.environ.get("AI_BASE_URL") or "").strip()
-                 or (os.environ.get("OPENROUTER_BASE_URL") or "").strip()
-                 or "https://aigw.sotatts.online/v1"),
+                 or (os.environ.get("KIMI_BASE_URL") or "").strip()
+                 or "https://api.kimi.com/coding"),
 }
 
 # 去重配置

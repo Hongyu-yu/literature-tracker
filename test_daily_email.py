@@ -297,6 +297,23 @@ def test_pure_physics_goes_to_the_compact_other_list_not_the_cards():
     assert "交叉 1 篇" in html and "共 2 篇" in html
 
 
+def test_non_ai_magnetic_papers_have_a_dedicated_email_section():
+    magnetic = _pure_physics_item(
+        title="Antiferromagnetic order in a van der Waals crystal",
+        title_zh="范德华晶体中的反铁磁有序",
+        journal="Nature Physics",
+        link="https://arxiv.org/abs/2601.00010",
+    )
+    summary = {"overview": "概览", "full_list": [_cross_item(), magnetic, _pure_physics_item()]}
+    _, html = daily_email.build_daily_email_html(summary, DAY, SITE)
+    assert "🧲 磁性重要文献（非 AI）" in html
+    assert "非 AI 磁性 1 篇" in html
+    magnetic_section = html.split("🧲 磁性重要文献（非 AI）", 1)[1].split("🧲 其他物理 / 材料进展", 1)[0]
+    assert "范德华晶体中的反铁磁有序" in magnetic_section
+    assert "Nature Physics" in magnetic_section
+    assert "笼目超导体中的拓扑配对密度波" not in magnetic_section
+
+
 def test_cards_explain_why_each_paper_is_relevant():
     summary = {"overview": "概览", "full_list": [
         _cross_item(cross_reason="等变神经网络势用于铁电钙钛矿的极化翻转模拟"),

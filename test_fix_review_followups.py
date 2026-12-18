@@ -57,9 +57,9 @@ def test_empty_ai_secrets_fall_back_to_defaults():
     """已声明但为空的 secret 会被注入空字符串，此时必须回落到默认值。"""
     try:
         cfg = _reload_config({"AI_PROVIDER": "", "AI_MODEL": "", "AI_BASE_URL": ""})
-        assert cfg.AI_CONFIG["provider"] == "aigw", cfg.AI_CONFIG["provider"]
-        assert cfg.AI_CONFIG["model"] == "gpt-5.5", cfg.AI_CONFIG["model"]
-        assert cfg.AI_CONFIG["base_url"].startswith("http"), cfg.AI_CONFIG["base_url"]
+        assert cfg.AI_CONFIG["provider"] == "kimi", cfg.AI_CONFIG["provider"]
+        assert cfg.AI_CONFIG["model"] == "k3.1-pro", cfg.AI_CONFIG["model"]
+        assert cfg.AI_CONFIG["base_url"] == "https://api.kimi.com/coding", cfg.AI_CONFIG["base_url"]
     finally:
         import config
         importlib.reload(config)
