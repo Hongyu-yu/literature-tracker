@@ -36,6 +36,15 @@
     "journal": "ScienceDirect"
   },
   {
+    "title": "Polaron transport in TiO 2 from machine learning molecular dynamics",
+    "title_zh": "文献研究：Polaron transport in TiO 2 from machine learning molecular dynamics",
+    "summary": "Polaron transport in TiO 2 from machine learning molecular dynamics",
+    "abstract": "npj Computational Materials, Published online: 17 December 2026; doi:10.1038/s41524-026-02415-0 Polaron transport in TiO 2 from machine learning molecular dynamics",
+    "category": "AI×化学·材料",
+    "link": "https://www.nature.com/articles/s41524-026-02415-0",
+    "journal": "npj Computational Materials"
+  },
+  {
     "title": "Resolving Grain-Boundary Migration Kinetics in Nanocrystalline Metals through Machine Learning",
     "title_zh": "通过机器学习解决纳米晶金属中的晶界迁移动力学",
     "summary": "变形过程中的晶界 (GB) 迁移通常是根据平均晶粒尺寸的变化来推断的，这掩盖了单个晶界的动力学。在这里，我们介绍了一种集成 GB 分割、时间跟踪和图像配准的机器学习辅助框架，可直接从原位透射电子显微镜 (TEM) 视频中量化 GB 迁移。对纳米晶 Ni 和 Al 薄膜中超过 5,500 个 GB 轨迹的分析表明，在加载瞬态期间，Ni 中的 GB 迁移速度随着应变率的降低而降低，并在重新加载时增加，而 Al 中的 GB 迁移速度则保持相对恒定。",
@@ -168,15 +177,6 @@
     "abstract": "arXiv:2609.05709v3 Announce Type: replace Abstract: The Smooth Overlap of Atomic Positions (SOAP) descriptor is a widely adopted representation of atomic environments in molecular machine learning, but the cost of evaluating it and its derivatives remains a principal bottleneck of SOAP-based interatomic potentials, particularly at the large radial and angular basis sizes demanded by multi-species condensed-phase environments. We present textttcuSOAP, a GPU-accelerated generator of atom-wise SOAP vectors and their analytic derivatives. Built on PyTorch, textttcuSOAP evaluates the projection coefficients and their Cartesian gradients for Gaussian-type-orbital and polynomial radial bases through fused CUDA and Triton kernels that eliminate the multi-gigabyte intermediates of a naive tensor formulation. The package is a drop-in replacement for the CPU-based reference textttDScribe, reproducing its constructor signature, feature ordering, and output to within sim10⁻⁶. On an NVIDIA Grace--Blackwell (GB200) node, a single GPU generates the descriptor and its Jacobian for a 1000-molecule water cluster 13× to 227× faster than textttDScribe across the (nₘₐₓ, lₘₐₓ) hyperparameter map, with the speedup growing with the angular band limit lₘₐₓ. Descriptor-only generation scales nearly linearly, as t propto n¹.³⁴, up to a million-atom water cluster, which is processed in 20.4s on one GPU and in 5.7s on the node's four GPUs, a parallel efficiency of sim90%. For a seven-species high-entropy alloy, whose descriptor is more than an order of magnitude longer than that of water, textttcuSOAP remains up to 49× faster than textttDScribe. These results bring on-the-fly SOAP evaluation for large-scale condensed-phase simulation within reach.",
     "category": "AI×化学·材料",
     "link": "https://arxiv.org/abs/2609.05709",
-    "journal": "arXiv"
-  },
-  {
-    "title": "FieldForge: A Pretraining and Post-Training Framework for Flow-Based Crystal Generation",
-    "title_zh": "FieldForge：基于流的晶体生成的预训练和训练后框架",
-    "summary": "在保持新颖性的同时生成热力学竞争晶体仍然是材料发现的核心挑战。为了应对这一挑战，我们推出了 FieldForge，这是一种基于流程的训练框架，它将预训练 (PT)、监督微调 (SFT) 和强化学习 (RL) 统一在一个单晶发生器中。预训练将支持可变原子计数的 Transformer 与流匹配相结合，同时在整个生成过程中尊重晶体几何形状。然后，SFT 通过受控数据选择来调整预训练的生成分布，为 RL 准备生成器，而无需引入额外的训练结构。",
-    "abstract": "arXiv:2612.26436v1 Announce Type: new Abstract: Generating thermodynamically competitive crystals while retaining novelty remains a central challenge in materials discovery. To address this challenge, we present FieldForge, a flow-based training framework that unifies pretraining (PT), supervised fine-tuning (SFT), and reinforcement learning (RL) within a single crystal generator. Pretraining combines a Transformer supporting variable atom counts with flow matching, while respecting crystal geometry throughout the generative process. SFT then adapts the pretrained generative distribution through controlled data selection, preparing the generator for RL without introducing additional training structures. RL uses a GRPO-inspired critic-free policy update to refine the same velocity field using stability, novelty, and diversity rewards, with stability estimates provided by an interatomic potential. On the MP-20 track of LeMat-GenBench, the pretrained FieldForge model achieves state-of-the-art stable-unique-novel (SUN) and metastable-unique-novel (MSUN) rates, combining thermodynamic quality with uniqueness and novelty. SFT followed by RL further improves generation performance on both MP-20 and Alex-MP-20, demonstrating the effectiveness of the complete training framework. Generated crystals match 55 ICSD-linked Materials Project entries absent from MP-20. Property calculations identify three candidates with promising mechanical, dielectric, or electronic transport properties.",
-    "category": "铁电·极化",
-    "link": "https://arxiv.org/abs/2612.26436",
     "journal": "arXiv"
   }
 ]
