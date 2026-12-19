@@ -1,5 +1,14 @@
 [
   {
+    "title": "Generalizable Equivariant Diffusion Models for Non-Abelian Lattice Gauge Theory",
+    "title_zh": "非阿贝尔晶格规范理论的可推广等变扩散模型",
+    "summary": "作者：Gert Aarts、Diaa E. Habibi、Andreas Ipp、David I. Müller、Thomas R. Ranner、Lingxiao Wang、Wei Wang 和 Qitianteng Zhu 我们证明规范等变扩散模型可以使用 Metropolis 调整退火 Langevin 算法准确地模拟非阿贝尔晶格规范理论的物理过程，如二维 U(2) 和 SU(2) 规范理论中的计算所示。我们的网络架构基于...... [Phys。莱特牧师。",
+    "abstract": "Author(s): Gert Aarts, Diaa E. Habibi, Andreas Ipp, David I. Müller, Thomas R. Ranner, Lingxiao Wang, Wei Wang, and Qianteng Zhu We demonstrate that gauge equivariant diffusion models can accurately model the physics of non-Abelian lattice gauge theory using the Metropolis-adjusted annealed Langevin algorithm, as exemplified by computations in two-dimensional U(2) and SU(2) gauge theories. Our network architecture is based on… [Phys. Rev. Lett. 137, 251905] Published Fri Dec 18, 2026",
+    "category": "AI×物理",
+    "link": "http://link.aps.org/doi/10.1103/lhpb-v7q7",
+    "journal": "Phys. Rev. Lett."
+  },
+  {
     "title": "Tabular foundation models for multi-objective Bayesian optimization in materials design",
     "title_zh": "材料设计中多目标贝叶斯优化的表格基础模型",
     "summary": "在这项工作中，我们使用两个表格基础模型 TabPFN-3.5 和 EpICL 作为材料设计中多目标贝叶斯优化的替代模型。通过将这些模型与三个通用原子间势的嵌入相结合，我们利用预训练来表示材料并预测其特性。通过 EpICL，我们分别估计了认知和任意对预测不确定性的贡献，并使用前者来识别其评估可能扩展帕累托前沿的材料。我们考虑了帕累托前沿已知的 12 个问题。",
@@ -7,15 +16,6 @@
     "category": "AI×化学·材料",
     "link": "https://arxiv.org/abs/2612.27987",
     "journal": "arXiv"
-  },
-  {
-    "title": "Graph Neural Networks Meet Quantum Chemistry: Geometry- Aware 3D GNNs for Predicting HOMO–LUMO Gaps in the QM9 Benchmark",
-    "title_zh": "图神经网络遇上量子化学：几何感知 3D GNN 用于预测 QM9 基准中的 HOMO-LUMO 间隙",
-    "summary": "背景 HOMO-LUMO 能隙控制着光激发、动力学稳定性和氧化还原行为，是量子化学机器学习的标准目标。 QM9 结果通常被报告为随机分割的一个错误，这留下了哪些几何信息可以降低误差以及增益是否能够在训练范围之外的看不见的支架或间隙中幸存下来。结果我通过几何-SMILES一致性检查（保留了 133 885 个分子中的 132 295 个分子）策划了 QM9，并构建了一个受控消融 GeoMPNN，其中一个消息传递主干接收键长，一个 5 Å 的空间半径图，依次为键角和二面角。",
-    "abstract": "Background The HOMO–LUMO gap governs optical excitation, kinetic stability and redox behavior, and is a standard target of quantum-chemical machine learning. QM9 results are usually reported as one error on a random split, which leaves open which geometric information lowers the error and whether the gain survives unseen scaffolds or gaps outside the training range.Results I curated QM9 with a geometry–SMILES consistency check (132 295 of 133 885 molecules retained) and built a controlled ablation, GeoMPNN, in which one message-passing backbone receives bond lengths, a 5 Å through-space radius graph, bond angles and dihedral angles in turn. Models were compared on random, scaffold and gap-extrapolation splits against seven classical baselines, four 2D graph networks and the equivariant PaiNN. On the scaffold split, the 2D model reached a mean absolute error (MAE) of 136.2 ± 3.7 meV. Bond lengths lowered it to 116.4 meV and through-space convolution to 91.9 meV; the full model reached 87.4 ± 1.8 meV (35.8% lower; Wilcoxon p < 0.001), within 2 meV of PaiNN (85.5 ± 1.7 meV), against 237.1 meV for the best descriptor model. Bond-angle statistics did not help. Gains were largest for esters and acids, amines, hydroxyl groups and strained small rings (39–49%). Under gap extrapolation all models kept their predictions inside the training range, errors rose to 567–608 meV and geometry no longer helped. Integrated Gradients attributions of the geometric model agreed better with occlusion than those of the 2D model (median Spearman ρ 0.48 versus 0.22).Conclusions For the gap, most of the value of 3D input comes from interatomic distances, non-bonded ones in particular. The benefit extends to unseen scaffolds but not to gaps beyond the training range, so extrapolation tests should accompany scaffold splits.Scientific Contribution: This study isolates, within one architecture and training budget, the contribution of each level of geometric information to HOMO–LUMO gap prediction under three increasingly strict splits. It shows that an invariant distance-based model matches an equivariant network on unseen scaffolds with one third of its GPU memory, and that neither extrapolates in gap space. Data splits and code are released.",
-    "category": "AI×物理",
-    "link": "https://www.researchsquare.com/article/rs-11933516/latest",
-    "journal": "Preprints"
   },
   {
     "title": "Configurational clustering before first principles labeling enables compact machine-learning interatomic potential datasets",
@@ -51,6 +51,42 @@
     "abstract": "arXiv:2609.00915v2 Announce Type: replace Abstract: Materials graph neural networks must often transfer to chemical regions weakly represented in training data. Such transfer can rely on predefined relations among elements or supervised evidence from target-containing structures, but these pathways are usually entangled. Here, held-out-element splits and incremental target support separate their roles. Without target-containing training structures, formation-energy errors depend strongly on the element representation, particularly for H, O and F. Matched perturbations show that representation-induced sharing matters beyond input dimension or numerical form, while a label-free similarity-graph prior reduces selected zero-shot errors. Adding a few target-containing structures sharply lowers errors and contracts differences among one-hot, k-hot and continuous inputs across ALIGNN and CGCNN. Calibration explains only part of this recovery, and freezing the initial element projection preserves most gains in five of six ALIGNN splits. Target support therefore shifts chemical transfer from reliance on static element relations toward learning from target-containing environments.",
     "category": "AI×化学·材料",
     "link": "https://arxiv.org/abs/2609.00915",
+    "journal": "arXiv"
+  },
+  {
+    "title": "Graph Neural Networks Meet Quantum Chemistry: Geometry- Aware 3D GNNs for Predicting HOMO–LUMO Gaps in the QM9 Benchmark",
+    "title_zh": "图神经网络遇上量子化学：几何感知 3D GNN 用于预测 QM9 基准中的 HOMO-LUMO 间隙",
+    "summary": "背景 HOMO-LUMO 能隙控制着光激发、动力学稳定性和氧化还原行为，是量子化学机器学习的标准目标。 QM9 结果通常被报告为随机分割的一个错误，这留下了哪些几何信息可以降低误差以及增益是否能够在训练范围之外的看不见的支架或间隙中幸存下来。结果我通过几何-SMILES一致性检查（保留了 133 885 个分子中的 132 295 个分子）策划了 QM9，并构建了一个受控消融 GeoMPNN，其中一个消息传递主干接收键长，一个 5 Å 的空间半径图，依次为键角和二面角。",
+    "abstract": "Background The HOMO–LUMO gap governs optical excitation, kinetic stability and redox behavior, and is a standard target of quantum-chemical machine learning. QM9 results are usually reported as one error on a random split, which leaves open which geometric information lowers the error and whether the gain survives unseen scaffolds or gaps outside the training range.Results I curated QM9 with a geometry–SMILES consistency check (132 295 of 133 885 molecules retained) and built a controlled ablation, GeoMPNN, in which one message-passing backbone receives bond lengths, a 5 Å through-space radius graph, bond angles and dihedral angles in turn. Models were compared on random, scaffold and gap-extrapolation splits against seven classical baselines, four 2D graph networks and the equivariant PaiNN. On the scaffold split, the 2D model reached a mean absolute error (MAE) of 136.2 ± 3.7 meV. Bond lengths lowered it to 116.4 meV and through-space convolution to 91.9 meV; the full model reached 87.4 ± 1.8 meV (35.8% lower; Wilcoxon p < 0.001), within 2 meV of PaiNN (85.5 ± 1.7 meV), against 237.1 meV for the best descriptor model. Bond-angle statistics did not help. Gains were largest for esters and acids, amines, hydroxyl groups and strained small rings (39–49%). Under gap extrapolation all models kept their predictions inside the training range, errors rose to 567–608 meV and geometry no longer helped. Integrated Gradients attributions of the geometric model agreed better with occlusion than those of the 2D model (median Spearman ρ 0.48 versus 0.22).Conclusions For the gap, most of the value of 3D input comes from interatomic distances, non-bonded ones in particular. The benefit extends to unseen scaffolds but not to gaps beyond the training range, so extrapolation tests should accompany scaffold splits.Scientific Contribution: This study isolates, within one architecture and training budget, the contribution of each level of geometric information to HOMO–LUMO gap prediction under three increasingly strict splits. It shows that an invariant distance-based model matches an equivariant network on unseen scaffolds with one third of its GPU memory, and that neither extrapolates in gap space. Data splits and code are released.",
+    "category": "AI×物理",
+    "link": "https://www.researchsquare.com/article/rs-11933516/latest",
+    "journal": "Preprints"
+  },
+  {
+    "title": "Generative Diffusion Surrogate for Atomistic Cyclic Fracture at SiC-SiC Bonded Interfaces",
+    "title_zh": "SiC-SiC 键合界面原子循环断裂的生成扩散替代",
+    "summary": "碳化硅 (SiC) 键合对于先进功率和高温电子器件的制造至关重要，但利用分子动力学 (MD) 预测重复负载下键合 SiC-SiC 界面的断裂仍然非常昂贵。我们开发了一种基于扩散的生成机器学习框架，该框架仅以初始微观结构的图像为条件，预测循环拉伸载荷下多晶 SiC-SiC 粘合结构的原子级裂纹演化。 100 个 MD 模型的数据集（包括 10 个晶粒结构，每个晶粒结构有 10 个空隙位置）在 0 到 0.12 应变之间的四个加载周期进行了模拟。",
+    "abstract": "arXiv:2612.27316v1 Announce Type: new Abstract: Silicon carbide (SiC) bonding is critical to the fabrication of advanced power and high-temperature electronics, yet predicting fracture at bonded SiC-SiC interfaces under repeated loading remains prohibitively expensive with molecular dynamics (MD). We develop a diffusion-based generative machine learning framework that predicts atomic-scale crack evolution in polycrystalline SiC-SiC bonded structures under cyclic tensile loading, conditioned solely on an image of the initial microstructure. A dataset of 100 MD models, comprising 10 grain structures each with 10 void placements, was simulated over four loading cycles between 0 and 0.12 strain. An image-processing tool was developed to convert atomic configurations into images that distinguish grains, grain boundaries and cracks. Trained on these images, the diffusion model generates all 17 frames of the loading history in a single pass. On held-out test models, it reproduces the opening of interfacial cracks at peak strain, their closure upon unloading and the progressive broadening of grain boundary regions over successive cycles, with an overall mean structural similarity index (SSIM) of approximately 0.77 and a mean squared error (MSE) of approximately 0.023 relative to MD. Prediction error is largest at peak-strain frames, where crack opening is greatest. These results demonstrate that generative diffusion models can serve as a rapid surrogate for atomistic simulation when screening microstructures of bonded wide-bandgap semiconductor interfaces.",
+    "category": "AI×化学·材料",
+    "link": "https://arxiv.org/abs/2612.27316",
+    "journal": "arXiv"
+  },
+  {
+    "title": "NOMUS-preview, A Neural Operator Model for Universal Simulation",
+    "title_zh": "NOMUS-preview，用于通用仿真的神经算子模型",
+    "summary": "构建跨流体动力学、固体力学、材料科学、波传播、颗粒流和等离子体物理学的通用物理基础模型仍然很困难：物理输入跨越异构空间表示，动力学耦合多尺度相互作用，严格的精度约束与吞吐量竞争。我们推出 NOMUS-preview，这是一种通用物理计算框架，它将神经物理核心与多路径数值协作引擎相结合。神经核心具有大约 3B 个参数，跨 24 个混合层的隐藏维度为 2,048。六个异构编码器将不同的输入模态映射到统一的物理潜在空间，同时保留几何和拓扑；",
+    "abstract": "arXiv:2612.27896v1 Announce Type: new Abstract: Building a universal physical foundation model across fluid dynamics, solid mechanics, materials science, wave propagation, granular flow, and plasma physics remains difficult: physical inputs span heterogeneous spatial representations, dynamics couple multiscale interactions, and strict accuracy constraints compete with throughput. We present NOMUS-preview, a universal physical computation framework that combines a neural physics core with a multi-path numerical collaboration engine. The neural core has approximately 3B parameters with a hidden dimension of 2,048 across 24 hybrid layers. Six heterogeneous encoders map distinct input modalities into a unified physical latent space while preserving geometry and topology; four parallel branches (multiscale neural operators, spatial attention, selective temporal state space models, and physics coupling) advance the latent dynamics, followed by multiscale decoders, physics consistency modules, and residual and uncertainty heads. A two-stage physics-aware router schedules four computation paths, namely parameterized response reuse, direct neural inference, residual-driven local numerical refinement, and standalone numerical solving, supported by adaptive time integration and a multi-stream mixed-precision GPU runtime for full FP64 host delivery. We evaluate NOMUS-preview on a single consumer GPU across 11 benchmark families and 98 measured operating points. Under tight error control or improved accuracy relative to official baselines, NOMUS-preview achieves multi-fold to order-of-magnitude end-to-end speedups for forward simulation, sub-micrometer error convergence with complete decision agreement in inverse design, and matched DFT accuracy against strict independent references. Same-device measurements and cross-device references are reported under strictly separated protocols.",
+    "category": "AI×物理",
+    "link": "https://arxiv.org/abs/2612.27896",
+    "journal": "arXiv"
+  },
+  {
+    "title": "Combining Neural Networks and Physics-Based Analysis for Elemental Identification in X-Ray Fluorescence Spectra",
+    "title_zh": "结合神经网络和基于物理的分析进行 X 射线荧光光谱中的元素识别",
+    "summary": "由于发射线重叠、信号微弱和探测器伪影，X 射线荧光 (XRF) 光谱中的元素识别可能具有挑战性。这项研究提出了一种结合合成光谱生成、深度学习和基于物理的光谱分析的方法。卷积神经网络 (CNN)、视觉变换器 (ViT) 和混合 CNN-ViT 在涵盖 1-16 keV 能量范围内 87 个元素的合成光谱上进行训练。在通用综合基准上，这三种架构的 micro-F1 分数分别为 0.870、0.877 和 0.876。该方法还对七个实验钢参考样品进行了评估。",
+    "abstract": "arXiv:2612.28409v1 Announce Type: cross Abstract: Elemental identification in X-ray fluorescence (XRF) spectra can be challenging due to overlapping emission lines, weak signals and detector artefacts. This study presents a method combining synthetic spectrum generation, deep learning and physics-based spectral analysis. A convolutional neural network (CNN), a Vision Transformer (ViT) and a hybrid CNN-ViT were trained on synthetic spectra covering 87 elements in the energy range of 1-16 keV. On a common synthetic benchmark, the three architectures achieved micro-F1 scores of 0.870, 0.877 and 0.876, respectively. The method was also evaluated on seven experimental steel reference samples. Peak and shoulder detection, combined with physical verification, provided additional information for identifying characteristic emission lines and spectral artefacts. Ambiguous interpretations were retained for user review. A collective supervision method was developed to analyse campaigns of comparable spectra. On a separate synthetic test set, applying the proposed corrections increased the detectable micro-F1 score of the ViT from 0.894 to 0.943, precision from 0.936 to 0.988 and recall from 0.856 to 0.902. These results highlight the potential of combining neural networks with physical knowledge and information from multiple measurements. Further experimental validation is needed to assess the reliability of the method across different materials and measurement conditions.",
+    "category": "AI×物理",
+    "link": "https://arxiv.org/abs/2612.28409",
     "journal": "arXiv"
   },
   {
@@ -99,30 +135,12 @@
     "journal": "arXiv"
   },
   {
-    "title": "Generative Diffusion Surrogate for Atomistic Cyclic Fracture at SiC-SiC Bonded Interfaces",
-    "title_zh": "SiC-SiC 键合界面原子循环断裂的生成扩散替代",
-    "summary": "碳化硅 (SiC) 键合对于先进功率和高温电子器件的制造至关重要，但利用分子动力学 (MD) 预测重复负载下键合 SiC-SiC 界面的断裂仍然非常昂贵。我们开发了一种基于扩散的生成机器学习框架，该框架仅以初始微观结构的图像为条件，预测循环拉伸载荷下多晶 SiC-SiC 粘合结构的原子级裂纹演化。 100 个 MD 模型的数据集（包括 10 个晶粒结构，每个晶粒结构有 10 个空隙位置）在 0 到 0.12 应变之间的四个加载周期进行了模拟。",
-    "abstract": "arXiv:2612.27316v1 Announce Type: new Abstract: Silicon carbide (SiC) bonding is critical to the fabrication of advanced power and high-temperature electronics, yet predicting fracture at bonded SiC-SiC interfaces under repeated loading remains prohibitively expensive with molecular dynamics (MD). We develop a diffusion-based generative machine learning framework that predicts atomic-scale crack evolution in polycrystalline SiC-SiC bonded structures under cyclic tensile loading, conditioned solely on an image of the initial microstructure. A dataset of 100 MD models, comprising 10 grain structures each with 10 void placements, was simulated over four loading cycles between 0 and 0.12 strain. An image-processing tool was developed to convert atomic configurations into images that distinguish grains, grain boundaries and cracks. Trained on these images, the diffusion model generates all 17 frames of the loading history in a single pass. On held-out test models, it reproduces the opening of interfacial cracks at peak strain, their closure upon unloading and the progressive broadening of grain boundary regions over successive cycles, with an overall mean structural similarity index (SSIM) of approximately 0.77 and a mean squared error (MSE) of approximately 0.023 relative to MD. Prediction error is largest at peak-strain frames, where crack opening is greatest. These results demonstrate that generative diffusion models can serve as a rapid surrogate for atomistic simulation when screening microstructures of bonded wide-bandgap semiconductor interfaces.",
-    "category": "AI×化学·材料",
-    "link": "https://arxiv.org/abs/2612.27316",
-    "journal": "arXiv"
-  },
-  {
-    "title": "NOMUS-preview, A Neural Operator Model for Universal Simulation",
-    "title_zh": "NOMUS-preview，用于通用仿真的神经算子模型",
-    "summary": "构建跨流体动力学、固体力学、材料科学、波传播、颗粒流和等离子体物理学的通用物理基础模型仍然很困难：物理输入跨越异构空间表示，动力学耦合多尺度相互作用，严格的精度约束与吞吐量竞争。我们推出 NOMUS-preview，这是一种通用物理计算框架，它将神经物理核心与多路径数值协作引擎相结合。神经核心具有大约 3B 个参数，跨 24 个混合层的隐藏维度为 2,048。六个异构编码器将不同的输入模态映射到统一的物理潜在空间，同时保留几何和拓扑；",
-    "abstract": "arXiv:2612.27896v1 Announce Type: new Abstract: Building a universal physical foundation model across fluid dynamics, solid mechanics, materials science, wave propagation, granular flow, and plasma physics remains difficult: physical inputs span heterogeneous spatial representations, dynamics couple multiscale interactions, and strict accuracy constraints compete with throughput. We present NOMUS-preview, a universal physical computation framework that combines a neural physics core with a multi-path numerical collaboration engine. The neural core has approximately 3B parameters with a hidden dimension of 2,048 across 24 hybrid layers. Six heterogeneous encoders map distinct input modalities into a unified physical latent space while preserving geometry and topology; four parallel branches (multiscale neural operators, spatial attention, selective temporal state space models, and physics coupling) advance the latent dynamics, followed by multiscale decoders, physics consistency modules, and residual and uncertainty heads. A two-stage physics-aware router schedules four computation paths, namely parameterized response reuse, direct neural inference, residual-driven local numerical refinement, and standalone numerical solving, supported by adaptive time integration and a multi-stream mixed-precision GPU runtime for full FP64 host delivery. We evaluate NOMUS-preview on a single consumer GPU across 11 benchmark families and 98 measured operating points. Under tight error control or improved accuracy relative to official baselines, NOMUS-preview achieves multi-fold to order-of-magnitude end-to-end speedups for forward simulation, sub-micrometer error convergence with complete decision agreement in inverse design, and matched DFT accuracy against strict independent references. Same-device measurements and cross-device references are reported under strictly separated protocols.",
+    "title": "Minimizing the sampling budget for cavity-assisted nondestructive atom-number readout using Bayesian inference and unsupervised clustering",
+    "title_zh": "使用贝叶斯推理和无监督聚类最小化腔辅助无损原子数读出的采样预算",
+    "summary": "原子量子态的高保真、无损监测对于量子应用至关重要。将原子耦合到光学腔提供了这种测量的途径：原子腔耦合将腔内原子数印在腔传输光谱上，从而可以在最小干扰的情况下从传输光中推断出它。在这里，我们使用贝叶斯估计和无监督机器学习来量化足以以固定精度识别腔内原子数的随机采样失谐的最小数量。",
+    "abstract": "arXiv:2612.28549v1 Announce Type: cross Abstract: High-fidelity, nondestructive monitoring of atomic quantum states is crucial for quantum applications. Coupling atoms to an optical cavity provides a route to such measurement: the atom-cavity coupling imprints the intracavity atom number on the cavity transmission spectrum, allowing it to be inferred from the transmitted light with minimal disturbance. Here we quantify the minimum number of randomly sampled detunings sufficient to identify the intracavity atom number at a fixed accuracy using Bayesian estimation and unsupervised machine learning. For atom numbers (N=0,1,2) near the conditions of a recent experiment by Lukin's group~citeGrinkemeyer25, we find that several randomly sampled detunings reach (95%) accuracy and a few tens of samples reach (99.96%) accuracy with Bayesian estimation. The Bayesian decision is evaluated by Monte Carlo with 10⁴ simulated readouts per atom number, while the Chernoff asymptote describes the large-sample error decay. Unsupervised K-means clustering with a kernel density feature, which assumes no statistical model, requires a minimum number of sampling points of the same order as Bayesian estimation for atom-number discrimination. The sampling budgets are insensitive to parameter drift within the experimental uncertainties and decrease further in the good-cavity limit. In the weak-coupling limit, we find that the minimum sample number is approximately inversely proportional to the cooperativity.",
     "category": "AI×物理",
-    "link": "https://arxiv.org/abs/2612.27896",
-    "journal": "arXiv"
-  },
-  {
-    "title": "Exact 1D Nonlinear Solutions for Proton-Driven Plasma Wakefields",
-    "title_zh": "质子驱动等离子体尾场的精确一维非线性解决方案",
-    "summary": "由相对论质子束驱动的等离子体尾场的分析建模是优化先进的基于等离子体的加速方案的关键。在这里，我们提出了准静态近似下的一维非线性流体框架来描述由带正电的质子驱动器激发的尾流电势，该驱动器吸引背景电子进入密度压缩而不是驱逐它们。我们扩展了经典的一维非线性相对论等离子体尾场范式，以评估由强相对论质子列驱动的流体剖面与驱动器头部后面的共同移动距离。",
-    "abstract": "arXiv:2607.06458v5 Announce Type: replace Abstract: Analytical modeling of a plasma wakefield driven by a relativistic proton beam is key to optimizing advanced plasma-based acceleration schemes. Here, we present a 1D nonlinear fluid framework under the quasi-static approximation to describe the wake potential excited by a positively charged proton driver, which attracts background electrons into a density compression rather than expelling them. We extend the classical 1D nonlinear relativistic plasma wakefield paradigm to evaluate fluid profiles driven by intense relativistic proton trains versus co-moving distance behind the driver head. Using a two-bunch scheme, our piecewise-event integration model is cross-verified to high numerical accuracy (~10⁻¹¹ GV/m) against independent phase-space quadrature of cold-fluid solutions, confirming that interface boundary corners represent physical step discontinuities in the second potential derivative. Scaling to an N=100 cell ramped micro-bunch train with fixed 2π spacing, we resolve macroscopic phase accumulation and nonlinear detuning through exact cell-by-cell Hamiltonian work balances alongside two distinct envelope limits: initial quadratic coherent growth on the rising ramp and a constant post-train oscillation amplitude set identically by the conserved vacuum Hamiltonian invariant at the final bunch exit. Evaluating signed energy transfer per micro-bunch pinpoints the nonlinear phase-slippage thresholds where the train transitions from wake amplification to damping and re-phasing. Providing immediate 1D analytical benchmarks, this computationally inexpensive tool offers a reproducible finite-width, ramped-train baseline for verifying 1D fluid solvers and the wide-beam longitudinal limit of multi-dimensional particle-in-cell (PIC) codes. It also provides a tractable starting point for exploring asymmetric, custom-shaped driver profiles for transformer-ratio optimization.",
-    "category": "AI×物理",
-    "link": "https://arxiv.org/abs/2607.06458",
+    "link": "https://arxiv.org/abs/2612.28549",
     "journal": "arXiv"
   },
   {
@@ -144,39 +162,21 @@
     "journal": "arXiv"
   },
   {
+    "title": "Proximity-Induced Orbital Antiferromagnetism in Ising Superconductors",
+    "title_zh": "伊辛超导体中的邻近感应轨道反铁磁性",
+    "summary": "作者：G. A. Bobkov、V. A. Bobkov、T. Karabassov、I. V. Bobkova 和 A. A. Golubov 我们预测伊辛自旋轨道耦合超导体-反铁磁体异质结构中存在一种全新的超导态：邻近诱导轨道反铁磁性。在这种状态下，有序参数获得锁定到磁晶格的周期性相位调制，产生原子……[物理。莱特牧师。 137, 256003] 发布于 2026 年 12 月 18 日星期五",
+    "abstract": "Author(s): G. A. Bobkov, V. A. Bobkov, T. Karabassov, I. V. Bobkova, and A. A. Golubov We predict a fundamentally new superconducting state in superconductor-antiferromagnet heterostructures with Ising spin-orbit coupling: proximity-induced orbital antiferromagnetism. In this state, the order parameter acquires a periodic phase modulation locked to the magnetic lattice, generating ato… [Phys. Rev. Lett. 137, 256003] Published Fri Dec 18, 2026",
+    "category": "磁性·自旋电子学",
+    "link": "http://link.aps.org/doi/10.1103/l53w-z6sy",
+    "journal": "Phys. Rev. Lett."
+  },
+  {
     "title": "High-throughput Density Functional Theory screening of transparent ferromagnets",
     "title_zh": "透明铁磁体的高通量密度泛函理论筛选",
     "summary": "寻找透明铁磁材料为多功能光学、磁和自旋电子技术提供了有希望的机会，但由于鲁棒铁磁性和大电子带隙的竞争要求，仍然具有挑战性。在这里，我们开发了一种高通量密度泛函理论工作流程，通过将电子结构筛选与磁交换相互作用的第一原理计算相结合来识别候选透明铁磁体。从亚历山大数据库中提取的热力学稳定性凸包上或附近的 3600 种磁性化合物开始，我们计算海森堡框架内的各向同性交换参数，并通过磁振子谱和居里温度估计来评估磁稳定性。",
     "abstract": "arXiv:2612.28458v1 Announce Type: new Abstract: The search for transparent ferromagnetic materials offers promising opportunities for multifunctional optical, magnetic, and spintronic technologies, but remains challenging due to the competing requirements of robust ferromagnetism and large electronic band gaps. Here, we develop a high-throughput Density Functional Theory workflow to identify candidate transparent ferromagnets by combining electronic-structure screening with first-principles calculations of magnetic exchange interactions. Starting from 3600 magnetic compounds on or close to the convex hull of thermodynamic stability extracted from the Alexandria Database, we calculate isotropic exchange parameters within a Heisenberg framework and assess magnetic stability through magnon spectra and Curie temperature estimates. Applying a band-gap and magnetic stability screening, we identify eleven potential transparent ferromagnetic candidates with Monte Carlo Curie temperatures (including spin-orbit coupling) between 36 and 168 K. We discuss their features, the role of the spin-orbit interaction in tuning the Curie temperature and the competition with alternative antiferromagnetic phases. These results highlight the potential and limitations of DFT high-throughput approaches for discovering intrinsically magnetic wide-gap materials.",
     "category": "磁性·自旋电子学",
     "link": "https://arxiv.org/abs/2612.28458",
-    "journal": "arXiv"
-  },
-  {
-    "title": "Jsymm : A Python package for symmetry analysis of exchange tensors in magnetic Hamiltonians",
-    "title_zh": "Jsymm：用于磁性哈密顿量中交换张量对称性分析的Python软件包",
-    "summary": "该工作介绍Python软件包Jsymm，主题是磁性哈密顿量中交换张量的对称性分析。现有条目不含实质摘要，软件的具体算法、功能范围、使用方式及验证情况需查阅原文。",
-    "abstract": "Publication date: Available online 16 December 2026 Source: Computer Physics Communications Author(s): Alexander S. Sergeev, Sergey V. Streltsov",
-    "category": "磁性·自旋电子学",
-    "link": "https://www.sciencedirect.com/science/article/pii/S0010465526005606?dgcid=rss_sd_all",
-    "journal": "ScienceDirect"
-  },
-  {
-    "title": "Chiral Phonons Revealed by Scattering Intensity Asymmetry",
-    "title_zh": "通过散射强度不对称性揭示的手性声子",
-    "summary": "在量子系统中，能谱并不能完全表征本征态：手性和拓扑等性质反而可以编码在其波函数中。手性声子提供了一个特别简洁的例子，因为它们的手性被编码在其本征向量中，而不是在其能量中。在这里，我们证明了这种手性特征体现在单声子非弹性中子散射强度中。在手性非磁性碲中，尽管在同一布里渊区内具有相似的能量，但具有相反但等效波矢± q的声子表现出明显不同的中子散射强度。",
-    "abstract": "arXiv:2612.29114v1 Announce Type: new Abstract: In quantum systems, the energy spectrum does not fully characterize an eigenstate: properties such as chirality and topology can instead be encoded in its wave function. Chiral phonons provide a particularly neat example, as their handedness is encoded in their eigenvectors rather than in their energies. Here, we demonstrate that this chiral character is revealed in the one-phonon inelastic neutron scattering intensity. In chiral, non-magnetic tellurium, phonons at opposite but equivalent wave vectors ± q, exhibit markedly different neutron-scattering intensities despite having similar energies within the same Brillouin zone. Ab initio density functional theory calculations show that the momentum dependence of this asymmetry follows the phonon angular momentum, while its sign is set by the pseudo-angular momentum, establishing a direct correspondence between the neutron scattering intensity and the chiral character of the phonon eigenvectors. The momentum-dependent intensity asymmetry provides a sensitive signature of chiral phonon wavefunctions and opens a route to investigating chiral and topological phonons in a broad range of materials.",
-    "category": "磁性·自旋电子学",
-    "link": "https://arxiv.org/abs/2612.29114",
-    "journal": "arXiv"
-  },
-  {
-    "title": "Classification of quantum codes from symmetry and duality",
-    "title_zh": "从对称性和对偶性对量子码进行分类",
-    "summary": "许多量子码族，例如环面码、彩色码和二元自行车码，在平移下是对称的。基础结果表明，二维欧几里得空间中的平移不变量子码相当于环面码的副本。这个和后来的结果取决于翻译群的交换性。在这项工作中，我们对等变量子码进行了分类，这是平移不变码超越交换对称群的推广，满足庞加莱对偶性。等变码由其拓扑电荷组确定，直到粗粒度、辅助和恒定深度的克利福德电路，并且当每个电荷都是移动时，该组是有限的。",
-    "abstract": "arXiv:2612.29331v1 Announce Type: cross Abstract: Many families of quantum codes, such as the toric, colour and bivariate bicycle codes, are symmetric under translations. A foundational result shows that translation-invariant quantum codes in 2D Euclidean space are equivalent to copies of the toric code. This and later results rest on the commutativity of the translation group. In this work we classify equivariant quantum codes, the generalisation of translation-invariant codes beyond commutative symmetry groups, that satisfy Poincaré duality. An equivariant code is determined, up to coarse-graining, ancillas and a constant-depth Clifford circuit, by its group of topological charges, and that group is finite exactly when every charge is mobile. Where earlier work established finiteness using the commutativity of the translation group, we establish it from a more abstract property of the symmetry group related to Poincaré duality, extending the classification beyond Euclidean space. In particular, we show that equivariant CSS codes defined in D-dimensional hyperbolic space, where translations do not commute, are equivalent to copies of homological codes under a constant-depth local Clifford circuit. This extends the classification of Li-Williamson beyond Euclidean space and from qubits to prime-dimensional qudits. Our proof is constructive and yields an explicit bound on the depth of the circuit. We also extend the 2D case to codes with metachecks, generalising the classification of Haah beyond Euclidean space for stabiliser codes. Furthermore, we upper bound the parameter scaling of equivariant stabiliser codes on hyperbolic surfaces, showing they scale at best like homological codes. This is in contrast to constraining locality alone, which permits asymptotically good codes to be embedded into hyperbolic surfaces with constant spatial overhead. The bound is therefore a consequence of symmetry rather than of the geometry.",
-    "category": "拓扑·电子结构",
-    "link": "https://arxiv.org/abs/2612.29331",
     "journal": "arXiv"
   }
 ]
