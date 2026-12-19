@@ -6,10 +6,12 @@
 改成 ThreadPoolExecutor(max_workers=3) 后，判定结果、保留顺序和失败降级语义都不能变。
 """
 
+import os
 import sys
 import threading
 import time
 import types
+from unittest import mock
 
 # weekly_summary 依赖 bs4/deep_translator，测试环境未必装；按既有测试的做法打桩
 for name, attrs in (("bs4", {"BeautifulSoup": object, "Comment": object,
@@ -100,6 +102,20 @@ def test_failure_counter_is_thread_safe():
     s = _summarizer(call)
     s.filter_articles(_articles(30), "2026-08-24", "2026-08-30", "ai")
     assert s._judge_failures == 30, f"计数丢失: {s._judge_failures}/30"
+
+
+def test_relevance_budget_caps_calls_without_dropping_articles():
+    calls = []
+
+    def call(prompt):
+        calls.append(prompt)
+        return "是"
+
+    s = _summarizer(call)
+    with mock.patch.dict(os.environ, {"AI_WEEKLY_RELEVANCE_MAX": "3"}):
+        out = s.filter_articles(_articles(10), "2026-08-24", "2026-08-30", "ai")
+    assert len(calls) == 3
+    assert len(out) == 10, "预算之外的论文应保留关键词判定，而不是从周报消失"
 
 
 def main() -> int:

@@ -93,6 +93,13 @@ def _image_url(item: Dict[str, Any], site_base: str) -> str:
     return _safe_url(f"{site_base.rstrip('/')}/{path}")
 
 
+def _short_text(value: Any, limit: int = 160) -> str:
+    compact = " ".join(str(value or "").split())
+    if len(compact) <= limit:
+        return compact
+    return compact[: max(0, limit - 1)].rstrip() + "…"
+
+
 def build_daily_email_html(summary: Dict[str, Any], day_str: str, site_base: str) -> Tuple[str, str]:
     subject = f"📚 每日文献日报 · {day_str}"
     site_base = (site_base or DEFAULT_SITE_BASE).rstrip("/")
@@ -121,19 +128,17 @@ def build_daily_email_html(summary: Dict[str, Any], day_str: str, site_base: str
 
     cards = []
     posters = 0
-    for item in main_items[:item_max]:
-        # 版式与日报网页卡片一致（用户给的单篇范例）：
-        # 编辑式标题 → 原题 → 作者、来源、日期 → 导读 → 中文摘要翻译 → 与我们工作的关联与启发
+    for number, item in enumerate(main_items[:item_max], 1):
         sec = card_sections(item)
         title_en = str(item.get("title_en") or item.get("title") or "").strip()
         main_title = sec["headline"] or str(item.get("title_zh") or "").strip() or title_en or "未命名文献"
         title = escape(main_title)
-        orig_html = (f'<p style="color:#6b7280;font-size:13px;margin:0 0 4px">原题：{escape(title_en)}</p>'
+        orig_html = (f'<p style="color:#64748b;font-size:12px;line-height:1.6;margin:4px 0 0">原题：{escape(title_en)}</p>'
                      if title_en and title_en.casefold() != main_title.casefold() else "")
         bp = byline_parts(item)
         src = "，".join(x for x in (bp["source"], bp["date"]) if x) + (f'（{bp["fetched"]}）' if bp["fetched"] else "")
         byline = "".join(x for x in ((f'作者：{bp["authors"]}。' if bp["authors"] else ""), src) if x)
-        byline_html = (f'<p style="color:#6b7280;font-size:13px;margin:0 0 10px">{escape(byline)}</p>'
+        byline_html = (f'<p style="color:#64748b;font-size:12px;line-height:1.65;margin:8px 0 0">{escape(byline)}</p>'
                        if byline else "")
         full_zh = strip_announce_prefix(item.get("abstract_zh_full") or item.get("abstract_zh") or "")
         if not _CJK_RE.search(full_zh):
@@ -146,48 +151,58 @@ def build_daily_email_html(summary: Dict[str, Any], day_str: str, site_base: str
         image_html = ""
         if image and posters < poster_max:
             posters += 1
-            image_html = f'<a href="{link}"><img src="{image}" width="520" alt="{title} 海报" style="max-width:100%;height:auto;border-radius:10px"></a>'
-        lede_html = (f'<p style="line-height:1.75;margin:10px 0"><strong style="color:#b45309">💡 导读：</strong>'
-                     f'{escape(lede)}</p>') if lede else ""
-        abstract_html = (f'<p style="line-height:1.7;color:#4b5563;font-size:14px;margin:10px 0">'
-                         f'<strong>📄 摘要（中文翻译）：</strong>{escape(full_zh)}</p>') if full_zh else ""
-        # 关联：me_reason → cross_reason → focus_relation → related_work；启发：implication
-        # （card_sections 统一取，规则模板套话不展示）
+            image_html = (f'<a href="{link}" style="display:block;margin:14px 0">'
+                          f'<img src="{image}" width="560" alt="{title} 海报" '
+                          'style="display:block;width:100%;max-width:560px;height:auto;border-radius:10px;border:1px solid #e2e8f0"></a>')
+        lede_html = (f'<div style="line-height:1.8;margin:14px 0 0;padding:12px 14px;background:#fffbeb;border-left:3px solid #f59e0b;border-radius:0 8px 8px 0;font-size:14px">'
+                     f'<strong style="color:#b45309">💡 导读</strong><br>{escape(lede)}</div>') if lede else ""
+        abstract_html = (f'<div style="line-height:1.85;color:#475569;font-size:14px;margin:12px 0 0">'
+                         f'<strong style="color:#334155">📄 摘要（中文翻译）</strong><br>{escape(full_zh)}</div>') if full_zh else ""
         rel_rows = []
         if sec["relation"]:
             rel_rows.append(f'<div><strong>关联：</strong>{escape(sec["relation"])}</div>')
         if sec["inspiration"]:
-            rel_rows.append(f'<div style="margin-top:4px"><strong>启发：</strong>{escape(sec["inspiration"])}</div>')
+            rel_rows.append(f'<div style="margin-top:6px"><strong>启发：</strong>{escape(sec["inspiration"])}</div>')
         reason_html = (
-            '<div style="line-height:1.7;color:#3730a3;background:#eef2ff;padding:10px 12px;'
-            'border-radius:8px;margin:10px 0"><div style="font-weight:700;margin-bottom:4px">'
+            '<div style="line-height:1.8;color:#3730a3;background:#eef2ff;padding:12px 14px;'
+            'border-radius:8px;margin:12px 0 0;font-size:14px"><div style="font-weight:700;margin-bottom:5px">'
             f'🔗 与我们工作的关联与启发</div>{"".join(rel_rows)}</div>'
         ) if rel_rows else ""
         cards.append(
-            '<div style="border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin:14px 0">'
-            f'<span style="color:#4f46e5;font-weight:700">相关度 {score:.0f}/10 · {category}</span>'
-            f'<h2 style="font-size:17px;margin:8px 0 4px">{title}</h2>{orig_html}{byline_html}{image_html}'
+            '<div style="border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin:0 0 16px;background:#ffffff">'
+            '<div style="margin:0 0 10px">'
+            f'<span style="display:inline-block;background:#4338ca;color:#ffffff;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:700;margin-right:6px">{number:02d}</span>'
+            f'<span style="color:#4f46e5;font-weight:700;font-size:12px">相关度 {score:.0f}/10 · {category}</span></div>'
+            f'<h2 style="font-size:18px;line-height:1.55;color:#0f172a;margin:0">{title}</h2>{orig_html}{byline_html}{image_html}'
             f'{lede_html}{abstract_html}{reason_html}'
-            f'<a href="{link}" style="color:#4f46e5">阅读原文 →</a></div>'
+            f'<p style="margin:16px 0 0"><a href="{link}" style="color:#4338ca;font-weight:700;text-decoration:none">阅读原文 →</a></p></div>'
         )
-    content = "".join(cards) if cards else '<p style="padding:20px">今日暂无目标方向文献。</p>'
+    content = "".join(cards) if cards else '<p style="padding:20px;color:#64748b">今日暂无目标方向文献。</p>'
+    if cards:
+        content = ('<h2 style="font-size:17px;color:#0f172a;margin:26px 0 12px;padding-bottom:8px;border-bottom:2px solid #e0e7ff">'
+                   'AI × Science 重点论文</h2>') + content
 
-    # 非 AI 磁性文献独立展示，避免混在超导、结构等“其他进展”里被忽略。
+    # 非 AI 磁性文献独立展示，标题下补一句中文导读，便于不点链接也能判断价值。
     magnetic_html = ""
     if magnetic_items and magnetic_max > 0:
-        rows = "".join(
-            f'<li style="margin:8px 0"><a href="{_safe_url(it.get("link"))}" style="color:#7c2d12">'
-            f'{escape(str(it.get("title_zh") or it.get("title") or it.get("title_en") or "未命名文献"))}</a>'
-            f'<span style="color:#9ca3af;font-size:12px"> · {escape(str(it.get("journal") or ""))}</span></li>'
-            for it in magnetic_items[:magnetic_max]
-        )
-        more = (f'<p style="color:#9ca3af;font-size:12px;margin:6px 0 0">另有 '
+        rows = []
+        for it in magnetic_items[:magnetic_max]:
+            title = escape(str(it.get("title_zh") or it.get("title") or it.get("title_en") or "未命名文献"))
+            journal = escape(str(it.get("journal") or "期刊信息待补"))
+            teaser = _short_text(it.get("one_sentence_summary") or pick_summary(it), 140)
+            teaser_html = f'<p style="color:#57534e;font-size:13px;line-height:1.7;margin:5px 0 0">{escape(teaser)}</p>' if teaser else ""
+            rows.append(
+                '<div style="padding:11px 0;border-bottom:1px solid #fed7aa">'
+                f'<a href="{_safe_url(it.get("link"))}" style="color:#7c2d12;font-size:14px;font-weight:700;line-height:1.6;text-decoration:none">{title}</a>'
+                f'<p style="color:#9a3412;font-size:12px;margin:3px 0 0">{journal}</p>{teaser_html}</div>'
+            )
+        more = (f'<p style="color:#9a3412;font-size:12px;margin:10px 0 0">另有 '
                 f'{len(magnetic_items) - magnetic_max} 篇磁性文献见完整日报。</p>') if len(magnetic_items) > magnetic_max else ""
         magnetic_html = (
-            '<div style="border-top:1px solid #e5e7eb;margin-top:26px;padding-top:14px">'
-            '<h3 style="font-size:16px;color:#7c2d12;margin:0 0 8px">🧲 磁性重要文献（非 AI）</h3>'
-            '<p style="color:#9ca3af;font-size:12px;margin:0 0 8px">按日报关注优先级筛选，包含标题与期刊。</p>'
-            f'<ul style="padding-left:20px;margin:0">{rows}</ul>{more}</div>'
+            '<div style="border:1px solid #fed7aa;background:#fff7ed;border-radius:12px;margin-top:26px;padding:16px 18px">'
+            '<h3 style="font-size:17px;color:#7c2d12;margin:0 0 4px">🧲 磁性重要文献（非 AI）</h3>'
+            '<p style="color:#9a3412;font-size:12px;margin:0 0 6px">独立分区，不与 AI 论文混排；附期刊与一句话导读。</p>'
+            f'{"".join(rows)}{more}</div>'
         )
 
     # 「其他值得一看」：不含机器学习成分的纯物理/纯材料工作压成紧凑标题清单。
@@ -203,10 +218,10 @@ def build_daily_email_html(summary: Dict[str, Any], day_str: str, site_base: str
         more = (f'<p style="color:#9ca3af;font-size:12px;margin:6px 0 0">另有 '
                 f'{len(other_items) - other_max} 篇见完整日报。</p>') if len(other_items) > other_max else ""
         other_html = (
-            '<div style="border-top:1px solid #e5e7eb;margin-top:26px;padding-top:14px">'
-            '<h3 style="font-size:15px;color:#6b7280;margin:0 0 8px">🧲 其他物理 / 材料进展</h3>'
-            '<p style="color:#9ca3af;font-size:12px;margin:0 0 8px">不含机器学习成分，仅列标题。</p>'
-            f'<ul style="padding-left:20px;margin:0">{rows}</ul>{more}</div>'
+            '<div style="border-top:1px solid #e2e8f0;margin-top:26px;padding-top:18px">'
+            '<h3 style="font-size:16px;color:#334155;margin:0 0 6px">🧲 其他物理 / 材料进展</h3>'
+            '<p style="color:#64748b;font-size:12px;margin:0 0 10px">不含机器学习成分，保留标题入口。</p>'
+            f'<ul style="padding-left:20px;margin:0;line-height:1.7;font-size:13px">{rows}</ul>{more}</div>'
         )
 
     overview_raw = str((summary or {}).get("overview") or f"今日收录 {len(items)} 篇重点文献。")
@@ -221,11 +236,25 @@ def build_daily_email_html(summary: Dict[str, Any], day_str: str, site_base: str
     if magnetic_items:
         tally += f"，非 AI 磁性 {len(magnetic_items)} 篇"
     html = (
-        '<!doctype html><html><body style="font-family:Arial,sans-serif;color:#1f2937;max-width:680px;margin:auto">'
-        f'<div style="background:#4f46e5;color:white;padding:22px;border-radius:14px"><h1 style="margin:0">📚 每日文献日报 · {escape(day_str)}</h1>'
-        f'<p style="margin-bottom:0">今日概览：{overview}（{tally}）</p></div>{content}{magnetic_html}{other_html}'
-        f'<p style="text-align:center;margin:28px"><a href="{daily_url}" style="display:inline-block;background:#f59e0b;color:#111827;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:700">查看完整图文日报</a></p>'
-        '<p style="color:#6b7280;font-size:12px;text-align:center">海报无法显示时，请点击论文链接或完整日报查看。</p></body></html>'
+        '<!doctype html><html lang="zh-CN"><body style="margin:0;padding:0;background:#f1f5f9;color:#1e293b;'
+        'font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',\'Microsoft YaHei\',Arial,sans-serif">'
+        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;background:#f1f5f9"><tr>'
+        '<td align="center" style="padding:20px 10px">'
+        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:640px;border-collapse:separate;border-spacing:0">'
+        '<tr><td style="background:#4338ca;color:#ffffff;padding:24px 22px;border-radius:16px 16px 0 0">'
+        '<div style="font-size:11px;letter-spacing:1.6px;color:#c7d2fe;font-weight:700">LITERATURE DAILY</div>'
+        f'<h1 style="font-size:24px;line-height:1.4;margin:7px 0 4px">📚 每日文献日报</h1>'
+        f'<div style="font-size:14px;color:#e0e7ff">{escape(day_str)}</div></td></tr>'
+        '<tr><td style="background:#ffffff;padding:20px 18px;border-radius:0 0 16px 16px">'
+        '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px">'
+        '<div style="font-size:12px;color:#4f46e5;font-weight:700;margin-bottom:6px">今日速览</div>'
+        f'<p style="font-size:14px;line-height:1.8;margin:0">{overview}</p>'
+        f'<p style="font-size:12px;line-height:1.7;color:#64748b;margin:8px 0 0">{tally}</p></div>'
+        f'{content}{magnetic_html}{other_html}'
+        '<div style="text-align:center;border-top:1px solid #e2e8f0;margin-top:28px;padding-top:22px">'
+        f'<a href="{daily_url}" style="display:inline-block;background:#4338ca;color:#ffffff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px">查看完整图文日报</a>'
+        '<p style="color:#64748b;font-size:12px;line-height:1.6;margin:14px 0 0">邮件仅展示重点内容；完整摘要、海报与全部文献请进入日报查看。</p>'
+        '</div></td></tr></table></td></tr></table></body></html>'
     )
     return subject, html
 

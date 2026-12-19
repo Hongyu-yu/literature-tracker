@@ -238,6 +238,10 @@ def test_weekly_page_renders_gate_exempt_focus_articles():
     with TemporaryDirectory() as tmpdir:
         path = _summarizer().save_summary_html(summary, tmpdir)
         html = Path(path).read_text(encoding="utf-8")
+        email_data = json.loads(Path(path).with_suffix(".json").read_text(encoding="utf-8"))
+
+    assert email_data["week_start"] == WEEK_START
+    assert email_data["focus_articles"][0]["id"] == "focus-1"
 
     # 修复前：focus 列表只从 all_articles 推导，这篇 PRB 文章整块消失
     assert "与你方向相关" in html
@@ -276,6 +280,18 @@ def test_fallback_summary_buckets_by_actual_hits():
     assert ai["is_ai"] is True and ai["is_ferro"] is False
     # 统计口径自洽：ferro_only + both == ferro_count
     assert len(out["ferro_articles"]) + out["both_count"] == out["ferro_count"]
+
+
+def test_weekly_analysis_budget_reuses_existing_and_caps_new_calls():
+    articles = [{"id": "reused", "ai_analysis": "已有分析"}] + [
+        {"id": f"new-{i}"} for i in range(5)
+    ]
+    s = _summarizer(provider=_CapturingProvider("{}"))
+    with mock.patch.dict(os.environ, {"AI_WEEKLY_ANALYSIS_MAX": "2"}):
+        selected, skipped, reused = s._weekly_analysis_batch(articles)
+    assert [article["id"] for article in selected] == ["new-0", "new-1"]
+    assert skipped == 3
+    assert reused == 1
 
 
 class _CapturingProvider:

@@ -233,6 +233,18 @@ def test_weekly_workflow_sends_email():
     assert env.get("EMAIL_RECIPIENTS") == "${{ secrets.EMAIL_RECIPIENTS }}"
 
 
+def test_weekly_workflow_caps_subscription_ai_calls():
+    path = os.path.join(BASE_DIR, ".github", "workflows", "weekly-summary.yml")
+    wf = _load(path)
+    steps = [step for job_name, job in _jobs(wf) for step in _steps(job)
+             if "weekly_summary.py" in str(step.get("run") or "")]
+    assert len(steps) == 1
+    env = steps[0].get("env") or {}
+    assert env.get("AI_WEEKLY_RELEVANCE_MAX") == "${{ vars.AI_WEEKLY_RELEVANCE_MAX || '60' }}"
+    assert env.get("AI_WEEKLY_ANALYSIS_MAX") == "${{ vars.AI_WEEKLY_ANALYSIS_MAX || '40' }}"
+    assert env.get("AI_CROSS_WEEKLY_MAX") == "${{ vars.AI_CROSS_WEEKLY_MAX || '40' }}"
+
+
 def test_cross_min_score_is_consistent_within_a_job():
     """同一个 job 里，页面生成与发信两步的 CROSS_MIN_SCORE 必须一致。
 

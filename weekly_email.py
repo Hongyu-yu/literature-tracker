@@ -1,11 +1,158 @@
-"""发送已生成的周报 HTML，复用日报的 SMTP 与多收件人机制。"""
+"""发送适合邮件客户端阅读的周报摘要，复用日报的 SMTP 与多收件人机制。"""
 
+from html import escape
+import json
 import os
+from typing import Any, Dict, Iterable, List
+from urllib.parse import urlparse
 
 from config import EMAIL_CONFIG
 from daily_email import DEFAULT_SITE_BASE
 from email_notifier import EmailNotifier
 from weekly_summary import default_week_start
+
+
+def _safe_url(value: Any) -> str:
+    url = str(value or "").strip()
+    try:
+        return escape(url, quote=True) if urlparse(url).scheme in ("http", "https") else "#"
+    except Exception:
+        return "#"
+
+
+def _short_text(value: Any, limit: int = 200) -> str:
+    compact = " ".join(str(value or "").split())
+    if len(compact) <= limit:
+        return compact
+    return compact[: max(0, limit - 1)].rstrip() + "…"
+
+
+def _multiline(value: Any) -> str:
+    return escape(str(value or "").strip()).replace("\n", "<br>")
+
+
+def _article_key(article: Dict[str, Any]) -> str:
+    return str(article.get("id") or article.get("link") or article.get("title") or article.get("title_zh") or "")
+
+
+def _email_articles(summary: Dict[str, Any]) -> List[Dict[str, Any]]:
+    articles: List[Dict[str, Any]] = []
+    seen = set()
+    groups: Iterable = (
+        summary.get("both_articles") or [],
+        summary.get("focus_articles") or [],
+        summary.get("ferro_articles") or [],
+        summary.get("ai_articles") or [],
+    )
+    for group in groups:
+        for article in group:
+            if not isinstance(article, dict):
+                continue
+            key = _article_key(article)
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            articles.append(article)
+    return articles
+
+
+def build_weekly_email_html(summary: Dict[str, Any], site_base: str) -> str:
+    week_start = str(summary.get("week_start") or "")
+    week_end = str(summary.get("week_end") or week_start)
+    site_base = (site_base or DEFAULT_SITE_BASE).rstrip("/")
+    weekly_url = _safe_url(f"{site_base}/weekly/{week_start}.html")
+    all_articles = summary.get("all_articles") or summary.get("articles") or []
+    articles = _email_articles(summary)
+    try:
+        item_max = max(1, int(os.environ.get("EMAIL_WEEKLY_MAX_ITEMS", "12")))
+    except (TypeError, ValueError):
+        item_max = 12
+
+    cards = []
+    for number, article in enumerate(articles[:item_max], 1):
+        title_en = str(article.get("title_en") or article.get("title") or "").strip()
+        title_zh = str(article.get("title_zh") or article.get("headline_zh") or "").strip()
+        title = escape(title_zh or title_en or "未命名文献")
+        original = (f'<p style="color:#64748b;font-size:12px;line-height:1.6;margin:4px 0 0">{escape(title_en)}</p>'
+                    if title_en and title_en.casefold() != title_zh.casefold() and title_zh else "")
+        journal = escape(str(article.get("journal") or "来源待补"))
+        pub_date = escape(str(article.get("pub_date") or ""))
+        meta = " · ".join(x for x in (journal, pub_date) if x)
+        teaser = _short_text(
+            article.get("ai_analysis") or article.get("one_sentence_summary")
+            or article.get("abstract_zh") or article.get("abstract") or article.get("summary"),
+            220,
+        )
+        relation = _short_text(article.get("focus_relation") or article.get("cross_reason"), 150)
+        teaser_html = (f'<p style="color:#475569;font-size:14px;line-height:1.8;margin:10px 0 0">{escape(teaser)}</p>'
+                       if teaser else "")
+        relation_html = (f'<div style="background:#eef2ff;color:#3730a3;border-radius:8px;padding:10px 12px;'
+                         f'font-size:13px;line-height:1.75;margin-top:10px"><strong>研究关联：</strong>{escape(relation)}</div>'
+                         if relation else "")
+        cards.append(
+            '<div style="border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:0 0 12px;background:#ffffff">'
+            '<div style="margin-bottom:8px">'
+            f'<span style="display:inline-block;background:#4338ca;color:#ffffff;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:700;margin-right:7px">{number:02d}</span>'
+            f'<span style="color:#64748b;font-size:12px">{meta}</span></div>'
+            f'<a href="{_safe_url(article.get("link"))}" style="color:#0f172a;font-size:16px;font-weight:700;line-height:1.6;text-decoration:none">{title}</a>'
+            f'{original}{teaser_html}{relation_html}'
+            f'<p style="margin:12px 0 0"><a href="{_safe_url(article.get("link"))}" style="color:#4338ca;font-size:13px;font-weight:700;text-decoration:none">阅读论文 →</a></p></div>'
+        )
+    if not cards:
+        cards.append('<p style="color:#64748b;line-height:1.8">本周暂无可展示的文献，完整说明请查看周报页面。</p>')
+
+    insights = []
+    for label, key, color in (("本周概览", "overview", "#4f46e5"), ("研究趋势", "trends", "#0f766e"), ("后续展望", "outlook", "#b45309")):
+        text = summary.get(key)
+        if not text:
+            continue
+        insights.append(
+            f'<div style="margin:0 0 10px;padding:12px 14px;background:#f8fafc;border-left:3px solid {color};border-radius:0 8px 8px 0">'
+            f'<div style="font-size:12px;font-weight:700;color:{color};margin-bottom:5px">{label}</div>'
+            f'<p style="font-size:14px;line-height:1.85;color:#334155;margin:0">{_multiline(text)}</p></div>'
+        )
+    if not insights:
+        insights.append('<p style="color:#64748b">本周概览暂未生成，请查看完整周报。</p>')
+
+    remaining = max(0, len(articles) - item_max)
+    more = (f'<p style="color:#64748b;font-size:12px;line-height:1.7">邮件展示前 {item_max} 篇重点文献，另有 {remaining} 篇请见完整周报。</p>'
+            if remaining else "")
+    stats = (
+        ("收录文献", len(all_articles)),
+        ("交叉研究", len(summary.get("both_articles") or [])),
+        ("磁性 / 铁电", len(summary.get("ferro_articles") or [])),
+        ("AI 专题", len(summary.get("ai_articles") or [])),
+    )
+    cells = []
+    for label, value in stats:
+        cells.append(
+            f'<td width="50%" style="width:50%;padding:6px"><div style="background:#f8fafc;border-radius:8px;padding:12px;text-align:center">'
+            f'<div style="font-size:20px;font-weight:700;color:#4338ca">{value}</div>'
+            f'<div style="font-size:12px;color:#64748b;margin-top:3px">{label}</div></div></td>'
+        )
+    stat_rows = f'<tr>{"".join(cells[:2])}</tr><tr>{"".join(cells[2:])}</tr>'
+
+    return (
+        '<!doctype html><html lang="zh-CN"><body style="margin:0;padding:0;background:#f1f5f9;color:#1e293b;'
+        'font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',\'Microsoft YaHei\',Arial,sans-serif">'
+        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;background:#f1f5f9"><tr>'
+        '<td align="center" style="padding:20px 10px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" '
+        'style="width:100%;max-width:640px;border-collapse:separate;border-spacing:0">'
+        '<tr><td style="background:#4338ca;color:#ffffff;padding:24px 22px;border-radius:16px 16px 0 0">'
+        '<div style="font-size:11px;letter-spacing:1.6px;color:#c7d2fe;font-weight:700">AI × SCIENCE WEEKLY</div>'
+        '<h1 style="font-size:24px;line-height:1.4;margin:7px 0 4px">文献追踪周报</h1>'
+        f'<div style="font-size:14px;color:#e0e7ff">{escape(week_start)} 至 {escape(week_end)}</div></td></tr>'
+        '<tr><td style="background:#ffffff;padding:18px;border-radius:0 0 16px 16px">'
+        f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:separate;border-spacing:0;margin-bottom:18px">{stat_rows}</table>'
+        '<h2 style="font-size:17px;color:#0f172a;margin:20px 0 12px">本周速览</h2>'
+        f'{"".join(insights)}'
+        '<h2 style="font-size:17px;color:#0f172a;margin:26px 0 12px;padding-bottom:8px;border-bottom:2px solid #e0e7ff">重点论文</h2>'
+        f'{"".join(cards)}{more}'
+        '<div style="text-align:center;border-top:1px solid #e2e8f0;margin-top:24px;padding-top:22px">'
+        f'<a href="{weekly_url}" style="display:inline-block;background:#4338ca;color:#ffffff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px">查看完整周报</a>'
+        '<p style="color:#64748b;font-size:12px;line-height:1.7;margin:14px 0 0">完整周报包含全部分区、作者信息与中英文摘要。</p>'
+        '</div></td></tr></table></td></tr></table></body></html>'
+    )
 
 
 def send_weekly_email(week_start: str | None = None, *, html_path: str | None = None,
@@ -21,15 +168,25 @@ def send_weekly_email(week_start: str | None = None, *, html_path: str | None = 
     if not recipients:
         print("⏭️ 每周邮件跳过：未配置收件人(EMAIL_RECIPIENTS)")
         return False
-    try:
-        with open(html_path, encoding="utf-8") as f:
-            html = f.read()
-    except OSError as exc:
-        print(f"⚠️ 每周邮件跳过：{html_path}: {exc}")
-        return False
 
     site_base = (site_base or os.environ.get("SITE_BASE_URL") or DEFAULT_SITE_BASE).rstrip("/")
-    html = html.replace('href="../', f'href="{site_base}/').replace('src="../', f'src="{site_base}/')
+    summary_path = os.path.splitext(html_path)[0] + ".json"
+    try:
+        with open(summary_path, encoding="utf-8") as f:
+            summary = json.load(f)
+        if not isinstance(summary, dict):
+            raise ValueError("周报摘要不是 JSON 对象")
+        html = build_weekly_email_html(summary, site_base)
+    except (OSError, ValueError) as exc:
+        print(f"⚠️ 周报邮件摘要不可用，回退完整 HTML: {summary_path}: {exc}")
+        try:
+            with open(html_path, encoding="utf-8") as f:
+                html = f.read()
+        except OSError as html_exc:
+            print(f"⚠️ 每周邮件跳过：{html_path}: {html_exc}")
+            return False
+        html = html.replace('href="../', f'href="{site_base}/').replace('src="../', f'src="{site_base}/')
+
     notifier = EmailNotifier(
         smtp_server=config.get("smtp_server") or "smtp.qq.com",
         smtp_port=int(config.get("smtp_port") or 465),

@@ -717,6 +717,17 @@ class WeeklySummarizer:
             print(f"    ⚠️ AI判断失败(铁性): {e}，默认保留")
             return True  # 如果AI判断失败，默认保留（宽松策略）
     
+    def _weekly_analysis_batch(self, articles: List[Dict]):
+        """选取本轮需要新分析的论文，复用已有结果并限制新增 API 调用数。"""
+        reused = [article for article in articles if article.get('ai_analysis')]
+        pending = [article for article in articles if not article.get('ai_analysis')]
+        try:
+            budget = max(0, int(os.environ.get("AI_WEEKLY_ANALYSIS_MAX", "40")))
+        except (TypeError, ValueError):
+            budget = 40
+        selected = pending[:budget]
+        return selected, len(pending) - len(selected), len(reused)
+
     def _analyze_single_article(self, article: Dict) -> str:
         """为单篇文章生成AI简要分析"""
         if not self.provider:
@@ -875,9 +886,9 @@ class WeeklySummarizer:
                   f"{len(nontop_rows)} 篇非顶刊候选一律不放行（回到只收顶刊的老行为）")
         if nontop_rows:
             try:
-                budget = max(0, int(os.environ.get("AI_CROSS_WEEKLY_MAX", "400")))
+                budget = max(0, int(os.environ.get("AI_CROSS_WEEKLY_MAX", "40")))
             except (TypeError, ValueError):
-                budget = 400
+                budget = 40
             if self.provider is not None and budget > 0:
                 try:
                     scored = enrich_cross_relevance(
@@ -922,6 +933,16 @@ class WeeklySummarizer:
                 jobs.append((row, 3, self._ai_judge_ai_relevance, text))
         if skipped_obvious:
             print(f"    ⏭️ [{category}] {skipped_obvious} 篇标题级 AI×科学交叉，跳过 AI 判定")
+        try:
+            judge_budget = max(0, int(os.environ.get("AI_WEEKLY_RELEVANCE_MAX", "60")))
+        except (TypeError, ValueError):
+            judge_budget = 60
+        if len(jobs) > judge_budget:
+            skipped_by_budget = len(jobs) - judge_budget
+            jobs.sort(key=lambda job: cross_sort_key(job[0][0]))
+            jobs = jobs[:judge_budget]
+            print(f"    ⏭️ [{category}] 相关性判断预算 {judge_budget} 次，"
+                  f"{skipped_by_budget} 篇保留关键词判定，不调用 AI")
         if jobs:
             print(f"    🤖 [{category}] AI 相关性判断 {len(jobs)} 次（3 线程并发）")
             with ThreadPoolExecutor(max_workers=3) as executor:
@@ -1149,17 +1170,18 @@ class WeeklySummarizer:
         if enhanced_count > 0:
             print(f"📊 共增强 {enhanced_count} 篇文章的摘要")
         
-        # 并行处理AI分析（如果启用）
+        # 并行处理AI分析（如果启用）。已有分析直接复用，新增调用受订阅预算约束。
         skip_ai = os.environ.get('SKIP_AI_ANALYSIS', '').lower() == '1'
         if self.provider and not skip_ai:
-            print(f"\n🤖 正在并行分析 {len(all_articles)} 篇文章...")
-            
+            analysis_targets, skipped_analysis, reused_count = self._weekly_analysis_batch(all_articles)
+            print(f"\n🤖 周报共 {len(all_articles)} 篇：复用已有分析 {reused_count} 篇，"
+                  f"本轮最多新分析 {len(analysis_targets)} 篇...")
+            if skipped_analysis:
+                print(f"⏭️ 逐篇分析预算已满，{skipped_analysis} 篇保留摘要，不调用 AI")
+
             def analyze_article(article_data):
                 """分析单篇文章"""
                 idx, article = article_data
-                title = article.get('title_zh') or article.get('title', '')
-                if article.get('ai_analysis'):
-                    return (idx, True, None)  # 已有分析
                 try:
                     analysis = self._analyze_single_article(article)
                     if analysis:
@@ -1168,25 +1190,25 @@ class WeeklySummarizer:
                     return (idx, False, "无分析结果")
                 except Exception as e:
                     return (idx, False, str(e))
-            
+
             # 并行处理（最多3个线程，避免API限流）
-            analyzed_count = 0
+            analyzed_count = reused_count
             with ThreadPoolExecutor(max_workers=3) as executor:
-                futures = {executor.submit(analyze_article, (i+1, article)): article 
-                          for i, article in enumerate(all_articles)}
-                
+                futures = {executor.submit(analyze_article, (i+1, article)): article
+                           for i, article in enumerate(analysis_targets)}
+
                 for future in as_completed(futures):
                     try:
                         idx, success, error = future.result()
                         if success:
                             analyzed_count += 1
                             if analyzed_count % 5 == 0:
-                                print(f"  ✅ 已分析 {analyzed_count}/{len(all_articles)} 篇")
+                                print(f"  ✅ 已分析 {analyzed_count}/{reused_count + len(analysis_targets)} 篇")
                         elif error:
                             print(f"  [{idx}] ⚠️ 分析失败: {error}")
                     except Exception as e:
                         print(f"  ⚠️ 处理失败: {e}")
-            
+
             print(f"📊 共完成 {analyzed_count} 篇文章的AI分析")
         
         # 按期刊分组
@@ -1501,7 +1523,7 @@ class WeeklySummarizer:
         }
     
     def save_summary_html(self, summary: Dict, output_dir: str = 'docs/weekly') -> str:
-        # 保存周报为HTML（资讯周报风格）
+        # 保存完整网页，并写入邮件专用摘要数据，避免把网页导航和脚本直接塞进邮箱。
         week_start = str(summary['week_start'])
         week_end = str(summary.get('week_end') or '')
         os.makedirs(output_dir, exist_ok=True)
@@ -2618,6 +2640,13 @@ class WeeklySummarizer:
 
         with open(filepath, 'w', encoding='utf-8') as f:
             f.write(html)
+
+        email_summary_path = os.path.splitext(filepath)[0] + '.json'
+        try:
+            with open(email_summary_path, 'w', encoding='utf-8') as f:
+                json.dump(summary, f, ensure_ascii=False, indent=2)
+        except (OSError, TypeError) as exc:
+            print(f"⚠️ 周报邮件摘要保存失败: {email_summary_path}: {exc}")
 
         print(f"✅ 周报已保存: {filepath}")
 

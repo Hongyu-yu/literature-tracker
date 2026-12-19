@@ -32,6 +32,8 @@ def test_build_daily_email_html_contains_highlight_links_poster_and_subject():
     assert "💡 导读" in html and "该工作构建神经网络势" in html
     assert f'{SITE}/daily/{DAY}.html' in html
     assert f'{SITE}/images/posters/ax123.webp' in html
+    assert "今日速览" in html and 'role="presentation"' in html
+    assert "max-width:640px" in html and "AI × Science 重点论文" in html
     # 芯片从恒定的 P1/P2/P3（实测线上每张卡片都是 P1，零信息量）换成交叉相关度
     assert "<img" in html and "相关度" in html
     assert "P1 ·" not in html
@@ -303,6 +305,7 @@ def test_non_ai_magnetic_papers_have_a_dedicated_email_section():
         title_zh="范德华晶体中的反铁磁有序",
         journal="Nature Physics",
         link="https://arxiv.org/abs/2601.00010",
+        one_sentence_summary="揭示范德华反铁磁体中的长程有序。",
     )
     summary = {"overview": "概览", "full_list": [_cross_item(), magnetic, _pure_physics_item()]}
     _, html = daily_email.build_daily_email_html(summary, DAY, SITE)
@@ -311,6 +314,7 @@ def test_non_ai_magnetic_papers_have_a_dedicated_email_section():
     magnetic_section = html.split("🧲 磁性重要文献（非 AI）", 1)[1].split("🧲 其他物理 / 材料进展", 1)[0]
     assert "范德华晶体中的反铁磁有序" in magnetic_section
     assert "Nature Physics" in magnetic_section
+    assert "揭示范德华反铁磁体中的长程有序" in magnetic_section
     assert "笼目超导体中的拓扑配对密度波" not in magnetic_section
 
 
