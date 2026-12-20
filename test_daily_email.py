@@ -362,19 +362,37 @@ def test_low_ai_cross_score_demotes_even_a_keyword_perfect_title():
     assert "相关度 9/10" in html
 
 
-def test_other_list_is_capped_and_says_how_many_remain():
+def test_other_list_contains_every_item_as_compact_links():
     items = [_cross_item()] + [
         _pure_physics_item(title=f"Kagome study {i}", title_zh=f"笼目研究 {i}",
                            link=f"https://arxiv.org/abs/2601.1{i:03d}")
         for i in range(20)
     ]
-    with mock.patch.dict(os.environ, {"EMAIL_OTHER_MAX": "5"}):
-        _, html = daily_email.build_daily_email_html({"overview": "o", "full_list": items}, DAY, SITE)
+    _, html = daily_email.build_daily_email_html({"overview": "o", "full_list": items}, DAY, SITE)
     import re
-    # 具体是哪 5 篇取决于排序（同分时按 focus_priority 再按标题），这里只钉上限与提示
-    assert len(re.findall(r"笼目研究 \d+", html)) == 5
-    assert "另有 15 篇见完整日报" in html
+    assert len(re.findall(r"笼目研究 \d+", html)) == 20
+    assert "其他物理 / 材料进展 · 20 篇" in html
+    assert "另有" not in html
     assert html.count("阅读原文") == 1   # 其他区不占卡片
+
+
+def test_main_and_magnetic_overflow_are_still_listed_in_full():
+    cross = [_cross_item(
+        title=f"Machine learning potential for ferroelectric perovskites {i}", title_zh=f"交叉论文 {i}",
+        link=f"https://arxiv.org/abs/2601.2{i:03d}") for i in range(3)]
+    magnetic = [_pure_physics_item(
+        title=f"Antiferromagnetic order {i}", title_zh=f"磁性论文 {i}",
+        link=f"https://arxiv.org/abs/2601.3{i:03d}") for i in range(2)]
+    with mock.patch.dict(os.environ, {"EMAIL_MAX_ITEMS": "1", "EMAIL_MAGNETIC_MAX": "1"}):
+        _, html = daily_email.build_daily_email_html(
+            {"overview": "o", "full_list": cross + magnetic}, DAY, SITE)
+    assert html.count("阅读原文") == 1
+    assert "其余重点文献（2 篇）" in html
+    assert "其余磁性文献（1 篇）" in html
+    for i in range(3):
+        assert f"交叉论文 {i}" in html
+    for i in range(2):
+        assert f"磁性论文 {i}" in html
 
 
 def test_aps_deep_read_stays_in_the_cards_even_without_ai_content():

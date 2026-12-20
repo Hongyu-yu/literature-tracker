@@ -170,8 +170,6 @@ jobs:
           EMAIL_POSTER_MAX: "5"
           # 分区口径必须与生成页面那步一致，否则网页与邮件的分组会对不上
           CROSS_MIN_SCORE: ${{ vars.CROSS_MIN_SCORE || '6' }}
-          # 「其他物理/材料进展」标题清单最多列几条
-          EMAIL_OTHER_MAX: ${{ vars.EMAIL_OTHER_MAX || '15' }}
         # --date 必须追加在末尾：test_daily_email.py 断言 "--rerender-only --days 4 --send-email"
         # 这段连续子串存在（保证全仓唯一的发信入口没被挪走）。
         run: python generate_daily_pages.py --rerender-only --days 4 --send-email --date "$DAILY_DATE"

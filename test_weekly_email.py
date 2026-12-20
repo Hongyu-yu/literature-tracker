@@ -84,6 +84,35 @@ def test_send_weekly_email_uses_readable_email_template_when_summary_exists():
     assert "<script" not in body and "网页导航不应进入邮件" not in body
 
 
+def test_weekly_email_lists_all_articles_as_compact_directory():
+    articles = [{
+        "id": f"p{i}", "title_zh": f"文献 {i}", "title": f"Paper {i}",
+        "journal": "Nature", "link": f"https://example.test/p{i}",
+    } for i in range(6)]
+    summary = {"week_start": "2026-12-14", "week_end": "2026-12-20", "all_articles": articles}
+    with mock.patch.dict(os.environ, {"EMAIL_WEEKLY_MAX_ITEMS": "2"}):
+        html = weekly_email.build_weekly_email_html(summary, "https://example.test")
+    assert "全部文献目录 · 6 篇" in html
+    assert "全部 6 篇文献均已列出" in html
+    for i in range(6):
+        assert f"文献 {i}" in html
+
+
+def test_weekly_email_compact_directory_respects_html_byte_budget():
+    articles = [{
+        "id": f"p{i}", "title_zh": f"磁性材料与机器学习文献 {i} " + "长标题" * 12,
+        "title": f"Paper {i}", "journal": "Nature Physics",
+        "link": f"https://example.test/p{i}",
+    } for i in range(200)]
+    summary = {"week_start": "2026-12-14", "week_end": "2026-12-20", "all_articles": articles}
+    with mock.patch.dict(os.environ, {"EMAIL_WEEKLY_MAX_ITEMS": "2", "EMAIL_MAX_HTML_BYTES": "20000"}):
+        html = weekly_email.build_weekly_email_html(summary, "https://example.test")
+    assert len(html.encode("utf-8")) <= 20000
+    assert "避免客户端截断" in html and "其余" in html
+    assert "磁性材料与机器学习文献 0" in html
+    assert "磁性材料与机器学习文献 199" not in html
+
+
 def test_default_week_start_matches_weekly_generator():
     root = tempfile.mkdtemp()
     os.makedirs(os.path.join(root, "docs", "weekly"))

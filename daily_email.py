@@ -100,6 +100,20 @@ def _short_text(value: Any, limit: int = 160) -> str:
     return compact[: max(0, limit - 1)].rstrip() + "…"
 
 
+def _compact_list(items: List[Dict[str, Any]], color: str) -> str:
+    rows = []
+    for item in items:
+        title = _short_text(item.get("title_zh") or item.get("title") or item.get("title_en") or "未命名文献", 110)
+        journal = _short_text(item.get("journal") or "", 45)
+        journal_html = f'<span style="color:#64748b;font-size:12px"> · {escape(journal)}</span>' if journal else ""
+        rows.append(
+            '<li style="margin:0;padding:6px 0;border-bottom:1px solid #edf2f7;line-height:1.6">'
+            f'<a href="{_safe_url(item.get("link"))}" style="color:{color};text-decoration:none">{escape(title)}</a>'
+            f'{journal_html}</li>'
+        )
+    return f'<ul style="list-style:none;padding:0;margin:0;font-size:13px">{"".join(rows)}</ul>'
+
+
 def build_daily_email_html(summary: Dict[str, Any], day_str: str, site_base: str) -> Tuple[str, str]:
     subject = f"📚 每日文献日报 · {day_str}"
     site_base = (site_base or DEFAULT_SITE_BASE).rstrip("/")
@@ -113,10 +127,6 @@ def build_daily_email_html(summary: Dict[str, Any], day_str: str, site_base: str
         item_max = max(1, int(os.environ.get("EMAIL_MAX_ITEMS", "12")))
     except (TypeError, ValueError):
         item_max = 12
-    try:
-        other_max = max(0, int(os.environ.get("EMAIL_OTHER_MAX", "15")))
-    except (TypeError, ValueError):
-        other_max = 15
     try:
         magnetic_max = max(0, int(os.environ.get("EMAIL_MAGNETIC_MAX", "12")))
     except (TypeError, ValueError):
@@ -181,10 +191,18 @@ def build_daily_email_html(summary: Dict[str, Any], day_str: str, site_base: str
     if cards:
         content = ('<h2 style="font-size:17px;color:#0f172a;margin:26px 0 12px;padding-bottom:8px;border-bottom:2px solid #e0e7ff">'
                    'AI × Science 重点论文</h2>') + content
+    main_rest = main_items[item_max:]
+    if main_rest:
+        content += (
+            '<div style="margin-top:20px;border-top:1px solid #e2e8f0;padding-top:16px">'
+            f'<h3 style="font-size:15px;color:#334155;margin:0 0 5px">其余重点文献（{len(main_rest)} 篇）</h3>'
+            '<p style="color:#64748b;font-size:12px;margin:0 0 8px">重点卡片之外的全部交叉文献，以标题和期刊简要展示。</p>'
+            f'{_compact_list(main_rest, "#4338ca")}</div>'
+        )
 
     # 非 AI 磁性文献独立展示，标题下补一句中文导读，便于不点链接也能判断价值。
     magnetic_html = ""
-    if magnetic_items and magnetic_max > 0:
+    if magnetic_items:
         rows = []
         for it in magnetic_items[:magnetic_max]:
             title = escape(str(it.get("title_zh") or it.get("title") or it.get("title_en") or "未命名文献"))
@@ -196,32 +214,28 @@ def build_daily_email_html(summary: Dict[str, Any], day_str: str, site_base: str
                 f'<a href="{_safe_url(it.get("link"))}" style="color:#7c2d12;font-size:14px;font-weight:700;line-height:1.6;text-decoration:none">{title}</a>'
                 f'<p style="color:#9a3412;font-size:12px;margin:3px 0 0">{journal}</p>{teaser_html}</div>'
             )
-        more = (f'<p style="color:#9a3412;font-size:12px;margin:10px 0 0">另有 '
-                f'{len(magnetic_items) - magnetic_max} 篇磁性文献见完整日报。</p>') if len(magnetic_items) > magnetic_max else ""
+        magnetic_rest = magnetic_items[magnetic_max:]
+        compact = ""
+        if magnetic_rest:
+            compact = (
+                f'<p style="color:#9a3412;font-size:12px;margin:12px 0 5px">其余磁性文献（{len(magnetic_rest)} 篇）</p>'
+                f'{_compact_list(magnetic_rest, "#7c2d12")}'
+            )
         magnetic_html = (
             '<div style="border:1px solid #fed7aa;background:#fff7ed;border-radius:12px;margin-top:26px;padding:16px 18px">'
-            '<h3 style="font-size:17px;color:#7c2d12;margin:0 0 4px">🧲 磁性重要文献（非 AI）</h3>'
-            '<p style="color:#9a3412;font-size:12px;margin:0 0 6px">独立分区，不与 AI 论文混排；附期刊与一句话导读。</p>'
-            f'{"".join(rows)}{more}</div>'
+            f'<h3 style="font-size:17px;color:#7c2d12;margin:0 0 4px">🧲 磁性重要文献（非 AI） · {len(magnetic_items)} 篇</h3>'
+            '<p style="color:#9a3412;font-size:12px;margin:0 0 6px">重点条目附一句话导读，其余保留标题与期刊，全部列出。</p>'
+            f'{"".join(rows)}{compact}</div>'
         )
 
-    # 「其他值得一看」：不含机器学习成分的纯物理/纯材料工作压成紧凑标题清单。
-    # 邮件客户端没有 JS，折叠只能做成短清单；刻意不用「阅读原文」四个字，
-    # 那是主区卡片的标记（test_daily_email 用它数卡片数）。
+    # 其他区全部保留，以紧凑标题目录展示。
     other_html = ""
-    if other_items and other_max > 0:
-        rows = "".join(
-            f'<li style="margin:6px 0"><a href="{_safe_url(it.get("link"))}" style="color:#4b5563">'
-            f'{escape(str(it.get("title_zh") or it.get("title") or it.get("title_en") or "未命名文献"))}</a></li>'
-            for it in other_items[:other_max]
-        )
-        more = (f'<p style="color:#9ca3af;font-size:12px;margin:6px 0 0">另有 '
-                f'{len(other_items) - other_max} 篇见完整日报。</p>') if len(other_items) > other_max else ""
+    if other_items:
         other_html = (
             '<div style="border-top:1px solid #e2e8f0;margin-top:26px;padding-top:18px">'
-            '<h3 style="font-size:16px;color:#334155;margin:0 0 6px">🧲 其他物理 / 材料进展</h3>'
-            '<p style="color:#64748b;font-size:12px;margin:0 0 10px">不含机器学习成分，保留标题入口。</p>'
-            f'<ul style="padding-left:20px;margin:0;line-height:1.7;font-size:13px">{rows}</ul>{more}</div>'
+            f'<h3 style="font-size:16px;color:#334155;margin:0 0 6px">🧲 其他物理 / 材料进展 · {len(other_items)} 篇</h3>'
+            '<p style="color:#64748b;font-size:12px;margin:0 0 10px">不含机器学习成分，全部文献以标题和期刊简要展示。</p>'
+            f'{_compact_list(other_items, "#334155")}</div>'
         )
 
     overview_raw = str((summary or {}).get("overview") or f"今日收录 {len(items)} 篇重点文献。")
@@ -253,7 +267,7 @@ def build_daily_email_html(summary: Dict[str, Any], day_str: str, site_base: str
         f'{content}{magnetic_html}{other_html}'
         '<div style="text-align:center;border-top:1px solid #e2e8f0;margin-top:28px;padding-top:22px">'
         f'<a href="{daily_url}" style="display:inline-block;background:#4338ca;color:#ffffff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px">查看完整图文日报</a>'
-        '<p style="color:#64748b;font-size:12px;line-height:1.6;margin:14px 0 0">邮件仅展示重点内容；完整摘要、海报与全部文献请进入日报查看。</p>'
+        '<p style="color:#64748b;font-size:12px;line-height:1.6;margin:14px 0 0">邮件列出全部文献；重点论文附摘要，其余采用紧凑目录。海报与完整图文请进入日报查看。</p>'
         '</div></td></tr></table></td></tr></table></body></html>'
     )
     return subject, html

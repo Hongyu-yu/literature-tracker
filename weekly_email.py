@@ -43,6 +43,7 @@ def _email_articles(summary: Dict[str, Any]) -> List[Dict[str, Any]]:
         summary.get("focus_articles") or [],
         summary.get("ferro_articles") or [],
         summary.get("ai_articles") or [],
+        summary.get("all_articles") or summary.get("articles") or [],
     )
     for group in groups:
         for article in group:
@@ -114,9 +115,19 @@ def build_weekly_email_html(summary: Dict[str, Any], site_base: str) -> str:
     if not insights:
         insights.append('<p style="color:#64748b">本周概览暂未生成，请查看完整周报。</p>')
 
-    remaining = max(0, len(articles) - item_max)
-    more = (f'<p style="color:#64748b;font-size:12px;line-height:1.7">邮件展示前 {item_max} 篇重点文献，另有 {remaining} 篇请见完整周报。</p>'
-            if remaining else "")
+    compact_rows = []
+    for article in articles[item_max:]:
+        title = _short_text(article.get("title_zh") or article.get("title") or article.get("title_en") or "未命名文献", 70)
+        journal = _short_text(article.get("journal") or "", 22)
+        journal_html = f' · {escape(journal)}' if journal else ""
+        compact_rows.append(
+            '<li style="margin:3px 0">'
+            f'<a href="{_safe_url(article.get("link"))}">{escape(title)}</a>{journal_html}</li>'
+        )
+    try:
+        max_html_bytes = max(20000, int(os.environ.get("EMAIL_MAX_HTML_BYTES", "90000")))
+    except (TypeError, ValueError):
+        max_html_bytes = 90000
     stats = (
         ("收录文献", len(all_articles)),
         ("交叉研究", len(summary.get("both_articles") or [])),
@@ -132,27 +143,52 @@ def build_weekly_email_html(summary: Dict[str, Any], site_base: str) -> str:
         )
     stat_rows = f'<tr>{"".join(cells[:2])}</tr><tr>{"".join(cells[2:])}</tr>'
 
-    return (
-        '<!doctype html><html lang="zh-CN"><body style="margin:0;padding:0;background:#f1f5f9;color:#1e293b;'
-        'font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',\'Microsoft YaHei\',Arial,sans-serif">'
-        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;background:#f1f5f9"><tr>'
-        '<td align="center" style="padding:20px 10px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" '
-        'style="width:100%;max-width:640px;border-collapse:separate;border-spacing:0">'
-        '<tr><td style="background:#4338ca;color:#ffffff;padding:24px 22px;border-radius:16px 16px 0 0">'
-        '<div style="font-size:11px;letter-spacing:1.6px;color:#c7d2fe;font-weight:700">AI × SCIENCE WEEKLY</div>'
-        '<h1 style="font-size:24px;line-height:1.4;margin:7px 0 4px">文献追踪周报</h1>'
-        f'<div style="font-size:14px;color:#e0e7ff">{escape(week_start)} 至 {escape(week_end)}</div></td></tr>'
-        '<tr><td style="background:#ffffff;padding:18px;border-radius:0 0 16px 16px">'
-        f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:separate;border-spacing:0;margin-bottom:18px">{stat_rows}</table>'
-        '<h2 style="font-size:17px;color:#0f172a;margin:20px 0 12px">本周速览</h2>'
-        f'{"".join(insights)}'
-        '<h2 style="font-size:17px;color:#0f172a;margin:26px 0 12px;padding-bottom:8px;border-bottom:2px solid #e0e7ff">重点论文</h2>'
-        f'{"".join(cards)}{more}'
-        '<div style="text-align:center;border-top:1px solid #e2e8f0;margin-top:24px;padding-top:22px">'
-        f'<a href="{weekly_url}" style="display:inline-block;background:#4338ca;color:#ffffff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px">查看完整周报</a>'
-        '<p style="color:#64748b;font-size:12px;line-height:1.7;margin:14px 0 0">完整周报包含全部分区、作者信息与中英文摘要。</p>'
-        '</div></td></tr></table></td></tr></table></body></html>'
-    )
+    def render(rows):
+        hidden = len(compact_rows) - len(rows)
+        directory = ""
+        if compact_rows:
+            if hidden:
+                note = f"为控制邮件体积、避免客户端截断，其余 {hidden} 篇请见完整周报。"
+            else:
+                note = f"全部 {len(articles)} 篇文献均已列出；前 {min(item_max, len(articles))} 篇附摘要，其余为紧凑标题目录。"
+            directory = (
+                '<div style="margin-top:22px;border-top:1px solid #e2e8f0;padding-top:16px">'
+                f'<h2 style="font-size:16px;color:#0f172a;margin:0 0 5px">全部文献目录 · {len(articles)} 篇</h2>'
+                f'<p style="color:#64748b;font-size:12px;line-height:1.7;margin:0 0 8px">{note}</p>'
+                f'<ol start="{item_max + 1}" style="padding-left:24px;margin:0;font-size:12px;line-height:1.55;color:#334155">{"".join(rows)}</ol></div>'
+            )
+        return (
+            '<!doctype html><html lang="zh-CN"><body style="margin:0;padding:0;background:#f1f5f9;color:#1e293b;'
+            'font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',\'Microsoft YaHei\',Arial,sans-serif">'
+            '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;background:#f1f5f9"><tr>'
+            '<td align="center" style="padding:20px 10px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" '
+            'style="width:100%;max-width:640px;border-collapse:separate;border-spacing:0">'
+            '<tr><td style="background:#4338ca;color:#ffffff;padding:24px 22px;border-radius:16px 16px 0 0">'
+            '<div style="font-size:11px;letter-spacing:1.6px;color:#c7d2fe;font-weight:700">AI × SCIENCE WEEKLY</div>'
+            '<h1 style="font-size:24px;line-height:1.4;margin:7px 0 4px">文献追踪周报</h1>'
+            f'<div style="font-size:14px;color:#e0e7ff">{escape(week_start)} 至 {escape(week_end)}</div></td></tr>'
+            '<tr><td style="background:#ffffff;padding:18px;border-radius:0 0 16px 16px">'
+            f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:separate;border-spacing:0;margin-bottom:18px">{stat_rows}</table>'
+            '<h2 style="font-size:17px;color:#0f172a;margin:20px 0 12px">本周速览</h2>'
+            f'{"".join(insights)}'
+            '<h2 style="font-size:17px;color:#0f172a;margin:26px 0 12px;padding-bottom:8px;border-bottom:2px solid #e0e7ff">重点论文</h2>'
+            f'{"".join(cards)}{directory}'
+            '<div style="text-align:center;border-top:1px solid #e2e8f0;margin-top:24px;padding-top:22px">'
+            f'<a href="{weekly_url}" style="display:inline-block;background:#4338ca;color:#ffffff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px">查看完整周报</a>'
+            '<p style="color:#64748b;font-size:12px;line-height:1.7;margin:14px 0 0">完整周报包含全部分区、作者信息与中英文摘要。</p>'
+            '</div></td></tr></table></td></tr></table></body></html>'
+        )
+
+    visible_rows = compact_rows
+    while True:
+        html = render(visible_rows)
+        size = len(html.encode("utf-8"))
+        if size <= max_html_bytes or not visible_rows:
+            return html
+        sample = visible_rows[:50]
+        average_row_bytes = max(1, sum(len(row.encode("utf-8")) for row in sample) // len(sample))
+        drop = max(1, (size - max_html_bytes) // average_row_bytes + 1)
+        visible_rows = visible_rows[:-drop] if drop < len(visible_rows) else []
 
 
 def send_weekly_email(week_start: str | None = None, *, html_path: str | None = None,
