@@ -217,7 +217,7 @@ class KimiClaudeCodeProvider(AIProvider):
 
         system_prompt = (
             "你是一位资深的凝聚态物理/计算材料科学研究员，擅长把英文学术文献压缩为"
-            "精准、信息密度高、无套话的中文要点；严格按要求输出 JSON。"
+            "精准、信息密度高、无套话的中文要点；严格按用户指定的格式输出，优先直接给出答案。"
         )
         payload: Dict[str, Any] = {
             "model": self.model,
@@ -244,7 +244,10 @@ class KimiClaudeCodeProvider(AIProvider):
                     text_parts = [b.get("text", "") for b in blocks if isinstance(b, dict) and b.get("type") == "text"]
                     text = "".join(text_parts).strip()
                     if not text:
-                        raise Exception(f"Kimi API 返回空文本: {data}")
+                        block_types = [block.get("type") for block in blocks if isinstance(block, dict)]
+                        raise Exception(
+                            f"Kimi API 返回空文本 (stop_reason={data.get('stop_reason')}, content_types={block_types})"
+                        )
                     return text
 
                 if response.status_code in (401, 403):
@@ -494,6 +497,35 @@ class AISummarizer:
     def generate_daily_summary(self, articles: List[Dict], date: str) -> Dict:
         if not articles:
             return self.fallback_summary(articles, date)
+        try:
+            max_ai = max(0, int(os.environ.get("AI_DAILY_SUMMARY_MAX", "12")))
+        except (TypeError, ValueError):
+            max_ai = 12
+        if max_ai <= 0:
+            return self.fallback_summary(articles, date)
+        selected = articles[:max_ai]
+        summary = self._generate_daily_summary_ai(selected, date)
+        if len(selected) == len(articles):
+            return summary
+        if summary.get("generated_by") == "fallback":
+            return self.fallback_summary(articles, date)
+
+        remainder = self.fallback_summary(articles[max_ai:], date)
+        full_list = (summary.get("full_list") or []) + (remainder.get("full_list") or [])
+        summary["total"] = len(full_list)
+        summary["full_list"] = full_list
+        summary["ml_highlights"] = (summary.get("ml_highlights") or [])[:3]
+        summary["ferro_highlights"] = (summary.get("ferro_highlights") or [])[:3]
+        summary["core_items"] = [item for item in full_list if item.get("is_core_focus")][:4]
+        summary["research_direction_note"] = build_direction_note(full_list, load_research_profile())
+        summary["ai_summary_count"] = len(selected)
+        summary["rule_summary_count"] = len(articles) - len(selected)
+        print(f"🤖 日报详细 AI 摘要 {len(selected)} 篇；其余 {len(articles) - len(selected)} 篇复用已有翻译/规则摘要")
+        return summary
+
+    def _generate_daily_summary_ai(self, articles: List[Dict], date: str) -> Dict:
+        if not articles:
+            return self.fallback_summary(articles, date)
 
         wait_max_seconds = int(os.environ.get("AI_DAILY_WAIT_MAX_SECONDS") or os.environ.get("AI_WAIT_MAX_SECONDS", "0") or "0")
         wait_base_seconds = float(os.environ.get("AI_DAILY_WAIT_BASE_SECONDS") or os.environ.get("AI_WAIT_BASE_SECONDS", "10") or "10")
@@ -670,10 +702,7 @@ class AISummarizer:
             else:
                 authors = str(authors or "")
 
-            # 600 → 1500：导读要写出强结论的比较口径与限定条件，而「超过 DMRG」「首次」这类结论
-            # 通常在摘要后半段（范例 2609.22342 的 DMRG / N₂ / I₂ 结果从第 800 字符起），截在 600
-            # 模型根本看不到。公告前缀先剥掉，不占预算。
-            abstract = strip_announce_prefix(article.get('abstract', ''))[:1500]
+            abstract = strip_announce_prefix(article.get('abstract', ''))[:900]
             # 不在提示词里给链接，防止 AI 试图复述链接导致出错
             # 仅给序号、标题、期刊、作者、摘要
             articles_text.append(
@@ -716,11 +745,11 @@ class AISummarizer:
             "1. title_zh：**必须**把英文标题翻成中文，不超过 40 字。只有**化学式/材料符号/缩写**"
             "（如 BaTiO3、MoS2、GaN/AlN、DFT、GNN、MBQC）可原样保留，其他英文词一律译成中文。"
             "**禁止**把 title_zh 填成英文原标题或英文多数词；若检测到输出的 title_zh 里中文字符占比 < 50%，视为违反要求。\n"
-            "2. abstract_zh：用中文把摘要写成 ≤200 字的研究要点概括，必须写出：体系/方法/关键数值或结论，"
+            "2. abstract_zh：用中文把摘要写成 ≤160 字的研究要点概括，必须写出：体系/方法/关键数值或结论，"
             "尽量多覆盖。禁止任何套话：'本研究/取得进展/具有重要意义/为…提供新思路/点击查看' 等一律不允许。\n"
             "3. headline_zh：编辑式中文标题，格式「研究对象或方向：核心发现/判断」，不超过 28 字，"
             "不是逐字翻译，要让读者一眼看出这篇说了什么（例：「神经网络量子态：训练瓶颈可能出在梯度估计」）。\n"
-            "4. one_sentence_summary：一段 4~6 句、≤320 字的中文导读（至少 3~5 句），依次写：\n"
+            "4. one_sentence_summary：一段 2~4 句、≤180 字的中文导读，依次写：\n"
             "   ① 开头一句点明它与主要读者哪条研究兴趣相关、相关程度（如「这篇与 ML 加多体的兴趣直接相关」；"
             "关系弱就直说「与本组方向关系较远」）；\n"
             "   ② 作者指出的核心问题或洞见；③ 具体做法（模型/算法/计算或实验设置）；"
@@ -730,9 +759,9 @@ class AISummarizer:
             "   ⑥ 一句定位：它更适合作为什么（可复用方法/基准/数据），而不是什么。\n"
             "   要落到具体材料/现象/方法，不写套话。\n"
             "5. 全部用中文；不输出链接（程序按序号自动补全）；不得编造原文没有的数据。\n"
-            "6. 每篇额外输出 method_point（不超过 80 字：核心方法一句话）、"
-            "related_work（1~2 句、不超过 100 字：与团队研究方向的具体关系，没有直接关系就直说）、"
-            "implication（不超过 80 字：一个可借鉴点）；"
+            "6. 每篇额外输出 method_point（不超过 60 字：核心方法一句话）、"
+            "related_work（1 句、不超过 80 字：与团队研究方向的具体关系，没有直接关系就直说）、"
+            "implication（不超过 60 字：一个可借鉴点）；"
             "不能臆测 DREAM 尚未开展的具体机制，信息不足时明确说明。\n"
             "7. summaries 必须覆盖所有输入序号，index 严格一致。\n"
             "8. highlights：仅挑选 ≤3 篇**真正**最突出的工作（创新点、方法论或关键结论）。"
@@ -1017,6 +1046,10 @@ class AISummarizer:
                     "focus_summary": article.get('focus_summary'),
                     "focus_relation": article.get('focus_relation'),
                     "focus_suggestion": article.get('focus_suggestion'),
+                    "cross_score": article.get("cross_score"),
+                    "cross_reason": article.get("cross_reason"),
+                    "me_score": article.get("me_score"),
+                    "me_reason": article.get("me_reason"),
                     "summary": one_sentence,
                     "link": article.get('link'),
                     "journal": article.get("journal", ""),
@@ -1219,6 +1252,10 @@ class AISummarizer:
                     "focus_summary": a.get("focus_summary"),
                     "focus_relation": a.get("focus_relation"),
                     "focus_suggestion": a.get("focus_suggestion"),
+                    "cross_score": a.get("cross_score"),
+                    "cross_reason": a.get("cross_reason"),
+                    "me_score": a.get("me_score"),
+                    "me_reason": a.get("me_reason"),
                     "is_core_focus": a.get("is_core_focus") if a.get("is_core_focus") is not None else _is_core_focus(a),
                     "core_score": a.get("core_score") if a.get("core_score") is not None else _core_score(a),
                 }, profile) for a in articles

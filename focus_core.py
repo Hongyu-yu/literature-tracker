@@ -52,6 +52,22 @@ PRIORITY_FERRO_TERMS: Tuple[str, ...] = (
     "铁电", "铁磁", "反铁磁", "多铁", "磁性",
 )
 
+AI_POTENTIAL_TERMS: Tuple[str, ...] = (
+    "machine learning interatomic", "machine-learning interatomic",
+    "machine learning potential", "machine-learning potential",
+    "ml potential", "mlip", "neural network potential", "neural-network potential",
+    "equivariant force field", "mace", "nequip", "allegro",
+    "神经网络势", "机器学习势", "机器学习原子间势", "机器学习原子势",
+)
+
+AI_ELECTRONIC_STRUCTURE_TERMS: Tuple[str, ...] = (
+    "electronic structure", "electronic-structure", "hamiltonian", "kohn-sham", "kohn sham",
+    "density matrix", "charge density", "electron density", "wavefunction", "wave function",
+    "band structure", "density functional", "dft", "tight-binding", "tight binding",
+    "电子结构", "哈密顿量", "密度矩阵", "电荷密度", "电子密度", "波函数", "能带",
+    "密度泛函", "紧束缚",
+)
+
 # ── Taxonomy: tiered research-focus categories ────────────────────────────────
 TAXONOMY: Dict[str, Dict[str, Any]] = {
     "AI×物理": {
@@ -68,8 +84,8 @@ TAXONOMY: Dict[str, Dict[str, Any]] = {
                   "generative model", "diffusion model", "foundation model",
                   "ml interatomic", "neural network potential", "ml potential",
                   "active learning", "bayesian optimization"],
-        "domain": ["material", "chemistry", "molecule", "catalyst", "crystal",
-                   "perovskite", "alloy", "polymer", "battery", "synthesis"],
+        "domain": ["material", "chemistry", "chemical", "molecule", "molecular", "catalyst", "catalytic",
+                   "adsorption", "reaction", "crystal", "perovskite", "alloy", "polymer", "battery", "synthesis"],
         "tier": 1,
     },
     "磁性·自旋电子学": {"terms": ["magnet", "magnetism", "spintronic", "antiferromagnet",
@@ -159,6 +175,51 @@ def priority_tier(item: Mapping[str, Any]) -> int:
     if _has_any(text, PRIORITY_FERRO_TERMS):
         return 2
     return 3
+
+
+def is_ai_potential(item: Mapping[str, Any]) -> bool:
+    text = _item_fulltext(item)
+    if _has_any(text, AI_POTENTIAL_TERMS):
+        return True
+    return _has_any(text, CORE_METHOD_TERMS) and _has_any(
+        text, ("interatomic potential", "force field", "potential energy surface", "原子间势", "原子势", "力场", "势能面")
+    )
+
+
+def is_ai_electronic_structure(item: Mapping[str, Any]) -> bool:
+    text = _item_fulltext(item)
+    return _has_any(text, CORE_METHOD_TERMS) and _has_any(text, AI_ELECTRONIC_STRUCTURE_TERMS)
+
+
+def research_focus_group(item: Mapping[str, Any]) -> int:
+    """0=AI势/AI电子结构，1=其他AI4Science，2=磁性凝聚态，3=其余。"""
+    if not item:
+        return 3
+    if is_ai_potential(item) or is_ai_electronic_structure(item):
+        return 0
+    if classify_taxonomy(item) in ("AI×物理", "AI×化学·材料"):
+        return 1
+    from focus_filter import is_magnetic
+    return 2 if is_magnetic(item) else 3
+
+
+def research_focus_label(item: Mapping[str, Any]) -> str:
+    if is_ai_potential(item):
+        return "AI 原子势"
+    if is_ai_electronic_structure(item):
+        return "AI 电子结构"
+    return {
+        1: "AI for Physics / Materials / Chemistry",
+        2: "磁性凝聚态",
+    }.get(research_focus_group(item), "其他相关")
+
+
+def report_sort_key(item: Mapping[str, Any]) -> tuple:
+    from cross_relevance import effective_cross_score, effective_me_score
+    return (
+        research_focus_group(item), -effective_cross_score(item), -effective_me_score(item),
+        -core_score(item), _normalize(item.get("title") or item.get("title_en") or item.get("title_zh")),
+    )
 
 
 def is_core_focus(item: Mapping[str, Any]) -> bool:

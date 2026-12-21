@@ -2,8 +2,8 @@
 Batch relevance analyser for AI×Physics/Chemistry/Materials interdisciplinary focus.
 
 Design goals:
-- High recall: prefer including borderline cases rather than missing relevant papers.
-- Batch API calls to keep GitHub Actions runtime reasonable.
+- Prioritize AI interatomic potentials, AI electronic structure and magnetic condensed matter.
+- Batch a bounded candidate set to limit token use and GitHub Actions runtime.
 """
 
 from __future__ import annotations
@@ -149,7 +149,7 @@ def _build_prompt(batch: List[Dict[str, Any]]) -> str:
 
     joined = "\n".join(lines)
 
-    return f"""你是一位研究助理，专注于 AI 与物理/化学/材料科学交叉学科（AI4Science）。\n\n请逐条判断以下论文是否与“AI×物理/化学/材料/计算科学”相关。\n\n高召回要求：\n- 宁可多收录，也不要漏掉潜在相关论文。\n- 只要论文可能涉及：机器学习/深度学习/生成模型/图网络/大模型在物理、化学、材料、计算模拟、自动化发现中的应用；或 AI 用于实验/计算数据驱动；或与材料/凝聚态/化学计算强相关且可能与 AI 方法结合，都应判为相关。\n- 纯临床医学、生物医学治疗/诊断、公共卫生、教育、社会科学等，即使使用 AI，也判为不相关；除非论文核心问题明确属于物理/化学/材料/计算模拟方法本身。\n\n输入列表：\n{joined}\n\n请严格输出 JSON（不要 markdown，不要多余解释），并且 items 必须覆盖全部输入序号：\n{{\n  \"items\": [\n    {{\n      \"index\": 1,\n      \"is_relevant\": true,\n      \"score\": 0,\n      \"explanation\": \"中文1-2句，说明为何相关/不相关\",\n      \"detailed_summary\": \"中文3-4句，总结研究对象、方法（AI或物理/化学/材料方法）、主要发现与启发\"\n    }}\n  ]\n}}\n\n注意：除 is_relevant/score 外，其余字段必须是简体中文。"""
+    return f"""你是一位研究助理，专注于 AI 与物理/化学/材料科学交叉学科（AI4Science）。\n\n请逐条判断以下论文是否与“AI×物理/化学/材料/计算科学”相关。\n\n筛选优先级：\n- 最高：AI/机器学习原子间势、势能面、力场，以及 AI 电子结构、哈密顿量、波函数、密度矩阵、能带计算。\n- 其次：其他明确使用 AI 解决物理、化学、材料问题的论文；磁性、自旋、磁电与磁性凝聚态工作单独保留。\n- 纯临床医学、生物医学治疗/诊断、公共卫生、教育、社会科学、纯计算机算法等判为不相关。不要仅因摘要出现 model、network 或 quantum 就判为相关。\n\n输入列表：\n{joined}\n\n请严格输出 JSON（不要 markdown，不要多余解释），并且 items 必须覆盖全部输入序号：\n{{\n  \"items\": [\n    {{\n      \"index\": 1,\n      \"is_relevant\": true,\n      \"score\": 0,\n      \"explanation\": \"中文1句，≤60字，说明具体方法与研究对象\",\n      \"detailed_summary\": \"中文1-2句，≤100字，仅概括研究对象、方法与主要发现；不确定则不写\"\n    }}\n  ]\n}}\n\n注意：除 is_relevant/score 外，其余字段必须是简体中文。"""
 
 
 def _parse_items(data: Any) -> Dict[int, Dict[str, Any]]:

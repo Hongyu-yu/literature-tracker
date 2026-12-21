@@ -54,9 +54,11 @@ jobs:
           # (ai_summarizer.py:365)，装不下整批 JSON → 响应被 max_tokens 截断，
           # 整批译文丢弃或半截译文入库。所有 workflow 此前都没设过它。
           AI_MAX_TOKENS: "16384"
-          AI_ZH_MAX_ITEMS: "120"
-          AI_RELEVANCE_BATCH_SIZE: "20"
+          AI_ZH_MAX_ITEMS: ${{ vars.AI_ZH_MAX_ITEMS || '32' }}
+          AI_RELEVANCE_MAX: ${{ vars.AI_RELEVANCE_MAX || '40' }}
+          AI_RELEVANCE_BATCH_SIZE: "10"
           AI_RELEVANCE_THRESHOLD: "6"
+          AI_FOCUS_MAX_ITEMS: ${{ vars.AI_FOCUS_FETCH_MAX || '8' }}
           AI_RELEVANCE_INCLUDE_TODAY: "0"
           AI_NOTIFY_MAX: "0"
           NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
@@ -74,16 +76,20 @@ jobs:
           AI_REASONING_EFFORT: low
           AI_RESPONSE_JSON: "1"
           # 注意：上面「运行优化同步」那一步设过一次，但 env 是按 step 隔离的，
-          # 这一步（真正生成日报、调 AI_DAILY_MAX_PER_CALL=20 的长 JSON）此前一直是默认 4096。
+          # 日报每批最多 12 篇；保留足够输出空间，避免长 JSON 被截断。
           AI_MAX_TOKENS: "16384"
           # 交叉方向旋钮（可用仓库 Variables 覆盖，无需改代码）
           # CROSS_MIN_SCORE  进「AI×科学交叉」区的分数线(0-10)，调高更严、调低更宽
           # AI_CROSS_DAILY_MAX 每次运行最多给多少篇打交叉分（0 = 关掉 AI 打分，退回规则分层）
           # DAILY_MAX_KEEP   单日日报保留篇数（交叉区 + 其他区）
           CROSS_MIN_SCORE: ${{ vars.CROSS_MIN_SCORE || '6' }}
-          AI_CROSS_DAILY_MAX: ${{ vars.AI_CROSS_DAILY_MAX || '60' }}
-          DAILY_MAX_KEEP: ${{ vars.DAILY_MAX_KEEP || '72' }}
-          AI_DAILY_MAX_PER_CALL: "20"
+          AI_CROSS_DAILY_MAX: ${{ vars.AI_CROSS_DAILY_MAX || '12' }}
+          DAILY_MAX_KEEP: ${{ vars.DAILY_MAX_KEEP || '32' }}
+          AI_DAILY_SUMMARY_MAX: ${{ vars.AI_DAILY_SUMMARY_MAX || '12' }}
+          AI_DAILY_MAX_PER_CALL: "12"
+          AI_HIGHLIGHT_MAX_ITEMS: ${{ vars.AI_HIGHLIGHT_MAX_ITEMS || '6' }}
+          AI_FOCUS_DAILY_MAX: ${{ vars.AI_FOCUS_DAILY_MAX || '6' }}
+          CORE_FOCUS_DAILY_MAX: "4"
           # 减少等待时间，允许降级生成（避免日报缺失）
           AI_DAILY_WAIT_MAX_SECONDS: "300"
           AI_DAILY_WAIT_BASE_SECONDS: "10"

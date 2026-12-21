@@ -282,6 +282,24 @@ def test_fallback_summary_buckets_by_actual_hits():
     assert len(out["ferro_articles"]) + out["both_count"] == out["ferro_count"]
 
 
+def test_generate_weekly_summary_caps_final_list_before_enhancement():
+    articles = [_article("arXiv", i) for i in range(20)]
+    s = _summarizer()
+    s.abstract_scraper = mock.MagicMock()
+    s.abstract_scraper.is_abstract_valid.return_value = True
+    with mock.patch.object(s, "filter_articles", side_effect=[[], articles]), \
+         mock.patch.object(s, "_collect_focus_articles", return_value=[]), \
+         mock.patch.object(weekly_summary, "_merge_daily_fields", return_value=0), \
+         mock.patch.object(weekly_summary, "translate_text", return_value="中文摘要"), \
+         mock.patch.dict(os.environ, {"WEEKLY_MAX_KEEP": "7"}), \
+         redirect_stdout(io.StringIO()):
+        out = s.generate_weekly_summary(articles, WEEK_START)
+    assert out["total"] == 7
+    assert len(out["all_articles"]) == 7
+    assert len(out["ai_articles"]) == 7
+    assert all(article.get("abstract_zh") == "中文摘要" for article in out["all_articles"])
+
+
 def test_weekly_analysis_budget_reuses_existing_and_caps_new_calls():
     articles = [{"id": "reused", "ai_analysis": "已有分析"}] + [
         {"id": f"new-{i}"} for i in range(5)

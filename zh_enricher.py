@@ -20,6 +20,7 @@ from typing import Any, Dict, List, Optional
 
 from ai_summarizer import AISummarizer, build_provider
 from text_normalizer import is_suspicious_text, normalize_articles_inplace, normalize_text, strip_announce_prefix
+from focus_core import report_sort_key
 
 
 def _extract_json(text: str) -> Any:
@@ -158,7 +159,8 @@ def enrich_articles_zh(
     if not candidates:
         return 0
 
-    # Keep the newest first (pub_date is YYYY-MM-DD)
+    # Newest days first; within each day spend the cap on the declared research priorities.
+    candidates.sort(key=report_sort_key)
     candidates.sort(key=lambda x: (x.get("pub_date") or ""), reverse=True)
     candidates = candidates[: max_items if max_items > 0 else len(candidates)]
 

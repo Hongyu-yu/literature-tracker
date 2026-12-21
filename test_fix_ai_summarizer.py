@@ -281,6 +281,21 @@ def test_fallback_summary_drops_the_duplicated_summaries_alias():
     assert "summaries" not in data
 
 
+def test_daily_summary_caps_detailed_ai_and_keeps_remainder_as_fallback():
+    arts = _articles(6)
+    provider = _FakeAIProvider()
+    with mock.patch.dict(os.environ, {"AI_DAILY_SUMMARY_MAX": "2", "AI_DAILY_MAX_PER_CALL": "12"}), \
+         redirect_stdout(io.StringIO()):
+        summary = _summarizer(provider).generate_daily_summary(arts, "2026-08-30")
+    assert summary["total"] == 6
+    assert summary["ai_summary_count"] == 2 and summary["rule_summary_count"] == 4
+    assert [item["link"] for item in summary["full_list"]] == [item["link"] for item in arts]
+    detail_prompts = [prompt for prompt in provider.prompts if "【写作硬性要求】" in prompt]
+    assert len(detail_prompts) == 1
+    assert "Paper A" in detail_prompts[0] and "Paper B" in detail_prompts[0]
+    assert "Paper C" not in detail_prompts[0]
+
+
 def test_daily_summary_gives_up_immediately_on_fatal_provider_error():
     """坏模型名/过期密钥：立刻兜底，不要按 AI_DAILY_WAIT_MAX_SECONDS=3600 空转一小时。"""
     calls: List[str] = []

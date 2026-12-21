@@ -9,6 +9,7 @@ from urllib.parse import urlparse
 from config import EMAIL_CONFIG
 from daily_email import DEFAULT_SITE_BASE
 from email_notifier import EmailNotifier
+from focus_core import report_sort_key, research_focus_group, research_focus_label
 from weekly_summary import default_week_start
 
 
@@ -54,7 +55,32 @@ def _email_articles(summary: Dict[str, Any]) -> List[Dict[str, Any]]:
                 continue
             seen.add(key)
             articles.append(article)
-    return articles
+    articles.sort(key=report_sort_key)
+    try:
+        total_max = max(1, int(os.environ.get("EMAIL_WEEKLY_TOTAL_MAX", "18")))
+    except (TypeError, ValueError):
+        total_max = 18
+    groups = {group: [item for item in articles if research_focus_group(item) == group] for group in range(4)}
+    core_max = (total_max * 4 + 8) // 9
+    ai_max = total_max * 2 // 9
+    magnetic_max = total_max - core_max - ai_max
+    selected = groups[0][:core_max] + groups[1][:ai_max] + groups[2][:magnetic_max]
+    if len(selected) < total_max:
+        selected_ids = {id(item) for item in selected}
+        selected.extend(item for item in articles if id(item) not in selected_ids)
+    return selected[:total_max]
+
+
+def _card_articles(articles: List[Dict[str, Any]], limit: int) -> List[Dict[str, Any]]:
+    groups = {group: [item for item in articles if research_focus_group(item) == group] for group in range(4)}
+    core_max = (limit * 2 + 1) // 3
+    magnetic_max = 1 if limit >= 4 and groups[2] else 0
+    ai_max = limit - core_max - magnetic_max
+    cards = groups[0][:core_max] + groups[1][:ai_max] + groups[2][:magnetic_max]
+    if len(cards) < limit:
+        card_ids = {id(item) for item in cards}
+        cards.extend(item for item in articles if id(item) not in card_ids)
+    return cards[:limit]
 
 
 def build_weekly_email_html(summary: Dict[str, Any], site_base: str) -> str:
@@ -65,12 +91,13 @@ def build_weekly_email_html(summary: Dict[str, Any], site_base: str) -> str:
     all_articles = summary.get("all_articles") or summary.get("articles") or []
     articles = _email_articles(summary)
     try:
-        item_max = max(1, int(os.environ.get("EMAIL_WEEKLY_MAX_ITEMS", "12")))
+        item_max = max(1, int(os.environ.get("EMAIL_WEEKLY_MAX_ITEMS", "6")))
     except (TypeError, ValueError):
-        item_max = 12
+        item_max = 6
 
     cards = []
-    for number, article in enumerate(articles[:item_max], 1):
+    card_articles = _card_articles(articles, item_max)
+    for number, article in enumerate(card_articles, 1):
         title_en = str(article.get("title_en") or article.get("title") or "").strip()
         title_zh = str(article.get("title_zh") or article.get("headline_zh") or "").strip()
         title = escape(title_zh or title_en or "未命名文献")
@@ -79,6 +106,7 @@ def build_weekly_email_html(summary: Dict[str, Any], site_base: str) -> str:
         journal = escape(str(article.get("journal") or "来源待补"))
         pub_date = escape(str(article.get("pub_date") or ""))
         meta = " · ".join(x for x in (journal, pub_date) if x)
+        focus_label = escape(research_focus_label(article))
         teaser = _short_text(
             article.get("ai_analysis") or article.get("one_sentence_summary")
             or article.get("abstract_zh") or article.get("abstract") or article.get("summary"),
@@ -94,7 +122,8 @@ def build_weekly_email_html(summary: Dict[str, Any], site_base: str) -> str:
             '<div style="border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:0 0 12px;background:#ffffff">'
             '<div style="margin-bottom:8px">'
             f'<span style="display:inline-block;background:#4338ca;color:#ffffff;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:700;margin-right:7px">{number:02d}</span>'
-            f'<span style="color:#64748b;font-size:12px">{meta}</span></div>'
+            f'<span style="color:#4f46e5;font-size:12px;font-weight:700">{focus_label}</span>'
+            f'<span style="color:#64748b;font-size:12px"> · {meta}</span></div>'
             f'<a href="{_safe_url(article.get("link"))}" style="color:#0f172a;font-size:16px;font-weight:700;line-height:1.6;text-decoration:none">{title}</a>'
             f'{original}{teaser_html}{relation_html}'
             f'<p style="margin:12px 0 0"><a href="{_safe_url(article.get("link"))}" style="color:#4338ca;font-size:13px;font-weight:700;text-decoration:none">阅读论文 →</a></p></div>'
@@ -116,12 +145,15 @@ def build_weekly_email_html(summary: Dict[str, Any], site_base: str) -> str:
         insights.append('<p style="color:#64748b">本周概览暂未生成，请查看完整周报。</p>')
 
     compact_rows = []
-    for article in articles[item_max:]:
+    card_ids = {id(article) for article in card_articles}
+    for article in (item for item in articles if id(item) not in card_ids):
         title = _short_text(article.get("title_zh") or article.get("title") or article.get("title_en") or "未命名文献", 70)
         journal = _short_text(article.get("journal") or "", 22)
         journal_html = f' · {escape(journal)}' if journal else ""
+        label = escape(research_focus_label(article))
         compact_rows.append(
             '<li style="margin:3px 0">'
+            f'<span style="color:#4f46e5">[{label}]</span> '
             f'<a href="{_safe_url(article.get("link"))}">{escape(title)}</a>{journal_html}</li>'
         )
     try:
@@ -148,12 +180,12 @@ def build_weekly_email_html(summary: Dict[str, Any], site_base: str) -> str:
         directory = ""
         if compact_rows:
             if hidden:
-                note = f"为控制邮件体积、避免客户端截断，其余 {hidden} 篇请见完整周报。"
+                note = f"为控制邮件体积，其余 {hidden} 篇请见完整周报。"
             else:
-                note = f"全部 {len(articles)} 篇文献均已列出；前 {min(item_max, len(articles))} 篇附摘要，其余为紧凑标题目录。"
+                note = f"精选 {len(articles)} 篇；前 {min(item_max, len(articles))} 篇附解读，其余为紧凑标题目录。"
             directory = (
                 '<div style="margin-top:22px;border-top:1px solid #e2e8f0;padding-top:16px">'
-                f'<h2 style="font-size:16px;color:#0f172a;margin:0 0 5px">全部文献目录 · {len(articles)} 篇</h2>'
+                f'<h2 style="font-size:16px;color:#0f172a;margin:0 0 5px">更多重点文献 · {len(articles)} 篇</h2>'
                 f'<p style="color:#64748b;font-size:12px;line-height:1.7;margin:0 0 8px">{note}</p>'
                 f'<ol start="{item_max + 1}" style="padding-left:24px;margin:0;font-size:12px;line-height:1.55;color:#334155">{"".join(rows)}</ol></div>'
             )
@@ -171,7 +203,8 @@ def build_weekly_email_html(summary: Dict[str, Any], site_base: str) -> str:
             f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:separate;border-spacing:0;margin-bottom:18px">{stat_rows}</table>'
             '<h2 style="font-size:17px;color:#0f172a;margin:20px 0 12px">本周速览</h2>'
             f'{"".join(insights)}'
-            '<h2 style="font-size:17px;color:#0f172a;margin:26px 0 12px;padding-bottom:8px;border-bottom:2px solid #e0e7ff">重点论文</h2>'
+            '<h2 style="font-size:17px;color:#0f172a;margin:26px 0 4px;padding-bottom:8px;border-bottom:2px solid #e0e7ff">本周重点论文</h2>'
+            '<p style="color:#4f46e5;font-size:12px;margin:0 0 12px">AI 原子势 / AI 电子结构优先，其次是 AI4Science 与磁性凝聚态</p>'
             f'{"".join(cards)}{directory}'
             '<div style="text-align:center;border-top:1px solid #e2e8f0;margin-top:24px;padding-top:22px">'
             f'<a href="{weekly_url}" style="display:inline-block;background:#4338ca;color:#ffffff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px">查看完整周报</a>'

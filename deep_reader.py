@@ -17,7 +17,7 @@ def _fmt_authors(raw):
     except Exception:
         return str(raw)
 
-def build_deep_prompt(title, authors, year, context, max_chars=40000):
+def build_deep_prompt(title, authors, year, context, max_chars=20000):
     ctx = (context or "")
     if len(ctx) > max_chars:
         ctx = ctx[:max_chars] + "\n\n[内容过长已截断]"

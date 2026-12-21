@@ -19,6 +19,7 @@ from text_normalizer import normalize_articles_inplace, normalize_text, strip_an
 from ai_breaker import with_breaker
 from link_utils import normalize_link
 from research_context import byline_parts, card_sections
+from focus_core import report_sort_key
 from translator import translate_text
 from zh_enricher import needs_abstract_zh, needs_title_zh
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -717,14 +718,20 @@ class WeeklySummarizer:
             print(f"    ⚠️ AI判断失败(铁性): {e}，默认保留")
             return True  # 如果AI判断失败，默认保留（宽松策略）
     
+    def _weekly_max_keep(self) -> int:
+        try:
+            return max(1, int(os.environ.get("WEEKLY_MAX_KEEP", "36")))
+        except (TypeError, ValueError):
+            return 36
+
     def _weekly_analysis_batch(self, articles: List[Dict]):
         """选取本轮需要新分析的论文，复用已有结果并限制新增 API 调用数。"""
         reused = [article for article in articles if article.get('ai_analysis')]
         pending = [article for article in articles if not article.get('ai_analysis')]
         try:
-            budget = max(0, int(os.environ.get("AI_WEEKLY_ANALYSIS_MAX", "40")))
+            budget = max(0, int(os.environ.get("AI_WEEKLY_ANALYSIS_MAX", "8")))
         except (TypeError, ValueError):
-            budget = 40
+            budget = 8
         selected = pending[:budget]
         return selected, len(pending) - len(selected), len(reused)
 
@@ -874,6 +881,15 @@ class WeeklySummarizer:
             # 第二步的 AI 判断挪到循环外并发执行（见下），这里只登记候选
             pending.append([article, text, is_ferro_candidate, is_ai_candidate, bool(is_top_journal)])
 
+        pending.sort(key=lambda row: report_sort_key(row[0]))
+        try:
+            candidate_max = max(1, int(os.environ.get("WEEKLY_CANDIDATE_MAX", "24")))
+        except (TypeError, ValueError):
+            candidate_max = 24
+        if len(pending) > candidate_max:
+            print(f"    ⏭️ [{category}] 候选按研究优先级保留 {candidate_max}/{len(pending)} 篇")
+            pending = pending[:candidate_max]
+
         # 非顶刊的强相关闸门。放在这里而不是上面的循环里，是因为判定要用
         # cross_score / me_score，而这两个分要先花 AI 调用算出来。
         # 只给非顶刊候选打分（顶刊本来就放行，不必为它花钱）：实测 2026-08-24~08-30
@@ -886,9 +902,9 @@ class WeeklySummarizer:
                   f"{len(nontop_rows)} 篇非顶刊候选一律不放行（回到只收顶刊的老行为）")
         if nontop_rows:
             try:
-                budget = max(0, int(os.environ.get("AI_CROSS_WEEKLY_MAX", "40")))
+                budget = max(0, int(os.environ.get("AI_CROSS_WEEKLY_MAX", "12")))
             except (TypeError, ValueError):
-                budget = 40
+                budget = 12
             if self.provider is not None and budget > 0:
                 try:
                     scored = enrich_cross_relevance(
@@ -934,9 +950,9 @@ class WeeklySummarizer:
         if skipped_obvious:
             print(f"    ⏭️ [{category}] {skipped_obvious} 篇标题级 AI×科学交叉，跳过 AI 判定")
         try:
-            judge_budget = max(0, int(os.environ.get("AI_WEEKLY_RELEVANCE_MAX", "60")))
+            judge_budget = max(0, int(os.environ.get("AI_WEEKLY_RELEVANCE_MAX", "8")))
         except (TypeError, ValueError):
-            judge_budget = 60
+            judge_budget = 8
         if len(jobs) > judge_budget:
             skipped_by_budget = len(jobs) - judge_budget
             jobs.sort(key=lambda job: cross_sort_key(job[0][0]))
@@ -1013,14 +1029,12 @@ class WeeklySummarizer:
                 seen.add(key)
             picked.append(article)
 
-        def _score(a: Dict) -> float:
-            try:
-                return float(a.get('focus_score') or 0)
-            except (TypeError, ValueError):
-                return 0.0
-
-        picked.sort(key=_score, reverse=True)
-        return picked
+        picked.sort(key=report_sort_key)
+        try:
+            focus_max = max(0, int(os.environ.get("WEEKLY_FOCUS_MAX", "12")))
+        except (TypeError, ValueError):
+            focus_max = 12
+        return picked[:focus_max]
 
     def _split_by_category(self, all_articles: List[Dict], ferro_articles: List[Dict],
                            ai_articles: List[Dict]) -> tuple:
@@ -1090,7 +1104,16 @@ class WeeklySummarizer:
             if article_id not in seen_ids:
                 all_articles.append(article)
                 seen_ids.add(article_id)
-        
+
+        all_articles.sort(key=report_sort_key)
+        weekly_max = self._weekly_max_keep()
+        if len(all_articles) > weekly_max:
+            print(f"🎯 周报按研究优先级保留 {weekly_max}/{len(all_articles)} 篇")
+            all_articles = all_articles[:weekly_max]
+            selected_ids = {id(article) for article in all_articles}
+            ferro_articles = [article for article in ferro_articles if id(article) in selected_ids]
+            ai_articles = [article for article in ai_articles if id(article) in selected_ids]
+
         if not all_articles:
             empty = self._empty_summary(week_start, week_end)
             empty['focus_articles'] = focus_articles
@@ -1244,10 +1267,11 @@ class WeeklySummarizer:
 
         # 构建 index→article 映射；prompt 仅输入序号 / 期刊 / 标题 / 摘要，不输 URL。
         articles_text = []
-        for i, article in enumerate(all_articles, 1):
+        prompt_articles = all_articles[:24]
+        for i, article in enumerate(prompt_articles, 1):
             title = article.get('title_zh') or article.get('title', '')
             journal = article.get('journal', '')
-            abstract = (article.get('abstract_zh') or article.get('abstract', ''))[:400]
+            abstract = (article.get('abstract_zh') or article.get('abstract', ''))[:300]
 
             tags = []
             if article in ferro_articles:
@@ -1264,8 +1288,9 @@ class WeeklySummarizer:
 
         prompt = (
             f"你是一位资深凝聚态物理/材料科学研究员。下面是 {week_start} 至 {week_end} 这一周"
-            f"Nature/Science 系列期刊的 {len(all_articles)} 篇磁性/铁电/AI 相关文献。"
-            f"本周其中铁电/磁性 {len(ferro_articles)} 篇、AI/ML {len(ai_articles)} 篇。\n\n"
+            f"重点文献。以下给出按研究优先级选出的 {len(prompt_articles)}/{len(all_articles)} 篇。"
+            f"本周其中磁性/铁电 {len(ferro_articles)} 篇、AI/ML {len(ai_articles)} 篇。"
+            "优先总结 AI 原子势、AI 电子结构，其次是其他 AI for Physics/Materials/Chemistry 与磁性凝聚态。\n\n"
             f"【文献列表】(格式: [序号] [类型]【期刊】标题 / 摘要)\n{articles_str}\n\n"
             # ⚠️ 只索要页面真正会渲染的三段（overview / trends / outlook）。
             # 历史上还要过 article_summaries（每篇一句，实测一周 366 条）、highlights、
@@ -1312,7 +1337,7 @@ class WeeklySummarizer:
         try:
             from config import CORE_FOCUS_CONFIG
         except Exception:
-            CORE_FOCUS_CONFIG = {"enabled": True, "weekly_max_items": 20, "min_score": 0.60}
+            CORE_FOCUS_CONFIG = {"enabled": True, "weekly_max_items": 6, "min_score": 0.60}
 
         core_items_enriched: List[Dict] = []
         weekly_note = ""
@@ -1321,7 +1346,7 @@ class WeeklySummarizer:
             min_s = float(CORE_FOCUS_CONFIG.get("min_score", 0.60))
             core_items_raw = [a for a in all_articles if _icf(a) and _cs(a) >= min_s]
             core_items_raw.sort(key=lambda x: -_cs(x))
-            core_items_raw = core_items_raw[: int(CORE_FOCUS_CONFIG.get("weekly_max_items", 20))]
+            core_items_raw = core_items_raw[: int(CORE_FOCUS_CONFIG.get("weekly_max_items", 6))]
 
             core_deep: Dict[str, Dict[str, str]] = {}
             if core_items_raw:
@@ -1461,25 +1486,9 @@ class WeeklySummarizer:
     def _fallback_summary(self, all_articles: List[Dict], ferro_articles: List[Dict],
                          ai_articles: List[Dict], week_start: str, week_end: str, 
                          by_journal: Dict) -> Dict:
-        """降级周报（无AI）- 展示所有文献"""
+        """降级周报（无AI）- 展示已入选文献"""
         
-        # 按期刊排序，Nature/Science正刊优先
-        def sort_key(a):
-            j = a.get('journal', '')
-            if j == 'Nature':
-                return 0
-            elif j == 'Science':
-                return 1
-            elif 'Nature' in j:
-                return 2
-            elif 'Science' in j:
-                return 3
-            elif 'Phys. Rev. Lett.' in j or j == 'PRL':
-                return 4
-            else:
-                return 5
-        
-        sorted_articles = sorted(all_articles, key=sort_key)
+        sorted_articles = sorted(all_articles, key=report_sort_key)
         
         # 统计期刊分布
         journal_stats = {j: len(arts) for j, arts in by_journal.items()}
@@ -1695,8 +1704,7 @@ class WeeklySummarizer:
             # 每个专题只给前 N 篇完整卡片，其余折叠成标题清单：AI 判定不可用的周（判定失败
             # 默认保留）一份周报有 1000+ 张卡片、5 MB，根本读不完。只改展示，不改选文。
             full_limit = _weekly_full_cards_limit()
-            # 先按交叉分 / 画像分排序（稳定排序，同分保持原顺序），完整卡片留给最相关的
-            articles = sorted(articles, key=lambda a: (-effective_cross_score(a), -effective_me_score(a)))
+            articles = sorted(articles, key=report_sort_key)
             rest = articles[full_limit:]
             articles = articles[:full_limit]
             cards = []

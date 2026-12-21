@@ -240,9 +240,11 @@ def test_weekly_workflow_caps_subscription_ai_calls():
              if "weekly_summary.py" in str(step.get("run") or "")]
     assert len(steps) == 1
     env = steps[0].get("env") or {}
-    assert env.get("AI_WEEKLY_RELEVANCE_MAX") == "${{ vars.AI_WEEKLY_RELEVANCE_MAX || '60' }}"
-    assert env.get("AI_WEEKLY_ANALYSIS_MAX") == "${{ vars.AI_WEEKLY_ANALYSIS_MAX || '40' }}"
-    assert env.get("AI_CROSS_WEEKLY_MAX") == "${{ vars.AI_CROSS_WEEKLY_MAX || '40' }}"
+    assert env.get("AI_WEEKLY_RELEVANCE_MAX") == "${{ vars.AI_WEEKLY_RELEVANCE_MAX || '8' }}"
+    assert env.get("AI_WEEKLY_ANALYSIS_MAX") == "${{ vars.AI_WEEKLY_ANALYSIS_MAX || '8' }}"
+    assert env.get("AI_CROSS_WEEKLY_MAX") == "${{ vars.AI_CROSS_WEEKLY_MAX || '12' }}"
+    assert env.get("WEEKLY_CANDIDATE_MAX") == "${{ vars.WEEKLY_CANDIDATE_MAX || '24' }}"
+    assert env.get("WEEKLY_MAX_KEEP") == "${{ vars.WEEKLY_MAX_KEEP || '36' }}"
 
 
 def test_cross_min_score_is_consistent_within_a_job():

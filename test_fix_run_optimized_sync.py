@@ -92,7 +92,8 @@ def _run_sync(tmp, articles, analyses, env_extra=None):
     def _fake_relevance(items, **kwargs):
         items = list(items)
         relevance_calls.append(items)
-        return list(analyses)[: len(items)]
+        by_link = {article.link: analysis for article, analysis in zip(articles, analyses)}
+        return [by_link[item["link"]] for item in items]
 
     notifier_cls = mock.MagicMock()
 

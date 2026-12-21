@@ -86,9 +86,8 @@ jobs:
           AI_REASONING_EFFORT: low
           AI_TIMEOUT_SECONDS: "300"
           AI_RESPONSE_JSON: "1"
-          # 日报/周报的每篇输出 = 中文标题 + 摘要 + 亮点 + method_point/related_work/
-          # implication 三段，实测平均 989 字符/篇；一个 20 篇的 chunk 响应约
-          # 16000-19000 tokens。OpenRouterProvider(ai_summarizer.py:365,即 aigw 生产
+          # 日报每篇输出 = 中文标题 + 摘要 + 导读 + method_point/related_work/
+          # implication 三段；每批最多 12 篇。OpenRouterProvider(ai_summarizer.py:365,即 aigw 生产
           # 路径)默认只有 4096，差 4 倍 -> JSON 被 max_tokens 截断 -> 解析失败 -> 整天
           # 降级成 generated_by=fallback(2026-08-31/09-01 连着两天就是这么来的:
           # 中文标题大面积缺失，邮件卡片直接甩英文摘要原文)。
@@ -98,15 +97,16 @@ jobs:
           # AI_CROSS_DAILY_MAX 每次运行最多给多少篇打交叉分（0 = 关掉 AI 打分，退回规则分层）
           # DAILY_MAX_KEEP   单日日报保留篇数（交叉区 + 其他区）
           CROSS_MIN_SCORE: ${{ vars.CROSS_MIN_SCORE || '6' }}
-          AI_CROSS_DAILY_MAX: ${{ vars.AI_CROSS_DAILY_MAX || '60' }}
-          DAILY_MAX_KEEP: ${{ vars.DAILY_MAX_KEEP || '72' }}
-          AI_DAILY_MAX_PER_CALL: "20"
-          AI_DAILY_WAIT_MAX_SECONDS: "1800"
-          AI_HIGHLIGHT_MAX_ITEMS: ${{ vars.AI_HIGHLIGHT_MAX_ITEMS || '60' }}
-          AI_FOCUS_DAILY_MAX: ${{ vars.AI_FOCUS_DAILY_MAX || '60' }}
-        # --days 2(而非4):此步的 AI 日报摘要是 generate-deep 的耗时瓶颈(历史常撞超时)。
-        # 深读/海报/邮件只需覆盖目标日+1天缓冲;4 天回填由 fetch.yml 负责,末尾免AI重渲染仍覆盖4天。
-        run: python generate_daily_pages.py --days 2 --force --date "$DAILY_DATE"
+          AI_CROSS_DAILY_MAX: ${{ vars.AI_CROSS_DAILY_MAX || '12' }}
+          DAILY_MAX_KEEP: ${{ vars.DAILY_MAX_KEEP || '32' }}
+          AI_DAILY_SUMMARY_MAX: ${{ vars.AI_DAILY_SUMMARY_MAX || '12' }}
+          AI_DAILY_MAX_PER_CALL: "12"
+          AI_DAILY_WAIT_MAX_SECONDS: "600"
+          AI_HIGHLIGHT_MAX_ITEMS: ${{ vars.AI_HIGHLIGHT_MAX_ITEMS || '6' }}
+          AI_FOCUS_DAILY_MAX: ${{ vars.AI_FOCUS_DAILY_MAX || '6' }}
+          CORE_FOCUS_DAILY_MAX: "4"
+        # 只生成目标日；历史日期由末尾 --rerender-only 复用缓存，避免重复支付整天的 AI 摘要。
+        run: python generate_daily_pages.py --days 1 --force --date "$DAILY_DATE"
       # run_deep SECOND: APS full-text deep+poster, enrich tier2 (abstract-level + infographic),
       # sole writer of arxiv_core_<date>.json (deep_analysis/image/poster_elements) — no clobber.
       - name: Run deep pipeline (enrich arxiv_core/aps)
@@ -127,10 +127,10 @@ jobs:
           # 图生成偶发 Read timeout（单次失败丢整张海报）：拉长读超时 + 失败重试
           IMAGE_TIMEOUT_SECONDS: "600"
           IMAGE_MAX_RETRIES: "2"
-          DEEP_MAX_NEW_PER_RUN: "24"
-          DEEP_WORKERS: "6"
+          DEEP_MAX_NEW_PER_RUN: ${{ vars.DEEP_MAX_NEW_PER_RUN || '4' }}
+          DEEP_WORKERS: "2"
         run: python run_deep.py
-      - name: Backfill daily Top-12 posters
+      - name: Backfill posters for top daily papers
         env:
           AI_API_KEY: ${{ secrets.KIMI_API_KEY }}
           AI_PROVIDER: kimi
@@ -141,8 +141,8 @@ jobs:
           IMAGE_API_BASE: ${{ secrets.AI_BASE_URL }}
           IMAGE_TIMEOUT_SECONDS: "600"
           IMAGE_MAX_RETRIES: "2"
-          TOP_POSTER_MAX: ${{ vars.TOP_POSTER_MAX || '12' }}
-        run: python backfill_top_posters.py --max 12
+          TOP_POSTER_MAX: ${{ vars.TOP_POSTER_MAX || '4' }}
+        run: python backfill_top_posters.py --max "$TOP_POSTER_MAX"
       # 自愈：run_deep 幂等只认 deep_analysis 不认图，图生成失败的海报不会被重跑。
       # 这步扫「有深读但缺图」的条目，复用已存 elements 只补图(不重跑深读)，限量防超时。
       - name: Backfill missing posters (image-only, reuse cached elements)

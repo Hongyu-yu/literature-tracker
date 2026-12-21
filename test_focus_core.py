@@ -103,7 +103,7 @@ if __name__ == "__main__":
 
 # ── New taxonomy tests (run via run_tests.py) ─────────────────────────────────
 
-from focus_core import classify_taxonomy, priority_tier  # noqa: E402  (appended below main block)
+from focus_core import classify_taxonomy, priority_tier, research_focus_group, report_sort_key  # noqa: E402
 
 
 def test_ai_physics_is_tier1_core():
@@ -144,6 +144,26 @@ def test_priority_tier_terms_match_decided_research_order():
     assert priority_tier({"title": "Room-temperature ferroelectric polarization"}) == 2
     assert priority_tier({"title": "Antiferromagnetic multiferroic ordering"}) == 2
     assert priority_tier({"title": "Medieval poetry"}) == 3
+
+
+def test_report_priority_matches_declared_research_focus():
+    potential = {"title": "Machine learning interatomic potential for alloys"}
+    electronic = {"title": "Equivariant neural network predicts electronic Hamiltonians"}
+    other_ai = {"title": "Machine learning prediction of catalytic adsorption energies"}
+    magnetic = {"title": "Antiferromagnetic order in a van der Waals crystal"}
+    ordinary = {"title": "Kagome superconductor charge order"}
+    assert research_focus_group(potential) == 0
+    assert research_focus_group(electronic) == 0
+    assert research_focus_group(other_ai) == 1
+    assert research_focus_group(magnetic) == 2
+    assert research_focus_group(ordinary) == 3
+    ordered = sorted([ordinary, magnetic, other_ai, electronic, potential], key=report_sort_key)
+    assert research_focus_group(ordered[0]) == 0
+    assert [research_focus_group(item) for item in ordered] == [0, 0, 1, 2, 3]
+
+
+def test_pure_electronic_structure_is_not_in_the_top_ai_group():
+    assert research_focus_group({"title": "Electronic structure of copper from DFT"}) == 3
 
 
 def test_priority_tier_zero_adds_core_score_weight():

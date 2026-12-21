@@ -1,6 +1,6 @@
 """编排：拉 APS → 精读 → 海报 → 分类 → 写 arxiv_core/aps 富化。所有步骤失败静默降级。
 
-幂等：已在 data/aps_<date>.json 里带 deep_analysis 的论文直接复用，不重复调用 gpt-5.5。
+幂等：已在 data/aps_<date>.json 里带 deep_analysis 的论文直接复用，不重复调用 Kimi。
 默认只处理最近 1 天（DEEP_WINDOW_DAYS=1），手动 dispatch 可传更大窗口做增量回填。
 """
 import os, json, glob, re, datetime, hashlib
@@ -13,11 +13,12 @@ from poster_generator import generate_poster
 from auto_classifier import classify
 from image_provider import generate_and_save
 from link_utils import normalize_link
+from focus_core import report_sort_key, research_focus_group
 
 
 def _deep_complete(text):
-    """全文深读是否完整：苏格拉底 prompt 第五部分为「创新评估」，截断会缺它。"""
-    return bool(text) and ("创新" in text) and len(text) >= 5000
+    """完整深读须含创新评估，并达到精简五段式摘要的基本篇幅。"""
+    return bool(text) and ("创新" in text) and len(text) >= 1200
 
 
 def _deep_complete_abstract(text):
@@ -28,7 +29,7 @@ def _deep_complete_abstract(text):
 
 def _tier2_complete(rec):
     """tier-2 富化完成判定（支持全文升级 + attempts 封顶防无限重处理）。
-    - 全文模式(html/pdf) 且含"创新" 且 ≥3000 字 → 完成（拿到真正全文苏格拉底）。
+    - 全文模式(html/pdf) 且含"创新" 且 ≥1000 字 → 完成。
     - 否则继续尝试升级全文；attempts≥3 → **无条件**定稿（HTML-less / provider 持续失败的论文
       在 3 次后停手，避免空/无关键词的记录每轮重处理、耗尽预算）。
     - 旧缓存(无 mode/attempts, attempts=0) → 未完成(待升级)。"""
@@ -37,7 +38,7 @@ def _tier2_complete(rec):
     text = rec.get("deep_analysis") or ""
     attempts = int(rec.get("ft_attempts") or 0)
     mode = rec.get("analysis_mode") or "abstract"
-    if mode in ("html", "pdf") and ("创新" in text) and len(text) >= 3000:
+    if mode in ("html", "pdf") and ("创新" in text) and len(text) >= 1000:
         return True
     # 硬封顶：尝试 3 次后接受现状（即便分析为空/缺关键词），杜绝无限重处理拖垮预算
     if attempts >= 3:
@@ -47,10 +48,10 @@ def _tier2_complete(rec):
 
 def _aps_complete(rec):
     """APS 记录是否定稿（完整深读 或 重试封顶），与 tier-2 的 _tier2_complete 同一套封顶思路。
-    - 深读完整(含第五部分「创新评估」且 ≥5000 字) → 直接复用缓存，零成本；
+    - 深读完整(含第五部分「创新评估」且 ≥1200 字) → 直接复用缓存，零成本；
     - 否则继续重试升级；deep_attempts≥3 → **无条件**定稿。
       不封顶的话，OSS 对象 404 / 全文抓不到 / provider 持续报错的论文，只要日期还在
-      DEEP_WINDOW_DAYS 窗口里就每轮都被判成 fresh：既每次重传最多 4 万字全文白烧 token，
+      DEEP_WINDOW_DAYS 窗口里就每轮都被判成 fresh：既每次重传最多 2 万字全文白烧 token，
       又占满 DEEP_MAX_NEW_PER_RUN 预算，把真正的新论文挤到下一轮（手动 dispatch 传大窗口
       回填时尤其致命——30 天窗口就是 30 轮空转）。
     - 旧缓存(无 deep_attempts 字段)按 0 次算，与改动前行为一致。"""
@@ -109,7 +110,8 @@ def process_date(date, client, provider, out_dir="docs/images/posters", max_work
     """处理某天的全文论文。cache 命中(已带深读)直接复用；max_new 限制本轮新生成的论文数
     （超出预算的新论文本轮跳过，下轮再处理，靠幂等累积回填）。返回 (records, new_used)。"""
     metas = client.fetch_metadata(date)
-    full = [m for m in metas if m.get("has_full_text")]
+    full = [m for m in metas if m.get("has_full_text") and research_focus_group(m) <= 2]
+    full.sort(key=report_sort_key)
     if not full:
         return [], 0
     cache = cache or {}
@@ -413,7 +415,7 @@ def main():
     workers = int(os.environ.get("DEEP_WORKERS", "5"))
     # Per-run budget of NEW papers to deep-read (prevents 90-min timeout on first backfill;
     # idempotent cache lets repeated/scheduled runs finish the rest).
-    budget = int(os.environ.get("DEEP_MAX_NEW_PER_RUN", "14"))
+    budget = int(os.environ.get("DEEP_MAX_NEW_PER_RUN", "4"))
     # ---- APS full-text deep-read (T1) ----
     dates = client.list_dates(window_days=window)
     print(f"📚 APS dates to process (window={window}, new-budget={budget}): {dates}")

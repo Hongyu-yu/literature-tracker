@@ -24,7 +24,7 @@ from author_utils import authors_label
 from focus_filter import analyze_focus, filter_daily_focus_items, filter_focus_items, focus_priority, topic_bucket
 from rss_generator import generate_daily_rss_feed
 from text_normalizer import normalize_articles_inplace, normalize_text, strip_announce_prefix
-from focus_core import classify_taxonomy, core_score, is_core_focus, priority_tier
+from focus_core import classify_taxonomy, core_score, is_core_focus, priority_tier, report_sort_key
 from cross_relevance import (
     cross_sort_key, effective_cross_score, effective_me_score, is_cross_item,
     rule_cross_tier, split_cross_sections,
@@ -99,9 +99,9 @@ def _guarantee_daily_highlights(items: List[Dict], max_items: Optional[int] = No
     max_items=None → 读环境变量(单日默认预算);传入具体值 → 用它(供跨天全局预算)。"""
     if max_items is None:
         try:
-            max_items = max(0, int(os.environ.get("AI_HIGHLIGHT_MAX_ITEMS", "60")))
+            max_items = max(0, int(os.environ.get("AI_HIGHLIGHT_MAX_ITEMS", "6")))
         except (TypeError, ValueError):
-            max_items = 60
+            max_items = 6
     else:
         max_items = max(0, int(max_items))
     if not items or max_items <= 0:
@@ -130,9 +130,9 @@ def _enrich_daily_focus(items: List[Dict], max_items: Optional[int] = None) -> i
     max_items=None → 读环境变量;传入具体值 → 用它(供跨天全局预算)。"""
     if max_items is None:
         try:
-            max_items = max(0, int(os.environ.get("AI_FOCUS_DAILY_MAX", "60")))
+            max_items = max(0, int(os.environ.get("AI_FOCUS_DAILY_MAX", "6")))
         except (TypeError, ValueError):
-            max_items = 60
+            max_items = 6
     else:
         max_items = max(0, int(max_items))
     if not items or max_items <= 0:
@@ -164,9 +164,9 @@ def _enrich_daily_cross(items: List[Dict], max_items: Optional[int] = None) -> i
     max_items=None → 读环境变量;传入具体值 → 用它(供跨天全局预算)。"""
     if max_items is None:
         try:
-            max_items = max(0, int(os.environ.get("AI_CROSS_DAILY_MAX", "60")))
+            max_items = max(0, int(os.environ.get("AI_CROSS_DAILY_MAX", "12")))
         except (TypeError, ValueError):
-            max_items = 60
+            max_items = 12
     else:
         max_items = max(0, int(max_items))
     if not items or max_items <= 0:
@@ -243,8 +243,8 @@ def _new_daily_enrich_budget() -> Dict[str, int]:
         except (TypeError, ValueError):
             return int(default)
     return {
-        "hl": _cap("AI_HIGHLIGHT_MAX_ITEMS", "60"), "fs": _cap("AI_FOCUS_DAILY_MAX", "60"),
-        "cross": _cap("AI_CROSS_DAILY_MAX", "60"),
+        "hl": _cap("AI_HIGHLIGHT_MAX_ITEMS", "6"), "fs": _cap("AI_FOCUS_DAILY_MAX", "6"),
+        "cross": _cap("AI_CROSS_DAILY_MAX", "12"),
         # 连续「发了 AI 调用却一篇都没补上」的天数，用于熔断（见 _charge_enrich_budget）
         "hl_zero": 0, "fs_zero": 0, "cross_zero": 0,
     }
@@ -555,8 +555,8 @@ def build_core_export(core_items):
     return out
 
 
-def build_tier2_candidates(full_list, max_n=20):
-    """Pure helper: select AI-intersection / core-focus candidates for deep analysis."""
+def build_tier2_candidates(full_list, max_n=6):
+    """Select only the highest-priority candidates for expensive deep reading."""
     cand = []
     for it in (full_list or []):
         cat = _classify(it)
@@ -1297,16 +1297,11 @@ def preserve_existing_entry(prev: Dict, date_str: str) -> Dict:
 
 
 def _daily_max_keep() -> int:
-    """单日日报保留篇数上限（env DAILY_MAX_KEEP，默认 72）。
-
-    从 60 提到 72：交叉区与「其他」区现在同处一份列表，60 的老上限是在
-    "全部混排"时定的。09-01 实测交叉 31 + 其他 183，72 让交叉区全进、
-    其他区仍留 40 篇左右的余量。
-    """
+    """单日候选上限；详细 AI 摘要另受 AI_DAILY_SUMMARY_MAX 限制。"""
     try:
-        return max(1, int(os.environ.get("DAILY_MAX_KEEP", "72")))
+        return max(1, int(os.environ.get("DAILY_MAX_KEEP", "32")))
     except (TypeError, ValueError):
-        return 72
+        return 32
 
 
 def collect_daily_articles(index_articles: List[Dict], relevant_articles: List[Dict], day_str: str) -> Dict:
@@ -1348,14 +1343,14 @@ def collect_daily_articles(index_articles: List[Dict], relevant_articles: List[D
     # 「用于非绝热 TDDFT 动力学的三头哈密顿一致性神经网络」(已有 focus_score=8，
     # 排第 116)、「机器学习揭示高临界温度非常规超导体的共同特征」(第 112)等，
     # 留下的 60 篇里标题含 learning/neural/network/machine 的只有 2 篇。
-    focused_articles = sorted(focused_articles, key=cross_sort_key)
+    focused_articles = sorted(focused_articles, key=report_sort_key)
     daily_articles, overflow_articles = filter_daily_focus_items(
-        focused_articles, min_keep=12, max_keep=_daily_max_keep(), sort_key=cross_sort_key
+        focused_articles, min_keep=12, max_keep=_daily_max_keep(), sort_key=report_sort_key
     )
     # AI 富化(focus/亮点)已移出本热函数:collect_daily_articles 在主循环(每天)+
     # sync_daily_rss_feeds(每条最多 120 次)都会被调用,若在此调 AI 会把调用量放大到 ~124×
     # 导致 generate step 撞 90min 超时。改在 main() 生成路径按【全局预算】每天调一次。
-    daily_articles = sorted(daily_articles, key=cross_sort_key)
+    daily_articles = sorted(daily_articles, key=report_sort_key)
     return {
         "raw_day_articles": raw_day_articles,
         "focused_articles": focused_articles,
@@ -1673,7 +1668,7 @@ def main():
                     _apply_daily_enrichment(daily_articles, enrich_budget)
                     # 富化刚把 cross_score 写进条目，必须按新分重排：
                     # 这一步的顺序决定了 AI 摘要的分块顺序与 core_items 的取材。
-                    daily_articles = sorted(daily_articles, key=cross_sort_key)
+                    daily_articles = sorted(daily_articles, key=report_sort_key)
                     if summarizer is None:
                         raise ValueError("AI_API_KEY is empty; cannot generate daily summary")
                     summary = summarizer.generate_daily_summary(daily_articles, day_str)
@@ -1699,7 +1694,7 @@ def main():
                 try:
                     from config import CORE_FOCUS_CONFIG
                 except Exception:
-                    CORE_FOCUS_CONFIG = {"enabled": True, "daily_max_items": 8, "min_score": 0.60}
+                    CORE_FOCUS_CONFIG = {"enabled": True, "daily_max_items": 4, "min_score": 0.60}
                 if CORE_FOCUS_CONFIG.get("enabled", True) and summarizer is not None:
                     full = summary.get("full_list", []) or []
                     min_score = float(CORE_FOCUS_CONFIG.get("min_score", 0.60))

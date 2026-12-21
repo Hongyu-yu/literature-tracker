@@ -102,6 +102,7 @@ _SCIENCE_TITLE_TERMS: Tuple[str, ...] = (
     'dft', 'density functional', 'ab initio', 'first-principles', 'first principles',
     # 不收裸词 'monte carlo'：RL / 金融里的「Monte-Carlo planning / tree search」同样写它
     'molecular dynamics', 'kinetic monte carlo', 'phase field', 'interatomic potential',
+    'neural network potential', 'machine learning potential', 'ml potential', 'mlip',
     'electronic structure', 'band structure', 'hamiltonian', 'free energy', 'force field',
     'potential energy surface',
     # —— 中文 ——

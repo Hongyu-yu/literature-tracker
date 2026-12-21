@@ -100,7 +100,8 @@ def test_failure_counter_is_thread_safe():
     def call(prompt):
         raise RuntimeError("boom")
     s = _summarizer(call)
-    s.filter_articles(_articles(30), "2026-08-24", "2026-08-30", "ai")
+    with mock.patch.dict(os.environ, {"WEEKLY_CANDIDATE_MAX": "30", "AI_WEEKLY_RELEVANCE_MAX": "30"}):
+        s.filter_articles(_articles(30), "2026-08-24", "2026-08-30", "ai")
     assert s._judge_failures == 30, f"计数丢失: {s._judge_failures}/30"
 
 
@@ -116,6 +117,20 @@ def test_relevance_budget_caps_calls_without_dropping_articles():
         out = s.filter_articles(_articles(10), "2026-08-24", "2026-08-30", "ai")
     assert len(calls) == 3
     assert len(out) == 10, "预算之外的论文应保留关键词判定，而不是从周报消失"
+
+
+def test_candidate_cap_limits_work_before_ai_relevance_calls():
+    calls = []
+
+    def call(prompt):
+        calls.append(prompt)
+        return "是"
+
+    s = _summarizer(call)
+    with mock.patch.dict(os.environ, {"WEEKLY_CANDIDATE_MAX": "5", "AI_WEEKLY_RELEVANCE_MAX": "2"}):
+        out = s.filter_articles(_articles(30), "2026-08-24", "2026-08-30", "ai")
+    assert len(out) == 5
+    assert len(calls) == 2
 
 
 def main() -> int:

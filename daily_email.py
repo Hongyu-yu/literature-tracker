@@ -12,8 +12,8 @@ from urllib.parse import urlparse
 
 from config import EMAIL_CONFIG
 from email_notifier import EmailNotifier
-from focus_core import classify_taxonomy, priority_tier
-from focus_filter import focus_priority, is_magnetic
+from focus_core import classify_taxonomy, report_sort_key, research_focus_group, research_focus_label
+from focus_filter import is_magnetic
 from cross_relevance import effective_cross_score, is_cross_item
 from link_utils import normalize_link
 from research_context import byline_parts, card_sections, pick_summary
@@ -53,32 +53,15 @@ def _safe_url(value: Any) -> str:
 def _items(summary: Dict[str, Any]) -> List[Dict[str, Any]]:
     raw = summary.get("daily_articles") or summary.get("full_list") or summary.get("summaries") or []
     items = [item for item in raw if isinstance(item, dict)]
-    # 排序键的顺序是有讲究的：
-    #   _tier      —— 0 是 APS 全文精读（每天 ≤2 篇、成本最高的内容），恒定置顶；
-    #                 未标记的普通条目按 2 处理，该键对它们恒定 → 不影响其余排序。
-    #   交叉分     —— 主排序尺子。此前这里是 priority_tier 打头，而 priority_tier 只认
-    #                 focus_core.PRIORITY_TERMS 那 22 个字面词，标题写 Hamiltonian 而不是
-    #                 ml hamiltonian 就掉到最低档。
-    #   priority_tier / focus_priority —— 同分时的次级尺子，保持原有语义。
-    return sorted(items, key=lambda item: (
-        item.get("_tier", 2), -effective_cross_score(item), priority_tier(item), focus_priority(item),
-    ))
+    return sorted(items, key=lambda item: (report_sort_key(item), item.get("_tier", 2)))
 
 
 def _split_sections(items: List[Dict[str, Any]], item_max: int) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], bool]:
-    """切成 (主区, 其他区, 是否降级提升)。
-
-    主区 = AI×物理/材料/化学 交叉论文，外加 APS 全文精读（_tier==0：每天最多两篇、
-    做过全文深读并配了海报，是当天成本最高的内容，不该因为不含 ML 就被压进标题清单）。
-
-    交叉区为空时（稀疏日、或 AI 打分全挂且规则也没命中）不发空邮件：
-    把列表前几条提上来，并由调用方在概览里如实说明"今日没有交叉方向文献"。
-    """
+    """AI 交叉与目标领域的全文精读进入主区；无交叉日不提升普通论文。"""
     main, other = [], []
     for item in items:
-        (main if item.get("_tier") == 0 or is_cross_item(item) else other).append(item)
-    if not main:
-        return items[:item_max], items[item_max:], True
+        targeted_deep = item.get("_tier") == 0 and research_focus_group(item) <= 2
+        (main if targeted_deep or is_cross_item(item) else other).append(item)
     return main, other, False
 
 
@@ -120,17 +103,23 @@ def build_daily_email_html(summary: Dict[str, Any], day_str: str, site_base: str
     daily_url = _safe_url(f"{site_base}/daily/{day_str}.html")
     items = _items(summary or {})
     try:
-        poster_max = max(0, int(os.environ.get("EMAIL_POSTER_MAX", "5")))
+        poster_max = max(0, int(os.environ.get("EMAIL_POSTER_MAX", "2")))
     except (TypeError, ValueError):
-        poster_max = 5
+        poster_max = 2
     try:
-        item_max = max(1, int(os.environ.get("EMAIL_MAX_ITEMS", "12")))
+        item_max = max(1, int(os.environ.get("EMAIL_MAX_ITEMS", "6")))
     except (TypeError, ValueError):
-        item_max = 12
+        item_max = 6
     try:
-        magnetic_max = max(0, int(os.environ.get("EMAIL_MAGNETIC_MAX", "12")))
+        magnetic_max = max(0, int(os.environ.get("EMAIL_MAGNETIC_MAX", "6")))
     except (TypeError, ValueError):
-        magnetic_max = 12
+        magnetic_max = 6
+    try:
+        ai_compact_max = max(0, int(os.environ.get("EMAIL_AI_COMPACT_MAX", "6")))
+        magnetic_compact_max = max(0, int(os.environ.get("EMAIL_MAGNETIC_COMPACT_MAX", "6")))
+        other_max = max(0, int(os.environ.get("EMAIL_OTHER_MAX", "4")))
+    except (TypeError, ValueError):
+        ai_compact_max, magnetic_compact_max, other_max = 6, 6, 4
     main_items, other_items, promoted = _split_sections(items, item_max)
     magnetic_items = [item for item in other_items if is_magnetic(item)]
     magnetic_ids = {id(item) for item in magnetic_items}
@@ -156,6 +145,7 @@ def build_daily_email_html(summary: Dict[str, Any], day_str: str, site_base: str
         lede = sec["lede"] or ("" if full_zh else pick_summary(item))
         link = _safe_url(item.get("link"))
         category = escape(classify_taxonomy(item))
+        focus_label = escape(research_focus_label(item))
         score = effective_cross_score(item)
         image = _image_url(item, site_base)
         image_html = ""
@@ -182,21 +172,26 @@ def build_daily_email_html(summary: Dict[str, Any], day_str: str, site_base: str
             '<div style="border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin:0 0 16px;background:#ffffff">'
             '<div style="margin:0 0 10px">'
             f'<span style="display:inline-block;background:#4338ca;color:#ffffff;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:700;margin-right:6px">{number:02d}</span>'
-            f'<span style="color:#4f46e5;font-weight:700;font-size:12px">相关度 {score:.0f}/10 · {category}</span></div>'
+            f'<span style="color:#4f46e5;font-weight:700;font-size:12px">{focus_label} · 相关度 {score:.0f}/10 · {category}</span></div>'
             f'<h2 style="font-size:18px;line-height:1.55;color:#0f172a;margin:0">{title}</h2>{orig_html}{byline_html}{image_html}'
             f'{lede_html}{abstract_html}{reason_html}'
             f'<p style="margin:16px 0 0"><a href="{link}" style="color:#4338ca;font-weight:700;text-decoration:none">阅读原文 →</a></p></div>'
         )
-    content = "".join(cards) if cards else '<p style="padding:20px;color:#64748b">今日暂无目标方向文献。</p>'
+    empty_text = "今日暂无目标方向文献。" if not items else "今日暂无 AI 重点论文，磁性与其他文献见下方目录。"
+    content = "".join(cards) if cards else f'<p style="padding:20px;color:#64748b">{empty_text}</p>'
     if cards:
         content = ('<h2 style="font-size:17px;color:#0f172a;margin:26px 0 12px;padding-bottom:8px;border-bottom:2px solid #e0e7ff">'
-                   'AI × Science 重点论文</h2>') + content
-    main_rest = main_items[item_max:]
+                   'AI for Physics / Materials / Chemistry 重点</h2>'
+                   '<p style="color:#4f46e5;font-size:12px;margin:-4px 0 12px">AI 原子势与 AI 电子结构优先</p>') + content
+    main_rest_all = main_items[item_max:]
+    main_rest = main_rest_all[:ai_compact_max]
     if main_rest:
+        hidden = len(main_rest_all) - len(main_rest)
+        note = f"再展示 {len(main_rest)} 篇标题与期刊" + (f"；其余 {hidden} 篇见完整日报。" if hidden else "。")
         content += (
             '<div style="margin-top:20px;border-top:1px solid #e2e8f0;padding-top:16px">'
-            f'<h3 style="font-size:15px;color:#334155;margin:0 0 5px">其余重点文献（{len(main_rest)} 篇）</h3>'
-            '<p style="color:#64748b;font-size:12px;margin:0 0 8px">重点卡片之外的全部交叉文献，以标题和期刊简要展示。</p>'
+            f'<h3 style="font-size:15px;color:#334155;margin:0 0 5px">更多 AI 交叉文献（{len(main_rest_all)} 篇）</h3>'
+            f'<p style="color:#64748b;font-size:12px;margin:0 0 8px">{note}</p>'
             f'{_compact_list(main_rest, "#4338ca")}</div>'
         )
 
@@ -214,28 +209,31 @@ def build_daily_email_html(summary: Dict[str, Any], day_str: str, site_base: str
                 f'<a href="{_safe_url(it.get("link"))}" style="color:#7c2d12;font-size:14px;font-weight:700;line-height:1.6;text-decoration:none">{title}</a>'
                 f'<p style="color:#9a3412;font-size:12px;margin:3px 0 0">{journal}</p>{teaser_html}</div>'
             )
-        magnetic_rest = magnetic_items[magnetic_max:]
+        magnetic_rest_all = magnetic_items[magnetic_max:]
+        magnetic_rest = magnetic_rest_all[:magnetic_compact_max]
         compact = ""
         if magnetic_rest:
+            hidden = len(magnetic_rest_all) - len(magnetic_rest)
+            note = f"更多磁性文献（{len(magnetic_rest_all)} 篇）" + (f"，其余 {hidden} 篇见完整日报" if hidden else "")
             compact = (
-                f'<p style="color:#9a3412;font-size:12px;margin:12px 0 5px">其余磁性文献（{len(magnetic_rest)} 篇）</p>'
+                f'<p style="color:#9a3412;font-size:12px;margin:12px 0 5px">{note}</p>'
                 f'{_compact_list(magnetic_rest, "#7c2d12")}'
             )
         magnetic_html = (
             '<div style="border:1px solid #fed7aa;background:#fff7ed;border-radius:12px;margin-top:26px;padding:16px 18px">'
             f'<h3 style="font-size:17px;color:#7c2d12;margin:0 0 4px">🧲 磁性重要文献（非 AI） · {len(magnetic_items)} 篇</h3>'
-            '<p style="color:#9a3412;font-size:12px;margin:0 0 6px">重点条目附一句话导读，其余保留标题与期刊，全部列出。</p>'
+            '<p style="color:#9a3412;font-size:12px;margin:0 0 6px">优先展示磁性、自旋与磁电研究；重点条目附一句话导读。</p>'
             f'{"".join(rows)}{compact}</div>'
         )
 
-    # 其他区全部保留，以紧凑标题目录展示。
     other_html = ""
-    if other_items:
+    if other_items and other_max:
+        visible_other = other_items[:other_max]
         other_html = (
             '<div style="border-top:1px solid #e2e8f0;margin-top:26px;padding-top:18px">'
-            f'<h3 style="font-size:16px;color:#334155;margin:0 0 6px">🧲 其他物理 / 材料进展 · {len(other_items)} 篇</h3>'
-            '<p style="color:#64748b;font-size:12px;margin:0 0 10px">不含机器学习成分，全部文献以标题和期刊简要展示。</p>'
-            f'{_compact_list(other_items, "#334155")}</div>'
+            f'<h3 style="font-size:16px;color:#334155;margin:0 0 6px">其他相关文献 · 展示 {len(visible_other)}/{len(other_items)} 篇</h3>'
+            '<p style="color:#64748b;font-size:12px;margin:0 0 10px">仅保留少量标题目录，其余请见完整日报。</p>'
+            f'{_compact_list(visible_other, "#334155")}</div>'
         )
 
     overview_raw = str((summary or {}).get("overview") or f"今日收录 {len(items)} 篇重点文献。")
@@ -244,8 +242,8 @@ def build_daily_email_html(summary: Dict[str, Any], day_str: str, site_base: str
         overview_raw = "AI 摘要服务今日不可用，中文标题与摘要为机器翻译。"
     overview = escape(overview_raw)
     n_cross = len(main_items)
-    tally = (f"共 {len(items)} 篇，今日没有 AI×科学交叉方向的文献，先列前 {n_cross} 篇"
-             if promoted else
+    tally = (f"共 {len(items)} 篇，今日没有 AI×科学交叉方向的文献"
+             if promoted or not main_items else
              f"共 {len(items)} 篇，其中 AI×物理/材料/化学交叉 {n_cross} 篇")
     if magnetic_items:
         tally += f"，非 AI 磁性 {len(magnetic_items)} 篇"
@@ -267,7 +265,7 @@ def build_daily_email_html(summary: Dict[str, Any], day_str: str, site_base: str
         f'{content}{magnetic_html}{other_html}'
         '<div style="text-align:center;border-top:1px solid #e2e8f0;margin-top:28px;padding-top:22px">'
         f'<a href="{daily_url}" style="display:inline-block;background:#4338ca;color:#ffffff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px">查看完整图文日报</a>'
-        '<p style="color:#64748b;font-size:12px;line-height:1.6;margin:14px 0 0">邮件列出全部文献；重点论文附摘要，其余采用紧凑目录。海报与完整图文请进入日报查看。</p>'
+        '<p style="color:#64748b;font-size:12px;line-height:1.6;margin:14px 0 0">邮件聚焦 AI 原子势、AI 电子结构与磁性凝聚态；其余文献请进入完整日报查看。</p>'
         '</div></td></tr></table></td></tr></table></body></html>'
     )
     return subject, html

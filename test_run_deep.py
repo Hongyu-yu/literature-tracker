@@ -102,7 +102,7 @@ def test_enrich_arxiv_core_image_none_on_failure():
 
 def test_process_date_reuses_cache():
     """已缓存(带 deep_analysis)的论文不重复调用 provider。"""
-    metas = [{"title": "x", "has_full_text": True, "markdown_oss_key": "k",
+    metas = [{"title": "Machine learning potential x", "has_full_text": True, "markdown_oss_key": "k",
               "doc_id": "d1", "summary": "s"}]
     class FakeClient:
         def fetch_metadata(self, d): return metas
@@ -119,7 +119,7 @@ def test_process_date_reuses_cache():
 
 def test_truncated_deep_is_retried():
     """缺第五部分(创新)的截断深读不算完成，应重新处理。"""
-    metas = [{"title": "x", "has_full_text": True, "markdown_oss_key": "k",
+    metas = [{"title": "Machine learning potential x", "has_full_text": True, "markdown_oss_key": "k",
               "doc_id": "d1", "summary": "s"}]
     class FakeClient:
         def fetch_metadata(self, d): return metas
@@ -142,7 +142,7 @@ def test_truncated_deep_is_retried():
 
 
 def test_process_date_respects_max_new_budget():
-    metas = [{"title": "p%d" % i, "has_full_text": True, "markdown_oss_key": "k",
+    metas = [{"title": "Machine learning potential p%d" % i, "has_full_text": True, "markdown_oss_key": "k",
               "doc_id": "d%d" % i, "summary": "s"} for i in range(10)]
     class FakeClient:
         def fetch_metadata(self, d): return metas
@@ -200,10 +200,10 @@ def test_tier2_short_abstract_analysis_is_complete_not_reprocessed():
     # else tier-2 gets reprocessed every run and exhausts the budget.
     import run_deep, tempfile
     from unittest import mock
-    # realistic concise abstract analysis: ~400 chars (far below the 5000 full-text bar)
+    # Realistic concise abstract analysis remains below the full-text length threshold.
     short = ("## 核心概览\n" + "本文用图神经网络构建可迁移的原子间势，研究钙钛矿铁电相变。" * 6 +
              "\n## 创新性判断\n相对前人首次实现跨组分迁移。" * 2)
-    assert 120 <= len(short) < 5000
+    assert 120 <= len(short) < 1200
     assert run_deep._deep_complete_abstract(short) is True
     assert run_deep._deep_complete(short) is False  # full-text bar would wrongly reject
     cands = [{"title": "P", "abstract": "abs", "link": "http://z", "category": "AI×物理"}]
@@ -236,7 +236,7 @@ def test_tier2_complete_pdf_done():
 
 def test_tier2_complete_abstract_not_done_until_attempts_cap():
     import run_deep
-    short = "## 概览\n创新性判断：" + "z" * 200  # 有"创新", >120, <3000
+    short = "## 概览\n创新性判断：" + "z" * 200  # 有"创新", >120, <1000
     assert run_deep._tier2_complete({"deep_analysis": short, "analysis_mode": "abstract", "ft_attempts": 1}) is False
     assert run_deep._tier2_complete({"deep_analysis": short, "analysis_mode": "abstract", "ft_attempts": 3}) is True
 
@@ -273,7 +273,7 @@ def test_enrich_tier2_uses_fulltext_deepread_when_available():
          _no_image_calls( side_effect=lambda prompt, out_path, **k: out_path):
         rec = run_deep._enrich_arxiv_tier2_one(cand, P(), tempfile.mkdtemp())
     assert rec["analysis_mode"] == "html"
-    assert "创新评估" in rec["deep_analysis"] and len(rec["deep_analysis"]) >= 3000
+    assert "创新评估" in rec["deep_analysis"] and len(rec["deep_analysis"]) >= 1000
     assert rec["ft_attempts"] == 1
     assert run_deep._tier2_complete(rec) is True
 

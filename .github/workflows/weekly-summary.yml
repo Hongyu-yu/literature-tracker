@@ -55,10 +55,14 @@ jobs:
           # STRONG_MIN_SCORE   交叉分与画像分的共同分数线（两者都要过）
           # AI_CROSS_WEEKLY_MAX 每周最多给多少篇非顶刊候选打分（0 = 关掉，退回规则兜底=更严）
           STRONG_MIN_SCORE: ${{ vars.STRONG_MIN_SCORE || '7' }}
-          AI_CROSS_WEEKLY_MAX: ${{ vars.AI_CROSS_WEEKLY_MAX || '40' }}
-          # Kimi 订阅按 5 小时窗口计费，不能让整周候选无限触发逐篇请求。
-          AI_WEEKLY_RELEVANCE_MAX: ${{ vars.AI_WEEKLY_RELEVANCE_MAX || '60' }}
-          AI_WEEKLY_ANALYSIS_MAX: ${{ vars.AI_WEEKLY_ANALYSIS_MAX || '40' }}
+          AI_CROSS_WEEKLY_MAX: ${{ vars.AI_CROSS_WEEKLY_MAX || '12' }}
+          # 候选、相关性判断、逐篇分析和最终周报分别设硬上限。
+          WEEKLY_CANDIDATE_MAX: ${{ vars.WEEKLY_CANDIDATE_MAX || '24' }}
+          WEEKLY_MAX_KEEP: ${{ vars.WEEKLY_MAX_KEEP || '36' }}
+          WEEKLY_FOCUS_MAX: "12"
+          CORE_FOCUS_WEEKLY_MAX: "6"
+          AI_WEEKLY_RELEVANCE_MAX: ${{ vars.AI_WEEKLY_RELEVANCE_MAX || '8' }}
+          AI_WEEKLY_ANALYSIS_MAX: ${{ vars.AI_WEEKLY_ANALYSIS_MAX || '8' }}
 
       - name: Send weekly summary email
         continue-on-error: true

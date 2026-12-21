@@ -67,9 +67,13 @@ jobs:
           # AI_CROSS_DAILY_MAX 每次运行最多给多少篇打交叉分（0 = 关掉 AI 打分，退回规则分层）
           # DAILY_MAX_KEEP   单日日报保留篇数（交叉区 + 其他区）
           CROSS_MIN_SCORE: ${{ vars.CROSS_MIN_SCORE || '6' }}
-          AI_CROSS_DAILY_MAX: ${{ vars.AI_CROSS_DAILY_MAX || '60' }}
-          DAILY_MAX_KEEP: ${{ vars.DAILY_MAX_KEEP || '72' }}
-          AI_DAILY_MAX_PER_CALL: "20"
+          AI_CROSS_DAILY_MAX: ${{ vars.AI_CROSS_DAILY_MAX || '12' }}
+          DAILY_MAX_KEEP: ${{ vars.DAILY_MAX_KEEP || '32' }}
+          AI_DAILY_SUMMARY_MAX: ${{ vars.AI_DAILY_SUMMARY_MAX || '12' }}
+          AI_DAILY_MAX_PER_CALL: "12"
+          AI_HIGHLIGHT_MAX_ITEMS: ${{ vars.AI_HIGHLIGHT_MAX_ITEMS || '6' }}
+          AI_FOCUS_DAILY_MAX: ${{ vars.AI_FOCUS_DAILY_MAX || '6' }}
+          CORE_FOCUS_DAILY_MAX: "4"
           AI_DAILY_WAIT_MAX_SECONDS: ${{ inputs.allow_fallback == 'true' && '0' || '3600' }}
           AI_DAILY_WAIT_BASE_SECONDS: "20"
           AI_DAILY_WAIT_MAX_SLEEP_SECONDS: "300"

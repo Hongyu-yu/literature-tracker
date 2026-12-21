@@ -17,6 +17,7 @@ from ai_summarizer import AISummarizer, build_provider
 from zh_enricher import enrich_articles_zh
 from relevance_enricher import batch_analyze_relevance
 from focus_filter import analyze_focus, filter_daily_focus_items, filter_focus_items, is_daily_focus, is_target_domain
+from focus_core import report_sort_key
 from rss_generator import generate_rss_feed
 from text_normalizer import normalize_articles_inplace
 
@@ -210,6 +211,14 @@ def run_optimized_sync():
     if pre_filter_before != len(recent_candidates):
         print(f"⏭️ 本地 AI4S 预筛去掉 {pre_filter_before - len(recent_candidates)} 篇，"
               f"实际送相关性分析: {len(recent_candidates)} 篇")
+    try:
+        relevance_max = max(0, int(os.environ.get("AI_RELEVANCE_MAX", "40")))
+    except (TypeError, ValueError):
+        relevance_max = 40
+    recent_candidates.sort(key=lambda article: report_sort_key(article.to_dict()))
+    if len(recent_candidates) > relevance_max:
+        print(f"⏭️ 相关性分析按研究优先级保留 {relevance_max}/{len(recent_candidates)} 篇；其余留待后续运行")
+        recent_candidates = recent_candidates[:relevance_max]
 
     ai_relevant_path = "data/ai_relevant.json"
     ai_relevant_list = []

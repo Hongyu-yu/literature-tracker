@@ -80,5 +80,5 @@ def test_process_day_is_idempotent_and_fail_soft():
 
 def test_workflow_runs_top_poster_backfill_with_cost_limit():
     workflow = open(".github/workflows/generate-deep.yml", encoding="utf-8").read()
-    assert "python backfill_top_posters.py --max 12" in workflow
-    assert "TOP_POSTER_MAX" in workflow
+    assert 'python backfill_top_posters.py --max "$TOP_POSTER_MAX"' in workflow
+    assert "TOP_POSTER_MAX: ${{ vars.TOP_POSTER_MAX || '4' }}" in workflow

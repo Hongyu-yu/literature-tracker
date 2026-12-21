@@ -33,7 +33,8 @@ def test_build_daily_email_html_contains_highlight_links_poster_and_subject():
     assert f'{SITE}/daily/{DAY}.html' in html
     assert f'{SITE}/images/posters/ax123.webp' in html
     assert "今日速览" in html and 'role="presentation"' in html
-    assert "max-width:640px" in html and "AI × Science 重点论文" in html
+    assert "max-width:640px" in html and "AI for Physics / Materials / Chemistry 重点" in html
+    assert "AI 原子势" in html
     # 芯片从恒定的 P1/P2/P3（实测线上每张卡片都是 P1，零信息量）换成交叉相关度
     assert "<img" in html and "相关度" in html
     assert "P1 ·" not in html
@@ -168,7 +169,7 @@ def _aps_record(**over):
         "doi": "10.1103/xs7g-dmn8",
         "journal": "PRX",
         "abstract": "Author(s): Zhaoyu Han, Taige Wang, and Ashvin Vishwanath"
-                    "Theoretical analysis of quantum Hall bilayers reveals topological criticality. " * 3,
+                    "Theoretical analysis of magnetic quantum Hall bilayers reveals topological criticality. " * 3,
         "deep_analysis": "## 第一部分：核心概览\n\n量子霍尔双层中的电中性任意子激子……",
         "poster": {
             "image": "images/posters/0ff1462bfa696401.webp",
@@ -225,6 +226,7 @@ def test_aps_paper_already_in_full_list_is_not_duplicated_and_keeps_chinese():
             "one_sentence_summary": "RSS侧已有的中文一句话总结。",
             "link": "http://link.aps.org/doi/10.1103/XS7G-DMN8",
             "journal": "PRX", "focus_score": 7,
+            "abstract": "Magnetic quantum Hall bilayers exhibit topological criticality.",
         }],
     }
     cwd = os.getcwd()
@@ -292,7 +294,7 @@ def test_pure_physics_goes_to_the_compact_other_list_not_the_cards():
     """
     summary = {"overview": "概览", "full_list": [_cross_item(), _pure_physics_item()]}
     _, html = daily_email.build_daily_email_html(summary, DAY, SITE)
-    assert "🧲 其他物理 / 材料进展" in html
+    assert "其他相关文献 · 展示 1/1 篇" in html
     # 纯物理仍在页面上（标题清单），但不占卡片
     assert "笼目超导体中的拓扑配对密度波" in html
     assert html.count("阅读原文") == 1
@@ -311,7 +313,7 @@ def test_non_ai_magnetic_papers_have_a_dedicated_email_section():
     _, html = daily_email.build_daily_email_html(summary, DAY, SITE)
     assert "🧲 磁性重要文献（非 AI）" in html
     assert "非 AI 磁性 1 篇" in html
-    magnetic_section = html.split("🧲 磁性重要文献（非 AI）", 1)[1].split("🧲 其他物理 / 材料进展", 1)[0]
+    magnetic_section = html.split("🧲 磁性重要文献（非 AI）", 1)[1].split("其他相关文献", 1)[0]
     assert "范德华晶体中的反铁磁有序" in magnetic_section
     assert "Nature Physics" in magnetic_section
     assert "揭示范德华反铁磁体中的长程有序" in magnetic_section
@@ -337,14 +339,15 @@ def test_reason_falls_back_to_focus_relation():
     assert "与团队的机器学习势与自旋哈密顿量方向直接相关。" in html
 
 
-def test_no_crossover_day_still_sends_something_and_says_so():
-    """稀疏日 / AI 全挂：不发空邮件，提升前几条并在概览里如实说明。"""
+def test_no_crossover_day_keeps_compact_links_without_promoting_them():
+    """无 AI 交叉时保留紧凑目录，不把普通论文包装成重点卡片。"""
     summary = {"overview": "概览", "full_list": [_pure_physics_item(), _pure_physics_item(
         title="Charge order in AV3Sb5", title_zh="AV₃Sb₅ 中的电荷序",
         link="https://arxiv.org/abs/2601.00003")]}
     _, html = daily_email.build_daily_email_html(summary, DAY, SITE)
     assert "今日没有 AI×科学交叉方向的文献" in html
-    assert html.count("阅读原文") == 2   # 降级为全部展示，而不是空邮件
+    assert html.count("阅读原文") == 0
+    assert "笼目超导体中的拓扑配对密度波" in html and "AV₃Sb₅ 中的电荷序" in html
     assert "今日暂无目标方向文献" not in html
 
 
@@ -362,7 +365,7 @@ def test_low_ai_cross_score_demotes_even_a_keyword_perfect_title():
     assert "相关度 9/10" in html
 
 
-def test_other_list_contains_every_item_as_compact_links():
+def test_other_list_is_capped_to_four_compact_links():
     items = [_cross_item()] + [
         _pure_physics_item(title=f"Kagome study {i}", title_zh=f"笼目研究 {i}",
                            link=f"https://arxiv.org/abs/2601.1{i:03d}")
@@ -370,10 +373,10 @@ def test_other_list_contains_every_item_as_compact_links():
     ]
     _, html = daily_email.build_daily_email_html({"overview": "o", "full_list": items}, DAY, SITE)
     import re
-    assert len(re.findall(r"笼目研究 \d+", html)) == 20
-    assert "其他物理 / 材料进展 · 20 篇" in html
-    assert "另有" not in html
-    assert html.count("阅读原文") == 1   # 其他区不占卡片
+    assert len(re.findall(r"笼目研究 \d+", html)) == 4
+    assert "其他相关文献 · 展示 4/20 篇" in html
+    assert "其余请见完整日报" in html
+    assert html.count("阅读原文") == 1
 
 
 def test_main_and_magnetic_overflow_are_still_listed_in_full():
@@ -387,23 +390,23 @@ def test_main_and_magnetic_overflow_are_still_listed_in_full():
         _, html = daily_email.build_daily_email_html(
             {"overview": "o", "full_list": cross + magnetic}, DAY, SITE)
     assert html.count("阅读原文") == 1
-    assert "其余重点文献（2 篇）" in html
-    assert "其余磁性文献（1 篇）" in html
+    assert "更多 AI 交叉文献（2 篇）" in html
+    assert "更多磁性文献（1 篇）" in html
     for i in range(3):
         assert f"交叉论文 {i}" in html
     for i in range(2):
         assert f"磁性论文 {i}" in html
 
 
-def test_aps_deep_read_stays_in_the_cards_even_without_ai_content():
-    """APS 全文精读(_tier=0)是当天成本最高的内容，不因不含 ML 被压进标题清单。"""
+def test_off_focus_aps_deep_read_does_not_displace_ai_cards():
     summary = {"overview": "概览", "full_list": [
         _cross_item(),
         dict(_pure_physics_item(), _tier=0, title_zh="APS 全文精读文章"),
     ]}
     _, html = daily_email.build_daily_email_html(summary, DAY, SITE)
-    assert html.count("阅读原文") == 2
-    assert html.index("APS 全文精读文章") < html.index("面向铁电钙钛矿的机器学习原子间势")
+    assert html.count("阅读原文") == 1
+    assert "APS 全文精读文章" in html
+    assert html.index("面向铁电钙钛矿的机器学习原子间势") < html.index("APS 全文精读文章")
 
 
 

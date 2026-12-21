@@ -1,7 +1,7 @@
 """run_deep 修复回归：APS 侧的重试封顶（预算不再被永久失败的论文吃光）+ 死代码清理。
 
 背景：tier-2 早就有 `_tier2_complete` 的 ft_attempts 封顶，APS 侧却没有。
-`_deep_complete` 要求深读 ≥5000 字，所以任何深读失败/被截断的 APS 论文，只要日期还在
+早期 `_deep_complete` 要求深读 ≥5000 字，所以任何深读失败/被截断的 APS 论文，只要日期还在
 DEEP_WINDOW_DAYS 窗口里，就每轮都被判成 fresh：重抓全文、重传最多 4 万字给 gpt-5.5，
 还占着 DEEP_MAX_NEW_PER_RUN 的名额，把真正的新论文挤到下一轮。
 
@@ -30,7 +30,7 @@ class _FakeProvider:
 
 
 def _meta(doc_id, title):
-    return {"title": title, "has_full_text": True, "markdown_oss_key": "k",
+    return {"title": "Machine learning potential: " + title, "has_full_text": True, "markdown_oss_key": "k",
             "doc_id": doc_id, "summary": "s"}
 
 
@@ -51,7 +51,7 @@ def test_aps_complete_caps_retries_after_three_attempts():
     # 深读为空：未到封顶继续重试，到封顶就定稿
     assert run_deep._aps_complete({"deep_analysis": "", "deep_attempts": 2}) is False
     assert run_deep._aps_complete({"deep_analysis": "", "deep_attempts": 3}) is True
-    # 截断/缺「创新」的文本同理（这类记录用 5000 字门槛永远判不完成）
+    # 截断/缺「创新」的文本同理，达到封顶后不再重复消耗调用。
     assert run_deep._aps_complete({"deep_analysis": "截断在这里", "deep_attempts": 5}) is True
     # 老缓存没有 deep_attempts 字段 → 按 0 次算，行为与改动前一致(仍会重试)
     assert run_deep._aps_complete({"deep_analysis": "截断在这里"}) is False
