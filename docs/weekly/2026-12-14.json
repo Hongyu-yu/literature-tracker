@@ -5,7 +5,7 @@
   "ferro_count": 17,
   "ai_count": 22,
   "both_count": 4,
-  "overview": "24篇文献以机器学习原子间势和电子结构模型为主，研究对象从体相能量—力拟合扩展到SEI电荷转移、Pd催化过渡态、溶液热力学及自旋—晶格耦合。FACTO-ACKS2用自洽电荷平衡和显式长程静电处理反应性电极—电解质界面，CatHamIP在单一等变图网络中联合输出能量、力、应力和自旋极化Kohn–Sham哈密顿量，FUSED则面向数千原子的扭曲、不通约和无序材料学习可跨晶胞尺寸迁移的电子密度。数据与模型侧的重点是DFT标注前构型筛选、距离自适应角分辨率和超出训练标签范围的材料性质预测，而非仅报告随机划分测试误差。磁性工作通过SpinEAM和磁性机器学习势直接耦合原子运动与磁序，分别研究Ni₂MnGa的磁—马氏体转变和扭曲双层CrI₃的莫尔磁泡。",
+  "overview": "本周24篇中AI/ML占22篇，主线是MLIP从能量–力拟合扩展到电荷、自旋和电子结构：FACTO-ACKS2面向锂电SEI的电荷转移、界面极化与可变离子电荷态，CatHamIP以单一等变图网络联合预测能量/力/应力及自旋极化Kohn–Sham哈密顿，FUSED则瞄准数千原子扭曲、非公度和无序晶胞的电子密度。催化方向最明确的是AIMNet2-Pd：面向Pd交叉偶联把几何优化、过渡态搜索和能量计算压到秒级，相对参考量子化学保持1–2 kcal mol⁻¹与约0.1 Å的精度，并覆盖催化循环各步的热力学和动力学筛选。PBEsol训练的BaTiO₃势给出直接警示：最短程、无显式静电的势虽能准确再现小晶胞能量和力，元动力学得到的四方–立方转变温度却比长程势低约55 K。磁性侧，SpinEAM以嵌入原子项、Heisenberg交换和非磁/磁性角项再现Ni₂MnGa耦合磁相变与马氏体相变且转变温度接…",
   "by_journal": {
     "arXiv": [
       {
@@ -39,7 +39,7 @@
         "summary": "机器学习原子间势（MLIP）对散装材料具有相当先进的原子模拟，但其在锂离子电池固体电解质界面（SEI）中的应用仍然具有挑战性。电化学反应涉及电荷转移、界面极化和可变的离子电荷态，因此需要明确的长程静电相互作用公式，而现有的静电 MLIP 依赖于任意部分电荷分配或依赖于潜电荷，而没有自洽电荷平衡。",
         "related_work": "它与五位研究人员已有工作的直接连接是：HfO₂ 铁电、二维滑移铁电、极化翻转、畴壁和疲劳/缺陷问题已经出现在团队的方向画像中，可对应到HfO₂、Hf₀.₅Zr₀.₅O₂、二维范德华铁电、钙钛矿氧化物。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注铁电/多铁、极化翻转和电场驱动过程, 晶体结构、功能材料和结构—性质关系在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
         "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的HfO₂ 铁电、二维滑移铁电、极化翻转、畴壁和疲劳/缺陷问题嵌入现有材料模拟链：先在HfO₂、Hf₀.₅Zr₀.₅O₂、二维范德华铁电、钙钛矿氧化物中选择一个已有 DFT 数据基础的体系，按“把电场、极化、应变、氧空位和局域结构序参一起纳入轨迹数据；比较均匀翻转、局域成核和畴壁传播，并用 DFT/有效 Hamiltonian 对关键路径复核”补充训练/验证集，再比较《FACTO-ACKS2：用于反应性电极-电解质界面的基于电荷密度的机器学习原子间势》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-        "ai_analysis": "FACTO-ACKS2以电荷密度和自洽电荷平衡耦合机器学习势与长程静电，克服电荷分配任意、潜电荷非自洽的局限。该框架兼顾电荷转移、界面极化和价态变化，为锂电SEI等反应性界面提供物理一致的模拟途径。",
+        "ai_analysis": "该工作以电荷密度耦合ACKS2自洽电荷平衡，并显式纳入长程静电，弥补静电MLIP缺乏一致电荷约束的缺陷。其框架统一描述SEI的电荷转移、界面极化与离子价态变化，为大尺度界面反应模拟及电解质、SEI设计提供更可信的物理基础。",
         "is_ferro": false,
         "is_ai": true
       },
@@ -64,7 +64,7 @@
         "summary": "不同材料之间的界面决定了许多功能器件的结构、机械和传输特性。硅/石墨烯异质结构在储能方面具有广阔前景，因为石墨烯可以提供机械约束和导电通路，同时适应硅的结构变化。然而，他们的原子论描述具有挑战性：界面区域结合了无序的硅、石墨碳、晶格缺陷以及异质的硅-碳和范德华相互作用，而密度泛函理论（DFT）虽然准确，但仅限于小系统和短时间尺度。",
         "related_work": "它与五位研究人员已有工作的直接连接是：机器学习 Hamiltonian、带电缺陷形成能、缺陷扩散和非辐射复合已经出现在团队的方向画像中，可对应到SiO₂、SiC、GaN、卤化物钙钛矿、HfO₂ 氧空位和二维半导体。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注缺陷、畴壁、成核和开关动力学, 声子、有限温度和输运性质, 晶体结构、功能材料和结构—性质关系在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
         "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的机器学习 Hamiltonian、带电缺陷形成能、缺陷扩散和非辐射复合嵌入现有材料模拟链：先在SiO₂、SiC、GaN、卤化物钙钛矿、HfO₂ 氧空位和二维半导体中选择一个已有 DFT 数据基础的体系，按“把电荷态、有限尺寸修正、局域配位和缺陷迁移路径纳入标注；用小超胞 DFT+U/GW 或缺陷形成能基准校准，再扩展到大超胞和有限温度扩散”补充训练/验证集，再比较《硅/石墨烯界面、石墨烯和块状硅的高维神经网络势》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-        "ai_analysis": "统一高维神经网络势覆盖块状硅、石墨烯及其界面，将无序缺陷、Si–C键合与范德华作用纳入同一框架。它实现近DFT精度的大尺度长时程模拟，为解析硅/石墨烯界面演化与硅基储能负极设计提供原子尺度工具。",
+        "ai_analysis": "该工作构建统一描述块体硅、石墨烯及其界面的高维神经网络势，兼容无序结构、缺陷、Si–C成键与范德华作用。其兼顾DFT精度与大体系、长时尺度模拟，为解析硅/石墨烯界面演化、优化储能电极提供原子级工具。",
         "is_ferro": false,
         "is_ai": true
       },
@@ -91,7 +91,7 @@
         "summary": "通过使用密度泛函理论计算和 PBEsol 泛函计算 BaTiO₃ 配置的能量、力和应力，训练了一系列机器学习原子间势 (MLIP)。这些势具有不同的有效相互作用半径，有些还包括静电相互作用的明确描述。使用这些势进行的元动力学计算表明，该材料的四方相和立方相之间的转变温度取决于势的选择。特别是，没有显式静电的最短范围电势预测的 T_C 值比较长范围电势预测的 T_C 值低大约 55 K。这一结果令人惊讶，因为短程电势似乎可以非常准确地再现小型模拟单元中的能量和力。",
         "related_work": "它与五位研究人员已有工作的直接连接是：HfO₂ 铁电、二维滑移铁电、极化翻转、畴壁和疲劳/缺陷问题已经出现在团队的方向画像中，可对应到HfO₂、Hf₀.₅Zr₀.₅O₂、二维范德华铁电、钙钛矿氧化物。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注铁电/多铁、极化翻转和电场驱动过程, 晶体结构、功能材料和结构—性质关系在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
         "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的HfO₂ 铁电、二维滑移铁电、极化翻转、畴壁和疲劳/缺陷问题嵌入现有材料模拟链：先在HfO₂、Hf₀.₅Zr₀.₅O₂、二维范德华铁电、钙钛矿氧化物中选择一个已有 DFT 数据基础的体系，按“把电场、极化、应变、氧空位和局域结构序参一起纳入轨迹数据；比较均匀翻转、局域成核和畴壁传播，并用 DFT/有效 Hamiltonian 对关键路径复核”补充训练/验证集，再比较《使用机器学习确定长程静电对 BaTiO₃ 铁电转变的影响》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-        "ai_analysis": "通过系统改变机器学习势的截断半径并引入显式静电，结合元动力学分离出长程静电对BaTiO₃铁电相变的作用。最短程势虽精准拟合小晶胞能量和力，却使T_C低估约55 K，表明静态精度不足以保证相变预测可靠，为铁电MLIP验证提供了关键准则。",
+        "ai_analysis": "以变半径机器学习势和元动力学厘清长程静电对BaTiO₃铁电相变的影响。无显式静电的最短程势虽精确拟合小晶胞能量和力，居里温度却较长程势低约55 K，说明拟合精度不保证相变可靠，为铁电势验证提供判据。",
         "is_ferro": true,
         "is_ai": true
       },
@@ -115,7 +115,7 @@
         "summary": "我们提出了 CatHamIP，一种用于异质催化的单等变图神经网络，可预测原子轨道基础上多元素周期系统的能量、力、应力和自旋极化 Kohn-Sham 哈密顿矩阵。我们根据大规模密度泛函理论 (DFT) 数据集的能量、力和应力以及从通用机器学习哈密顿模型中提取的自旋无关哈密顿矩阵对 CatHamIP 进行预训练，并根据自旋极化 DFT 数据（主要针对金属表面和吸附物）对其进行微调。",
         "related_work": "它与五位研究人员已有工作的直接连接是：磁性机器学习势、自旋 Hamiltonian、自旋—晶格动力学和非共线磁结构已经出现在团队的方向画像中，可对应到CrI₃/CrSBr 等范德华磁体、反铁磁/交替磁材料、磁性氧化物。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注磁性、自旋以及自旋—晶格耦合在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
         "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的磁性机器学习势、自旋 Hamiltonian、自旋—晶格动力学和非共线磁结构嵌入现有材料模拟链：先在CrI₃/CrSBr 等范德华磁体、反铁磁/交替磁材料、磁性氧化物中选择一个已有 DFT 数据基础的体系，按“训练集同时覆盖原子位移和自旋构型，显式标注交换、各向异性、DMI 或自旋力；用自旋 MD/MC 与 DFT 自旋能差验证温度、应变和缺陷下的磁序稳定性”补充训练/验证集，再比较《CatHamIP：用于多相催化的统一机器学习原子间势和电子哈密顿模型》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-        "ai_analysis": "CatHamIP以单等变图网络统一原子间势与自旋极化哈密顿预测，借通用模型标签预训练、表面吸附DFT微调，降低标签成本。其联结结构响应与轨道级电子性质，为自旋相关催化吸附和反应筛选提供可扩展工具。",
+        "ai_analysis": "CatHamIP以单一等变图网络统一预测多元素周期体系的能量、力、应力及自旋极化哈密顿，并结合通用哈密顿预训练与表面吸附微调。该框架衔接原子模拟与电子结构，有望降低多相催化筛选和机理研究的计算成本。",
         "is_ferro": false,
         "is_ai": true
       },
@@ -144,7 +144,7 @@
         "summary": "凝聚态物理和人工智能交叉领域的最新进展正在为自旋电子学开辟新的方向。随着磁性器件接近纳米尺度，超顺磁不稳定性和焦耳热的持续扩展越来越受到限制，这对传统磁存储技术提出了挑战，并激发了对更复杂磁现象的探索，包括拓扑自旋纹理和超快反铁磁动力学。由于高计算成本和有限的逆向设计能力，传统数值方法面临着越来越大的挑战。本专题综述讨论了将物理信息神经网络 (PINN) 和科学机器学习 (SciML) 集成到自旋电子学研究中。",
         "related_work": "它与五位研究人员已有工作的直接连接是：磁性机器学习势、自旋 Hamiltonian、自旋—晶格动力学和非共线磁结构已经出现在团队的方向画像中，可对应到CrI₃/CrSBr 等范德华磁体、反铁磁/交替磁材料、磁性氧化物。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注铁电/多铁、极化翻转和电场驱动过程, 磁性、自旋以及自旋—晶格耦合, 晶体结构、功能材料和结构—性质关系在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
         "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的磁性机器学习势、自旋 Hamiltonian、自旋—晶格动力学和非共线磁结构嵌入现有材料模拟链：先在CrI₃/CrSBr 等范德华磁体、反铁磁/交替磁材料、磁性氧化物中选择一个已有 DFT 数据基础的体系，按“训练集同时覆盖原子位移和自旋构型，显式标注交换、各向异性、DMI 或自旋力；用自旋 MD/MC 与 DFT 自旋能差验证温度、应变和缺陷下的磁序稳定性”补充训练/验证集，再比较《自旋电子学中基于物理的机器学习：从建模和反问题到神经形态和自治系统》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-        "ai_analysis": "综述梳理PINN/SciML融入自旋电子学的路径，覆盖建模、反问题、逆向设计及神经形态与自治系统。核心结论是物理约束学习有望缓解高成本与反演瓶颈，为拓扑磁结构、反铁磁器件和低功耗存储计算提供方法支撑。",
+        "ai_analysis": "该综述将物理约束嵌入PINN/SciML，贯通自旋电子学快速建模、参数反演与逆向设计，并延伸至神经形态和自治系统。其核心判断是：物理先验有望缓解高成本模拟与逆向设计瓶颈，为拓扑自旋纹理、反铁磁超快动力学及低功耗器件研发提供统一路径。",
         "is_ferro": true,
         "is_ai": true
       },
@@ -174,7 +174,7 @@
         "summary": "构建紧凑、具有代表性的数据集是开发机器学习原子间势（MLIP）的关键挑战，因为它们的准确性在很大程度上取决于训练期间采样的配置空间。在这里，我们引入了受声子启发的 k 均值 (PI-kmeans)，这是一种在昂贵的第一原理标记之前系统地减少大型构型系综的工作流程。该方法通过原子位置和模拟细胞几何形状的相关扰动生成随机的类声子构型，然后使用 k 均值聚类识别代表性结构。然后，我们用密度泛函理论标记所选的配置，并用它们来训练 MLIP。",
         "related_work": "它与五位研究人员已有工作的直接连接是：非绝热分子动力学、电子—声子耦合、Wannier/GW-BSE 和载流子输运已经出现在团队的方向画像中，可对应到卤化物钙钛矿、二维半导体、FeSe、光电界面和能源材料。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注声子、有限温度和输运性质在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
         "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的非绝热分子动力学、电子—声子耦合、Wannier/GW-BSE 和载流子输运嵌入现有材料模拟链：先在卤化物钙钛矿、二维半导体、FeSe、光电界面和能源材料中选择一个已有 DFT 数据基础的体系，按“先用高精度电子结构和声子/电子—声子矩阵元建立小规模基准，再训练可迁移 Hamiltonian 或 ML 势，最后在长时间尺度非绝热 MD、输运或界面电荷转移中验证”补充训练/验证集，再比较《第一原理标记之前的配置聚类可实现紧凑的机器学习原子间势数据集》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-        "ai_analysis": "创新是把选点前移到DFT标注前：以原子—晶胞耦合扰动生成类声子构型，再用k均值去冗，仅标注代表结构。代表性无需能量标签判定，紧凑子集足以训练MLIP，省去近重复构型的第一原理计算，利于低成本建势。",
+        "ai_analysis": "该工作将数据筛选前移至DFT标注前：以声子启发的原子—晶胞协同扰动采样，再用k均值去冗余、选取代表结构。其核心是以少量标注构建紧凑MLIP训练集，为降低第一原理计算成本、提升构型空间覆盖效率提供通用流程。",
         "is_ferro": false,
         "is_ai": true
       },
@@ -199,7 +199,7 @@
         "summary": "机器学习原子间势 (MLIP) 提供了一种从头开始准确度模拟的途径，计算成本低几个数量级，但其凝相应用的开发需要识别分子间相互作用描述中的系统缺陷。在这里，我们使用 MACE-OFF24(M)（有机分子的短程可传递力场）来评估密度、等温压缩性、体积膨胀系数、汽化焓和表面张力，从 Virtual Chemistry 数据库中 146 种纯有机溶剂的基准开始。",
         "related_work": "它与五位研究人员已有工作的直接连接是：热力学知情 ML、机器学习势、自由能采样、CALPHAD/团簇展开已经出现在团队的方向画像中，可对应到HfO₂ 基铁电、二维滑移铁电、钙钛矿和磁性氧化物。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注声子、有限温度和输运性质在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
         "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的热力学知情 ML、机器学习势、自由能采样、CALPHAD/团簇展开嵌入现有材料模拟链：先在HfO₂ 基铁电、二维滑移铁电、钙钛矿和磁性氧化物中选择一个已有 DFT 数据基础的体系，按“在 DFT 能量/力/应力之外加入跨温度构型、相对自由能、熵或热膨胀信息；用主动学习补采相变、畴壁和相竞争区域，再用热力学积分、MC 或有限温度 MD 验证”补充训练/验证集，再比较《迈向更准确的可转移机器学习原子间势：有机液体热力学中与化学相关的误差》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-        "ai_analysis": "以146种有机溶剂、五类性质构建凝相基准，将MLIP评估推进到化学相关误差诊断。短程可转移并不保证凝相可靠，误差随化学结构系统变化，指向分子间相互作用缺陷；该基准为改进长程物理和有机液体热力学预测提供路线图。",
+        "ai_analysis": "146种有机溶剂、五类热力学性质的基准检验表明，MACE-OFF24(M)误差具有化学相关性，暴露短程MLIP描述分子间相互作用的系统缺陷。研究为定位凝相失效、定向改进模型与数据提供了依据。",
         "is_ferro": false,
         "is_ai": true
       },
@@ -885,7 +885,7 @@
         "title": "Transferable machine learning interatomic potential for Pd-catalyzed cross-coupling reactions",
         "title_zh": "Pd 催化交叉偶联反应的可转移机器学习原子间势",
         "abstract": "Finding efficient substrate–catalyst combinations for palladium-catalyzed cross-coupling reactions remains a critical challenge in synthetic chemistry, with broad implications for pharmaceutical and materials manufacturing. Here we report AIMNet2-Pd, a machine-learned interatomic potential, based on the second generation atoms-in-molecules (AIMNet2) architecutre, that enables rapid, accurate computational studies of palladium-catalyzed cross-coupling reactions. AIMNet2-Pd replaces computationally expensive electronic structure calculations with a neural network-based model that performs geometry optimization, transition state searches and energy calculations in seconds while maintaining accuracy within 1–2 kcal mol−1and ~0.1 Å compared to the reference quantum mechanical calculations. AIMNet2-Pd makes computational high-throughput catalyst screening and mechanistic studies of realistic systems feasible by providing on-demand thermodynamic and kinetic predictions for each step of a catalytic cycle. Importantly, the applicability of the system extends beyond the monophosphine ligands in Pd(0)/Pd(II) cycles for which it has been trained onto chemically diverse Pd complexes. This demonstrates the ability of AIMNet2-Pd to serve as a general-purpose and high-throughput tool for studying catalytic reactions.",
-        "abstract_zh": "为钯催化交叉偶联反应寻找高效的底物–催化剂组合仍是合成化学中的一项关键挑战，并对制药和材料制造具有广泛影响。本文报道了 AIMNet2-Pd，这是一种基于第二代分子中原子（AIMNet2）架构的机器学习原子间势，可实现对钯催化交叉偶联反应的快速、准确计算研究。AIMNet2-Pd 以基于神经网络的模型取代计算成本高昂的电子结构计算，可在数秒内完成几何优化、过渡态搜索和能量计算，同时与参考量子力学计算相比，误差控制在 1–2 kcal mol⁻¹ 和约 0.1 Å 以内。AIMNet2-Pd 可按需为催化循环的每一步提供热力学和动力学预测，使计算高通量催化剂筛选以及真实体系的机理研究成为可能。重要的是，该系统的适用性并不限于其训练所针对的 Pd(0)/Pd(II) 循环中的单膦配体，而是扩展到了化学结构多样的钯配合物。这表明 AIMNet2-Pd 能够作为研究催化反应的通用型高通量工具。",
+        "abstract_zh": "为钯催化交叉偶联反应寻找高效的底物–催化剂组合仍是合成化学中的一项关键挑战，对制药和材料制造具有广泛影响。本文报道了 AIMNet2-Pd，一种基于第二代分子中原子（AIMNet2）架构的机器学习原子间势，可实现对钯催化交叉偶联反应快速、准确的计算研究。AIMNet2-Pd 以基于神经网络的模型取代计算成本高昂的电子结构计算，可在数秒内完成几何优化、过渡态搜索和能量计算，同时与参考量子力学计算相比，精度保持在 1–2 kcal mol⁻¹ 和约 0.1 Å 以内。AIMNet2-Pd 通过为催化循环的每一步提供按需的热力学和动力学预测，使催化剂的高通量计算筛选和真实体系的机理研究成为可能。重要的是，该体系的适用性并不局限于其训练所针对的 Pd(0)/Pd(II) 循环中的单膦配体，而是扩展到了化学结构多样的钯配合物。这表明 AIMNet2-Pd 能够作为研究催化反应的通用高通量工具。",
         "authors": [
           "Dylan M. Anstine",
           "Roman Zubatiuk",
@@ -909,7 +909,7 @@
         "summary": "机器学习原子间势能准确预测 Pd 催化的交叉偶联反应，包括催化配合物、能量学和反应路径的计算，从而实现准确、高效的高通量催化剂筛选。",
         "related_work": "它与五位研究人员已有工作的直接连接是：晶体结构搜索、高通量筛选和材料信息学已经出现在团队的方向画像中，可对应到新型铁电、磁性、钙钛矿、二维和能源材料候选。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注AI for science 与材料/物理问题的结构化分析在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
         "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的晶体结构搜索、高通量筛选和材料信息学嵌入现有材料模拟链：先在新型铁电、磁性、钙钛矿、二维和能源材料候选中选择一个已有 DFT 数据基础的体系，按“用 ML 代理能量和不确定性缩小结构搜索，再对候选做对称性、动力学稳定性、极化/磁序和有限温度筛选，避免只按 0 K 单点能排序”补充训练/验证集，再比较《Pd 催化交叉偶联反应的可转移机器学习原子间势》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-        "ai_analysis": "机器学习势把钯交叉偶联的结构、过渡态与能量计算压至秒级，精度接近量子化学。关键是突破单膦训练域，推广至多样钯配合物，预测各步热力学、动力学。可支撑真实机理研究与催化剂高通量筛选，加速药物、材料合成。",
+        "ai_analysis": "可转移机器学习势将钯催化交叉偶联的构型优化、过渡态搜索与能量计算提速至秒级，并保持近量子化学精度。可推广至训练域外的多样钯配合物，预测催化循环热/动力学，为催化剂高通量筛选与机理研究提供通用工具。",
         "is_ferro": false,
         "is_ai": true
       }
@@ -920,7 +920,7 @@
         "title": "MACE-MDP: a general dipole and polarizability model for organic molecules and materials",
         "title_zh": "MACE-MDP：有机分子和材料的通用偶极子和极化率模型",
         "abstract": "Molecular electronic response properties, including dipole moments and polarizabilities, govern vibrational spectroscopy and interactions with electric fields, thereby providing important insight into structure, intermolecular interactions, and function. While first-principles evaluation of these properties carries substantial computational overhead, predicting them with machine learning remains challenging because large-scale training data spanning molecular and condensed-phase environments are scarce. In this work, we introduce SPICE-α, a dataset comprising over 1.8 million electric-field response calculations across molecular and condensed-phase environments, and MACE-MDP, a model trained to jointly predict molecular dipole moments and fully anisotropic polarizability tensors. MACE-MDP achieves first-principles accuracy at substantially reduced computational cost and exhibits transferability from small molecules and dimers to oligomers and molecular crystals, including accurate prediction of infrared and Raman spectra as well as reliable polymorph identification. This opens the door to high-throughput spectroscopic screening, accelerated molecular discovery, and rapid identification of crystal polymorphs in complex chemical environments.",
-        "abstract_zh": "分子电子响应性质（包括偶极矩和极化率）决定振动光谱及分子与电场的相互作用，从而为理解结构、分子间相互作用和功能提供重要见解。第一性原理计算这些性质会带来高昂的计算开销，而利用机器学习预测这些性质仍具挑战，因为覆盖分子与凝聚相环境的大规模训练数据十分匮乏。本工作提出了 SPICE-α，一个包含超过 180 万次跨分子与凝聚相环境电场响应计算的数据集，以及 MACE-MDP，一个经训练可联合预测分子偶极矩和完全各向异性极化率张量的模型。MACE-MDP 在显著降低计算成本的同时达到第一性原理精度，并展现出从小分子和二聚体到低聚物及分子晶体的可迁移性，包括准确预测红外与拉曼光谱，以及可靠识别多晶型。这为高通量光谱筛选、加速分子发现以及在复杂化学环境中快速识别晶体多晶型开辟了道路。",
+        "abstract_zh": "分子电子响应性质（包括偶极矩和极化率）决定了振动光谱特征以及分子与电场的相互作用，从而为理解结构、分子间相互作用和功能提供重要见解。尽管第一性原理评估这些性质的计算开销巨大，但由于覆盖分子与凝聚相环境的大规模训练数据稀缺，利用机器学习预测这些性质仍面临挑战。本工作提出了 SPICE-α 数据集和 MACE-MDP 模型：前者包含超过 180 万条覆盖分子与凝聚相环境的电场响应计算数据，后者经训练可联合预测分子偶极矩和完全各向异性的极化率张量。MACE-MDP 在显著降低计算成本的同时达到了第一性原理精度，并展现出从小分子和二聚体到低聚物及分子晶体的可迁移性，包括准确预测红外与拉曼光谱以及可靠识别多晶型。这为高通量光谱筛选、加速分子发现以及在复杂化学环境中快速识别晶体多晶型开辟了道路。",
         "authors": [
           "Nils Gönnheimer",
           "Karsten Reuter",
@@ -944,8 +944,8 @@
       }
     ]
   },
-  "trends": "静电与凝相验证暴露出平均拟合误差之外的失效模式：BaTiO₃元动力学中，无显式静电的最短程势虽能准确再现小晶胞能量和力，四方—立方转变温度仍比较长程势低约55 K；MACE-OFF24(M)被用于146种有机溶剂的密度、等温压缩率、体膨胀系数、汽化焓和表面张力检验，MAD-SOL则以r²SCAN构建包含17种溶剂、78种阳离子和35种阴离子的溶液数据集。面向反应与缺陷的专用模型给出了明确指标：AIMNet2-Pd将Pd交叉偶联的几何优化、过渡态搜索和能量计算缩至秒级，相对参考量子化学计算的能量误差为1–2 kcal mol⁻¹、几何偏差约0.1 Å；溶质—缺陷框架以无缺陷体相第一原理计算为输入，用原子簇展开描述符训练两个线性模型，覆盖16种金属基体、36种溶质的571种组合，并检验晶界、位错、空位和自间隙结合能。架构与采样优化方面，径向门和Band-MoE按原子距离分配角分辨率，边框架反射对称简化减少25.9%参数；PI-kmeans在DFT标注前用类声子扰动和k均值筛选构型，MLIP嵌入则接受标签值最高5%样本留出的七种晶体性质外推检验。磁性计算强调自旋—晶格闭环：SpinEAM以嵌入原子项、Heisenberg交换及磁性和非磁性角项复现Ni₂MnGa接近实验温度的耦合磁相变与马氏体相变；扭曲双层CrI₃中，低角菱面体畴扩张和畴壁弯曲伴随磁结构演化，约1.8°出现层间自旋近垂直…",
-  "outlook": "后续评估MLIP应把界面电荷守恒、长程静电、自旋自由度和充分构型采样列为独立验收项，BaTiO₃的55 K偏差说明小晶胞能量—力精度不足以保证相变预测。电子结构模型可重点检验CatHamIP在自旋极化金属表面与吸附物上的哈密顿量—能量一致性，以及FUSED从小晶胞到数千原子不通约结构的长程静电校正和跨尺寸误差；磁性模型则应以转变温度、畴壁形貌和磁泡随扭转角的演化作独立验证。数据侧可组合PI-kmeans与认知不确定性分解来减少无效DFT标注和贝叶斯优化评估，同时保留跨化学体系、跨元素和极端性质样本的失败案例，避免仅以插值基准判断可迁移性。",
+  "trends": "长程相互作用和参考数据一致性正在取代单纯拟合误差：Si/石墨烯高维神经网络势同时处理无序Si、石墨碳、缺陷与Si–C/范德华作用，Hg/石墨烯窄域势则用Quantum ESPRESSO的PBE+D4并核对全电子吸附位点排序，以补足重元素和超重元素覆盖。数据压缩与误差定位更定量：PI-kmeans在DFT标记前用原子位置和晶胞几何的关联扰动生成类声子构型再聚类；MACE-OFF24(M)在146种有机溶剂上检查密度、等温压缩性、体膨胀系数、汽化焓和表面张力；MAD-SOL以r²SCAN组织17种溶剂、78种阳离子、35种阴离子来检验溶剂化通用势。模型结构开始按物理尺度分配容量：可学习径向门和Band-MoE让角分辨率随原子间距变化，边缘框架算子的反射对称简化减参25.9%；仅用无缺陷块体DFT和原子簇扩展描述符的两个线性模型，则参数化16种金属基体×36种溶质的571个组合，并再现晶界、位错、空位和自间隙的溶质结合能。筛选流程更贴近可执行计算：SISSO解析式用于23,769个half-Heusler候选的低晶格热导率初筛，2DTo3D借通用MLIP自动探索层状材料受压后的2D→3D转变并与Materials Project结构比对；TabPFN-3.5/EpICL结合三种通用势嵌入，在12个已知Pareto前沿的多目标贝叶斯优化问题上用认知不确定性挑选候选。量子多体与自旋电子学强…",
+  "outlook": "后续验证应把相变温度、吸附位点排序、过渡态势垒和溶剂化热力学与能量/力误差并列，否则BaTiO₃的55 K偏差这类失效会被小晶胞基准掩盖。SpinEAM和扭曲CrI₃还需在同一温度–扭转角–晶格重构条件下检验自旋–晶格耦合的可迁移性，TC-NNBF则应给出随系统尺寸和扭曲数增加的误差与成本标度，才能支撑热力学极限外推。CatHamIP与FUSED若用于SEI和金属表面，关键是证明自旋极化微调、长程静电校正及元素数无关表示不会在从小晶胞转到千原子无序体系时牺牲电荷与哈密顿精度。",
   "all_articles": [
     {
       "id": "84b1cd46325a",
@@ -978,7 +978,7 @@
       "summary": "机器学习原子间势（MLIP）对散装材料具有相当先进的原子模拟，但其在锂离子电池固体电解质界面（SEI）中的应用仍然具有挑战性。电化学反应涉及电荷转移、界面极化和可变的离子电荷态，因此需要明确的长程静电相互作用公式，而现有的静电 MLIP 依赖于任意部分电荷分配或依赖于潜电荷，而没有自洽电荷平衡。",
       "related_work": "它与五位研究人员已有工作的直接连接是：HfO₂ 铁电、二维滑移铁电、极化翻转、畴壁和疲劳/缺陷问题已经出现在团队的方向画像中，可对应到HfO₂、Hf₀.₅Zr₀.₅O₂、二维范德华铁电、钙钛矿氧化物。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注铁电/多铁、极化翻转和电场驱动过程, 晶体结构、功能材料和结构—性质关系在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
       "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的HfO₂ 铁电、二维滑移铁电、极化翻转、畴壁和疲劳/缺陷问题嵌入现有材料模拟链：先在HfO₂、Hf₀.₅Zr₀.₅O₂、二维范德华铁电、钙钛矿氧化物中选择一个已有 DFT 数据基础的体系，按“把电场、极化、应变、氧空位和局域结构序参一起纳入轨迹数据；比较均匀翻转、局域成核和畴壁传播，并用 DFT/有效 Hamiltonian 对关键路径复核”补充训练/验证集，再比较《FACTO-ACKS2：用于反应性电极-电解质界面的基于电荷密度的机器学习原子间势》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-      "ai_analysis": "FACTO-ACKS2以电荷密度和自洽电荷平衡耦合机器学习势与长程静电，克服电荷分配任意、潜电荷非自洽的局限。该框架兼顾电荷转移、界面极化和价态变化，为锂电SEI等反应性界面提供物理一致的模拟途径。",
+      "ai_analysis": "该工作以电荷密度耦合ACKS2自洽电荷平衡，并显式纳入长程静电，弥补静电MLIP缺乏一致电荷约束的缺陷。其框架统一描述SEI的电荷转移、界面极化与离子价态变化，为大尺度界面反应模拟及电解质、SEI设计提供更可信的物理基础。",
       "is_ferro": false,
       "is_ai": true
     },
@@ -1003,7 +1003,7 @@
       "summary": "不同材料之间的界面决定了许多功能器件的结构、机械和传输特性。硅/石墨烯异质结构在储能方面具有广阔前景，因为石墨烯可以提供机械约束和导电通路，同时适应硅的结构变化。然而，他们的原子论描述具有挑战性：界面区域结合了无序的硅、石墨碳、晶格缺陷以及异质的硅-碳和范德华相互作用，而密度泛函理论（DFT）虽然准确，但仅限于小系统和短时间尺度。",
       "related_work": "它与五位研究人员已有工作的直接连接是：机器学习 Hamiltonian、带电缺陷形成能、缺陷扩散和非辐射复合已经出现在团队的方向画像中，可对应到SiO₂、SiC、GaN、卤化物钙钛矿、HfO₂ 氧空位和二维半导体。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注缺陷、畴壁、成核和开关动力学, 声子、有限温度和输运性质, 晶体结构、功能材料和结构—性质关系在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
       "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的机器学习 Hamiltonian、带电缺陷形成能、缺陷扩散和非辐射复合嵌入现有材料模拟链：先在SiO₂、SiC、GaN、卤化物钙钛矿、HfO₂ 氧空位和二维半导体中选择一个已有 DFT 数据基础的体系，按“把电荷态、有限尺寸修正、局域配位和缺陷迁移路径纳入标注；用小超胞 DFT+U/GW 或缺陷形成能基准校准，再扩展到大超胞和有限温度扩散”补充训练/验证集，再比较《硅/石墨烯界面、石墨烯和块状硅的高维神经网络势》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-      "ai_analysis": "统一高维神经网络势覆盖块状硅、石墨烯及其界面，将无序缺陷、Si–C键合与范德华作用纳入同一框架。它实现近DFT精度的大尺度长时程模拟，为解析硅/石墨烯界面演化与硅基储能负极设计提供原子尺度工具。",
+      "ai_analysis": "该工作构建统一描述块体硅、石墨烯及其界面的高维神经网络势，兼容无序结构、缺陷、Si–C成键与范德华作用。其兼顾DFT精度与大体系、长时尺度模拟，为解析硅/石墨烯界面演化、优化储能电极提供原子级工具。",
       "is_ferro": false,
       "is_ai": true
     },
@@ -1012,7 +1012,7 @@
       "title": "Transferable machine learning interatomic potential for Pd-catalyzed cross-coupling reactions",
       "title_zh": "Pd 催化交叉偶联反应的可转移机器学习原子间势",
       "abstract": "Finding efficient substrate–catalyst combinations for palladium-catalyzed cross-coupling reactions remains a critical challenge in synthetic chemistry, with broad implications for pharmaceutical and materials manufacturing. Here we report AIMNet2-Pd, a machine-learned interatomic potential, based on the second generation atoms-in-molecules (AIMNet2) architecutre, that enables rapid, accurate computational studies of palladium-catalyzed cross-coupling reactions. AIMNet2-Pd replaces computationally expensive electronic structure calculations with a neural network-based model that performs geometry optimization, transition state searches and energy calculations in seconds while maintaining accuracy within 1–2 kcal mol−1and ~0.1 Å compared to the reference quantum mechanical calculations. AIMNet2-Pd makes computational high-throughput catalyst screening and mechanistic studies of realistic systems feasible by providing on-demand thermodynamic and kinetic predictions for each step of a catalytic cycle. Importantly, the applicability of the system extends beyond the monophosphine ligands in Pd(0)/Pd(II) cycles for which it has been trained onto chemically diverse Pd complexes. This demonstrates the ability of AIMNet2-Pd to serve as a general-purpose and high-throughput tool for studying catalytic reactions.",
-      "abstract_zh": "为钯催化交叉偶联反应寻找高效的底物–催化剂组合仍是合成化学中的一项关键挑战，并对制药和材料制造具有广泛影响。本文报道了 AIMNet2-Pd，这是一种基于第二代分子中原子（AIMNet2）架构的机器学习原子间势，可实现对钯催化交叉偶联反应的快速、准确计算研究。AIMNet2-Pd 以基于神经网络的模型取代计算成本高昂的电子结构计算，可在数秒内完成几何优化、过渡态搜索和能量计算，同时与参考量子力学计算相比，误差控制在 1–2 kcal mol⁻¹ 和约 0.1 Å 以内。AIMNet2-Pd 可按需为催化循环的每一步提供热力学和动力学预测，使计算高通量催化剂筛选以及真实体系的机理研究成为可能。重要的是，该系统的适用性并不限于其训练所针对的 Pd(0)/Pd(II) 循环中的单膦配体，而是扩展到了化学结构多样的钯配合物。这表明 AIMNet2-Pd 能够作为研究催化反应的通用型高通量工具。",
+      "abstract_zh": "为钯催化交叉偶联反应寻找高效的底物–催化剂组合仍是合成化学中的一项关键挑战，对制药和材料制造具有广泛影响。本文报道了 AIMNet2-Pd，一种基于第二代分子中原子（AIMNet2）架构的机器学习原子间势，可实现对钯催化交叉偶联反应快速、准确的计算研究。AIMNet2-Pd 以基于神经网络的模型取代计算成本高昂的电子结构计算，可在数秒内完成几何优化、过渡态搜索和能量计算，同时与参考量子力学计算相比，精度保持在 1–2 kcal mol⁻¹ 和约 0.1 Å 以内。AIMNet2-Pd 通过为催化循环的每一步提供按需的热力学和动力学预测，使催化剂的高通量计算筛选和真实体系的机理研究成为可能。重要的是，该体系的适用性并不局限于其训练所针对的 Pd(0)/Pd(II) 循环中的单膦配体，而是扩展到了化学结构多样的钯配合物。这表明 AIMNet2-Pd 能够作为研究催化反应的通用高通量工具。",
       "authors": [
         "Dylan M. Anstine",
         "Roman Zubatiuk",
@@ -1036,7 +1036,7 @@
       "summary": "机器学习原子间势能准确预测 Pd 催化的交叉偶联反应，包括催化配合物、能量学和反应路径的计算，从而实现准确、高效的高通量催化剂筛选。",
       "related_work": "它与五位研究人员已有工作的直接连接是：晶体结构搜索、高通量筛选和材料信息学已经出现在团队的方向画像中，可对应到新型铁电、磁性、钙钛矿、二维和能源材料候选。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注AI for science 与材料/物理问题的结构化分析在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
       "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的晶体结构搜索、高通量筛选和材料信息学嵌入现有材料模拟链：先在新型铁电、磁性、钙钛矿、二维和能源材料候选中选择一个已有 DFT 数据基础的体系，按“用 ML 代理能量和不确定性缩小结构搜索，再对候选做对称性、动力学稳定性、极化/磁序和有限温度筛选，避免只按 0 K 单点能排序”补充训练/验证集，再比较《Pd 催化交叉偶联反应的可转移机器学习原子间势》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-      "ai_analysis": "机器学习势把钯交叉偶联的结构、过渡态与能量计算压至秒级，精度接近量子化学。关键是突破单膦训练域，推广至多样钯配合物，预测各步热力学、动力学。可支撑真实机理研究与催化剂高通量筛选，加速药物、材料合成。",
+      "ai_analysis": "可转移机器学习势将钯催化交叉偶联的构型优化、过渡态搜索与能量计算提速至秒级，并保持近量子化学精度。可推广至训练域外的多样钯配合物，预测催化循环热/动力学，为催化剂高通量筛选与机理研究提供通用工具。",
       "is_ferro": false,
       "is_ai": true
     },
@@ -1063,7 +1063,7 @@
       "summary": "通过使用密度泛函理论计算和 PBEsol 泛函计算 BaTiO₃ 配置的能量、力和应力，训练了一系列机器学习原子间势 (MLIP)。这些势具有不同的有效相互作用半径，有些还包括静电相互作用的明确描述。使用这些势进行的元动力学计算表明，该材料的四方相和立方相之间的转变温度取决于势的选择。特别是，没有显式静电的最短范围电势预测的 T_C 值比较长范围电势预测的 T_C 值低大约 55 K。这一结果令人惊讶，因为短程电势似乎可以非常准确地再现小型模拟单元中的能量和力。",
       "related_work": "它与五位研究人员已有工作的直接连接是：HfO₂ 铁电、二维滑移铁电、极化翻转、畴壁和疲劳/缺陷问题已经出现在团队的方向画像中，可对应到HfO₂、Hf₀.₅Zr₀.₅O₂、二维范德华铁电、钙钛矿氧化物。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注铁电/多铁、极化翻转和电场驱动过程, 晶体结构、功能材料和结构—性质关系在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
       "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的HfO₂ 铁电、二维滑移铁电、极化翻转、畴壁和疲劳/缺陷问题嵌入现有材料模拟链：先在HfO₂、Hf₀.₅Zr₀.₅O₂、二维范德华铁电、钙钛矿氧化物中选择一个已有 DFT 数据基础的体系，按“把电场、极化、应变、氧空位和局域结构序参一起纳入轨迹数据；比较均匀翻转、局域成核和畴壁传播，并用 DFT/有效 Hamiltonian 对关键路径复核”补充训练/验证集，再比较《使用机器学习确定长程静电对 BaTiO₃ 铁电转变的影响》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-      "ai_analysis": "通过系统改变机器学习势的截断半径并引入显式静电，结合元动力学分离出长程静电对BaTiO₃铁电相变的作用。最短程势虽精准拟合小晶胞能量和力，却使T_C低估约55 K，表明静态精度不足以保证相变预测可靠，为铁电MLIP验证提供了关键准则。",
+      "ai_analysis": "以变半径机器学习势和元动力学厘清长程静电对BaTiO₃铁电相变的影响。无显式静电的最短程势虽精确拟合小晶胞能量和力，居里温度却较长程势低约55 K，说明拟合精度不保证相变可靠，为铁电势验证提供判据。",
       "is_ferro": true,
       "is_ai": true
     },
@@ -1087,7 +1087,7 @@
       "summary": "我们提出了 CatHamIP，一种用于异质催化的单等变图神经网络，可预测原子轨道基础上多元素周期系统的能量、力、应力和自旋极化 Kohn-Sham 哈密顿矩阵。我们根据大规模密度泛函理论 (DFT) 数据集的能量、力和应力以及从通用机器学习哈密顿模型中提取的自旋无关哈密顿矩阵对 CatHamIP 进行预训练，并根据自旋极化 DFT 数据（主要针对金属表面和吸附物）对其进行微调。",
       "related_work": "它与五位研究人员已有工作的直接连接是：磁性机器学习势、自旋 Hamiltonian、自旋—晶格动力学和非共线磁结构已经出现在团队的方向画像中，可对应到CrI₃/CrSBr 等范德华磁体、反铁磁/交替磁材料、磁性氧化物。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注磁性、自旋以及自旋—晶格耦合在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
       "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的磁性机器学习势、自旋 Hamiltonian、自旋—晶格动力学和非共线磁结构嵌入现有材料模拟链：先在CrI₃/CrSBr 等范德华磁体、反铁磁/交替磁材料、磁性氧化物中选择一个已有 DFT 数据基础的体系，按“训练集同时覆盖原子位移和自旋构型，显式标注交换、各向异性、DMI 或自旋力；用自旋 MD/MC 与 DFT 自旋能差验证温度、应变和缺陷下的磁序稳定性”补充训练/验证集，再比较《CatHamIP：用于多相催化的统一机器学习原子间势和电子哈密顿模型》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-      "ai_analysis": "CatHamIP以单等变图网络统一原子间势与自旋极化哈密顿预测，借通用模型标签预训练、表面吸附DFT微调，降低标签成本。其联结结构响应与轨道级电子性质，为自旋相关催化吸附和反应筛选提供可扩展工具。",
+      "ai_analysis": "CatHamIP以单一等变图网络统一预测多元素周期体系的能量、力、应力及自旋极化哈密顿，并结合通用哈密顿预训练与表面吸附微调。该框架衔接原子模拟与电子结构，有望降低多相催化筛选和机理研究的计算成本。",
       "is_ferro": false,
       "is_ai": true
     },
@@ -1116,7 +1116,7 @@
       "summary": "凝聚态物理和人工智能交叉领域的最新进展正在为自旋电子学开辟新的方向。随着磁性器件接近纳米尺度，超顺磁不稳定性和焦耳热的持续扩展越来越受到限制，这对传统磁存储技术提出了挑战，并激发了对更复杂磁现象的探索，包括拓扑自旋纹理和超快反铁磁动力学。由于高计算成本和有限的逆向设计能力，传统数值方法面临着越来越大的挑战。本专题综述讨论了将物理信息神经网络 (PINN) 和科学机器学习 (SciML) 集成到自旋电子学研究中。",
       "related_work": "它与五位研究人员已有工作的直接连接是：磁性机器学习势、自旋 Hamiltonian、自旋—晶格动力学和非共线磁结构已经出现在团队的方向画像中，可对应到CrI₃/CrSBr 等范德华磁体、反铁磁/交替磁材料、磁性氧化物。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注铁电/多铁、极化翻转和电场驱动过程, 磁性、自旋以及自旋—晶格耦合, 晶体结构、功能材料和结构—性质关系在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
       "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的磁性机器学习势、自旋 Hamiltonian、自旋—晶格动力学和非共线磁结构嵌入现有材料模拟链：先在CrI₃/CrSBr 等范德华磁体、反铁磁/交替磁材料、磁性氧化物中选择一个已有 DFT 数据基础的体系，按“训练集同时覆盖原子位移和自旋构型，显式标注交换、各向异性、DMI 或自旋力；用自旋 MD/MC 与 DFT 自旋能差验证温度、应变和缺陷下的磁序稳定性”补充训练/验证集，再比较《自旋电子学中基于物理的机器学习：从建模和反问题到神经形态和自治系统》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-      "ai_analysis": "综述梳理PINN/SciML融入自旋电子学的路径，覆盖建模、反问题、逆向设计及神经形态与自治系统。核心结论是物理约束学习有望缓解高成本与反演瓶颈，为拓扑磁结构、反铁磁器件和低功耗存储计算提供方法支撑。",
+      "ai_analysis": "该综述将物理约束嵌入PINN/SciML，贯通自旋电子学快速建模、参数反演与逆向设计，并延伸至神经形态和自治系统。其核心判断是：物理先验有望缓解高成本模拟与逆向设计瓶颈，为拓扑自旋纹理、反铁磁超快动力学及低功耗器件研发提供统一路径。",
       "is_ferro": true,
       "is_ai": true
     },
@@ -1146,7 +1146,7 @@
       "summary": "构建紧凑、具有代表性的数据集是开发机器学习原子间势（MLIP）的关键挑战，因为它们的准确性在很大程度上取决于训练期间采样的配置空间。在这里，我们引入了受声子启发的 k 均值 (PI-kmeans)，这是一种在昂贵的第一原理标记之前系统地减少大型构型系综的工作流程。该方法通过原子位置和模拟细胞几何形状的相关扰动生成随机的类声子构型，然后使用 k 均值聚类识别代表性结构。然后，我们用密度泛函理论标记所选的配置，并用它们来训练 MLIP。",
       "related_work": "它与五位研究人员已有工作的直接连接是：非绝热分子动力学、电子—声子耦合、Wannier/GW-BSE 和载流子输运已经出现在团队的方向画像中，可对应到卤化物钙钛矿、二维半导体、FeSe、光电界面和能源材料。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注声子、有限温度和输运性质在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
       "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的非绝热分子动力学、电子—声子耦合、Wannier/GW-BSE 和载流子输运嵌入现有材料模拟链：先在卤化物钙钛矿、二维半导体、FeSe、光电界面和能源材料中选择一个已有 DFT 数据基础的体系，按“先用高精度电子结构和声子/电子—声子矩阵元建立小规模基准，再训练可迁移 Hamiltonian 或 ML 势，最后在长时间尺度非绝热 MD、输运或界面电荷转移中验证”补充训练/验证集，再比较《第一原理标记之前的配置聚类可实现紧凑的机器学习原子间势数据集》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-      "ai_analysis": "创新是把选点前移到DFT标注前：以原子—晶胞耦合扰动生成类声子构型，再用k均值去冗，仅标注代表结构。代表性无需能量标签判定，紧凑子集足以训练MLIP，省去近重复构型的第一原理计算，利于低成本建势。",
+      "ai_analysis": "该工作将数据筛选前移至DFT标注前：以声子启发的原子—晶胞协同扰动采样，再用k均值去冗余、选取代表结构。其核心是以少量标注构建紧凑MLIP训练集，为降低第一原理计算成本、提升构型空间覆盖效率提供通用流程。",
       "is_ferro": false,
       "is_ai": true
     },
@@ -1171,7 +1171,7 @@
       "summary": "机器学习原子间势 (MLIP) 提供了一种从头开始准确度模拟的途径，计算成本低几个数量级，但其凝相应用的开发需要识别分子间相互作用描述中的系统缺陷。在这里，我们使用 MACE-OFF24(M)（有机分子的短程可传递力场）来评估密度、等温压缩性、体积膨胀系数、汽化焓和表面张力，从 Virtual Chemistry 数据库中 146 种纯有机溶剂的基准开始。",
       "related_work": "它与五位研究人员已有工作的直接连接是：热力学知情 ML、机器学习势、自由能采样、CALPHAD/团簇展开已经出现在团队的方向画像中，可对应到HfO₂ 基铁电、二维滑移铁电、钙钛矿和磁性氧化物。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注声子、有限温度和输运性质在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
       "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的热力学知情 ML、机器学习势、自由能采样、CALPHAD/团簇展开嵌入现有材料模拟链：先在HfO₂ 基铁电、二维滑移铁电、钙钛矿和磁性氧化物中选择一个已有 DFT 数据基础的体系，按“在 DFT 能量/力/应力之外加入跨温度构型、相对自由能、熵或热膨胀信息；用主动学习补采相变、畴壁和相竞争区域，再用热力学积分、MC 或有限温度 MD 验证”补充训练/验证集，再比较《迈向更准确的可转移机器学习原子间势：有机液体热力学中与化学相关的误差》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-      "ai_analysis": "以146种有机溶剂、五类性质构建凝相基准，将MLIP评估推进到化学相关误差诊断。短程可转移并不保证凝相可靠，误差随化学结构系统变化，指向分子间相互作用缺陷；该基准为改进长程物理和有机液体热力学预测提供路线图。",
+      "ai_analysis": "146种有机溶剂、五类热力学性质的基准检验表明，MACE-OFF24(M)误差具有化学相关性，暴露短程MLIP描述分子间相互作用的系统缺陷。研究为定位凝相失效、定向改进模型与数据提供了依据。",
       "is_ferro": false,
       "is_ai": true
     },
@@ -1832,7 +1832,7 @@
       "title": "MACE-MDP: a general dipole and polarizability model for organic molecules and materials",
       "title_zh": "MACE-MDP：有机分子和材料的通用偶极子和极化率模型",
       "abstract": "Molecular electronic response properties, including dipole moments and polarizabilities, govern vibrational spectroscopy and interactions with electric fields, thereby providing important insight into structure, intermolecular interactions, and function. While first-principles evaluation of these properties carries substantial computational overhead, predicting them with machine learning remains challenging because large-scale training data spanning molecular and condensed-phase environments are scarce. In this work, we introduce SPICE-α, a dataset comprising over 1.8 million electric-field response calculations across molecular and condensed-phase environments, and MACE-MDP, a model trained to jointly predict molecular dipole moments and fully anisotropic polarizability tensors. MACE-MDP achieves first-principles accuracy at substantially reduced computational cost and exhibits transferability from small molecules and dimers to oligomers and molecular crystals, including accurate prediction of infrared and Raman spectra as well as reliable polymorph identification. This opens the door to high-throughput spectroscopic screening, accelerated molecular discovery, and rapid identification of crystal polymorphs in complex chemical environments.",
-      "abstract_zh": "分子电子响应性质（包括偶极矩和极化率）决定振动光谱及分子与电场的相互作用，从而为理解结构、分子间相互作用和功能提供重要见解。第一性原理计算这些性质会带来高昂的计算开销，而利用机器学习预测这些性质仍具挑战，因为覆盖分子与凝聚相环境的大规模训练数据十分匮乏。本工作提出了 SPICE-α，一个包含超过 180 万次跨分子与凝聚相环境电场响应计算的数据集，以及 MACE-MDP，一个经训练可联合预测分子偶极矩和完全各向异性极化率张量的模型。MACE-MDP 在显著降低计算成本的同时达到第一性原理精度，并展现出从小分子和二聚体到低聚物及分子晶体的可迁移性，包括准确预测红外与拉曼光谱，以及可靠识别多晶型。这为高通量光谱筛选、加速分子发现以及在复杂化学环境中快速识别晶体多晶型开辟了道路。",
+      "abstract_zh": "分子电子响应性质（包括偶极矩和极化率）决定了振动光谱特征以及分子与电场的相互作用，从而为理解结构、分子间相互作用和功能提供重要见解。尽管第一性原理评估这些性质的计算开销巨大，但由于覆盖分子与凝聚相环境的大规模训练数据稀缺，利用机器学习预测这些性质仍面临挑战。本工作提出了 SPICE-α 数据集和 MACE-MDP 模型：前者包含超过 180 万条覆盖分子与凝聚相环境的电场响应计算数据，后者经训练可联合预测分子偶极矩和完全各向异性的极化率张量。MACE-MDP 在显著降低计算成本的同时达到了第一性原理精度，并展现出从小分子和二聚体到低聚物及分子晶体的可迁移性，包括准确预测红外与拉曼光谱以及可靠识别多晶型。这为高通量光谱筛选、加速分子发现以及在复杂化学环境中快速识别晶体多晶型开辟了道路。",
       "authors": [
         "Nils Gönnheimer",
         "Karsten Reuter",
@@ -2183,7 +2183,7 @@
       "title": "MACE-MDP: a general dipole and polarizability model for organic molecules and materials",
       "title_zh": "MACE-MDP：有机分子和材料的通用偶极子和极化率模型",
       "abstract": "Molecular electronic response properties, including dipole moments and polarizabilities, govern vibrational spectroscopy and interactions with electric fields, thereby providing important insight into structure, intermolecular interactions, and function. While first-principles evaluation of these properties carries substantial computational overhead, predicting them with machine learning remains challenging because large-scale training data spanning molecular and condensed-phase environments are scarce. In this work, we introduce SPICE-α, a dataset comprising over 1.8 million electric-field response calculations across molecular and condensed-phase environments, and MACE-MDP, a model trained to jointly predict molecular dipole moments and fully anisotropic polarizability tensors. MACE-MDP achieves first-principles accuracy at substantially reduced computational cost and exhibits transferability from small molecules and dimers to oligomers and molecular crystals, including accurate prediction of infrared and Raman spectra as well as reliable polymorph identification. This opens the door to high-throughput spectroscopic screening, accelerated molecular discovery, and rapid identification of crystal polymorphs in complex chemical environments.",
-      "abstract_zh": "分子电子响应性质（包括偶极矩和极化率）决定振动光谱及分子与电场的相互作用，从而为理解结构、分子间相互作用和功能提供重要见解。第一性原理计算这些性质会带来高昂的计算开销，而利用机器学习预测这些性质仍具挑战，因为覆盖分子与凝聚相环境的大规模训练数据十分匮乏。本工作提出了 SPICE-α，一个包含超过 180 万次跨分子与凝聚相环境电场响应计算的数据集，以及 MACE-MDP，一个经训练可联合预测分子偶极矩和完全各向异性极化率张量的模型。MACE-MDP 在显著降低计算成本的同时达到第一性原理精度，并展现出从小分子和二聚体到低聚物及分子晶体的可迁移性，包括准确预测红外与拉曼光谱，以及可靠识别多晶型。这为高通量光谱筛选、加速分子发现以及在复杂化学环境中快速识别晶体多晶型开辟了道路。",
+      "abstract_zh": "分子电子响应性质（包括偶极矩和极化率）决定了振动光谱特征以及分子与电场的相互作用，从而为理解结构、分子间相互作用和功能提供重要见解。尽管第一性原理评估这些性质的计算开销巨大，但由于覆盖分子与凝聚相环境的大规模训练数据稀缺，利用机器学习预测这些性质仍面临挑战。本工作提出了 SPICE-α 数据集和 MACE-MDP 模型：前者包含超过 180 万条覆盖分子与凝聚相环境的电场响应计算数据，后者经训练可联合预测分子偶极矩和完全各向异性的极化率张量。MACE-MDP 在显著降低计算成本的同时达到了第一性原理精度，并展现出从小分子和二聚体到低聚物及分子晶体的可迁移性，包括准确预测红外与拉曼光谱以及可靠识别多晶型。这为高通量光谱筛选、加速分子发现以及在复杂化学环境中快速识别晶体多晶型开辟了道路。",
       "authors": [
         "Nils Gönnheimer",
         "Karsten Reuter",
@@ -2261,7 +2261,7 @@
       "summary": "机器学习原子间势（MLIP）对散装材料具有相当先进的原子模拟，但其在锂离子电池固体电解质界面（SEI）中的应用仍然具有挑战性。电化学反应涉及电荷转移、界面极化和可变的离子电荷态，因此需要明确的长程静电相互作用公式，而现有的静电 MLIP 依赖于任意部分电荷分配或依赖于潜电荷，而没有自洽电荷平衡。",
       "related_work": "它与五位研究人员已有工作的直接连接是：HfO₂ 铁电、二维滑移铁电、极化翻转、畴壁和疲劳/缺陷问题已经出现在团队的方向画像中，可对应到HfO₂、Hf₀.₅Zr₀.₅O₂、二维范德华铁电、钙钛矿氧化物。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注铁电/多铁、极化翻转和电场驱动过程, 晶体结构、功能材料和结构—性质关系在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
       "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的HfO₂ 铁电、二维滑移铁电、极化翻转、畴壁和疲劳/缺陷问题嵌入现有材料模拟链：先在HfO₂、Hf₀.₅Zr₀.₅O₂、二维范德华铁电、钙钛矿氧化物中选择一个已有 DFT 数据基础的体系，按“把电场、极化、应变、氧空位和局域结构序参一起纳入轨迹数据；比较均匀翻转、局域成核和畴壁传播，并用 DFT/有效 Hamiltonian 对关键路径复核”补充训练/验证集，再比较《FACTO-ACKS2：用于反应性电极-电解质界面的基于电荷密度的机器学习原子间势》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-      "ai_analysis": "FACTO-ACKS2以电荷密度和自洽电荷平衡耦合机器学习势与长程静电，克服电荷分配任意、潜电荷非自洽的局限。该框架兼顾电荷转移、界面极化和价态变化，为锂电SEI等反应性界面提供物理一致的模拟途径。",
+      "ai_analysis": "该工作以电荷密度耦合ACKS2自洽电荷平衡，并显式纳入长程静电，弥补静电MLIP缺乏一致电荷约束的缺陷。其框架统一描述SEI的电荷转移、界面极化与离子价态变化，为大尺度界面反应模拟及电解质、SEI设计提供更可信的物理基础。",
       "is_ferro": false,
       "is_ai": true
     },
@@ -2286,7 +2286,7 @@
       "summary": "不同材料之间的界面决定了许多功能器件的结构、机械和传输特性。硅/石墨烯异质结构在储能方面具有广阔前景，因为石墨烯可以提供机械约束和导电通路，同时适应硅的结构变化。然而，他们的原子论描述具有挑战性：界面区域结合了无序的硅、石墨碳、晶格缺陷以及异质的硅-碳和范德华相互作用，而密度泛函理论（DFT）虽然准确，但仅限于小系统和短时间尺度。",
       "related_work": "它与五位研究人员已有工作的直接连接是：机器学习 Hamiltonian、带电缺陷形成能、缺陷扩散和非辐射复合已经出现在团队的方向画像中，可对应到SiO₂、SiC、GaN、卤化物钙钛矿、HfO₂ 氧空位和二维半导体。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注缺陷、畴壁、成核和开关动力学, 声子、有限温度和输运性质, 晶体结构、功能材料和结构—性质关系在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
       "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的机器学习 Hamiltonian、带电缺陷形成能、缺陷扩散和非辐射复合嵌入现有材料模拟链：先在SiO₂、SiC、GaN、卤化物钙钛矿、HfO₂ 氧空位和二维半导体中选择一个已有 DFT 数据基础的体系，按“把电荷态、有限尺寸修正、局域配位和缺陷迁移路径纳入标注；用小超胞 DFT+U/GW 或缺陷形成能基准校准，再扩展到大超胞和有限温度扩散”补充训练/验证集，再比较《硅/石墨烯界面、石墨烯和块状硅的高维神经网络势》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-      "ai_analysis": "统一高维神经网络势覆盖块状硅、石墨烯及其界面，将无序缺陷、Si–C键合与范德华作用纳入同一框架。它实现近DFT精度的大尺度长时程模拟，为解析硅/石墨烯界面演化与硅基储能负极设计提供原子尺度工具。",
+      "ai_analysis": "该工作构建统一描述块体硅、石墨烯及其界面的高维神经网络势，兼容无序结构、缺陷、Si–C成键与范德华作用。其兼顾DFT精度与大体系、长时尺度模拟，为解析硅/石墨烯界面演化、优化储能电极提供原子级工具。",
       "is_ferro": false,
       "is_ai": true
     },
@@ -2295,7 +2295,7 @@
       "title": "Transferable machine learning interatomic potential for Pd-catalyzed cross-coupling reactions",
       "title_zh": "Pd 催化交叉偶联反应的可转移机器学习原子间势",
       "abstract": "Finding efficient substrate–catalyst combinations for palladium-catalyzed cross-coupling reactions remains a critical challenge in synthetic chemistry, with broad implications for pharmaceutical and materials manufacturing. Here we report AIMNet2-Pd, a machine-learned interatomic potential, based on the second generation atoms-in-molecules (AIMNet2) architecutre, that enables rapid, accurate computational studies of palladium-catalyzed cross-coupling reactions. AIMNet2-Pd replaces computationally expensive electronic structure calculations with a neural network-based model that performs geometry optimization, transition state searches and energy calculations in seconds while maintaining accuracy within 1–2 kcal mol−1and ~0.1 Å compared to the reference quantum mechanical calculations. AIMNet2-Pd makes computational high-throughput catalyst screening and mechanistic studies of realistic systems feasible by providing on-demand thermodynamic and kinetic predictions for each step of a catalytic cycle. Importantly, the applicability of the system extends beyond the monophosphine ligands in Pd(0)/Pd(II) cycles for which it has been trained onto chemically diverse Pd complexes. This demonstrates the ability of AIMNet2-Pd to serve as a general-purpose and high-throughput tool for studying catalytic reactions.",
-      "abstract_zh": "为钯催化交叉偶联反应寻找高效的底物–催化剂组合仍是合成化学中的一项关键挑战，并对制药和材料制造具有广泛影响。本文报道了 AIMNet2-Pd，这是一种基于第二代分子中原子（AIMNet2）架构的机器学习原子间势，可实现对钯催化交叉偶联反应的快速、准确计算研究。AIMNet2-Pd 以基于神经网络的模型取代计算成本高昂的电子结构计算，可在数秒内完成几何优化、过渡态搜索和能量计算，同时与参考量子力学计算相比，误差控制在 1–2 kcal mol⁻¹ 和约 0.1 Å 以内。AIMNet2-Pd 可按需为催化循环的每一步提供热力学和动力学预测，使计算高通量催化剂筛选以及真实体系的机理研究成为可能。重要的是，该系统的适用性并不限于其训练所针对的 Pd(0)/Pd(II) 循环中的单膦配体，而是扩展到了化学结构多样的钯配合物。这表明 AIMNet2-Pd 能够作为研究催化反应的通用型高通量工具。",
+      "abstract_zh": "为钯催化交叉偶联反应寻找高效的底物–催化剂组合仍是合成化学中的一项关键挑战，对制药和材料制造具有广泛影响。本文报道了 AIMNet2-Pd，一种基于第二代分子中原子（AIMNet2）架构的机器学习原子间势，可实现对钯催化交叉偶联反应快速、准确的计算研究。AIMNet2-Pd 以基于神经网络的模型取代计算成本高昂的电子结构计算，可在数秒内完成几何优化、过渡态搜索和能量计算，同时与参考量子力学计算相比，精度保持在 1–2 kcal mol⁻¹ 和约 0.1 Å 以内。AIMNet2-Pd 通过为催化循环的每一步提供按需的热力学和动力学预测，使催化剂的高通量计算筛选和真实体系的机理研究成为可能。重要的是，该体系的适用性并不局限于其训练所针对的 Pd(0)/Pd(II) 循环中的单膦配体，而是扩展到了化学结构多样的钯配合物。这表明 AIMNet2-Pd 能够作为研究催化反应的通用高通量工具。",
       "authors": [
         "Dylan M. Anstine",
         "Roman Zubatiuk",
@@ -2319,7 +2319,7 @@
       "summary": "机器学习原子间势能准确预测 Pd 催化的交叉偶联反应，包括催化配合物、能量学和反应路径的计算，从而实现准确、高效的高通量催化剂筛选。",
       "related_work": "它与五位研究人员已有工作的直接连接是：晶体结构搜索、高通量筛选和材料信息学已经出现在团队的方向画像中，可对应到新型铁电、磁性、钙钛矿、二维和能源材料候选。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注AI for science 与材料/物理问题的结构化分析在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
       "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的晶体结构搜索、高通量筛选和材料信息学嵌入现有材料模拟链：先在新型铁电、磁性、钙钛矿、二维和能源材料候选中选择一个已有 DFT 数据基础的体系，按“用 ML 代理能量和不确定性缩小结构搜索，再对候选做对称性、动力学稳定性、极化/磁序和有限温度筛选，避免只按 0 K 单点能排序”补充训练/验证集，再比较《Pd 催化交叉偶联反应的可转移机器学习原子间势》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-      "ai_analysis": "机器学习势把钯交叉偶联的结构、过渡态与能量计算压至秒级，精度接近量子化学。关键是突破单膦训练域，推广至多样钯配合物，预测各步热力学、动力学。可支撑真实机理研究与催化剂高通量筛选，加速药物、材料合成。",
+      "ai_analysis": "可转移机器学习势将钯催化交叉偶联的构型优化、过渡态搜索与能量计算提速至秒级，并保持近量子化学精度。可推广至训练域外的多样钯配合物，预测催化循环热/动力学，为催化剂高通量筛选与机理研究提供通用工具。",
       "is_ferro": false,
       "is_ai": true
     },
@@ -2343,7 +2343,7 @@
       "summary": "我们提出了 CatHamIP，一种用于异质催化的单等变图神经网络，可预测原子轨道基础上多元素周期系统的能量、力、应力和自旋极化 Kohn-Sham 哈密顿矩阵。我们根据大规模密度泛函理论 (DFT) 数据集的能量、力和应力以及从通用机器学习哈密顿模型中提取的自旋无关哈密顿矩阵对 CatHamIP 进行预训练，并根据自旋极化 DFT 数据（主要针对金属表面和吸附物）对其进行微调。",
       "related_work": "它与五位研究人员已有工作的直接连接是：磁性机器学习势、自旋 Hamiltonian、自旋—晶格动力学和非共线磁结构已经出现在团队的方向画像中，可对应到CrI₃/CrSBr 等范德华磁体、反铁磁/交替磁材料、磁性氧化物。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注磁性、自旋以及自旋—晶格耦合在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
       "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的磁性机器学习势、自旋 Hamiltonian、自旋—晶格动力学和非共线磁结构嵌入现有材料模拟链：先在CrI₃/CrSBr 等范德华磁体、反铁磁/交替磁材料、磁性氧化物中选择一个已有 DFT 数据基础的体系，按“训练集同时覆盖原子位移和自旋构型，显式标注交换、各向异性、DMI 或自旋力；用自旋 MD/MC 与 DFT 自旋能差验证温度、应变和缺陷下的磁序稳定性”补充训练/验证集，再比较《CatHamIP：用于多相催化的统一机器学习原子间势和电子哈密顿模型》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-      "ai_analysis": "CatHamIP以单等变图网络统一原子间势与自旋极化哈密顿预测，借通用模型标签预训练、表面吸附DFT微调，降低标签成本。其联结结构响应与轨道级电子性质，为自旋相关催化吸附和反应筛选提供可扩展工具。",
+      "ai_analysis": "CatHamIP以单一等变图网络统一预测多元素周期体系的能量、力、应力及自旋极化哈密顿，并结合通用哈密顿预训练与表面吸附微调。该框架衔接原子模拟与电子结构，有望降低多相催化筛选和机理研究的计算成本。",
       "is_ferro": false,
       "is_ai": true
     },
@@ -2373,7 +2373,7 @@
       "summary": "构建紧凑、具有代表性的数据集是开发机器学习原子间势（MLIP）的关键挑战，因为它们的准确性在很大程度上取决于训练期间采样的配置空间。在这里，我们引入了受声子启发的 k 均值 (PI-kmeans)，这是一种在昂贵的第一原理标记之前系统地减少大型构型系综的工作流程。该方法通过原子位置和模拟细胞几何形状的相关扰动生成随机的类声子构型，然后使用 k 均值聚类识别代表性结构。然后，我们用密度泛函理论标记所选的配置，并用它们来训练 MLIP。",
       "related_work": "它与五位研究人员已有工作的直接连接是：非绝热分子动力学、电子—声子耦合、Wannier/GW-BSE 和载流子输运已经出现在团队的方向画像中，可对应到卤化物钙钛矿、二维半导体、FeSe、光电界面和能源材料。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注声子、有限温度和输运性质在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
       "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的非绝热分子动力学、电子—声子耦合、Wannier/GW-BSE 和载流子输运嵌入现有材料模拟链：先在卤化物钙钛矿、二维半导体、FeSe、光电界面和能源材料中选择一个已有 DFT 数据基础的体系，按“先用高精度电子结构和声子/电子—声子矩阵元建立小规模基准，再训练可迁移 Hamiltonian 或 ML 势，最后在长时间尺度非绝热 MD、输运或界面电荷转移中验证”补充训练/验证集，再比较《第一原理标记之前的配置聚类可实现紧凑的机器学习原子间势数据集》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-      "ai_analysis": "创新是把选点前移到DFT标注前：以原子—晶胞耦合扰动生成类声子构型，再用k均值去冗，仅标注代表结构。代表性无需能量标签判定，紧凑子集足以训练MLIP，省去近重复构型的第一原理计算，利于低成本建势。",
+      "ai_analysis": "该工作将数据筛选前移至DFT标注前：以声子启发的原子—晶胞协同扰动采样，再用k均值去冗余、选取代表结构。其核心是以少量标注构建紧凑MLIP训练集，为降低第一原理计算成本、提升构型空间覆盖效率提供通用流程。",
       "is_ferro": false,
       "is_ai": true
     },
@@ -2398,7 +2398,7 @@
       "summary": "机器学习原子间势 (MLIP) 提供了一种从头开始准确度模拟的途径，计算成本低几个数量级，但其凝相应用的开发需要识别分子间相互作用描述中的系统缺陷。在这里，我们使用 MACE-OFF24(M)（有机分子的短程可传递力场）来评估密度、等温压缩性、体积膨胀系数、汽化焓和表面张力，从 Virtual Chemistry 数据库中 146 种纯有机溶剂的基准开始。",
       "related_work": "它与五位研究人员已有工作的直接连接是：热力学知情 ML、机器学习势、自由能采样、CALPHAD/团簇展开已经出现在团队的方向画像中，可对应到HfO₂ 基铁电、二维滑移铁电、钙钛矿和磁性氧化物。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注声子、有限温度和输运性质在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
       "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的热力学知情 ML、机器学习势、自由能采样、CALPHAD/团簇展开嵌入现有材料模拟链：先在HfO₂ 基铁电、二维滑移铁电、钙钛矿和磁性氧化物中选择一个已有 DFT 数据基础的体系，按“在 DFT 能量/力/应力之外加入跨温度构型、相对自由能、熵或热膨胀信息；用主动学习补采相变、畴壁和相竞争区域，再用热力学积分、MC 或有限温度 MD 验证”补充训练/验证集，再比较《迈向更准确的可转移机器学习原子间势：有机液体热力学中与化学相关的误差》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-      "ai_analysis": "以146种有机溶剂、五类性质构建凝相基准，将MLIP评估推进到化学相关误差诊断。短程可转移并不保证凝相可靠，误差随化学结构系统变化，指向分子间相互作用缺陷；该基准为改进长程物理和有机液体热力学预测提供路线图。",
+      "ai_analysis": "146种有机溶剂、五类热力学性质的基准检验表明，MACE-OFF24(M)误差具有化学相关性，暴露短程MLIP描述分子间相互作用的系统缺陷。研究为定位凝相失效、定向改进模型与数据提供了依据。",
       "is_ferro": false,
       "is_ai": true
     },
@@ -2733,7 +2733,7 @@
       "summary": "通过使用密度泛函理论计算和 PBEsol 泛函计算 BaTiO₃ 配置的能量、力和应力，训练了一系列机器学习原子间势 (MLIP)。这些势具有不同的有效相互作用半径，有些还包括静电相互作用的明确描述。使用这些势进行的元动力学计算表明，该材料的四方相和立方相之间的转变温度取决于势的选择。特别是，没有显式静电的最短范围电势预测的 T_C 值比较长范围电势预测的 T_C 值低大约 55 K。这一结果令人惊讶，因为短程电势似乎可以非常准确地再现小型模拟单元中的能量和力。",
       "related_work": "它与五位研究人员已有工作的直接连接是：HfO₂ 铁电、二维滑移铁电、极化翻转、畴壁和疲劳/缺陷问题已经出现在团队的方向画像中，可对应到HfO₂、Hf₀.₅Zr₀.₅O₂、二维范德华铁电、钙钛矿氧化物。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注铁电/多铁、极化翻转和电场驱动过程, 晶体结构、功能材料和结构—性质关系在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
       "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的HfO₂ 铁电、二维滑移铁电、极化翻转、畴壁和疲劳/缺陷问题嵌入现有材料模拟链：先在HfO₂、Hf₀.₅Zr₀.₅O₂、二维范德华铁电、钙钛矿氧化物中选择一个已有 DFT 数据基础的体系，按“把电场、极化、应变、氧空位和局域结构序参一起纳入轨迹数据；比较均匀翻转、局域成核和畴壁传播，并用 DFT/有效 Hamiltonian 对关键路径复核”补充训练/验证集，再比较《使用机器学习确定长程静电对 BaTiO₃ 铁电转变的影响》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-      "ai_analysis": "通过系统改变机器学习势的截断半径并引入显式静电，结合元动力学分离出长程静电对BaTiO₃铁电相变的作用。最短程势虽精准拟合小晶胞能量和力，却使T_C低估约55 K，表明静态精度不足以保证相变预测可靠，为铁电MLIP验证提供了关键准则。",
+      "ai_analysis": "以变半径机器学习势和元动力学厘清长程静电对BaTiO₃铁电相变的影响。无显式静电的最短程势虽精确拟合小晶胞能量和力，居里温度却较长程势低约55 K，说明拟合精度不保证相变可靠，为铁电势验证提供判据。",
       "is_ferro": true,
       "is_ai": true
     },
@@ -2762,7 +2762,7 @@
       "summary": "凝聚态物理和人工智能交叉领域的最新进展正在为自旋电子学开辟新的方向。随着磁性器件接近纳米尺度，超顺磁不稳定性和焦耳热的持续扩展越来越受到限制，这对传统磁存储技术提出了挑战，并激发了对更复杂磁现象的探索，包括拓扑自旋纹理和超快反铁磁动力学。由于高计算成本和有限的逆向设计能力，传统数值方法面临着越来越大的挑战。本专题综述讨论了将物理信息神经网络 (PINN) 和科学机器学习 (SciML) 集成到自旋电子学研究中。",
       "related_work": "它与五位研究人员已有工作的直接连接是：磁性机器学习势、自旋 Hamiltonian、自旋—晶格动力学和非共线磁结构已经出现在团队的方向画像中，可对应到CrI₃/CrSBr 等范德华磁体、反铁磁/交替磁材料、磁性氧化物。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注铁电/多铁、极化翻转和电场驱动过程, 磁性、自旋以及自旋—晶格耦合, 晶体结构、功能材料和结构—性质关系在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
       "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的磁性机器学习势、自旋 Hamiltonian、自旋—晶格动力学和非共线磁结构嵌入现有材料模拟链：先在CrI₃/CrSBr 等范德华磁体、反铁磁/交替磁材料、磁性氧化物中选择一个已有 DFT 数据基础的体系，按“训练集同时覆盖原子位移和自旋构型，显式标注交换、各向异性、DMI 或自旋力；用自旋 MD/MC 与 DFT 自旋能差验证温度、应变和缺陷下的磁序稳定性”补充训练/验证集，再比较《自旋电子学中基于物理的机器学习：从建模和反问题到神经形态和自治系统》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
-      "ai_analysis": "综述梳理PINN/SciML融入自旋电子学的路径，覆盖建模、反问题、逆向设计及神经形态与自治系统。核心结论是物理约束学习有望缓解高成本与反演瓶颈，为拓扑磁结构、反铁磁器件和低功耗存储计算提供方法支撑。",
+      "ai_analysis": "该综述将物理约束嵌入PINN/SciML，贯通自旋电子学快速建模、参数反演与逆向设计，并延伸至神经形态和自治系统。其核心判断是：物理先验有望缓解高成本模拟与逆向设计瓶颈，为拓扑自旋纹理、反铁磁超快动力学及低功耗器件研发提供统一路径。",
       "is_ferro": true,
       "is_ai": true
     },
@@ -2820,7 +2820,7 @@
       "title_zh": "FACTO-ACKS2：用于反应性电极-电解质界面的基于电荷密度的机器学习原子间势",
       "headline_zh": "",
       "summary": "机器学习原子间势（MLIP）对散装材料具有相当先进的原子模拟，但其在锂离子电池固体电解质界面（SEI）中的应用仍然具有挑战性。电化学反应涉及电荷转移、界面极化和可变的离子电荷态，因此需要明确的长程静电相互作用公式，而现有的静电 MLIP 依赖于任意部分电荷分配或依赖于潜电荷，而没有自洽电荷平衡。",
-      "ai_analysis": "FACTO-ACKS2以电荷密度和自洽电荷平衡耦合机器学习势与长程静电，克服电荷分配任意、潜电荷非自洽的局限。该框架兼顾电荷转移、界面极化和价态变化，为锂电SEI等反应性界面提供物理一致的模拟途径。",
+      "ai_analysis": "该工作以电荷密度耦合ACKS2自洽电荷平衡，并显式纳入长程静电，弥补静电MLIP缺乏一致电荷约束的缺陷。其框架统一描述SEI的电荷转移、界面极化与离子价态变化，为大尺度界面反应模拟及电解质、SEI设计提供更可信的物理基础。",
       "fetch_time": "2026-12-16T20:55:38.883267",
       "arxiv_category": "cond-mat",
       "title_en": "FACTO-ACKS2: A charge-density-informed machine learning interatomic potential for reactive electrode-electrolyte interfaces",
@@ -2844,9 +2844,9 @@
       "abstract": "arXiv:2612.23832v1 Announce Type: new Abstract: Machine learning interatomic potentials (MLIPs) have substantially advanced atomistic simulations of bulk materials, yet their application to lithium-ion battery solid-electrolyte interfaces (SEIs) remains challenging. Electrochemical reactions involve charge transfer, interfacial polarization, and variable ionic charge states, thus demanding an explicitly long-range electrostatic interaction formulation, whereas existing electrostatic MLIPs rely either on arbitrary partial-charge partitioning or on latent charges without self-consistent charge equilibration. Here we introduce FACTO-ACKS2, a charge-density-informed framework that couples a local equivariant FACTO model with our proposed core-valence Atom-Condensed Kohn-Sham DFT Approximated to Second Order (ACKS2) nonlocal self-consistent electrostatic module. The framework is trained end-to-end against smeared reciprocal-space charge densities together with total energies and atomic forces, without requiring partition-derived atomic charge labels. We further construct a dataset containing more than 124 thousand interfacial configurations for metallic Li, lithiated graphite, and lithiated silicon anodes, paired with electrolyte formulations covering 3 common lithium salts, 20 primary electrolyte solvents, and 20 additives. Extensive evaluations demonstrate that FACTO-ACKS2 not only achieves high accuracy within explored formulation spaces, but also generalizes robustly across long-timescale reactive trajectories, large-size interfacial systems, and even solvent and additive molecules unseen in our training set. Overall, by integrating reciprocal-space charge density, energy, and force supervision, FACTO-ACKS2 enables predictive, first-principles-accurate simulations of complex electrochemical interfaces while maintaining explicit electronic fidelity.",
       "abstract_zh": "机器学习原子间势（MLIP）对散装材料具有相当先进的原子模拟，但其在锂离子电池固体电解质界面（SEI）中的应用仍然具有挑战性。电化学反应涉及电荷转移、界面极化和可变的离子电荷态，因此需要明确的长程静电相互作用公式，而现有的静电 MLIP 依赖于任意部分电荷分配或依赖于潜电荷，而没有自洽电荷平衡。",
       "abstract_zh_full": "机器学习原子间势（MLIP）对散装材料具有相当先进的原子模拟，但其在锂离子电池固体电解质界面（SEI）中的应用仍然具有挑战性。电化学反应涉及电荷转移、界面极化和可变的离子电荷态，因此需要明确的长程静电相互作用公式，而现有的静电 MLIP 依赖于任意部分电荷分配或依赖于潜电荷，而没有自洽电荷平衡。在这里，我们介绍 FACTO-ACKS2，一种电荷密度信息框架，它将局部等变 FACTO 模型与我们提出的近似二阶核价原子凝聚 Kohn-Sham DFT (ACKS2) 非局部自洽静电模块结合起来。该框架针对涂抹的倒易空间电荷密度以及总能量和原子力进行端到端训练，而不需要分区衍生的原子电荷标签。我们进一步构建了一个数据集，其中包含金属锂、锂化石墨和锂化硅阳极的超过 124,000 种界面配置，搭配涵盖 3 种常见锂盐、20 种主要电解质溶剂和 20 种添加剂的电解质配方。广泛的评估表明，FACTO-ACKS2 不仅在探索的配方空间内实现了高精度，而且还可以在长时间尺度的反应轨迹、大尺寸界面系统，甚至我们的训练集中未见过的溶剂和添加剂分子中稳健地推广。总体而言，通过集成倒易空间电荷密度、能量和力监控，FACTO-ACKS2 能够对复杂电化学界面进行预测性、第一性原理准确的模拟，同时保持明确的电子保真度。",
-      "method_point": "",
-      "related_work": "它与五位研究人员已有工作的直接连接是：HfO₂ 铁电、二维滑移铁电、极化翻转、畴壁和疲劳/缺陷问题已经出现在团队的方向画像中，可对应到HfO₂、Hf₀.₅Zr₀.₅O₂、二维范德华铁电、钙钛矿氧化物。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注铁电/多铁、极化翻转和电场驱动过程, 晶体结构、功能材料和结构—性质关系在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
-      "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的HfO₂ 铁电、二维滑移铁电、极化翻转、畴壁和疲劳/缺陷问题嵌入现有材料模拟链：先在HfO₂、Hf₀.₅Zr₀.₅O₂、二维范德华铁电、钙钛矿氧化物中选择一个已有 DFT 数据基础的体系，按“把电场、极化、应变、氧空位和局域结构序参一起纳入轨迹数据；比较均匀翻转、局域成核和畴壁传播，并用 DFT/有效 Hamiltonian 对关键路径复核”补充训练/验证集，再比较《FACTO-ACKS2：用于反应性电极-电解质界面的基于电荷密度的机器学习原子间势》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
+      "method_point": "FACTO-ACKS2以电荷密度为信息源，将ACKS2电荷平衡嵌入机器学习势，自洽确定电荷并显式处理长程静电。其目标是让固体电解质界面模拟同时覆盖电荷转移、界面极化和可变离子电荷态，而非把反应简化为固定电荷原子运动。",
+      "related_work": "它呼应反应力场和第四代高维神经网络势的变电荷思想，但不同于依赖任意部分电荷或潜电荷、且无自洽电荷平衡的静电机器学习势。核心差异是用密度泛函电荷密度信息约束界面电荷响应。",
+      "implication": "模拟固体电解质界面时，应把总电荷、电极极化及不同锂电荷态纳入外推测试，不能只报能量和力误差。可复用其电荷平衡层，并单独校验界面偶极、电荷转移量和长程极限。",
       "core_score": 1.0,
       "cross_score": null,
       "cross_reason": "",
@@ -2860,7 +2860,7 @@
       "title_zh": "硅/石墨烯界面、石墨烯和块状硅的高维神经网络势",
       "headline_zh": "",
       "summary": "不同材料之间的界面决定了许多功能器件的结构、机械和传输特性。硅/石墨烯异质结构在储能方面具有广阔前景，因为石墨烯可以提供机械约束和导电通路，同时适应硅的结构变化。然而，他们的原子论描述具有挑战性：界面区域结合了无序的硅、石墨碳、晶格缺陷以及异质的硅-碳和范德华相互作用，而密度泛函理论（DFT）虽然准确，但仅限于小系统和短时间尺度。",
-      "ai_analysis": "统一高维神经网络势覆盖块状硅、石墨烯及其界面，将无序缺陷、Si–C键合与范德华作用纳入同一框架。它实现近DFT精度的大尺度长时程模拟，为解析硅/石墨烯界面演化与硅基储能负极设计提供原子尺度工具。",
+      "ai_analysis": "该工作构建统一描述块体硅、石墨烯及其界面的高维神经网络势，兼容无序结构、缺陷、Si–C成键与范德华作用。其兼顾DFT精度与大体系、长时尺度模拟，为解析硅/石墨烯界面演化、优化储能电极提供原子级工具。",
       "fetch_time": "2026-12-15T09:19:57.610442",
       "arxiv_category": "cond-mat",
       "title_en": "High-Dimensional Neural Network Potentials for Silicon/Graphene Interfaces, Graphene, and Bulk Silicon",
@@ -2874,9 +2874,9 @@
       "abstract": "arXiv:2612.19205v1 Announce Type: new Abstract: Interfaces between dissimilar materials govern the structural, mechanical, and transport properties of many functional devices. Silicon/graphene heterostructures are promising for energy storage, as graphene can provide mechanical confinement and conductive pathways while accommodating structural changes in Si. Their atomistic description is nevertheless challenging: the interfacial region combines disordered Si, graphitic carbon, lattice defects, and heterogeneous Si--C and van der Waals interactions, while density functional theory (DFT), although accurate, is restricted to small systems and short timescales. To address this, we develop three high-dimensional neural network potentials (HDNNPs) based on atom-centered symmetry functions for amorphous Si/graphene interfaces, graphene, and bulk Si, trained on DFT and ab initio molecular dynamics reference data. The datasets comprise 4811, 5346, and 4200 configurations, respectively, sampled between 300 and 1600 K. Sequential five-stage hyperparameter screening reveals system-dependent optimal angular exponents, symmetry-function scaling, cutoff functions and radii, and Kalman-filter parameters. The potentials achieve respective test root-mean-square errors of 0.989, 0.724, and 4.268 meV/atom for energies and 155.0, 66.2, and 128.2 meV Å⁻¹ for forces, with small generalization gaps. Validation on independent structures shows that test-level accuracy is retained for configurations whose local environments are represented in the reference data, whereas larger deviations arise for multilayer graphene, double interfaces, and new defect combinations that are absent from the training data. These results provide a foundation for large-scale atomistic simulations at near-DFT accuracy within the reference domain and suggest that the HDNNPs can be improved by expanding the reference datasets without modifying the network architecture.",
       "abstract_zh": "不同材料之间的界面决定了许多功能器件的结构、机械和传输特性。硅/石墨烯异质结构在储能方面具有广阔前景，因为石墨烯可以提供机械约束和导电通路，同时适应硅的结构变化。然而，他们的原子论描述具有挑战性：界面区域结合了无序的硅、石墨碳、晶格缺陷以及异质的硅-碳和范德华相互作用，而密度泛函理论（DFT）虽然准确，但仅限于小系统和短时间尺度。",
       "abstract_zh_full": "不同材料之间的界面决定了许多功能器件的结构、机械和传输特性。硅/石墨烯异质结构在储能方面具有广阔前景，因为石墨烯可以提供机械约束和导电通路，同时适应硅的结构变化。然而，他们的原子论描述具有挑战性：界面区域结合了无序的硅、石墨碳、晶格缺陷以及异质的硅-碳和范德华相互作用，而密度泛函理论（DFT）虽然准确，但仅限于小系统和短时间尺度。为了解决这个问题，我们基于以原子为中心的对称函数，开发了三种高维神经网络势（HDNNP），用于非晶态Si/石墨烯界面、石墨烯和块状Si，并在DFT和从头算分子动力学参考数据上进行了训练。这些数据集分别包含4811、5346和4200个构型，采样温度在300至1600 K之间。通过顺序五阶段超参数筛选，揭示了与系统相关的最优角指数、对称函数缩放、截断函数和半径以及卡尔曼滤波器参数。对于能量，这些势能分别实现了0.989、0.724和4.268 meV/原子的测试均方根误差；对于力，分别实现了155.0、66.2和128.2 meV Å⁻¹的测试均方根误差，且泛化误差较小。对独立结构的验证表明，对于局部环境在参考数据中有所体现的配置，测试级别的准确性得以保持；而对于训练数据中不存在的多层石墨烯、双界面和新的缺陷组合，则会出现较大的偏差。这些结果为在参考域内以接近DFT的精度进行大规模原子模拟奠定了基础，并表明可以通过扩展参考数据集来改进HDNNP，而无需修改网络架构。",
-      "method_point": "",
-      "related_work": "它与五位研究人员已有工作的直接连接是：机器学习 Hamiltonian、带电缺陷形成能、缺陷扩散和非辐射复合已经出现在团队的方向画像中，可对应到SiO₂、SiC、GaN、卤化物钙钛矿、HfO₂ 氧空位和二维半导体。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注缺陷、畴壁、成核和开关动力学, 声子、有限温度和输运性质, 晶体结构、功能材料和结构—性质关系在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
-      "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的机器学习 Hamiltonian、带电缺陷形成能、缺陷扩散和非辐射复合嵌入现有材料模拟链：先在SiO₂、SiC、GaN、卤化物钙钛矿、HfO₂ 氧空位和二维半导体中选择一个已有 DFT 数据基础的体系，按“把电荷态、有限尺寸修正、局域配位和缺陷迁移路径纳入标注；用小超胞 DFT+U/GW 或缺陷形成能基准校准，再扩展到大超胞和有限温度扩散”补充训练/验证集，再比较《硅/石墨烯界面、石墨烯和块状硅的高维神经网络势》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
+      "method_point": "采用元素分辨的高维神经网络势，将总能量分解为局域原子能，以密度泛函参考数据统一描述块体硅、石墨烯和硅/石墨烯界面。数据域强调无序硅、石墨碳、晶格缺陷以及硅–碳与范德华接触，以支持超出小胞、短时间的模拟。",
+      "related_work": "路线延续贝勒–帕里内洛型高维势，与硅的高斯近似势、图神经网络势及通用基础势互补。其难点不是单一晶体精度，而是共价硅–碳键、非晶环境和层间色散共用一套描述，长程作用仍需专门检验。",
+      "implication": "用于硅负极/石墨烯包覆体系前，应分项验证硅弹性与声子、非晶硅、石墨烯层间作用及界面粘附能，并用主动学习补近界面缺陷。该势未覆盖锂，不能直接外推锂化反应。",
       "core_score": 1.0,
       "cross_score": null,
       "cross_reason": "",
@@ -2890,7 +2890,7 @@
       "title_zh": "Pd 催化交叉偶联反应的可转移机器学习原子间势",
       "headline_zh": "",
       "summary": "机器学习原子间势能准确预测 Pd 催化的交叉偶联反应，包括催化配合物、能量学和反应路径的计算，从而实现准确、高效的高通量催化剂筛选。",
-      "ai_analysis": "机器学习势把钯交叉偶联的结构、过渡态与能量计算压至秒级，精度接近量子化学。关键是突破单膦训练域，推广至多样钯配合物，预测各步热力学、动力学。可支撑真实机理研究与催化剂高通量筛选，加速药物、材料合成。",
+      "ai_analysis": "可转移机器学习势将钯催化交叉偶联的构型优化、过渡态搜索与能量计算提速至秒级，并保持近量子化学精度。可推广至训练域外的多样钯配合物，预测催化循环热/动力学，为催化剂高通量筛选与机理研究提供通用工具。",
       "fetch_time": "2026-12-17T17:45:42.151412",
       "arxiv_category": "",
       "title_en": "Transferable machine learning interatomic potential for Pd-catalyzed cross-coupling reactions",
@@ -2910,11 +2910,11 @@
       ],
       "pub_date": "2026-12-17",
       "abstract": "Finding efficient substrate–catalyst combinations for palladium-catalyzed cross-coupling reactions remains a critical challenge in synthetic chemistry, with broad implications for pharmaceutical and materials manufacturing. Here we report AIMNet2-Pd, a machine-learned interatomic potential, based on the second generation atoms-in-molecules (AIMNet2) architecutre, that enables rapid, accurate computational studies of palladium-catalyzed cross-coupling reactions. AIMNet2-Pd replaces computationally expensive electronic structure calculations with a neural network-based model that performs geometry optimization, transition state searches and energy calculations in seconds while maintaining accuracy within 1–2 kcal mol−1and ~0.1 Å compared to the reference quantum mechanical calculations. AIMNet2-Pd makes computational high-throughput catalyst screening and mechanistic studies of realistic systems feasible by providing on-demand thermodynamic and kinetic predictions for each step of a catalytic cycle. Importantly, the applicability of the system extends beyond the monophosphine ligands in Pd(0)/Pd(II) cycles for which it has been trained onto chemically diverse Pd complexes. This demonstrates the ability of AIMNet2-Pd to serve as a general-purpose and high-throughput tool for studying catalytic reactions.",
-      "abstract_zh": "为钯催化交叉偶联反应寻找高效的底物–催化剂组合仍是合成化学中的一项关键挑战，并对制药和材料制造具有广泛影响。本文报道了 AIMNet2-Pd，这是一种基于第二代分子中原子（AIMNet2）架构的机器学习原子间势，可实现对钯催化交叉偶联反应的快速、准确计算研究。AIMNet2-Pd 以基于神经网络的模型取代计算成本高昂的电子结构计算，可在数秒内完成几何优化、过渡态搜索和能量计算，同时与参考量子力学计算相比，误差控制在 1–2 kcal mol⁻¹ 和约 0.1 Å 以内。AIMNet2-Pd 可按需为催化循环的每一步提供热力学和动力学预测，使计算高通量催化剂筛选以及真实体系的机理研究成为可能。重要的是，该系统的适用性并不限于其训练所针对的 Pd(0)/Pd(II) 循环中的单膦配体，而是扩展到了化学结构多样的钯配合物。这表明 AIMNet2-Pd 能够作为研究催化反应的通用型高通量工具。",
+      "abstract_zh": "为钯催化交叉偶联反应寻找高效的底物–催化剂组合仍是合成化学中的一项关键挑战，对制药和材料制造具有广泛影响。本文报道了 AIMNet2-Pd，一种基于第二代分子中原子（AIMNet2）架构的机器学习原子间势，可实现对钯催化交叉偶联反应快速、准确的计算研究。AIMNet2-Pd 以基于神经网络的模型取代计算成本高昂的电子结构计算，可在数秒内完成几何优化、过渡态搜索和能量计算，同时与参考量子力学计算相比，精度保持在 1–2 kcal mol⁻¹ 和约 0.1 Å 以内。AIMNet2-Pd 通过为催化循环的每一步提供按需的热力学和动力学预测，使催化剂的高通量计算筛选和真实体系的机理研究成为可能。重要的是，该体系的适用性并不局限于其训练所针对的 Pd(0)/Pd(II) 循环中的单膦配体，而是扩展到了化学结构多样的钯配合物。这表明 AIMNet2-Pd 能够作为研究催化反应的通用高通量工具。",
       "abstract_zh_full": "机器学习原子间势能准确预测 Pd 催化的交叉偶联反应，包括催化配合物、能量学和反应路径的计算，从而实现准确、高效的高通量催化剂筛选。",
-      "method_point": "",
-      "related_work": "它与五位研究人员已有工作的直接连接是：晶体结构搜索、高通量筛选和材料信息学已经出现在团队的方向画像中，可对应到新型铁电、磁性、钙钛矿、二维和能源材料候选。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注AI for science 与材料/物理问题的结构化分析在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
-      "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的晶体结构搜索、高通量筛选和材料信息学嵌入现有材料模拟链：先在新型铁电、磁性、钙钛矿、二维和能源材料候选中选择一个已有 DFT 数据基础的体系，按“用 ML 代理能量和不确定性缩小结构搜索，再对候选做对称性、动力学稳定性、极化/磁序和有限温度筛选，避免只按 0 K 单点能排序”补充训练/验证集，再比较《Pd 催化交叉偶联反应的可转移机器学习原子间势》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
+      "method_point": "AIMNet2-Pd基于第二代分子中原子网络，替代催化循环中的电子结构计算，在数秒内完成几何优化、过渡态搜索和能量预测。相对参考量子计算，能量误差约1–2千卡/摩尔、几何偏差约0.1埃，并支持按步骤给出热力学和动力学量。",
+      "related_work": "它延续ANI/AIMNet系列面向有机与元素有机体系的神经网络势路线，但训练与验证围绕钯催化反应坐标，而非仅平衡构型。相较于通用分子势，其关键证据是从单膦配体的钯(0)/钯(II)循环外推到结构多样的钯配合物。",
+      "implication": "可借鉴其按氧化态、配位环境和基元步骤组织数据，并把过渡态纳入误差验收，而不是随机拆分平衡结构。用于高通量筛选时仍应配置不确定度与域外检测，对候选配体保留密度泛函复算。",
       "core_score": 1.0,
       "cross_score": null,
       "cross_reason": "",
@@ -2928,7 +2928,7 @@
       "title_zh": "使用机器学习确定长程静电对 BaTiO₃ 铁电转变的影响",
       "headline_zh": "",
       "summary": "通过使用密度泛函理论计算和 PBEsol 泛函计算 BaTiO₃ 配置的能量、力和应力，训练了一系列机器学习原子间势 (MLIP)。这些势具有不同的有效相互作用半径，有些还包括静电相互作用的明确描述。使用这些势进行的元动力学计算表明，该材料的四方相和立方相之间的转变温度取决于势的选择。特别是，没有显式静电的最短范围电势预测的 T_C 值比较长范围电势预测的 T_C 值低大约 55 K。这一结果令人惊讶，因为短程电势似乎可以非常准确地再现小型模拟单元中的能量和力。",
-      "ai_analysis": "通过系统改变机器学习势的截断半径并引入显式静电，结合元动力学分离出长程静电对BaTiO₃铁电相变的作用。最短程势虽精准拟合小晶胞能量和力，却使T_C低估约55 K，表明静态精度不足以保证相变预测可靠，为铁电MLIP验证提供了关键准则。",
+      "ai_analysis": "以变半径机器学习势和元动力学厘清长程静电对BaTiO₃铁电相变的影响。无显式静电的最短程势虽精确拟合小晶胞能量和力，居里温度却较长程势低约55 K，说明拟合精度不保证相变可靠，为铁电势验证提供判据。",
       "fetch_time": "2026-12-15T09:19:57.611039",
       "arxiv_category": "cond-mat",
       "title_en": "Using machine learning to determine the effect of long-range electrostatics on the ferroelectric transition in BaTiO₃",
@@ -2944,9 +2944,9 @@
       "abstract": "arXiv:2612.21778v1 Announce Type: new Abstract: A series of machine learning interatomic potentials (MLIPs) were trained by calculating energies, forces and stresses for BaTiO₃ configurations using density functional theory calculations and the PBEsol functional. These potentials have different effective interaction radii and some also include an explicit description of the electrostatic interaction. Metadynamics calculations performed using these potentials reveal that the transition temperature between the tetragonal and cubic phases of this material depends on the choice of potential. In particular, the shortest-ranged potentials without explicit electrostatics predict a T_C value that is approximately 55 K lower than that predicted by longer ranged potentials. This result is surprising as the short range potentials appear to reproduce the energies and forces in small simulation cells very accurately. However, strong needle-like correlations, which cause the dipoles to align in end-to-end chains, persist well into the cubic phase in all our simulations. These correlations introduce significant finite size effects for the value of T_C. Most critically, however, potentials that do not include the electrostatic interaction explicitly, and that therefore underestimate T_C, do so because the energy associated with breaking these chains is underestimated.",
       "abstract_zh": "通过使用密度泛函理论计算和 PBEsol 泛函计算 BaTiO₃ 配置的能量、力和应力，训练了一系列机器学习原子间势 (MLIP)。这些势具有不同的有效相互作用半径，有些还包括静电相互作用的明确描述。使用这些势进行的元动力学计算表明，该材料的四方相和立方相之间的转变温度取决于势的选择。特别是，没有显式静电的最短范围电势预测的 T_C 值比较长范围电势预测的 T_C 值低大约 55 K。这一结果令人惊讶，因为短程电势似乎可以非常准确地再现小型模拟单元中的能量和力。",
       "abstract_zh_full": "通过使用密度泛函理论计算和 PBEsol 泛函计算 BaTiO₃ 配置的能量、力和应力，训练了一系列机器学习原子间势 (MLIP)。这些势具有不同的有效相互作用半径，有些还包括静电相互作用的明确描述。使用这些势进行的元动力学计算表明，该材料的四方相和立方相之间的转变温度取决于势的选择。特别是，没有显式静电的最短范围电势预测的 T_C 值比较长范围电势预测的 T_C 值低大约 55 K。这一结果令人惊讶，因为短程电势似乎可以非常准确地再现小型模拟单元中的能量和力。然而，在我们所有的模拟中，强烈的针状相关性会导致偶极子在端到端链中排列，并在立方相中持续存在。这些相关性对 T_C 的值引入了显着的有限尺寸效应。然而，最关键的是，未明确包含静电相互作用并因此低估 T_C 的电势这样做是因为与破坏这些链相关的能量被低估了。",
-      "method_point": "",
-      "related_work": "它与五位研究人员已有工作的直接连接是：HfO₂ 铁电、二维滑移铁电、极化翻转、畴壁和疲劳/缺陷问题已经出现在团队的方向画像中，可对应到HfO₂、Hf₀.₅Zr₀.₅O₂、二维范德华铁电、钙钛矿氧化物。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注铁电/多铁、极化翻转和电场驱动过程, 晶体结构、功能材料和结构—性质关系在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
-      "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的HfO₂ 铁电、二维滑移铁电、极化翻转、畴壁和疲劳/缺陷问题嵌入现有材料模拟链：先在HfO₂、Hf₀.₅Zr₀.₅O₂、二维范德华铁电、钙钛矿氧化物中选择一个已有 DFT 数据基础的体系，按“把电场、极化、应变、氧空位和局域结构序参一起纳入轨迹数据；比较均匀翻转、局域成核和畴壁传播，并用 DFT/有效 Hamiltonian 对关键路径复核”补充训练/验证集，再比较《使用机器学习确定长程静电对 BaTiO₃ 铁电转变的影响》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
+      "method_point": "用PBEsol密度泛函计算钛酸钡构型的能量、力和应力，训练一组不同有效作用半径的机器学习势，其中部分显式加入静电。随后统一进行元动力学采样，比较四方–立方自由能转变及势选择对转变温度的影响。",
+      "related_work": "结果呼应铁电有效哈密顿量和偶极–偶极模型对长程极化关联的重视，也补足短程消息传递势只以能量、力误差验收的盲区。最短程、无显式静电的势所给转变温度比长程势低约55 K，尽管小胞能量和力仍很准。",
+      "implication": "钛酸钡及其他铁电势应同时报告截断半径、静电方案、有限尺寸和采样收敛，并校验软模、极化关联与自由能垒。约55 K的偏差可作为相变模拟系统误差基线，不宜用小胞拟合误差替代。",
       "core_score": 1.0,
       "cross_score": null,
       "cross_reason": "",
@@ -2976,9 +2976,9 @@
       "abstract": "arXiv:2612.20982v1 Announce Type: new Abstract: Half-Heusler compounds are promising candidates for thermoelectric applications, where low lattice thermal conductivity (LTC) is one of the key performance criteria. In this work, we perform a multistage search for half-Heusler compounds with intrinsically low LTC. First, we apply the SISSO algorithm to derive an analytical expression for rapid LTC estimation. Second, we generate a set of 23,769 half-Heusler compounds and prescreen them for potentially low LTC using the SISSO-derived expression. Third, we compute LTCs for the selected materials with higher accuracy using an approach based on the solution of the Boltzmann transport equation for phonons with the MatterSim machine-learned interatomic potential. Finally, by means of the approach based on temperature dependent effective potentials, we obtain precise LTC values for the four materials with the lowest estimated LTCs. The following half-Heusler compounds are identified as promising for thermoelectric applications after the multistage search: LaPdSb (LTC = 2.3 W/m/K at 300 K), NaCuTe (LTC = 0.9 W/m/K at 300 K), LaPdAs (LTC = 0.2 W/m/K at 300 K), and LaPdP (LTC = 0.6 W/m/K at 300 K).",
       "abstract_zh": "Half-Heusler 化合物是热电应用的有前途的候选者，其中低晶格热导率 (LTC) 是关键性能标准之一。在这项工作中，我们对具有本质上低 LTC 的 half-Heusler 化合物进行了多阶段搜索。首先，我们应用 SISSO 算法导出快速 LTC 估计的解析表达式。其次，我们生成了一组 23,769 个 half-Heusler 化合物，并使用 SISSO 衍生的表达对它们进行了潜在的低 LTC 筛选。",
       "abstract_zh_full": "Half-Heusler 化合物是热电应用的有前途的候选者，其中低晶格热导率 (LTC) 是关键性能标准之一。在这项工作中，我们对具有本质上低 LTC 的 half-Heusler 化合物进行了多阶段搜索。首先，我们应用 SISSO 算法导出快速 LTC 估计的解析表达式。其次，我们生成了一组 23,769 个 half-Heusler 化合物，并使用 SISSO 衍生的表达对它们进行了潜在的低 LTC 筛选。第三，我们使用基于具有 MatterSim 机器学习原子间势的声子玻尔兹曼输运方程解的方法，以更高的精度计算所选材料的 LTC。最后，通过基于温度相关有效电势的方法，我们获得了具有最低估计 LTC 的四种材料的精确 LTC 值。经过多级搜索后，以下半赫斯勒化合物被认为有希望用于热电应用：LaPdSb（300 K 时LTC = 2.3 W/m/K）、NaCuTe（300 K 时LTC = 0.9 W/m/K）、LaPdAs（300 K 时LTC = 0.2 W/m/K）和LaPdP（300 K 时LTC = 0.6 W/m/K） 300K）。",
-      "method_point": "",
-      "related_work": "它与五位研究人员已有工作的直接连接是：非绝热分子动力学、电子—声子耦合、Wannier/GW-BSE 和载流子输运已经出现在团队的方向画像中，可对应到卤化物钙钛矿、二维半导体、FeSe、光电界面和能源材料。与传统只做 0 K formation energy/静态势垒的工作相比，这里更应关注声子、有限温度和输运性质, 晶体结构、功能材料和结构—性质关系在温度、缺陷、应变或外场下的变化；摘要没有给出的模型细节不作延伸判断。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
-      "implication": "对当前研究最具体的启示不是泛泛地“使用 ML”，而是把该文的非绝热分子动力学、电子—声子耦合、Wannier/GW-BSE 和载流子输运嵌入现有材料模拟链：先在卤化物钙钛矿、二维半导体、FeSe、光电界面和能源材料中选择一个已有 DFT 数据基础的体系，按“先用高精度电子结构和声子/电子—声子矩阵元建立小规模基准，再训练可迁移 Hamiltonian 或 ML 势，最后在长时间尺度非绝热 MD、输运或界面电荷转移中验证”补充训练/验证集，再比较《机器学习加速寻找具有低晶格热导率的 Half-Heusler 化合物》对应模型对相稳定、极化/磁序、缺陷或动力学指标的改进。若结果只在训练分布内有效，应通过跨温度、跨应变、跨缺陷浓度和跨超胞测试检查可迁移性。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
+      "method_point": "以SISSO的确定独立性筛选与稀疏化算子组合，从特征空间导出晶格热导率的解析估计式，用于快速排序。随后构造23,769个半霍伊斯勒化合物，按该式进行多阶段搜索中的低热导初筛。",
+      "related_work": "相比直接训练图神经网络黑箱，该方法延续Slack热导模型追求可解释描述符的路线，但用符号回归自动组合特征。解析式适合大规模预筛，并不等同于求解声子玻尔兹曼方程，摘要也未证明候选已获高精度验证。",
+      "implication": "可把该式嵌入高通量流程作第一层排序，再以声子稳定性、三阶力常数和玻尔兹曼输运复算少量候选。应公布训练域并做留族外验证，避免同族元素替换造成数据泄漏和过乐观外推。",
       "core_score": 1.0,
       "cross_score": null,
       "cross_reason": "",
@@ -3017,9 +3017,9 @@
       "abstract": "arXiv:2612.24694v1 Announce Type: new Abstract: Moiré superlattices serve as a powerful tool for engineering emergent quantum phenomena in stacked two-dimensional materials. When several intrinsic length scales coexist, such as different atomic lattices or charge density wave phases, the resulting spatial patterns often display complex higher-order moiré modulations whose identification and interpretation remain challenging. Here, we introduce a general methodology to characterize the hierarchy of spatial modulations that emerge in vdW heterostructures. A plane-wave formalism captures how primary lattice wavevectors combine into higher-order periodicities, with the weights of all orders set by two physical parameters: the strength of the nonlinear response and the interlayer coupling. We implement it in the open-source package emphmylattice, which computes the exact Fourier spectrum of the model, and combine it with neural networks trained on synthetic scanning tunneling microscopy (STM) images to infer the parameters of the model directly from measured scans. Applied to STM images of epitaxially grown vdW heterostructures, the framework uncovers the high-order moiré modulations arising from the interplay of multiple length scales, enabling automated fine characterization of moiré-engineered materials.",
       "abstract_zh": "莫尔超晶格是在堆叠二维材料中设计涌现量子现象的强大工具。当几种固有长度尺度共存时，例如不同的原子晶格或电荷密度波相，所产生的空间图案通常显示复杂的高阶莫尔调制，其识别和解释仍然具有挑战性。在这里，我们介绍了一种通用方法来表征 vdW 异质结构中出现的空间调制的层次结构。平面波形式描述了初级晶格波矢如何组合成高阶周期性，所有阶的权重由两个物理参数设置：非线性响应的强度和层间耦合。",
       "abstract_zh_full": "莫尔超晶格是在堆叠二维材料中设计涌现量子现象的强大工具。当几种固有长度尺度共存时，例如不同的原子晶格或电荷密度波相，所产生的空间图案通常显示复杂的高阶莫尔调制，其识别和解释仍然具有挑战性。在这里，我们介绍了一种通用方法来表征 vdW 异质结构中出现的空间调制的层次结构。平面波形式描述了初级晶格波矢如何组合成高阶周期性，所有阶的权重由两个物理参数设置：非线性响应的强度和层间耦合。我们在开源包 emphmylattice 中实现它，该包计算模型的精确傅立叶频谱，并将其与在合成扫描隧道显微镜 (STM) 图像上训练的神经网络相结合，以直接从测量的扫描推断模型的参数。该框架应用于外延生长的 vdW 异质结构的 STM 图像，揭示了多个长度尺度相互作用产生的高阶莫尔条纹调制，从而能够自动对莫尔工程材料进行精细表征。",
-      "method_point": "",
-      "related_work": "与团队方向的可能连接在于：晶体结构、功能材料和结构—性质关系。团队已有机器学习势、第一性原理、有效 Hamiltonian、缺陷计算、电子—声子耦合和有限温度动力学基础，但该文是否提供可复用数据或物理量仍需查证。若研究对象属于机器人、量子信息或电网等非材料场景，关联主要是物理约束学习、少样本建模或不确定性评估，而不是直接迁移材料机制。这种联系应通过同一材料体系上的独立基准和跨分布测试确认，不能仅凭方法名称或期刊来源下结论。",
-      "implication": "对《范德华异质结构中高阶莫尔条纹调制的机器学习推断》的启示是先做可证伪的对接：从一个已有材料体系和小规模 DFT 基准开始，明确输入、目标、基线和外推测试，再决定是否接入铁电/磁性、缺陷或载流子动力学工作。具体可先把该文的表示或损失函数在 HfO₂、二维滑移铁电、CrI₃/CrSBr、SiC/GaN 缺陷或卤化物钙钛矿上做小规模复现；若没有直接交叉，应保留为方法参考而非强行迁移。第一步可以选取团队已有的 HfO₂、二维磁体、半导体缺陷或钙钛矿数据做小样本试验，再决定是否扩大到生产级计算。",
+      "method_point": "用平面波展开把初级晶格波矢的整数组合写成各阶莫尔周期，再以机器学习从空间图样反演调制层级及权重。模型将各阶权重约束为由非线性响应强度和层间耦合两个物理参数决定，而非逐峰自由拟合。",
+      "related_work": "它区别于仅用快速傅里叶峰识别单一扭转角或一级超晶格的做法，面向原子晶格与电荷密度波等多长度尺度共存的高阶、超莫尔图样。物理约束逆问题也比纯图像分类更易解释耦合来源。",
+      "implication": "处理扫描探针或衍射数据时，可先用含噪声、漂移和有限分辨率的合成图样校准，再反演两个耦合参数。应检验高阶峰是否随偏压、层数或转角系统变化，以排除仪器谐波并区分结构重构与非线性响应。",
       "core_score": 1.0,
       "cross_score": null,
       "cross_reason": "",
@@ -3029,7 +3029,7 @@
       "focus_relation": ""
     }
   ],
-  "core_weekly_note": "",
+  "core_weekly_note": "新材料方面，半霍伊斯勒热电搜索用SISSO导出晶格热导率解析估计式，并生成23,769个化合物作低热导初筛，候选仍需声子稳定性和三阶力常数验证。硅/石墨烯高维神经网络势则把无序硅、石墨碳、缺陷及硅–碳/范德华接触纳入同一训练域，直指密度泛函难以覆盖的大尺度界面，而非再做一个块体硅势。新方法方面，FACTO-ACKS2以电荷密度信息和ACKS2自洽电荷平衡描述固体电解质界面的电荷转移、极化与可变离子电荷态，明确区别于任意部分电荷或无平衡潜电荷方案。AIMNet2-Pd将钯交叉偶联的几何优化、过渡态搜索和能量计算压至数秒，能量与几何对量子参考分别保持约1–2千卡/摩尔和0.1埃精度，并越过单膦训练域。新现象上，PBEsol能量、力、应力训练的钛酸钡势经元动力学显示，四方–立方转变温度同时依赖有效作用半径和是否显式含静电。最短程且无显式静电的势虽能准确重现小胞能量和力，转变温度仍比长程势低约55 K，直接否定了“局域拟合误差足够小即可保证相变温度”的验收逻辑。高阶莫尔工作用平面波波矢组合加机器学习反演空间调制，各阶权重由非线性响应强度和层间耦合两参数控制，使原子晶格与电荷密度波共存的图样可分解为物理层级。",
   "generated_by": "kimi",
   "focus_articles": [
     {
@@ -3063,9 +3063,9 @@
     {
       "id": "cbd4d23af307",
       "title": "Defect Passivation and Carrier Regulation for High‐Efficiency CsSnI3 Perovskite LEDs via Buried Interface Modification Strategy",
-      "title_zh": "通过埋底界面修饰策略实现高效 CsSnI3 钙钛矿发光二极管的缺陷钝化与载流子调控",
+      "title_zh": "通过埋底界面修饰策略实现高效 CsSnI₃ 钙钛矿发光二极管的缺陷钝化与载流子调控",
       "abstract": "Advanced Functional Materials, EarlyView.",
-      "abstract_zh": "《先进功能材料》，在线预出版（EarlyView）。",
+      "abstract_zh": "《先进功能材料》，EarlyView（在线预出版）。",
       "authors": [
         "Junnan Wang",
         "Chunli Zhao",
