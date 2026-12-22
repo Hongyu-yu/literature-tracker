@@ -57,7 +57,7 @@ def _items(summary: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 
 def _split_sections(items: List[Dict[str, Any]], item_max: int) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], bool]:
-    """AI 交叉与目标领域的全文精读进入主区；无交叉日不提升普通论文。"""
+    """AI 交叉与目标领域的摘要分析进入主区；无交叉日不提升普通论文。"""
     main, other = [], []
     for item in items:
         targeted_deep = item.get("_tier") == 0 and research_focus_group(item) <= 2
@@ -284,8 +284,8 @@ def _aps_highlight(poster: Dict[str, Any]) -> str:
 
 
 def _merge_aps_items(items: List[Dict[str, Any]], day_str: str) -> List[Dict[str, Any]]:
-    """把 data/aps_<date>.json 的 APS 全文精读并进邮件条目——即页面 build_unified_items 里的 tier0。
-    这些是当天分析最深、几乎唯一带信息图的论文，但它们不在 sidecar 的 full_list 里，
+    """把 data/aps_<date>.json 的 APS 摘要分析并进邮件条目。
+    这些记录带信息图，但不在 sidecar 的 full_list 里，
     此前邮件一篇都看不到，连标题栏的「共 N 篇」都少算。
     文件缺失/损坏 → 原样返回，邮件照发（只发常规列表）。"""
     path = os.path.join("data", f"aps_{day_str}.json")
@@ -334,7 +334,7 @@ def _merge_aps_items(items: List[Dict[str, Any]], day_str: str) -> List[Dict[str
             if highlight:
                 target["one_sentence_summary"] = highlight
     if added:
-        print(f"📖 APS 全文精读并入日报邮件: {len(added)} 篇")
+        print(f"📖 APS 摘要分析并入日报邮件: {len(added)} 篇")
     return added + items
 
 

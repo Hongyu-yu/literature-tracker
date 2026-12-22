@@ -1,7 +1,7 @@
 # 📚 文献追踪系统(literature-tracker)
 
 自动追踪 50+ 学术期刊 RSS(Nature/Science/APS/ACS/Wiley/RSC/Elsevier/arXiv),
-按关键词与 AI 相关性筛选 ML × 铁电/凝聚态交叉文献,生成中文日报/周报与深读分析,
+按关键词与 AI 相关性筛选 ML × 铁电/凝聚态交叉文献,仅根据标题与摘要生成中文日报/周报与分析,
 经 GitHub Pages 发布。全流程由 GitHub Actions 驱动,无需本地常驻服务。
 
 ## 架构与数据流
@@ -26,7 +26,7 @@ RSS 源 ──run_optimized_sync.py──▶ data/(history.json、index.json 等
         **cross_score 是日报选文、截断、分区与邮件选卡的主排序键**
         **两分双双过线 = 强相关，周报非顶刊闸门用它**
    generate_daily_pages.py ──▶ docs/daily/*.html(日报,按「AI×科学交叉 / 其他物理材料」分区)
-   run_deep.py(APS 全文深读 + arXiv 富化 + 海报)──▶ data/aps_*.json、docs/images/posters/
+   run_deep.py(APS/arXiv 标题摘要分析 + 海报，不取全文)──▶ data/aps_*.json、docs/images/posters/
    weekly_summary.py ──▶ docs/weekly/*.html(周报,含同款 focus 区块)
    update_focus_profile.py(本地抓取提交 works;dispatch workflow 只做蒸馏)──▶ data/focus_interests.json
         (含 scholars[].keywords 逐人关键词 + primary 主学者单独画像;
@@ -46,7 +46,7 @@ RSS 源 ──run_optimized_sync.py──▶ data/(history.json、index.json 等
 | Workflow | 触发(UTC) | 作用 |
 |---|---|---|
 | fetch.yml | 00:00、12:00 + 手动 | 抓取→筛选→富化→日报,提交并自部署 |
-| generate-deep.yml | 06:30 + 手动 | APS/arXiv 深读、海报、重渲染日报、发日报邮件 |
+| generate-deep.yml | 06:30 + 手动 | APS/arXiv 标题摘要分析、海报、重渲染日报、发日报邮件 |
 | weekly-summary.yml | 周日 01:00 + 手动 | 周报与周报邮件(01:00 为错峰 fetch,勿改回 00:00) |
 | deploy-on-push.yml | push main | 其余推送的 Pages 部署(消息前缀过滤自动提交) |
 | smoke.yml | push/PR | py_compile + run_tests.py + 脚本式测试 |

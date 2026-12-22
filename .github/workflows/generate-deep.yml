@@ -1,5 +1,5 @@
-name: Generate Deep Read + Posters + Feed
-# 发布路径注意：本 workflow 没有自己的 deploy job，它推的 "📖 Deep read + posters + feed"
+name: Generate Abstract Analysis + Posters + Feed
+# 发布路径注意：本 workflow 没有自己的 deploy job，它推的 "📖 Abstract analysis + posters + feed"
 # 提交要靠 deploy-on-push.yml 触发 Pages 部署 —— 靠的是这里用 PAT_TOKEN 推送（github.actor
 # 因此是人而非 bot），且该提交信息不在 deploy-on-push.yml 的排除列表里。改成 GITHUB_TOKEN
 # 推送、或把这条提交信息加进那份排除列表，都会静默中断深读内容的发布。
@@ -107,9 +107,9 @@ jobs:
           CORE_FOCUS_DAILY_MAX: "4"
         # 只生成目标日；历史日期由末尾 --rerender-only 复用缓存，避免重复支付整天的 AI 摘要。
         run: python generate_daily_pages.py --days 1 --force --date "$DAILY_DATE"
-      # run_deep SECOND: APS full-text deep+poster, enrich tier2 (abstract-level + infographic),
-      # sole writer of arxiv_core_<date>.json (deep_analysis/image/poster_elements) — no clobber.
-      - name: Run deep pipeline (enrich arxiv_core/aps)
+      # APS 与 arXiv 均只分析标题和摘要，不下载 Markdown/HTML/PDF 全文。
+      # run_deep 是 arxiv_core_<date>.json 的唯一写入方。
+      - name: Run title/abstract analysis pipeline (enrich arxiv_core/aps)
         env:
           AI_API_KEY: ${{ secrets.KIMI_API_KEY }}
           AI_PROVIDER: kimi
@@ -179,7 +179,7 @@ jobs:
           git config user.name "GitHub Action"
           git add -A
           if git diff --staged --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -m "📖 Deep read + posters + feed"
+          git commit -m "📖 Abstract analysis + posters + feed"
           for i in 1 2 3 4 5; do
             git fetch origin main
             git rebase -X theirs origin/main || { git rebase --abort; exit 1; }

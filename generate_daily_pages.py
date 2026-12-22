@@ -679,7 +679,7 @@ def build_unified_items(full_list, enrich_map, aps_items):
         if key:
             seen.setdefault(key, it)
     # 研究层在前、富化层在后 —— 这里的 _tier 是"有没有富化配图"(1=有/2=无)，
-    # 与 daily_email 里的 _tier(0=APS 全文精读) 不是一回事，不能照搬那边的键序：
+    # 与 daily_email 里的 _tier(0=APS 摘要分析) 不是一回事，不能照搬那边的键序：
     # 把它提到首位会让"有图但离题"压过"交叉但暂无图"，正是 2026-08-22 设计里
     # 明确否决过的那种排法（test_unified_sort_prioritizes_research_layer_before_
     # enrichment_tier 守着它）。研究层从 priority_tier 换成交叉分，层内再让有图的上浮。
@@ -977,8 +977,7 @@ def render_focus_section(focus_items: List[Dict], index_by_link: Optional[Dict[s
 
 
 def render_daily_html(date_str: str, summary: Dict) -> str:
-    # 「今日精读」(deep-read) section, populated from APS full-text papers.
-    # Absent/broken file → empty list → page identical to before.
+    # 「今日精读」读取 APS 标题/摘要分析；文件缺失或损坏时显示空列表。
     aps_items: List[Dict] = []
     try:
         aps_path = os.path.join("data", f"aps_{date_str}.json")

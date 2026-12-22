@@ -24,7 +24,7 @@ def test_process_date_enriches_aps():
               "summary": "graph neural network"}]
     class FakeClient:
         def fetch_metadata(self, d): return metas
-        def fetch_markdown(self, m): return "# Paper\nbody"
+        def fetch_markdown(self, m): raise AssertionError("不得获取全文")
     class FakeProv:
         def call_api(self, p):
             # poster extraction prompt contains JSON/研究问题; deep-read prompt does not
@@ -41,15 +41,24 @@ def test_process_date_enriches_aps():
     assert out[0]["category"] in ("AI×物理", "AI×化学·材料")
     assert out[0]["poster"]["elements"]["创新方法"] == "m"
 
-def test_process_date_skips_non_fulltext():
-    metas = [{"title": "x", "has_full_text": False, "doc_id": "d2"}]
+def test_process_date_does_not_require_or_fetch_fulltext():
+    metas = [{"title": "Machine learning potential for magnetic perovskite",
+              "abstract": "A graph neural potential for spin-lattice dynamics.",
+              "has_full_text": False, "doc_id": "d2"}]
     class FakeClient:
         def fetch_metadata(self, d): return metas
-        def fetch_markdown(self, m): return ""
+        def fetch_markdown(self, m): raise AssertionError("不得获取全文")
     class FakeProv:
-        def call_api(self, p): return "{}"
-    out, _used = run_deep.process_date("2026-05-28", client=FakeClient(), provider=FakeProv())
-    assert out == []
+        def call_api(self, p):
+            if "研究问题" in p or "JSON" in p:
+                return '{"研究问题":"q","创新方法":"m","工作流程":"f","关键结果":"r","应用价值":"v"}'
+            assert "A graph neural potential" in p
+            return "## 摘要分析\n创新性判断：" + "x" * 150
+    with _no_image_calls(side_effect=lambda prompt, out_path, **k: out_path):
+        out, used = run_deep.process_date("2026-05-28", client=FakeClient(), provider=FakeProv())
+    assert used == 1
+    assert out[0]["analysis_mode"] == "abstract"
+    assert "创新性判断" in out[0]["deep_analysis"]
 
 def test_prune_images_is_reference_based_not_mtime_based():
     """海报清理按「是否仍被引用」，不再按 mtime。
@@ -207,7 +216,7 @@ def test_tier2_short_abstract_analysis_is_complete_not_reprocessed():
     assert run_deep._deep_complete_abstract(short) is True
     assert run_deep._deep_complete(short) is False  # full-text bar would wrongly reject
     cands = [{"title": "P", "abstract": "abs", "link": "http://z", "category": "AI×物理"}]
-    # A settled abstract-mode record (full-text retries exhausted) must NOT be reprocessed.
+    # 完整摘要分析不得因全文重试计数而重复处理。
     cache = {"http://z": {"link": "http://z", "deep_analysis": short, "poster": {"image": "x.webp"},
                           "analysis_mode": "abstract", "ft_attempts": 3}}
     assert run_deep._tier2_complete(cache["http://z"]) is True
@@ -234,17 +243,17 @@ def test_tier2_complete_pdf_done():
     assert run_deep._tier2_complete(rec) is True
 
 
-def test_tier2_complete_abstract_not_done_until_attempts_cap():
+def test_tier2_complete_abstract_reused_immediately():
     import run_deep
-    short = "## 概览\n创新性判断：" + "z" * 200  # 有"创新", >120, <1000
-    assert run_deep._tier2_complete({"deep_analysis": short, "analysis_mode": "abstract", "ft_attempts": 1}) is False
+    short = "## 概览\n创新性判断：" + "z" * 200
+    assert run_deep._tier2_complete({"deep_analysis": short, "analysis_mode": "abstract", "ft_attempts": 1}) is True
     assert run_deep._tier2_complete({"deep_analysis": short, "analysis_mode": "abstract", "ft_attempts": 3}) is True
 
 
-def test_tier2_complete_legacy_record_not_done():
+def test_tier2_complete_legacy_abstract_record_reused_without_fulltext_upgrade():
     import run_deep
     legacy = {"deep_analysis": "## 概览\n创新性判断：" + "z" * 200}
-    assert run_deep._tier2_complete(legacy) is False
+    assert run_deep._tier2_complete(legacy) is True
 
 
 def test_tier2_complete_empty_or_none():
@@ -259,21 +268,24 @@ def test_tier2_complete_fulltext_too_short_not_done():
     assert run_deep._tier2_complete(rec) is False
 
 
-def test_enrich_tier2_uses_fulltext_deepread_when_available():
+def test_enrich_tier2_uses_title_and_abstract_without_fulltext():
     import run_deep, arxiv_fulltext, tempfile
     from unittest import mock
-    cand = {"title": "ML for magnet", "abstract": "abs", "link": "https://arxiv.org/abs/2406.04520",
-            "category": "AI×物理"}
+    cand = {"title": "ML for magnet", "abstract": "ABSTRACT_ONLY_MARKER",
+            "link": "https://arxiv.org/abs/2406.04520", "category": "AI×物理"}
     class P:
         def call_api(self, p):
             if ("研究问题" in p) or ("JSON" in p):
                 return '{"研究问题":"q","创新方法":"m","工作流程":"f","关键结果":"r","应用价值":"v","title_zh":"标题"}'
-            return "## 全文苏格拉底\n第五部分：创新评估 " + "z" * 3500
-    with mock.patch.object(arxiv_fulltext, "fetch_fulltext", return_value=("FULLTEXT BODY " * 500, "html")), \
-         _no_image_calls( side_effect=lambda prompt, out_path, **k: out_path):
+            assert "ML for magnet" in p
+            assert "ABSTRACT_ONLY_MARKER" in p
+            return "## 摘要分析\n创新性判断 " + "z" * 200
+    with mock.patch.object(arxiv_fulltext, "fetch_fulltext",
+                           side_effect=AssertionError("不得获取全文")), \
+         _no_image_calls(side_effect=lambda prompt, out_path, **k: out_path):
         rec = run_deep._enrich_arxiv_tier2_one(cand, P(), tempfile.mkdtemp())
-    assert rec["analysis_mode"] == "html"
-    assert "创新评估" in rec["deep_analysis"] and len(rec["deep_analysis"]) >= 1000
+    assert rec["analysis_mode"] == "abstract"
+    assert "创新性判断" in rec["deep_analysis"]
     assert rec["ft_attempts"] == 1
     assert run_deep._tier2_complete(rec) is True
 
@@ -308,26 +320,21 @@ def test_enrich_tier2_returns_cached_when_complete():
     assert rec is done
 
 
-def test_poster_extraction_reuses_deepread_output_not_raw_fulltext():
-    # 开关1回归：海报要素抽取必须喂"深读产出"(更聚焦、省 input)，而非原始全文。
-    import run_deep, arxiv_fulltext, tempfile
-    from unittest import mock
+def test_poster_extraction_reuses_abstract_analysis():
+    import run_deep, tempfile
     seen = {}
-    cand = {"title": "ML for magnet", "abstract": "abs", "link": "https://arxiv.org/abs/2406.04520",
-            "category": "AI×物理"}
+    cand = {"title": "ML for magnet", "abstract": "ABSTRACT_MARKER",
+            "link": "https://arxiv.org/abs/2406.04520", "category": "AI×物理"}
     class P:
         def call_api(self, p):
             if ("研究问题" in p) or ("JSON" in p):
                 seen["poster_prompt"] = p
                 return '{"研究问题":"q","创新方法":"m","工作流程":"f","关键结果":"r","应用价值":"v","title_zh":"标题"}'
-            return "## 全文苏格拉底深读\n第五部分：创新评估 " + "z" * 3500
-    with mock.patch.object(arxiv_fulltext, "fetch_fulltext",
-                           return_value=("RAW_FULLTEXT_MARKER BODY " * 500, "html")), \
-         _no_image_calls( side_effect=lambda prompt, out_path, **k: out_path):
+            return "## 摘要分析\n创新性判断 " + "z" * 200
+    with _no_image_calls(side_effect=lambda prompt, out_path, **k: out_path):
         rec = run_deep._enrich_arxiv_tier2_one(cand, P(), tempfile.mkdtemp())
-    assert "全文苏格拉底深读" in seen["poster_prompt"]        # 喂的是深读产出
-    assert "RAW_FULLTEXT_MARKER" not in seen["poster_prompt"]  # 不是原始全文
-    assert rec["analysis_mode"] == "html"
+    assert "摘要分析" in seen["poster_prompt"]
+    assert rec["analysis_mode"] == "abstract"
 
 
 def test_poster_falls_back_to_source_when_deepread_empty():

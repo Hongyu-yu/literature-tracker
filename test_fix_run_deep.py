@@ -85,7 +85,7 @@ def test_enrich_one_carries_and_increments_deep_attempts():
 # ---------------------------------------------------------------- 集成：不再重处理
 
 def test_process_date_settles_capped_aps_paper_without_reprocessing():
-    """✅ 封顶后的论文既不重抓全文也不重调 provider，且原样留在输出里。"""
+    """✅ 封顶后的论文不重调 provider，且原样留在输出里。"""
     metas = [_meta("d1", "永远抓不到全文的论文")]
 
     class BoomClient:

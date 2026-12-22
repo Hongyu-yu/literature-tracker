@@ -1,14 +1,13 @@
-"""编排：拉 APS → 精读 → 海报 → 分类 → 写 arxiv_core/aps 富化。所有步骤失败静默降级。
+"""编排：标题/摘要分析 → 海报 → 分类 → 写 arxiv_core/aps 富化。失败时降级。
 
-幂等：已在 data/aps_<date>.json 里带 deep_analysis 的论文直接复用，不重复调用 Kimi。
-默认只处理最近 1 天（DEEP_WINDOW_DAYS=1），手动 dispatch 可传更大窗口做增量回填。
+幂等：已有完整分析的论文直接复用，不重复调用 Kimi。全程不获取论文全文。
 """
 import os, json, glob, re, datetime, hashlib
 from concurrent.futures import ThreadPoolExecutor
 
 from aps_client import ApsClient
 from ai_summarizer import build_provider
-from deep_reader import deep_read, abstract_read
+from deep_reader import abstract_read
 from poster_generator import generate_poster
 from auto_classifier import classify
 from image_provider import generate_and_save
@@ -28,36 +27,23 @@ def _deep_complete_abstract(text):
 
 
 def _tier2_complete(rec):
-    """tier-2 富化完成判定（支持全文升级 + attempts 封顶防无限重处理）。
-    - 全文模式(html/pdf) 且含"创新" 且 ≥1000 字 → 完成。
-    - 否则继续尝试升级全文；attempts≥3 → **无条件**定稿（HTML-less / provider 持续失败的论文
-      在 3 次后停手，避免空/无关键词的记录每轮重处理、耗尽预算）。
-    - 旧缓存(无 mode/attempts, attempts=0) → 未完成(待升级)。"""
+    """完整摘要分析直接复用；持续失败的记录最多重试三次。"""
     if not rec:
         return False
-    text = rec.get("deep_analysis") or ""
-    attempts = int(rec.get("ft_attempts") or 0)
-    mode = rec.get("analysis_mode") or "abstract"
-    if mode in ("html", "pdf") and ("创新" in text) and len(text) >= 1000:
+    if _deep_complete_abstract(rec.get("deep_analysis")):
         return True
-    # 硬封顶：尝试 3 次后接受现状（即便分析为空/缺关键词），杜绝无限重处理拖垮预算
-    if attempts >= 3:
-        return True
-    return False
+    try:
+        attempts = int(rec.get("ft_attempts") or 0)
+    except (TypeError, ValueError):
+        attempts = 0
+    return attempts >= 3
 
 
 def _aps_complete(rec):
-    """APS 记录是否定稿（完整深读 或 重试封顶），与 tier-2 的 _tier2_complete 同一套封顶思路。
-    - 深读完整(含第五部分「创新评估」且 ≥1200 字) → 直接复用缓存，零成本；
-    - 否则继续重试升级；deep_attempts≥3 → **无条件**定稿。
-      不封顶的话，OSS 对象 404 / 全文抓不到 / provider 持续报错的论文，只要日期还在
-      DEEP_WINDOW_DAYS 窗口里就每轮都被判成 fresh：既每次重传最多 2 万字全文白烧 token，
-      又占满 DEEP_MAX_NEW_PER_RUN 预算，把真正的新论文挤到下一轮（手动 dispatch 传大窗口
-      回填时尤其致命——30 天窗口就是 30 轮空转）。
-    - 旧缓存(无 deep_attempts 字段)按 0 次算，与改动前行为一致。"""
+    """APS 摘要分析完成或重试封顶后直接复用缓存。"""
     if not rec:
         return False
-    if _deep_complete(rec.get("deep_analysis")):
+    if _deep_complete_abstract(rec.get("deep_analysis")):
         return True
     try:
         attempts = int(rec.get("deep_attempts") or 0)
@@ -76,28 +62,22 @@ def _core_key(rec):
 
 
 def _enrich_one(meta, client, provider, out_dir, cached=None):
-    # 幂等复用：已生成完整深读(含第五部分创新评估)、或重试已封顶的论文算完成、直接复用
     if _aps_complete(cached):
         return cached
-    md = client.fetch_markdown(meta)
     rec = dict(meta)
     rec["source"] = "APS"
     rec["category"] = (cached or {}).get("category") or classify(meta, provider=provider)
-    # 抓不到全文 / provider 报错时 deep_read 返回空串：绝不能用空串覆盖缓存里已有的(哪怕截断的)深读，
-    # 否则一次网关抖动就把好数据抹掉。保留旧文本，下轮再重试升级。
-    new_deep = deep_read(meta, md, provider=provider) if md else ""
-    if not new_deep and (cached or {}).get("deep_analysis"):
-        print(f"⚠️ 深读失败，保留缓存深读: {meta.get('doc_id')}")
-    rec["deep_analysis"] = new_deep or (cached or {}).get("deep_analysis") or ""
-    # 尝试次数必须显式从缓存搬过来(rec 是 meta 的副本，metadata.jsonl 里没有这个字段)，
-    # 否则计数永远停在 1，_aps_complete 的封顶形同虚设。
+    abstract = meta.get("abstract") or meta.get("summary") or ""
+    new_analysis = abstract_read(meta, abstract, provider=provider) if abstract else ""
+    if not new_analysis and (cached or {}).get("deep_analysis"):
+        print(f"⚠️ 摘要分析失败，保留缓存: {meta.get('doc_id')}")
+    rec["deep_analysis"] = new_analysis or (cached or {}).get("deep_analysis") or ""
+    rec["analysis_mode"] = "abstract"
     try:
         rec["deep_attempts"] = int((cached or {}).get("deep_attempts") or 0) + 1
     except (TypeError, ValueError):
         rec["deep_attempts"] = 1
-    # 海报要素复用深读产出(更聚焦、省 input token)；深读为空才退回原文
-    poster_src = rec["deep_analysis"] or md
-    # 复用已有海报，避免重复图像生成；缺失才生成
+    poster_src = rec["deep_analysis"] or abstract or meta.get("title") or ""
     rec["poster"] = (cached or {}).get("poster") or (
         generate_poster(meta, poster_src, provider=provider, out_dir=out_dir) if poster_src else None)
     if rec.get("poster") and rec["poster"].get("title_zh"):
@@ -107,20 +87,16 @@ def _enrich_one(meta, client, provider, out_dir, cached=None):
 
 def process_date(date, client, provider, out_dir="docs/images/posters", max_workers=5,
                  cache=None, max_new=None):
-    """处理某天的全文论文。cache 命中(已带深读)直接复用；max_new 限制本轮新生成的论文数
-    （超出预算的新论文本轮跳过，下轮再处理，靠幂等累积回填）。返回 (records, new_used)。"""
+    """按标题和摘要处理某天的论文；max_new 限制本轮新增 AI 分析数。"""
     metas = client.fetch_metadata(date)
-    full = [m for m in metas if m.get("has_full_text") and research_focus_group(m) <= 2]
-    full.sort(key=report_sort_key)
-    if not full:
+    candidates = [m for m in metas if research_focus_group(m) <= 2]
+    candidates.sort(key=report_sort_key)
+    if not candidates:
         return [], 0
     cache = cache or {}
     cached, fresh = [], []
-    for m in full:
+    for m in candidates:
         c = cache.get(m.get("doc_id") or m.get("paper_id"))
-        # 只有带完整深读、或重试已封顶的才算完成；缺深读或被截断(缺第五部分)的要重试(走 fresh，复用海报)。
-        # 判定口径必须与 _enrich_one 里的一致：否则封顶后的论文仍被算进 fresh，白占一格
-        # max_new 预算再原样返回，等于每轮凭空漏掉一篇新论文。
         (cached if _aps_complete(c) else fresh).append((m, c))
     if max_new is not None:
         fresh = fresh[:max(0, max_new)]
@@ -137,36 +113,27 @@ def _enrich_arxiv_tier2_one(cand, provider, out_dir, cached=None):
     if cached and _tier2_complete(cached):
         return cached
     import hashlib
-    from arxiv_fulltext import fetch_fulltext
     rec = dict(cand)
     rec["source"] = "arxiv"
     rec["category"] = cand.get("category") or classify(cand, provider=provider)
     doc_id = "ax" + hashlib.sha1((cand.get("link") or cand.get("title", "")).encode("utf-8")).hexdigest()[:14]
     meta = {"title": cand.get("title", ""), "authors": cand.get("authors"),
             "year": cand.get("year"), "doc_id": doc_id}
-    # 抓全文(HTML 优先/PDF 兜底) → 苏格拉底深读；拿不到 → 退回摘要解析
-    fulltext, mode = fetch_fulltext(cand.get("link") or "")
     prev = cached or {}
     prev_deep = prev.get("deep_analysis") or ""
     prev_mode = prev.get("analysis_mode") or "abstract"
-    prev_attempts = int(prev.get("ft_attempts") or 0)
-    new_deep, new_mode = "", ""
-    if fulltext:
-        new_deep, new_mode = deep_read(meta, fulltext, provider=provider), mode
-    elif not _deep_complete_abstract(prev_deep):
-        # 已有完整摘要解析就不再重复计费(全文升级失败前每轮都会重跑到这里)；缺失/截断才(重)跑
-        abs_txt = cand.get("abstract") or cand.get("summary") or ""
-        if abs_txt:
-            new_deep, new_mode = abstract_read(cand, abs_txt, provider=provider), "abstract"
-    # 深读/摘要解析失败(返回空)时保留缓存旧解析，绝不用空串覆盖好数据——尤其 ft_attempts 封顶后
-    # 会永久定稿。analysis_mode 必须与文本同进退：否则旧摘要文本被标成 html，_tier2_complete 误判完成。
-    if not new_deep and prev_deep:
-        print(f"⚠️ 精读失败，保留缓存解析({prev_mode}): {cand.get('link') or cand.get('title')}")
-    rec["deep_analysis"] = new_deep or prev_deep
-    rec["analysis_mode"] = new_mode if new_deep else prev_mode
+    try:
+        prev_attempts = int(prev.get("ft_attempts") or 0)
+    except (TypeError, ValueError):
+        prev_attempts = 0
+    abstract = cand.get("abstract") or cand.get("summary") or ""
+    new_analysis = abstract_read(cand, abstract, provider=provider) if abstract else ""
+    if not new_analysis and prev_deep:
+        print(f"⚠️ 摘要分析失败，保留缓存: {cand.get('link') or cand.get('title')}")
+    rec["deep_analysis"] = new_analysis or prev_deep
+    rec["analysis_mode"] = "abstract" if new_analysis else prev_mode
     rec["ft_attempts"] = prev_attempts + 1
-    # 海报要素优先喂深读产出(更聚焦、省 input token)；深读为空再退回全文/摘要
-    poster_src = rec["deep_analysis"] or fulltext or cand.get("abstract") or cand.get("summary") or ""
+    poster_src = rec["deep_analysis"] or abstract or cand.get("title") or ""
     poster = prev.get("poster") or (
         generate_poster(meta, poster_src, provider=provider, out_dir=out_dir) if poster_src else None)
     rec["poster"] = poster or prev.get("poster")
@@ -341,7 +308,7 @@ def _load_core_cache(date):
 def _merge_core_records(existing, results):
     """把本轮 tier-2 结果**逐字段合并**进既有 arxiv_core 行，而不是整表替换。
     - 候选之外的行(backfill_top_posters 写的 source=top_poster、历史行)原样保留；
-    - 空值(None/""/{}/[])不覆盖已有好数据：某轮海报或深读失败不会抹掉上一轮的成果；
+    - 空值(None/""/{}/[])不覆盖已有好数据：某轮海报或摘要分析失败不会抹掉已有成果；
     - 保持既有行序，新行追加 → 每轮 diff 最小、无无谓 commit。"""
     merged = [r for r in (existing or []) if isinstance(r, dict)]
     index = {}
@@ -413,10 +380,9 @@ def main():
     # APS data lags ~1-2 days, so window must cover it (default 4 days).
     window = int(os.environ.get("DEEP_WINDOW_DAYS", "4"))
     workers = int(os.environ.get("DEEP_WORKERS", "5"))
-    # Per-run budget of NEW papers to deep-read (prevents 90-min timeout on first backfill;
-    # idempotent cache lets repeated/scheduled runs finish the rest).
+    # 每轮限制新增摘要分析数；缓存让后续运行复用已有结果。
     budget = int(os.environ.get("DEEP_MAX_NEW_PER_RUN", "4"))
-    # ---- APS full-text deep-read (T1) ----
+    # ---- APS 标题/摘要分析 (T1) ----
     dates = client.list_dates(window_days=window)
     print(f"📚 APS dates to process (window={window}, new-budget={budget}): {dates}")
     for d in sorted(dates, reverse=True):  # newest first → freshest within budget
@@ -429,7 +395,7 @@ def main():
         if aps:
             _save_aps_index(d, aps)
 
-    # ---- arXiv tier-2 abstract-level deep-read + infographic (T2) ----
+    # ---- arXiv tier-2 标题/摘要分析 + 信息图 (T2) ----
     # DECOUPLED from APS dates: iterate the arxiv_tier2_<date>.json files the daily generator
     # wrote (arXiv has data even when APS is unavailable/empty). Shared budget, newest-first.
     # run_deep is the SOLE writer of arxiv_core_<date>.json (with deep_analysis/image/poster_elements).
@@ -443,7 +409,7 @@ def main():
             with open(f"data/arxiv_tier2_{d}.json", encoding="utf-8") as f:
                 cands = json.load(f)
             # 缓存键必须与 process_arxiv_tier2 的查找口径(_core_key)一致，
-            # 否则缓存永远查不中，每轮都会把所有论文重新深读一遍。
+            # 否则每轮都会重复生成摘要分析。
             t2cache = {_core_key(x): x for x in _load_core_cache(d)}
             t2, t2used = process_arxiv_tier2(d, cands, provider, max_workers=workers,
                                              cache=t2cache, max_new=budget)
