@@ -75,9 +75,8 @@ jobs:
           KIMI_BASE_URL: https://api.kimi.com/coding
           AI_REASONING_EFFORT: low
           AI_RESPONSE_JSON: "1"
-          # 注意：上面「运行优化同步」那一步设过一次，但 env 是按 step 隔离的，
-          # 日报每批最多 12 篇；保留足够输出空间，避免长 JSON 被截断。
-          AI_MAX_TOKENS: "16384"
+          # K3.2 Flash 的 thinking 与正文共用额度；每批 6 篇并保留输出余量。
+          AI_MAX_TOKENS: "32768"
           # 交叉方向旋钮（可用仓库 Variables 覆盖，无需改代码）
           # CROSS_MIN_SCORE  进「AI×科学交叉」区的分数线(0-10)，调高更严、调低更宽
           # AI_CROSS_DAILY_MAX 每次运行最多给多少篇打交叉分（0 = 关掉 AI 打分，退回规则分层）
@@ -86,7 +85,7 @@ jobs:
           AI_CROSS_DAILY_MAX: ${{ vars.AI_CROSS_DAILY_MAX || '12' }}
           DAILY_MAX_KEEP: ${{ vars.DAILY_MAX_KEEP || '32' }}
           AI_DAILY_SUMMARY_MAX: ${{ vars.AI_DAILY_SUMMARY_MAX || '12' }}
-          AI_DAILY_MAX_PER_CALL: "12"
+          AI_DAILY_MAX_PER_CALL: "6"
           AI_HIGHLIGHT_MAX_ITEMS: ${{ vars.AI_HIGHLIGHT_MAX_ITEMS || '6' }}
           AI_FOCUS_DAILY_MAX: ${{ vars.AI_FOCUS_DAILY_MAX || '6' }}
           CORE_FOCUS_DAILY_MAX: "4"

@@ -163,11 +163,8 @@ def test_long_json_ai_steps_set_ai_max_tokens():
     """凡是跑日报/周报生成的步骤，必须显式设置 AI_MAX_TOKENS。
 
     OpenRouterProvider(ai_summarizer.py:365，即 aigw 生产路径)的默认值只有 4096。
-    实测一篇日报条目的 AI 产出平均 989 字符(中文标题+摘要+亮点+method_point/
-    related_work/implication 三段)，AI_DAILY_MAX_PER_CALL=20 的一个 chunk 响应
-    约 16000-19000 tokens，是默认值的 4 倍。超出即被 max_tokens 截断 → JSON 解析
-    失败 → 整天降级成 generated_by="fallback"：2026-08-31 与 09-01 连着两天就是
-    这样，中文标题大面积缺失、日报邮件卡片直接甩英文摘要原文。
+    K3.2 Flash 的 thinking 与正文共用 max_tokens。日报每批 6 篇并设置 32768
+    上限，避免只有 thinking 没有正文；周报的长 JSON 同样需要输出余量。
 
     env 是按 step 隔离的 —— fetch.yml 曾经只在「运行优化同步」那一步设过，
     真正生成日报的下一步仍然吃默认 4096，所以这里必须逐 step 检查。
@@ -191,9 +188,13 @@ def test_long_json_ai_steps_set_ai_max_tokens():
                     f"{step.get('name') or run.strip().splitlines()[0]}: "
                     "生成日报/周报的步骤没有设置 AI_MAX_TOKENS，会吃 4096 默认值被截断"
                 )
-                assert int(str(env["AI_MAX_TOKENS"])) >= 16384, (
-                    f"{os.path.basename(path)}: AI_MAX_TOKENS={env['AI_MAX_TOKENS']} 不足以装下一个 chunk"
+                assert int(str(env["AI_MAX_TOKENS"])) >= 32768, (
+                    f"{os.path.basename(path)}: AI_MAX_TOKENS={env['AI_MAX_TOKENS']} 不足以容纳 thinking + 正文"
                 )
+                if "generate_daily_pages.py" in run:
+                    assert env.get("AI_DAILY_MAX_PER_CALL") == "6", (
+                        f"{os.path.basename(path)}: K3.2 Flash 日报每批必须为 6 篇"
+                    )
     assert checked >= 4, f"只检查到 {checked} 个生成步骤，锚点可能已经漂移"
 
 
