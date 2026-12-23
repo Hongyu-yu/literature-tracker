@@ -172,7 +172,7 @@ class KimiClaudeCodeProvider(AIProvider):
     """
 
     DEFAULT_BASE_URL = "https://api.kimi.com/coding"
-    DEFAULT_MODEL = "k3.1-pro"
+    DEFAULT_MODEL = "k3.2-flash"
 
     def __init__(self, api_key: str, model: str = None):
         self.api_key = (api_key or "").strip()

@@ -250,7 +250,7 @@ AI_CONFIG = {
         or os.environ.get("GEMINI_API_KEY")
         or ""
     ),
-    "model": _local_ai_config.get("model") or (os.environ.get("AI_MODEL") or "").strip() or "k3.1-pro",
+    "model": _local_ai_config.get("model") or (os.environ.get("AI_MODEL") or "").strip() or "k3.2-flash",
     "base_url": (_local_ai_config.get("base_url")
                  or (os.environ.get("AI_BASE_URL") or "").strip()
                  or (os.environ.get("KIMI_BASE_URL") or "").strip()

@@ -85,7 +85,7 @@ python3 test_daily_pages_render.py   # 脚本式测试(断言在 main() 里),逐
 ## 配置
 
 - `config.py`:RSS 源、关键词、邮件;敏感项放 `config.local.py`(已 gitignore)
-- 文本 AI 在 Actions 固定使用 `KIMI_API_KEY` + `k3.1-pro` + `AI_REASONING_EFFORT=low`，
+- 文本 AI 在 Actions 固定使用 `KIMI_API_KEY` + `k3.2-flash` + `AI_REASONING_EFFORT=low`，
   Base URL 为 `https://api.kimi.com/coding`；其他环境变量:`NOTION_*`、`TG_LIT_*`、
   `APS_HTTP_*`(私有全文源)。邮件使用 `EMAIL_SENDER/EMAIL_PASSWORD`，默认收件人见
   `config.py`，可用 `EMAIL_RECIPIENTS` 覆盖。

@@ -58,7 +58,7 @@ def test_empty_ai_secrets_fall_back_to_defaults():
     try:
         cfg = _reload_config({"AI_PROVIDER": "", "AI_MODEL": "", "AI_BASE_URL": ""})
         assert cfg.AI_CONFIG["provider"] == "kimi", cfg.AI_CONFIG["provider"]
-        assert cfg.AI_CONFIG["model"] == "k3.1-pro", cfg.AI_CONFIG["model"]
+        assert cfg.AI_CONFIG["model"] == "k3.2-flash", cfg.AI_CONFIG["model"]
         assert cfg.AI_CONFIG["base_url"] == "https://api.kimi.com/coding", cfg.AI_CONFIG["base_url"]
     finally:
         import config

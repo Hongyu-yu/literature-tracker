@@ -197,7 +197,7 @@ def test_long_json_ai_steps_set_ai_max_tokens():
     assert checked >= 4, f"只检查到 {checked} 个生成步骤，锚点可能已经漂移"
 
 
-def test_text_ai_steps_use_kimi_k31_low_effort():
+def test_text_ai_steps_use_kimi_k32_flash_low_effort():
     scripts = (
         "run_optimized_sync.py", "generate_daily_pages.py", "run_deep.py",
         "weekly_summary.py", "backfill_zh.py", "update_focus_profile.py",
@@ -215,7 +215,7 @@ def test_text_ai_steps_use_kimi_k31_low_effort():
                 label = f"{os.path.basename(path)} / {job_name} / {step.get('name') or '?'}"
                 assert env.get("AI_API_KEY") == "${{ secrets.KIMI_API_KEY }}", label
                 assert env.get("AI_PROVIDER") == "kimi", label
-                assert env.get("AI_MODEL") == "k3.1-pro", label
+                assert env.get("AI_MODEL") == "k3.2-flash", label
                 assert env.get("KIMI_BASE_URL") == "https://api.kimi.com/coding", label
                 assert env.get("AI_REASONING_EFFORT") == "low", label
     assert checked >= 8, f"只检查到 {checked} 个文本 AI 步骤，锚点可能已经漂移"

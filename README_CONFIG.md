@@ -19,7 +19,7 @@
        "provider": "kimi",  # Kimi Code 订阅；也支持 aigw、gemini、openrouter
        "api_key": "YOUR_API_KEY_HERE",  # 在这里填入你的API密钥
        "base_url": "https://api.kimi.com/coding",
-       "model": "k3.1-pro",
+       "model": "k3.2-flash",
    }
    ```
 
@@ -34,7 +34,7 @@
 - `provider`: AI服务提供商（默认 `kimi`，也支持 `aigw`、`gemini`、`openrouter`）
 - `api_key`: API密钥；GitHub Actions 文本 AI 使用 `KIMI_API_KEY`
 - `base_url`: Kimi Code 订阅为 `https://api.kimi.com/coding`
-- `model`: Kimi Code 订阅模型 ID（当前 `k3.1-pro`）
+- `model`: Kimi Code 订阅模型 ID（当前 `k3.2-flash`）
 - GitHub Actions 固定 `AI_REASONING_EFFORT=low`，请求使用顶层 `reasoning_effort`
 
 ### 邮件配置 (EMAIL_CONFIG)
@@ -69,7 +69,7 @@ AI_CONFIG = {
     "provider": "kimi",
     "api_key": "sk-REPLACE_ME",
     "base_url": "https://api.kimi.com/coding",
-    "model": "k3.1-pro",
+    "model": "k3.2-flash",
 }
 
 # 邮件配置（可选）
