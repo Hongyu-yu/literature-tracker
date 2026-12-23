@@ -1,8 +1,8 @@
 [
   {
     "title": "Deep learning Kohn--Sham potentials for spectrally stable electronic structure and response",
-    "title_zh": "实现谱稳定电子结构与响应的深度学习科恩–沙姆势",
-    "summary": "与 ML 哈密顿量/有效势直接相关。针对病态 S 放大非正交基 H 误差、产生假隙内态，DeePTB-V 用多极展开和电荷守恒长程静电学习科恩–沙姆势。作者称消除此类放大，但未给验证数值，且摘要截断，不能外推迁移或响应精度；宜作方法参考而非基准。",
+    "title_zh": "面向谱稳定电子结构与响应的深度学习科恩–沈势",
+    "summary": "这篇与机器学习科恩–沈哈密顿量直接相关。非正交基中，哈密顿量误差会被病态重叠矩阵放大，扩大轨道基还可能加剧病态，造成谱畸变和假隙内态。DeePTB-V 因而以等变网络学习原子中心多极展开加电荷守恒长程静电的科恩–沈势；摘要称可消除该放大，但未给出体系、指标或响应细节。它适合作为规避重叠矩阵病态的候选方案，不是现成精度基准。",
     "abstract": "arXiv:2612.34393v1 Announce Type: new Abstract: Machine learning of electronic Hamiltonians commonly relies on E(3)-equivariant neural networks to predict Kohn--Sham Hamiltonian matrix elements in localized atomic-orbital bases. However, in nonorthogonal bases, electronic spectra depend jointly on the Hamiltonian matrix H and the overlap matrix S. Even sub-meV errors in the predicted elements of H can be dramatically amplified by an ill-conditioned S, leading to substantial spectral distortions and spurious in-gap states. Paradoxically, enlarging the orbital basis to improve first-principles accuracy can further exacerbate the ill-conditioning of S. Here we introduce DeePTB-V, an equivariant framework that learns the Kohn--Sham potential through atom-centered multipole expansions and charge-conserving long-range electrostatics. We show that this formulation eliminates error amplification due to an ill-conditioned overlap matrix, providing a principled route to spectrally stable electronic structure learning. Trained exclusively on small-cell plane-wave calculations, DeePTB-V transfers across electronic basis sets without retraining, reproduces relativistic topological surface states in Bi₂Se₃, and resolves sub-meV moiré flat bands in 2,382-atom twisted bilayer MoS₂. Furthermore, analytic differentiation of the statically learned potential yields accurate electron--phonon couplings and Eliashberg spectra without derivative training labels.",
     "category": "AI×物理",
     "link": "https://arxiv.org/abs/2612.34393",
@@ -10,8 +10,8 @@
   },
   {
     "title": "Machine-Learned Polymorph Energetics and Phase Selection in Hafnia",
-    "title_zh": "氧化铪多晶型能量学与相选择的机器学习",
-    "summary": "与 HfO2 铁电/ML 势直接相关。为检验 DFT 精度能否保证相选择，以 PBE 训练等变 MACE；训练集外能量平均误差 0.8 meV/atom，相交叉压力误差在 0.1 GPa 内。结论限 PBE 与所列测试，相选择总判断因截断未明；宜作势基准，而非器件相预测定论。",
+    "title_zh": "机器学习氧化铪多型能量与相选择",
+    "summary": "这篇与团队 HfO2 铁电和机器学习势直接相关。作者以 PBE 数据训练 MACE 势，检验能量精度能否转化为相选择。训练集外能量 MAE 0.8 meV/atom、相交叉压力误差在 0.1 GPa 内，并检验声子和六条转变路径；结果仅限 PBE 与测试集，节选未给相选择最终成败。适合作为氧化铪相竞争基准，而非普适相图。",
     "abstract": "arXiv:2612.34090v1 Announce Type: new Abstract: Hafnium oxide (HfO2) is a leading silicon-compatible ferroelectric, but which polymorph forms in a device depends on energy differences of a few meV per atom that shift with strain, field, and temperature. Machine-learned interatomic potentials promise to resolve this competition at density-functional accuracy, yet whether that accuracy yields correct phase prediction has rarely been tested. We test it with an equivariant message-passing potential (MACE) trained on density-functional theory (DFT) data from the Perdew-Burke-Ernzerhof (PBE) functional. For structures outside its training set, the model reproduces DFT polymorph energies with a mean absolute error (MAE) of 0.8 meV/atom, phase-crossing pressures under compression and tension to within 0.1 GPa, elastic constants with an MAE of 2.3 GPa, phonon dispersions, and the energy maxima along six transformation paths, including the nearly barrierless tetragonal-to-polar path, to within 0.3 meV/atom. It also matches measured Raman frequencies and elastic moduli. A foundation model and two Gaussian approximation potentials miss the same benchmarks by one to two orders of magnitude. On heating, however, molecular dynamics and thermodynamic integration show monoclinic HfO2 transforming at 2200 K not to the observed tetragonal phase but to the orthorhombic, six-fold coordinated Pbcn phase. We attribute this to the PBE landscape, which the model reproduces: Pbcn lies below the tetragonal phase, and the PBE volume overestimate acts as a tension of a few GPa that favors open phases. Fidelity to a DFT reference is thus necessary but not sufficient for temperature-driven phase selection; in hafnia, the limitation appears to lie in the reference rather than in the fit.",
     "category": "AI×物理",
     "link": "https://arxiv.org/abs/2612.34090",
@@ -19,26 +19,17 @@
   },
   {
     "title": "NextHAM-V2: Accurate and Symmetry-Exact Hamiltonian Learning for Quantum Responses across the Periodic Table",
-    "title_zh": "跨周期表量子响应的精确、对称严格哈密顿量学习",
-    "summary": "与 ML 哈密顿量/响应直接相关。针对矩阵元准不保证响应准，模型嵌入反演宇称，并联合监督实/倒空间的哈密顿量与波函数。在 l≤7、68 元素 3000 结构上，哈密顿量误差较 V1 降 46%，至 0.770 meV。该数值不证明响应精度，截断后的反演结果也未明；宜作架构参考，而非全响应基准。",
+    "title_zh": "跨周期表量子响应的精确且对称严格哈密顿量学习",
+    "summary": "这篇与团队等变哈密顿量学习直接相关。针对矩阵元精度不能保证响应的问题，它以反演宇称和局部SO(2)算符重参数化张量路径，并联合实、倒空间监督。在68种元素的3000个结构上、l≤7时，误差由1.417降至0.770meV，较V1降46%；节选无响应数值，不能外推为全周期表均可靠。适合作为可复用架构与基准，而非响应精度的完整证明。",
     "abstract": "arXiv:2612.33916v1 Announce Type: new Abstract: Machine-learned Hamiltonians can accelerate electronic-structure calculations, but accurate real-space Hamiltonian matrix elements alone do not guarantee reliable predictions of quantum responses. We introduce NextHAM-V2, a physics-informed Transformer that embeds inversion parity into local-frame SO(2) operators. This establishes a bijective reparameterization of all symmetry-allowed directional O(3) tensor-product paths, reducing angular-coupling complexity from the dense O(L⁶) upper bound to O(L³) while preserving exact O(3) equivariance. Joint real- and reciprocal-space supervision targets Hamiltonian accuracy and wavefunction fidelity. With angular orders up to l=7, NextHAM-V2 reduces real-space Hamiltonian error by 46% (1.417 to 0.770 meV) relative to NextHAM-V1 across 3,000 structures spanning 68 elements. In a centrosymmetric crystal, enforcing inversion equivariance suppresses spurious symmetry-forbidden second-order optical responses by four to five orders of magnitude despite comparable band-energy errors. The model captures Rashba splittings, intrinsic spin Hall conductivity, and Berry curvature without property-specific fine-tuning, demonstrating a unified approach to predicting electronic properties and quantum responses.",
     "category": "AI×物理",
     "link": "https://arxiv.org/abs/2612.33916",
     "journal": "arXiv"
   },
   {
-    "title": "Quantum-Aware Fifth-Generation High-Dimensional Neural Network Potentials",
-    "title_zh": "量子感知的第五代高维神经网络势",
-    "summary": "与 ML 势兴趣中等相关，具体材料交叉未明。针对势面依赖电子结构细节的问题，作者让描述符显式携带可诠释的电子结构信息，提出量子感知 5G-HDNNP 并作模块化 Python 实现。摘要未给验证体系、数值或信息来源，不能判断缺陷/磁态适用性和精度增益；宜作框架线索而非性能基准。",
-    "abstract": "arXiv:2612.34559v1 Announce Type: new Abstract: Machine learning potentials (MLPs) promise to transfer the accuracy of quantum mechanics to large-scale atomistic simulations. To reach this goal, they need to capture the underlying physics of the system. Consequently, several MLP generations have been proposed to extend their scope to increasingly complex systems by incorporating additional physical principles. Still, the available methods are not applicable if the potential energy surface depends on the details of the electronic structure, which is not considered in current MLPs. Here, we overcome this limitation by introducing a quantum-aware fifth-generation high-dimensional neural network potential (5G-HDNNP) based on descriptors which carry explicit information about the electronic structure, making them physically interpretable. The performance of the method, which is implemented as a modular Python library facilitating a combination with many types of MLPs, is illustrated for a series of challenging benchmark systems. 5G-HDNNPs can be used as a computational potentiostat extending simulations to the grand-canonical ensemble.",
-    "category": "AI×物理",
-    "link": "https://arxiv.org/abs/2612.34559",
-    "journal": "arXiv"
-  },
-  {
     "title": "Ab initio learning of electronic ground states and responses",
-    "title_zh": "电子基态与响应的从头学习",
-    "summary": "与 ML 电子结构/响应直接相关。针对 DFT/DFPT 成本限制，INES 用变分和微扰方程替代电子态标签，学习基态与一阶响应。摘要称可跨结构和组分泛化，但未给体系、响应类型或误差，不能断定精度、成本优于 DFT。宜作免电子态标签训练范式，而非已验证的通用求解器。",
+    "title_zh": "电子基态与响应的第一性原理学习",
+    "summary": "这篇与团队电子结构机器学习直接相关，但训练范式不同。模型INES不依赖DFT/DFPT电子态标签，直接依据变分与微扰方程同时学习基态和一阶响应。摘要仅称可跨结构、化学组成学习并进一步推广，未给材料、误差或加速数值，故不能判断相对哈密顿量模型的精度成本优势。适合作为无电子态标签学习的候选方法，尚非已验证基准。",
     "abstract": "arXiv:2612.34181v1 Announce Type: new Abstract: Electronic structure underlies many materials properties and provides a fundamental basis for understanding and discovering materials. Ab initio methods such as density functional theory (DFT) and density functional perturbation theory (DFPT) provide predictive access to electronic ground states and their responses, but their computational cost limits the exploration of vast configurational and compositional spaces, a challenge further amplified by generative models. Here, we introduce Implicit Neural Electronic Structure (INES), a framework for the ab initio learning of electronic ground states and first-order responses directly from the governing variational and perturbative equations, without requiring DFT- or DFPT-generated electronic-state labels. We show that INES captures ground-state and response physics across crystal structures and chemical compositions, generalizes to substantially larger systems, and enables systematic refinement toward first-principles accuracy. Across diverse materials, refinement yields a median relative polarizability error of approximately 0.2% with respect to DFPT. These capabilities establish a route toward scalable and transferable electronic-state models that combine rapid materials evaluation with controllable first-principles accuracy.",
     "category": "AI×物理",
     "link": "https://arxiv.org/abs/2612.34181",
@@ -46,11 +37,20 @@
   },
   {
     "title": "A symmetry-breaking defect in diamond as a stringent test for machine-learned potentials",
-    "title_zh": "金刚石中的对称破缺缺陷：机器学习势的严苛测试",
-    "summary": "与 ML 势和缺陷动力学直接相关。针对平均误差不足以刻画缺陷，以金刚石氮相关缺陷数据比较从头训练与基础模型微调，并测势垒、偏心畸变。缺陷专用数据充足时微调不增效；MIRAP 低成本达到或超过成熟 MLIP 精度。结论限该测试，热激活结果未明，不能外推所有缺陷；宜作评测基准而非普适微调规则。",
+    "title_zh": "金刚石中的对称破缺缺陷：机器学习势的严格检验",
+    "summary": "这篇与团队机器学习势和点缺陷相关，与哈密顿量学习无关。作者用金刚石氮相关缺陷数据比较从头训练、基础模型直用与微调，考核能量学、迁移势垒、偏心畸变和表征。数据充足时微调不占优；MIRAP精度达到或超过成熟模型且成本更低，但无成本倍数，热激活结论被截断。结论限于所比模型和数据，适合作为缺陷势评测基准，而非通用缺陷机理结论。",
     "abstract": "arXiv:2612.31586v1 Announce Type: new Abstract: Defects govern the functionality of many materials, yet their subtle structural distortions and complex energy landscapes pose challenges for machine-learned interatomic potentials (MLIPs). Here, we construct a dataset of nitrogen-related defects in diamond and compare the performance of MLIPs trained from scratch with that of foundation models used both with and without fine-tuning. Going beyond conventional energy and force errors, we evaluate defect energetics, migration barriers, off-center distortions, and learned atomic representations. We find that fine-tuning does not yield accuracy gains over training from scratch when sufficient defect-specific data are available. Notably, MIRAP matches or surpasses well-established MLIPs in accuracy at a fraction of their computational cost, enabling long-timescale molecular dynamics simulations. The resulting simulations reveal thermally activated reorientation of substitutional nitrogen, as well as distinct defect mobilities that govern vacancy capture and defect recombination. Our findings establish physical fidelity as a critical criterion for defect modeling, demonstrating how accurate and efficient MLIPs bridge reliable defect energetics with long-timescale dynamics.",
     "category": "AI×化学·材料",
     "link": "https://arxiv.org/abs/2612.31586",
+    "journal": "arXiv"
+  },
+  {
+    "title": "Quantum-Aware Fifth-Generation High-Dimensional Neural Network Potentials",
+    "title_zh": "量子感知的第五代高维神经网络势",
+    "summary": "这篇与团队机器学习势直接相关；能否处理自旋，摘要未说明。作者针对电子结构细节影响势能面而现有势难以覆盖的问题，用含显式电子结构信息、物理可解释的描述符构建5G-HDNNP，并提供模块化Python实现。节选未给描述符来源、验证体系或性能数值，不能判断其相对其他势的精度成本。适合作为框架线索，不是通用解决方案。",
+    "abstract": "arXiv:2612.34559v1 Announce Type: new Abstract: Machine learning potentials (MLPs) promise to transfer the accuracy of quantum mechanics to large-scale atomistic simulations. To reach this goal, they need to capture the underlying physics of the system. Consequently, several MLP generations have been proposed to extend their scope to increasingly complex systems by incorporating additional physical principles. Still, the available methods are not applicable if the potential energy surface depends on the details of the electronic structure, which is not considered in current MLPs. Here, we overcome this limitation by introducing a quantum-aware fifth-generation high-dimensional neural network potential (5G-HDNNP) based on descriptors which carry explicit information about the electronic structure, making them physically interpretable. The performance of the method, which is implemented as a modular Python library facilitating a combination with many types of MLPs, is illustrated for a series of challenging benchmark systems. 5G-HDNNPs can be used as a computational potentiostat extending simulations to the grand-canonical ensemble.",
+    "category": "AI×物理",
+    "link": "https://arxiv.org/abs/2612.34559",
     "journal": "arXiv"
   }
 ]
