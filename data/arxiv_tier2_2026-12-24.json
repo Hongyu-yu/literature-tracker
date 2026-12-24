@@ -1,0 +1,56 @@
+[
+  {
+    "title": "Assessment of Long-Range Machine Learning Interatomic Potentials for Defect Energetics in SrTiO₃",
+    "title_zh": "评估长程机器学习势在 SrTiO₃ 缺陷能量中的表现",
+    "summary": "这篇与机器学习势、带电缺陷和可迁移性直接相关。针对半局域模型忽略库仑作用，作者以短程 MACE 为基线比较三种长程势，从合成点电荷逐级测试到真实晶体第一性原理数据，以剥离介电屏蔽和交换关联贡献。摘要未给出模型排名或误差数值，只能将其定位为 SrTiO₃ 缺陷静电基准方案，不能据此选定最优势。",
+    "abstract": "arXiv:2610.00794v2 Announce Type: replace Abstract: Machine learning interatomic potentials (MLIPs) have advanced rapidly in recent years, yet the majority of models remain semilocal in nature and neglect long-range electrostatic interactions. A growing number of long-range models have emerged to address this limitation, but systematic benchmarks comparing their performance on physically realistic systems remain scarce. In this work, we assess three long-range MLIPs -- MACE-POLAR, MACE-LES, and LOREM, against a short-range baseline MACE model, on their ability to capture long-range Coulombic interactions, progressing from idealised synthetic point-charge systems to first-principles data on realistic crystal structures. This progression allows us to isolate model's capability to learn electrostatic interactions from the many competing energy contributions, such as dielectric screening and exchange-correlation, that are present in DFT total energies. As a physically motivated benchmark system, we focus on strontium titanate SrTiO₃ with Sr--O Schottky vacancy pairs, a material in which long-range charge interactions play a central role and which serves as a natural stepping stone towards the study of charged polarons and other electronic and optical properties. Building on this benchmark, we further examine oxygen vacancy migration in the presence of the Sr--O Schottky pair, using climbing-image nudged elastic band calculations and molecular dynamics to obtain activation barriers as a function of the vacancy pair separation, providing further extrapolation test of each model's ability to capture the electrostatic effects that govern defect transport.",
+    "category": "AI×物理",
+    "link": "https://arxiv.org/abs/2610.00794",
+    "journal": "arXiv"
+  },
+  {
+    "title": "Magnetic structure prediction with E(3)-equivariant graph neural networks",
+    "title_zh": "用 E(3) 等变图神经网络预测磁结构",
+    "summary": "这篇与磁结构和等变图网络兴趣直接相关。针对对称枚举加第一性原理筛选昂贵、低对称适用性差的问题，作者用 E(3) 等变网络从晶体结构直接预测逐原子磁构型，在 Materials Project 自监督预训练后微调。摘要未给出微调数据和精度，不能断言优于候选筛选；更适合作为磁构型候选生成器，而非替代能量筛选。",
+    "abstract": "arXiv:2612.38605v1 Announce Type: new Abstract: Atomic-scale spin arrangements in crystals underpin diverse emergent quantum phenomena and spintronic functionalities. Predicting magnetic configurations remains challenging owing to the vast space of possible spin orientations, while experimental constraints leave most magnetic structures undetermined. Recent approaches to magnetic structure prediction typically combine symmetry-guided candidate enumeration with first-principles energy screening, a strategy that remains computationally demanding and has limited applicability to low-symmetry systems. Here we present an E(3)-equivariant graph neural network that directly predicts atom-resolved magnetic configurations from crystal structures alone. The network learns local geometric representations through self-supervised pretraining on a large dataset of crystal structures from the Materials Project and is subsequently fine-tuned on approximately 2,500 magnetic structures from MAGNDATA to predict atomic magnetic moments as axial vectors. High-throughput density functional theory (DFT) calculations demonstrate the energetic viability and fidelity of the predicted magnetic configurations. The resulting DFT-converged states further enable iterative model refinement, improving predictive accuracy. Finally, large-scale predictions reveal a rich landscape of spin arrangements and facilitate the exploration of emergent physical properties. Our work establishes a scalable and iterative framework for predicting complex magnetic structures and accelerating the discovery of functional magnetic materials.",
+    "category": "AI×物理",
+    "link": "https://arxiv.org/abs/2612.38605",
+    "journal": "arXiv"
+  },
+  {
+    "title": "Atom-Wise Capacity Scaling Shifts the Accuracy--Cost Frontier for Machine Learning Force Fields",
+    "title_zh": "原子级容量扩展改变机器学习力场的精度—成本前沿",
+    "summary": "这篇与等变网络、机器学习势和分子动力学加速直接相关。作者针对容量增加推高推理成本的问题，将扩容重点放在原子级变换，提出张量注意力堆栈 TAS，并在四个代表性先进力场中改善精度—成本前沿。所给摘要只保留“2–10 倍”开头，具体提升指标和测试口径未知，不能推广为普遍提速或降误差；它更适合作为现有等变势的通用扩容候选模块。",
+    "abstract": "arXiv:2612.37931v1 Announce Type: new Abstract: Machine learning force fields (MLFFs) are evolving from system-specific to broadly transferable, general-purpose models for molecular dynamics simulations. Learning from increasingly diverse chemical environments requires greater model capacity. The resulting increase in inference cost, however, limits the system sizes and simulation times accessible to molecular dynamics. We address the architectural origin of this trade-off and reconsider how model capacity is allocated within equivariant architectures. Our analysis identifies atom-wise transformations as a particularly effective target for scaling, leading us to develop the tensor-attention stack (TAS) as a general mechanism for efficiently increasing the representational capacity of equivariant architectures. Across four representative state-of-the-art MLFFs, TAS substantially shifts the accuracy--cost frontier, enabling 2--10 times faster force evaluations than conventional message-width scaling at equal or better accuracy. These gains extend beyond the molecular environments encountered during training and translate into improved predictions of vibrational frequencies and intermolecular interaction energies. Models incorporating TAS further reproduce emergent condensed-phase properties and enable nanosecond-scale simulations of water transport in an aquaporin membrane system.",
+    "category": "AI×化学·材料",
+    "link": "https://arxiv.org/abs/2612.37931",
+    "journal": "arXiv"
+  },
+  {
+    "title": "Phase Diagram Construction Using Universal Machine Learning Interatomic Potentials",
+    "title_zh": "用通用机器学习原子间势构建相图",
+    "summary": "这篇与机器学习势和相图计算直接相关，与铁电、磁序无直接关系。四种通用 MLIP 结合热力学积分计算 Al–Ge、Al–Si 相图和 Al–Ge–Si 共晶谷，均复现整体相图；PBE 势低估 Al、Ge、Si 熔点和二元共晶温度，DFT 复核将 Ge、Si 大部分误差归于 PBE。未给模型名称与误差数值，不能外推；更适合作为通用势相图精度的基准。",
+    "abstract": "arXiv:2612.38088v1 Announce Type: new Abstract: Constructing atomistic phase diagrams traditionally requires running extensive density functional theory (DFT) calculations to train custom interatomic potentials for a given material of interest, which is a time-consuming and computationally intensive bottleneck. Universal machine learning interatomic potentials (uMLIPs) enable phase diagram construction across a broad range of materials without the need to acquire DFT data. Here, we evaluate four uMLIPs by computing the Al--Ge and Al--Si binary phase diagrams alongside the Al--Ge--Si ternary eutectic valley using thermodynamic integration. All four potentials reproduce the overall features of both phase diagrams. PBE-trained potentials underestimate the melting points of Al, Ge and Si and the binary eutectic temperatures. Direct DFT calculations on configurations from the simulations show that most of the Ge and Si error comes from PBE itself, with a smaller but non-negligible contribution from the potentials. Switching the training functional to r²SCAN substantially reduces the errors for Ge and Si and brings the binary eutectic temperatures close to experiment, partly through cancellation of errors. Furthermore, uMLIPs qualitatively capture the trend describing the effect of increasing the Si concentration on the ternary eutectic valley. Because of the combined errors of the reference functional, the training-set coverage and the fit quality of the potential, the accuracy of a uMLIP-computed phase diagram cannot be inferred from static benchmarks such as energy and force errors. Phase diagrams therefore provide a demanding, engineering-relevant thermodynamic benchmark that is useful for the development of uMLIPs.",
+    "category": "AI×物理",
+    "link": "https://arxiv.org/abs/2612.38088",
+    "journal": "arXiv"
+  },
+  {
+    "title": "Phase diagram construction using universal machine learning interatomic potentials",
+    "title_zh": "用通用机器学习原子间势构建相图",
+    "summary": "这篇与机器学习势和相图计算的关联只能借用第 4 篇线索，本条没有可独立分析的结果。它与第 4 篇同题、同作者，并显示为 Computational Materials Science 第 278 卷、2027 年 1 月 20 日出版，疑似其期刊版。除出版信息外无方法、体系或定量数据，不能单独评价；日报中应与第 4 篇去重，内容引用须核对期刊全文。",
+    "abstract": "Publication date: 20 January 2027 Source: Computational Materials Science, Volume 278 Author(s): Kareem Abdelmaqsoud, Karim Gadelrab",
+    "category": "AI×化学·材料",
+    "link": "https://www.sciencedirect.com/science/article/pii/S0927025626008670?dgcid=rss_sd_all",
+    "journal": "ScienceDirect"
+  },
+  {
+    "title": "Development of Ab-initio Bond-Order Force Field for Molecular Dynamics Simulations of Antimonene Polymorphs Using Reinforcement Learning",
+    "title_zh": "锑烯多晶型分子动力学键级力场的强化学习开发",
+    "summary": "这篇与二维材料分子动力学和力场构建相关，但与团队核心方向交叉较弱，且不是神经网络势路线。作者针对锑烯势缺乏，用分层多奖励强化学习和连续动作蒙特卡洛树搜索优化 Tersoff 参数，训练集含晶格结构、内聚能和状态方程等第一性原理数据。摘要随后截断，参数、误差和多晶型动力学结果未知，不能断言更优；更适合作为传统力场参数搜索案例，而非已验证模拟模型。",
+    "abstract": "arXiv:2612.38284v1 Announce Type: new Abstract: Antimonene, a 2D allotrope of antimony has gained popularity as a 2D material for its ideal bandgap, good stability, high carrier mobility, and strong spin-orbit coupling. Understanding the structure and dynamics of antimonene polymorphs is of broad interest for diverse applications, including sensing, optoelectronics and energy storage. But despite the potential applications, there is scarcity of interatomic potentials to describe its nanoscale interactions and simulate its behavior in molecular dynamics (MD) studies. Here, in this study, we employed a hierarchical multi-reward reinforcement learning approach based on continuous action Monte Carlo tree search (c-MCTS) to find the optimal Tersoff potential parameters for modeling antimonene. These parameters were fitted to an ab-intio derived training data set comprising of crystal lattice structure, cohesive energy, equation of state, elastic constants, and phonon dispersion curves of two polymorphs of antimonene: β-antimonene and α-antimonene, which served as the training dataset. The performance of our potentials was evaluated by predicting the thermal conductivity and its temperature dependence, with comparisons made to reference DFT calculations to assess their accuracy. We also conducted mechanical fracture simulations along the armchair (AC) and zigzag (ZZ) directions, analyzing the temperature-dependent variations in fracture behavior. Using our c-MCTS workflow, we identify two best performing Tersoff potential candidates and perform a detailed analysis of their pairwise interactions, angular terms, and bond order terms to understand the differences in their performance and property predictions. This study establishes a foundation for reliable interatomic potentials for antimonene, facilitating the simulation of its various mechanical and thermal applications.",
+    "category": "其他凝聚态",
+    "link": "https://arxiv.org/abs/2612.38284",
+    "journal": "arXiv"
+  }
+]
