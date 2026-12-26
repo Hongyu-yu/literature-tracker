@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>2026-12-26 文献日报 - 文献追踪系统</title>
+<link href="../style.css" rel="stylesheet"/>
+<link href="../bookmarks.css" rel="stylesheet"/>
+<script defer="" src="../exports.js"></script>
+<script defer="" src="../bookmarks.js"></script>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="文献追踪" name="apple-mobile-web-app-title"/>
+<meta content="#f59e0b" name="theme-color"/>
+<link href="2026-12-26.xml" rel="alternate" title="2026-12-26 日报 RSS" type="application/rss+xml"/>
+<link href="../daily-common.css" rel="stylesheet"/>
+<style id="daily-enhancement-style">
+#daily-enhancement-top-nav, #daily-enhancement-bottom-nav {
+    margin-top: 18px;
+}
+
+.daily-page-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.daily-page-nav-link,
+.daily-page-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: rgba(255,255,255,0.92);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: all var(--transition-fast);
+}
+
+.daily-page-nav-link:hover,
+.daily-page-nav-pill:hover {
+    color: var(--accent-primary);
+    border-color: rgba(99,102,241,0.35);
+    background: rgba(99,102,241,0.08);
+}
+
+.daily-page-nav-disabled {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.daily-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.daily-title-link:hover {
+    color: var(--accent-primary);
+}
+
+.daily-permalink-link {
+    margin-left: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.daily-permalink-link:hover {
+    color: var(--accent-primary);
+}
+
+.daily-inline-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.daily-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--accent-primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.daily-inline-link:hover {
+    color: var(--accent-hover);
+}
+
+.daily-toc-card {
+    max-height: min(74vh, calc(100vh - 40px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable both-edges;
+    padding-right: 12px;
+}
+
+.daily-toc-card::-webkit-scrollbar {
+    width: 10px;
+}
+
+.daily-toc-card::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.28);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.daily-toc-card::-webkit-scrollbar-track {
+    background: rgba(148, 163, 184, 0.10);
+    border-radius: 999px;
+}
+
+.daily-outline-scroll {
+    max-height: min(40vh, calc(100vh - 320px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable both-edges;
+    padding-right: 6px;
+}
+
+.daily-outline-scroll::-webkit-scrollbar {
+    width: 10px;
+}
+
+.daily-outline-scroll::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.28);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.daily-outline-scroll::-webkit-scrollbar-track {
+    background: rgba(148, 163, 184, 0.10);
+    border-radius: 999px;
+}
+
+.daily-outline-group + .daily-outline-group {
+    margin-top: 14px;
+}
+
+.daily-outline-group-title {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.daily-outline-group-title:hover {
+    color: var(--accent-primary);
+}
+
+.daily-outline-list {
+    display: grid;
+    gap: 6px;
+}
+
+.daily-outline-link {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 12px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(148,163,184,0.18);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.daily-outline-link:hover {
+    color: var(--accent-primary);
+    background: rgba(99,102,241,0.08);
+}
+
+.daily-outline-link-highlight {
+    border-color: rgba(99,102,241,0.24);
+}
+
+.daily-outline-meta {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.daily-topic-anchor {
+    margin-left: 8px;
+}
+
+@media (max-width: 980px) {
+    .daily-toc-card {
+        max-height: none;
+    }
+    .daily-outline-scroll {
+        max-height: none;
+    }
+}
+</style></head>
+<body>
+<div class="daily-shell">
+<div class="daily-topbar">
+<div class="daily-topbar-left">
+<a class="back-link" href="../index.html">← 返回主页</a>
+<span class="daily-mini-chip">AI × Science Daily</span>
+</div>
+<div class="daily-topbar-right">
+<a class="daily-mini-chip" href="2026-12-26.xml">📡 当日 RSS</a>
+<a class="daily-mini-chip" href="../feed.xml">📰 全站 RSS</a>
+<span class="daily-mini-chip">2026-12-26</span>
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="切换主题">🌙</button>
+</div>
+</div>
+<nav aria-label="日报日期导航" class="daily-nav daily-nav-top"><a class="daily-nav-link daily-nav-prev" href="2026-12-25.html">← 前一天 · 2026-12-25</a><a class="daily-nav-home" href="../index.html#daily">📅 日报索引</a><span class="daily-nav-link daily-nav-disabled">后一天 →</span></nav>
+<nav aria-label="移动目录" class="daily-toc-sticky">
+<a href="#summary">摘要</a>
+<a href="#core-focus">核心关注</a>
+<a href="#focus-interest">与你相关</a>
+<a href="#papers">今日文献</a>
+</nav>
+<div class="daily-layout">
+<article class="daily-article">
+<div class="daily-hero">
+<div class="daily-kicker">AI 文献日报</div>
+<h1 class="daily-title">AI × Science 文献日报 2026/12/26</h1>
+<p class="daily-subtitle">聚焦 AI × 物理 / 化学 / 材料交叉方向，按交叉强度与方向匹配度排序。</p>
+<div class="daily-stats">
+<div class="daily-stat">
+<div class="daily-stat-label">日报精选</div>
+<div class="daily-stat-value">11</div>
+</div>
+<div class="daily-stat">
+<div class="daily-stat-label">AI × 科学交叉</div>
+<div class="daily-stat-value">4</div>
+</div>
+<div class="daily-stat">
+<div class="daily-stat-label">主线候选</div>
+<div class="daily-stat-value">11</div>
+</div>
+<div class="daily-stat">
+<div class="daily-stat-label">arXiv / 期刊</div>
+<div class="daily-stat-value">0<small> / 11</small></div>
+</div>
+</div>
+<details aria-label="今日概览" class="daily-viz"><summary>📊 今日分布图（主题 / 来源 / 分层）</summary><div class="daily-viz-grid"><svg aria-label="主题分布" class="daily-viz-svg" role="img" style="max-width:100%;height:auto" viewbox="0 0 360 154"><title>主题分布</title><text class="vt" x="8" y="20">主题分布</text><text class="vl" x="8" y="50">磁性·自旋电子学</text><rect class="vb" height="18" rx="5" width="190.0" x="142" y="36"></rect><text class="vn" x="338" y="50">5</text><text class="vl" x="8" y="78">其他</text><rect class="vb" height="18" rx="5" width="114.0" x="142" y="64"></rect><text class="vn" x="262.0" y="78">3</text><text class="vl" x="8" y="106">AI×化学·材料</text><rect class="vb" height="18" rx="5" width="76.0" x="142" y="92"></rect><text class="vn" x="224.0" y="106">2</text><text class="vl" x="8" y="134">量子信息·计算</text><rect class="vb" height="18" rx="5" width="38.0" x="142" y="120"></rect><text class="vn" x="186.0" y="134">1</text></svg><svg aria-label="来源构成" class="daily-viz-svg" role="img" style="max-width:100%;height:auto" viewbox="0 0 360 70"><title>来源构成</title><text class="vt" x="8" y="20">来源构成</text><text class="vl" x="8" y="50">期刊</text><rect class="vb" height="18" rx="5" width="190.0" x="142" y="36"></rect><text class="vn" x="338" y="50">11</text></svg><svg aria-label="方向分层" class="daily-viz-svg" role="img" style="max-width:100%;height:auto" viewbox="0 0 360 126"><title>方向分层</title><text class="vt" x="8" y="20">方向分层</text><text class="vl" x="8" y="50">神经网络势·电子结构</text><rect class="vb" height="18" rx="5" width="27.1" x="142" y="36"></rect><text class="vn" x="175.1" y="50">1</text><text class="vl" x="8" y="78">AI × 物理/材料/化学</text><rect class="vb" height="18" rx="5" width="81.4" x="142" y="64"></rect><text class="vn" x="229.4" y="78">3</text><text class="vl" x="8" y="106">其他物理/材料</text><rect class="vb" height="18" rx="5" width="190.0" x="142" y="92"></rect><text class="vn" x="338" y="106">7</text></svg></div></details>
+<div class="daily-page-nav" id="daily-enhancement-top-nav"><a class="daily-page-nav-link" href="2026-12-25.html">前一天 · 2026-12-25</a><span class="daily-page-nav-link daily-page-nav-disabled">后一天 · 暂无</span><a class="daily-page-nav-link" href="2026-12-26.html">最新一期 · 2026-12-26</a><a class="daily-page-nav-link" href="index.html">日报归档</a><a class="daily-page-nav-link" href="2026-12-26.xml">当日RSS</a><a class="daily-page-nav-link" href="../feed.xml">站点RSS</a><a class="daily-page-nav-link" href="../index.html">主页</a><a class="daily-page-nav-link" href="#summary">今日摘要</a><a class="daily-page-nav-link" href="#papers">今日文献</a></div></div>
+<section class="daily-section" id="summary">
+<div class="daily-section-head">
+<span class="daily-section-index">01</span>
+<h2 class="daily-section-title">今日摘要</h2>
+</div>
+<div class="daily-summary-card">
+<p><strong>总览：</strong>今日主线是数据驱动材料建模与自旋、光电磁调控：多组分电化学稳定性采用图神经网络并做隐空间解释，金—铁、金—镍、金—铜、金—钯二元合金采用贝叶斯优化辅助拟合第二近邻型修正嵌入原子势。材料筛选与改性覆盖自旋极化铬基氢化物钙钛矿、钴锰锂锡四元赫斯勒合金、铽掺杂铁酸铋和维度工程手性钙钛矿，另涉及选择性表面钝化赋予共价网络聚合物稳定且自适应的特征。波动与开放系统方向则出现应变脉冲驱动非互易磁静波切伦科夫发射、计入界面效应的强耦合超表面逆设计，以及后选择开放量子系统非厄米近似的有限尺寸可靠性图。</p>
+<p><strong>热点：</strong>热点一为可解释且可自动化的数据驱动材料建模：方向：让稳定性预测可解释、让合金势拟合自动化 → 具体做法：用图神经网络预测多组分电化学稳定性并解剖隐空间坐标，用贝叶斯优化辅助第二近邻型修正嵌入原子势拟合四类金基二元体系 → 典型工作：多组分电化学稳定性图神经网络研究和金铁、金镍、金铜、金钯合金势研究。热点二为自旋、手性与多铁通道的协同调控：方向：同时放大自旋输运、圆偏振发光和磁光电响应 → 具体做法：用手性钙钛矿维度工程增强自旋发光二极管的手性光学，用铽掺杂重塑铁酸铋的结构、磁性、光学和光催化，并计算自旋极化铬基氢化物钙钛矿的磁有序与热电行为及钴锰锂锡合金的电子、光学和热力学性质 → 典型工作：手性钙钛矿自旋发光二极管、铽掺杂铁酸铋和两类自旋极化材料计算研究。热点三为非互易、非厄米与界面耦合从现象展示转向可控设计和失效判据：方向：回答新效应何时增强、近似何时可信 → 具体做法：用应变脉冲激发非互易磁静波切伦科夫发射，把界面效应纳入多维电磁波超表面逆设计，并用有限尺寸可靠性图标定后选择开放量子系统中非厄米描述的失效区 → 典型工作：磁静波非互易辐射和非厄米有限尺寸可靠性图研究。</p>
+<p><strong>与我们研究方向的总体关系：</strong>本日文献与团队研究的交集主要集中在图神经网络结构—性质建模、第一性原理标注与结构优化、密度泛函理论和电子结构计算、热力学自由能、相稳定与有限温度建模，并落到晶体结构、功能材料和结构—性质关系、铁电/多铁、极化翻转和电场驱动过程、磁性、自旋以及自旋—晶格耦合、缺陷、畴壁、成核和开关动力学。对现有工作最直接的价值是提供可复用的表示、采样或验证流程，而不是替代具体材料体系的物理判断。</p>
+</div>
+</section>
+<section class="daily-section daily-core-section" id="core-focus">
+<div class="daily-section-head">
+<span class="daily-section-index">🎯</span>
+<h2 class="daily-section-title">核心关注（ML × ferro / 凝聚态）</h2>
+<span class="daily-core-count">4 篇</span>
+</div>
+<p class="daily-core-note">当日可确认的 ML 增量是贝叶斯优化与图神经网络两条路线，分别落到具体合金势和多组分电化学稳定性预测，而非铁电性质直接预测。前者针对 AuFe、AuNi、AuCu、AuPd 构建 2NN-MEAM 势，后者用图神经网络预测多组分体系稳定性并解释潜空间，但摘要均未给出参考数据、数据划分或误差指标，精度与迁移性尚不可核验。</p>
+<ol class="daily-core-list">
+<li class="daily-core-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0927025626007676?dgcid=rss_sd_all">
+<div class="daily-core-number">01</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-1">ZCrH3 钙钛矿：研究框架明确，性能数值缺失</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 6 / 10" class="daily-relevance is-cross" title="AI×科学交叉 6 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:60.0%"></i></span><strong>6</strong></span><span aria-label="方向匹配 8 / 10" class="daily-relevance is-me" title="方向匹配 8 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:80.0%"></i></span><strong>8</strong></span></div>
+<p class="daily-core-work">这篇与磁性材料电子结构计算相关，但与机器学习方法没有可见联系。题名确认用第一性原理研究 ZCrH3 的自旋极化、铁磁有序和热电性质，未给出磁性构型、计算参数或性质数值。</p>
+<p class="daily-core-why">🎯 与团队的磁性材料、自旋电子学、钙钛矿体系和第一性原理计算直接相关。其热电性质研究与团队的热输运方向存在一定联系，但题目未体现团队常用的自旋哈密顿量或先进自旋动力学方法。</p>
+<a class="daily-core-jump" href="#paper-1">查看完整卡片 ↓</a>
+</div>
+</li>
+<li class="daily-core-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0927025626007639?dgcid=rss_sd_all">
+<div class="daily-core-number">02</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-4">Au 基合金势：贝叶斯优化辅助参数化，精度未知</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 6 / 10" class="daily-relevance is-cross" title="AI×科学交叉 6 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:60.0%"></i></span><strong>6</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-core-work">这篇与原子间势拟合相关，但属于经典势而非神经网络势。做法是用贝叶斯优化辅助构建 2NN-MEAM 势，摘要未给出参考数据、目标函数及能量或力误差。</p>
+<p class="daily-core-why">🎯 对应团队机器学习势与分子动力学方向，可借鉴势参数优化流程；但 2NN-MEAM 不同于其常用的图神经网络或等变势，也不直接对应铁电、缺陷或界面动力学重点。</p>
+<a class="daily-core-jump" href="#paper-4">查看完整卡片 ↓</a>
+</div>
+</li>
+<li class="daily-core-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0927025626007329?dgcid=rss_sd_all">
+<div class="daily-core-number">03</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-2">多组分电化学稳定性：预测与解释并重</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 7 / 10" class="daily-relevance is-cross" title="AI×科学交叉 7 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:70.0%"></i></span><strong>7</strong></span><span aria-label="方向匹配 6 / 10" class="daily-relevance is-me" title="方向匹配 6 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:60.0%"></i></span><strong>6</strong></span></div>
+<p class="daily-core-work">这篇与图神经网络性质预测方向直接相关，但缺少摘要细节。题名指向多组分电化学稳定性预测及潜空间解释，具体模型、训练集、材料体系和误差指标均未给出。</p>
+<p class="daily-core-why">🎯 契合图神经网络材料性质预测方法，但电化学稳定性并非其核心方向</p>
+<a class="daily-core-jump" href="#paper-2">查看完整卡片 ↓</a>
+</div>
+</li>
+<li class="daily-core-card" data-bookmark-key="https://www.researchsquare.com/article/rs-12104217/latest">
+<div class="daily-core-number">04</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-7">掺 Tb BiFeO3：正交相增多、带隙收窄</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-core-work">这篇与 BiFeO3 掺杂的多铁研究直接相关，但偏实验。作者以溶胶—凝胶法合成，并用 XRD、拉曼和 XPS 追踪结构与氧缺陷变化。</p>
+<p class="daily-core-why">🎯 直接对应团队 BiFeO3 铁电/多铁与掺杂调控兴趣，结构相变、氧缺陷和极化—磁性耦合可作第一性原理对照；本工作为实验且不含 ML。</p>
+<a class="daily-core-jump" href="#paper-7">查看完整卡片 ↓</a>
+</div>
+</li>
+</ol>
+</section>
+<section class="daily-section daily-focus-section" id="focus-interest">
+<div class="daily-section-head">
+<span class="daily-section-index">🎯</span>
+<h2 class="daily-section-title">与你方向相关</h2>
+<span class="daily-focus-count">5 篇</span>
+</div>
+<ol class="daily-focus-list">
+<li class="daily-focus-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0927025626007329?dgcid=rss_sd_all">
+<div class="daily-focus-number">01</div>
+<div class="daily-focus-body">
+<div class="daily-focus-title"><a class="daily-focus-link" href="#paper-2">多组分电化学稳定性：预测与解释并重</a>
+<span class="daily-chip daily-chip-focus">🎯 相关度 6</span></div>
+<p class="daily-focus-why"><strong>🔗 与我们工作的关系：</strong>与团队的图神经网络、材料信息学、高通量筛选以及锂电池和固态电解质研究均有交叉。</p>
+</div>
+</li>
+<li class="daily-focus-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0927025626007676?dgcid=rss_sd_all">
+<div class="daily-focus-number">02</div>
+<div class="daily-focus-body">
+<div class="daily-focus-title"><a class="daily-focus-link" href="#paper-1">ZCrH3 钙钛矿：研究框架明确，性能数值缺失</a>
+<span class="daily-chip daily-chip-focus">🎯 相关度 6</span></div>
+<p class="daily-focus-why"><strong>🔗 与我们工作的关系：</strong>与团队的磁性材料、自旋电子学、钙钛矿体系和第一性原理计算直接相关。</p>
+</div>
+</li>
+<li class="daily-focus-card" data-bookmark-key="https://www.researchsquare.com/article/rs-12088435/latest">
+<div class="daily-focus-number">03</div>
+<div class="daily-focus-body">
+<div class="daily-focus-title"><a class="daily-focus-link" href="#paper-3">CoMnLiSn：金属性且自旋极化强</a>
+<span class="daily-chip daily-chip-focus">🎯 相关度 4</span></div>
+<p class="daily-focus-why"><strong>🔗 与我们工作的关系：</strong>与团队的磁性材料、第一性原理计算、自旋轨道耦合和自旋电子学方向相关，但研究路线属于常规性质预测，与团队核心的机器学习哈密顿量、复杂自旋相互作用和非绝热动力学重叠较少。</p>
+</div>
+</li>
+<li class="daily-focus-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79759?af=R">
+<div class="daily-focus-number">04</div>
+<div class="daily-focus-body">
+<div class="daily-focus-title"><a class="daily-focus-link" href="#paper-8">手性钙钛矿：维度工程方向明确，增强幅度未知</a>
+<span class="daily-chip daily-chip-focus">🎯 相关度 4</span></div>
+<p class="daily-focus-why"><strong>🔗 与我们工作的关系：</strong>材料体系与团队的钙钛矿及光电材料研究相关，自旋发光应用也与团队的自旋相关材料方向存在一定交集。</p>
+</div>
+</li>
+<li class="daily-focus-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79635?af=R">
+<div class="daily-focus-number">05</div>
+<div class="daily-focus-body">
+<div class="daily-focus-title"><a class="daily-focus-link" href="#paper-10">超表面逆向设计：界面效应纳入多维电磁波调控</a>
+<span class="daily-chip daily-chip-focus">🎯 相关度 2</span></div>
+<p class="daily-focus-why"><strong>🔗 与我们工作的关系：</strong>与团队的光物质相互作用、界面光学响应、等离激元及光学吸收调控仅有潜在的概念交叉。</p>
+</div>
+</li>
+</ol>
+</section>
+<section class="daily-section" id="papers">
+<div class="daily-section-head">
+<span class="daily-section-index">📚</span>
+<h2 class="daily-section-title">今日文献</h2>
+<span class="daily-core-count">11 篇 · 0 含图深析</span>
+</div>
+<section class="daily-priority-group"><h3>🔬 神经网络势 · 电子结构（重点）</h3><p>神经网络势、哈密顿量、密度矩阵、电荷密度与电子结构。</p><ol class="daily-paper-list">
+<li class="daily-paper-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0927025626007676?dgcid=rss_sd_all" id="paper-1">
+<span class="daily-paper-number">01</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0927025626007676?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">ZCrH3 钙钛矿：研究框架明确，性能数值缺失</a><a class="daily-permalink-link" href="#paper-1" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0927025626007676?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">First-Principles Investigation of Spin-Polarized Electronic Structure, Ferromagnetic Ordering, and Thermoelectric Properties of ZCrH 3 Perovskites for Spintronics Application</a><a class="daily-permalink-link" href="#paper-1" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-source">ScienceDirect，2026-12-26</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🔬 神经网络势·电子结构 · 磁性·自旋电子学</span><span aria-label="AI×科学交叉 6 / 10" class="daily-relevance is-cross" title="AI×科学交叉 6 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:60.0%"></i></span><strong>6</strong></span><span aria-label="方向匹配 8 / 10" class="daily-relevance is-me" title="方向匹配 8 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:80.0%"></i></span><strong>8</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>这篇与磁性材料电子结构计算相关，但与机器学习方法没有可见联系。题名确认用第一性原理研究 ZCrH3 的自旋极化、铁磁有序和热电性质，未给出磁性构型、计算参数或性质数值。因此不能判断其磁稳定性、自旋极化程度及热电性能强弱，更不能确认面向自旋电子学的实际优势。它目前只是材料选题线索，不能作为计算或性能基准。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>题录信息为：出版日期2027年1月15日，来源为《Computational Materials Science》第277卷，作者为Li Fang、Wahidullah Khan、M. Kashif Masood、Rania Charif、Shadiullah、Tahani A. Alrebdi和Javed Rehman。由于所给摘要仅为上述元数据，只能谨慎概述：该工作通过第一性原理方法考察ZCrH₃钙钛矿的自旋极化电子结构、铁磁有序与热电性质，并着眼于自旋电子学应用；具体方法、结果和结论需查阅原文。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与团队的磁性材料、自旋电子学、钙钛矿体系和第一性原理计算直接相关。其热电性质研究与团队的热输运方向存在一定联系，但题目未体现团队常用的自旋哈密顿量或先进自旋动力学方法。</p><p class="daily-relation-idea"><strong>启发：</strong>可借鉴将磁构型能量差与自旋分辨态密度并列报告，再统一核对带隙和输运参数，避免仅凭总能量或单一热电系数判断功能特性。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Publication date: 15 January 2027 Source: Computational Materials Science, Volume 277 Author(s): Li Fang, Wahidullah Khan, M. Kashif Masood, Rania Charif, Shadiullah, Tahani A. Alrebdi, Javed Rehman</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.sciencedirect.com/science/article/pii/S0927025626007676?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-1">页内定位</a></div></div>
+</div>
+</li>
+</ol></section><section class="daily-priority-group"><h3>🤖 AI × 物理 / 材料 / 化学</h3><p>机器学习与第一性原理、分子动力学、材料与化学问题的交叉研究。</p><ol class="daily-paper-list">
+<li class="daily-paper-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0927025626007329?dgcid=rss_sd_all" id="paper-2">
+<span class="daily-paper-number">02</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0927025626007329?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">多组分电化学稳定性：预测与解释并重</a><a class="daily-permalink-link" href="#paper-2" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0927025626007329?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">Prediction and latent space interpretation of multi-component electrochemical stability using graph neural networks</a><a class="daily-permalink-link" href="#paper-2" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-source">ScienceDirect，2026-12-26</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · AI×化学·材料</span><span aria-label="AI×科学交叉 7 / 10" class="daily-relevance is-cross" title="AI×科学交叉 7 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:70.0%"></i></span><strong>7</strong></span><span aria-label="方向匹配 6 / 10" class="daily-relevance is-me" title="方向匹配 6 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:60.0%"></i></span><strong>6</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>这篇与图神经网络性质预测方向直接相关，但缺少摘要细节。题名指向多组分电化学稳定性预测及潜空间解释，具体模型、训练集、材料体系和误差指标均未给出。因而无法判断精度、外推能力、解释可靠性或相对基准优势。目前只适合作为选题线索，不能视为可复用方法或定量基准。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>题录信息为：出版日期2027年1月15日，来源为《Computational Materials Science》第277卷，作者为S. Oturak和I. Dabo。由于所给摘要仅为上述元数据，只能谨慎概述：该工作围绕多组分体系电化学稳定性的图神经网络预测与潜空间解释展开，具体研究方法、结果和结论需查阅原文。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>契合图神经网络材料性质预测方法，但电化学稳定性并非其核心方向</p><p class="daily-relation-idea"><strong>启发：</strong>可借鉴预测与潜空间解释双输出，但须按材料体系划分留出集，并对潜空间近邻组成做独立稳定性重算。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Publication date: 15 January 2027 Source: Computational Materials Science, Volume 277 Author(s): S. Oturak, I. Dabo</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.sciencedirect.com/science/article/pii/S0927025626007329?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-2">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-12088435/latest" id="paper-3">
+<span class="daily-paper-number">03</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12088435/latest" rel="noopener noreferrer" target="_blank">CoMnLiSn：金属性且自旋极化强</a><a class="daily-permalink-link" href="#paper-3" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12088435/latest" rel="noopener noreferrer" target="_blank">Ab-initio study of the electronic, optical, and thermodynamic properties of the Heusler compound CoMnLiSn</a><a class="daily-permalink-link" href="#paper-3" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Laamri Kellouche、Toufik Sahabi。</span><span class="daily-byline-source">Preprints，2026-12-26</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · 磁性·自旋电子学</span><span aria-label="AI×科学交叉 6 / 10" class="daily-relevance is-cross" title="AI×科学交叉 6 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:60.0%"></i></span><strong>6</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>这篇与第一性原理磁性计算相关，与机器学习无直接联系。作者用 FP-LAPW、PBE 和自旋轨道耦合计算 CoMnLiSn。计算给出金属性、总磁矩 3.00 μB 和费米能级附近强自旋极化，光学与热力学数据不全。结论仅限单一化合物的 PBE 结果，适合作为筛选线索而非器件验证。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>本工作采用基于密度泛函理论（DFT）的从头算计算，研究四元化合物CoMnLiSn的结构、电子、磁性、光学和热力学性质；计算在包含局域轨道的全势线性化缀加平面波方法（FP-LAPW+lo）框架内进行，并使用WIEN2k代码实现。交换—关联势采用Perdew–Burke–Ernzerhof（PBE）广义梯度近似描述。结构优化采用三阶Birch–Murnaghan状态方程进行，得到平衡晶格常数11.4471 Å和压缩模量14.84 GPa。包括自旋轨道耦合在内的电子计算表明该化合物具有金属行为，总磁矩为3.00 μ_B。费米能级附近也观察到强自旋极化。光学性质基于复介电函数及由其导出的物理量进行分析，主要包括折射率、吸收系数、反射率和能量损失函数。最后，采用准简谐德拜模型研究0至300 K温度范围内的热力学性质。还考察了泊松比对德拜温度以及各种热力学量的影响。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与团队的磁性材料、第一性原理计算、自旋轨道耦合和自旋电子学方向相关，但研究路线属于常规性质预测，与团队核心的机器学习哈密顿量、复杂自旋相互作用和非绝热动力学重叠较少。Heusler 化合物本身也不是团队描述中最突出的材料体系。</p><p class="daily-relation-idea"><strong>启发：</strong>强自旋极化可作筛选线索，但不能替代自旋极化率和输运计算。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">In this work, we study the structural, electronic, magnetic, optical, and thermodynamic properties of the quaternary compound CoMnLiSn using *ab initio* calculations based on density functional theory (DFT), within the framework of the full-potential linearized augmented plane wave method with local orbitals (FP-LAPW+lo), as implemented in the WIEN2k code. The Perdew–Burke–Ernzerhof (PBE) generalized gradient approximation is used to describe the exchange-hspace0ptcorrelation potential. Structural optimization is performed using the third order Birch Murnaghan equation of state, yielding an equilibrium lattice parameter of 11.4471 Å and a compressibility modulus of 14.84 GPa. Electronic calculations, including spin-orbit coupling, reveal metallic behavior with a total magnetic moment of 3.00 μ_B. Strong spin polarization is also observed near the Fermi level. The optical properties are analyzed based on the complex dielectric function and the quantities derived from it, notably the refractive index, the absorption coefficient, the reflectivity, and the energy loss function. Finally, the thermodynamic properties are studied using the quasi-harmonic Debye model for temperatures ranging from 0 to 300 K. The influence of the Poisson’s ratio on the Debye temperature and on various thermodynamic quantities is also examined.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-12088435/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-3">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0927025626007639?dgcid=rss_sd_all" id="paper-4">
+<span class="daily-paper-number">04</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0927025626007639?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">Au 基合金势：贝叶斯优化辅助参数化，精度未知</a><a class="daily-permalink-link" href="#paper-4" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0927025626007639?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">Bayesian optimization-assisted 2NN-MEAM potentials for Au Fe, Au Ni, Au Cu, and Au Pd binary alloys</a><a class="daily-permalink-link" href="#paper-4" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-source">ScienceDirect，2026-12-26</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · AI×化学·材料</span><span aria-label="AI×科学交叉 6 / 10" class="daily-relevance is-cross" title="AI×科学交叉 6 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:60.0%"></i></span><strong>6</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>这篇与原子间势拟合相关，但属于经典势而非神经网络势。做法是用贝叶斯优化辅助构建 2NN-MEAM 势，摘要未给出参考数据、目标函数及能量或力误差。拟合对象仅为 AuFe、AuNi、AuCu、AuPd，精度和可迁移性均未证实。它可作经验势选参流程参考，并非已验证的通用高精度势。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>题录信息为：出版日期2027年1月15日，来源为《Computational Materials Science》第277卷，作者为Mario Muralles和Kwan W. Tan。由于所给摘要仅为上述元数据，只能谨慎概述：该工作涉及利用贝叶斯优化辅助开发Au–Fe、Au–Ni、Au–Cu和Au–Pd二元合金的2NN–MEAM势，具体构建方法、验证结果与结论需查阅原文。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>对应团队机器学习势与分子动力学方向，可借鉴势参数优化流程；但 2NN-MEAM 不同于其常用的图神经网络或等变势，也不直接对应铁电、缺陷或界面动力学重点。</p><p class="daily-relation-idea"><strong>启发：</strong>可借鉴分别报告拟合目标与独立动力学验证，并按成分—温度区间分解能量、力误差，而非只给总体误差。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Publication date: 15 January 2027 Source: Computational Materials Science, Volume 277 Author(s): Mario Muralles, Kwan W. Tan</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.sciencedirect.com/science/article/pii/S0927025626007639?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-4">页内定位</a></div></div>
+</div>
+</li>
+</ol></section><section class="daily-priority-group"><h3>🧲 其他物理 / 材料进展</h3><p>不含机器学习成分的凝聚态、铁电磁性与材料工作。</p><ol class="daily-paper-list">
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-12059545/latest" id="paper-5">
+<span class="daily-paper-number">05</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12059545/latest" rel="noopener noreferrer" target="_blank">非厄米描述：后选择漂移给出有限尺寸适用边界</a><a class="daily-permalink-link" href="#paper-5" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12059545/latest" rel="noopener noreferrer" target="_blank">When Does the Non-Hermitian Description Fail? A Finite-Size Reliability Map for Postselected Open Quantum Systems</a><a class="daily-permalink-link" href="#paper-5" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Haoyi Liu、Yun Li。</span><span class="daily-byline-source">Preprints，2026-12-26</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 量子信息·计算</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>这篇与团队方向关系较远，仅可借鉴有效哈密顿量适用边界的判定。作者用状态分辨迹距离量化后选择漂移，其首阶系数无需耗散模拟即可计算。粒子数守恒、等权重局域损耗和固定激发数初态下有精确漂移式及无拟合参数的交叉，并给出后选择成本与两个可测量量的切换判据。结果只针对所述开放量子模型，不能外推到自旋或铁电材料；适合作为非厄米后选择近似的使用边界判据。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>无点击非厄米哈密顿量是Lindblad方程的一种精确随机展开（unraveling），但仅凭这种展开并不能限定后选择态偏离无条件态的程度。我们在一个周期内、对初始状态取平均，用态分辨迹距离测量这种漂移，并证明其首项系数〔原文自变量及公式缺失〕由沿酉轨道的迹投影跳跃作用决定，因而无需进行任何耗散模拟即可计算。对于具有等权重局域损耗通道和固定激发初始态的粒子数守恒系统，漂移是精确的，〔原文公式缺失〕，因此该交叉既不包含拟合指数，也不包含拟合振幅：对于完全反转的格点，相应表达式为〔原文公式缺失〕。每周期的后选择代价为〔原文公式缺失〕，并可由此得到一个用两个可测量量表示的可证伪切换判据。同一图谱还标出了该描述不再适用的位置：对于单损耗驱动量子比特，〔主语公式缺失〕在〔原文公式缺失〕处成为亏损算符，而刘维尔算符则在〔原文公式缺失〕处出现相应行为〔原文公式缺失〕；二者均为解析结果，均经特征向量并合证实，并且二者超出可靠窗口的因子分别为〔原文公式缺失〕和〔原文公式缺失〕；一条守恒链的相应描述在任意耗散强度下均保持正规，因而不存在这样的点。上述论断适用于在指定窗口和系综上、采用固定归一化约定的马尔可夫Lindblad动力学。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与团队材料、磁性、铁电研究无直接交叉；可抽象借鉴有效模型误差判据化。</p><p class="daily-relation-idea"><strong>启发：</strong>可借鉴把近似误差、计算成本和可测切换条件合并为可证伪判据。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">The no-click non-Hermitian Hamiltonian is an exact unraveling of the Lindblad equation, but the unraveling alone does not bound how far the postselected state drifts from the unconditional one. We measure that drift over one period, averaged over initial states, by the state-resolved trace distance, and show that its leading coefficient in is fixed by the trace-projected jump action along the unitary orbit, hence computable without any dissipative simulation. For number-conserving systems with local loss channels of equal weight and a fixed-excitation initial state the drift is exact, , so the crossing carries neither a fitted exponent nor a fitted amplitude: for fully inverted sites, . The postselection cost per period is , and a falsifiable switch criterion follows in two measurable quantities. The same map locates where the description stops: for a single-loss driven qubit is defective at and the Liouvillian at , both analytic, both confirmed by eigenvector coalescence, and both a factor and above the reliability window; a conserving chain, normal at every dissipation strength, has no such point. The statements apply to Markovian Lindblad dynamics over a stated window and ensemble, with a fixed normalization convention.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-12059545/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-5">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-12166678/latest" id="paper-6">
+<span class="daily-paper-number">06</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12166678/latest" rel="noopener noreferrer" target="_blank">磁静自旋波：应变脉冲实现86%强度非互易</a><a class="daily-permalink-link" href="#paper-6" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12166678/latest" rel="noopener noreferrer" target="_blank">Nonreciprocal Cherenkov emission of magnetostatic waves by a strain pulse</a><a class="daily-permalink-link" href="#paper-6" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Valeria A. Kovaleva、Iaroslav A. Filatov、Petr I. Gerevenkov、Mikhail I. Panin、Alexander S. Pakhomov、Alexander I. Chernov 等 7 人。</span><span class="daily-byline-source">Preprints，2026-12-26</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 磁性·自旋电子学</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>这篇与团队自旋-晶格耦合、自旋动力学直接相关。核心洞见是色散互易不排除发射强度非互易：金涂层石榴石薄膜中，激光应变脉冲激发背向体磁静自旋波，反向传播脉冲对应发射的强度非互易性达86%，并受磁场极性调控。机制归因涉及手性但摘要截断。该数值仅限此体系和强度口径，不能推广为色散非互易；更适合作为磁弹耦合实验基准。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>基于自旋波的信息处理正通过混合系统中自旋波与其他激发之间的相干相互作用而不断发展。在准单色极限下，磁振子–声子耦合产生磁弹波；而相速度匹配的宽带应变脉冲则会发射自旋波，即磁振子切伦科夫效应。许多磁振子器件需要非互易性，但非互易性尚未在磁振子切伦科夫发射中得到演示。我们在此证明，镀金石榴石薄膜中横向传播的激光诱导应变脉冲会发射后向体静磁自旋波，而这些波的频散关系是互易的。然而，由反向传播应变脉冲所发射波之间的强度非互易性达到86%，且这种不对称性由磁场极性控制。这种非互易性的产生是因为，只有对于应变脉冲传播方向与磁场极性的特定组合，磁弹转矩的手性才与自旋波进动的手性相匹配。这些结果确立了磁振子切伦科夫发射作为实现静磁波非互易激发和长距离输运的一种机制。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>直接关联自旋-晶格耦合、磁振子-声子作用及自旋动力学；不涉及团队机器学习势或铁电主线。</p><p class="daily-relation-idea"><strong>启发：</strong>模拟中可区分色散互易与强度非互易，分别检验传播动力学和脉冲激发过程。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Spin-wave-based information processing advances through the coherent interaction of spin waves with other excitations in hybrid systems. In the quasi-monochromatic limit, magnon-phonon coupling yields magnetoelastic waves, whereas a phase-velocity-matched broadband strain pulse emits spin waves (magnon-Cherenkov effect). Many magnonic devices require nonreciprocity, but it has not been demonstrated for magnon-Cherenkov emission. Here we show that laterally propagating laser-induced strain pulses in a gold-coated garnet film emit backward volume magnetostatic spin waves, whose dispersion is reciprocal. Nevertheless, the intensity nonreciprocity of waves emitted by counter-propagating strain pulses reaches 86%, and the magnetic field polarity controls this asymmetry. This nonreciprocity arises because the chirality of the magnetoelastic torque matches the precession chirality of the spin waves only for specific combinations of strain-pulse propagation direction and field polarity. These results establish magnon-Cherenkov emission as a mechanism for nonreciprocal excitation and long-distance transport of magnetostatic waves.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-12166678/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-6">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-12104217/latest" id="paper-7">
+<span class="daily-paper-number">07</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12104217/latest" rel="noopener noreferrer" target="_blank">掺 Tb BiFeO3：正交相增多、带隙收窄</a><a class="daily-permalink-link" href="#paper-7" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12104217/latest" rel="noopener noreferrer" target="_blank">Rare-Earth (Tb) Doping Driven Structural, Magnetic, Optical, and Photocatalytic Modulation in BiFeO 3</a><a class="daily-permalink-link" href="#paper-7" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Sheetal Sharma、Manoj Kumar、Sunil Chauhan、Himanshu Pandey、Anurag Gaur。</span><span class="daily-byline-source">Preprints，2026-12-26</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 磁性·自旋电子学</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>这篇与 BiFeO3 掺杂的多铁研究直接相关，但偏实验。作者以溶胶—凝胶法合成，并用 XRD、拉曼和 XPS 追踪结构与氧缺陷变化。x=0.15 时正交相占 83.1%，带隙由 2.46 降至 1.85 eV；磁性和光催化数值未给出。不能据此推断铁电或磁电增强，宜作掺杂结构与光学性质参考。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>采用基于酒石酸的溶胶–凝胶方法合成了Tb取代的铁酸铋样品（Bi₁₋ₓTbₓFeO₃；x = 0.0、0.05、0.08、0.10、0.12和0.15），以研究Tb取代对其结构、显微结构、磁性、光学和光催化性质的影响。X射线衍射结合Rietveld精修揭示了一种随成分变化的结构演化，即由三方（R3c）相向正交（Pnma）相转变，其中x = 0.15样品的正交相分数达到83.1%。拉曼光谱和X射线光电子能谱进一步揭示了晶格动力学、化学态以及氧相关缺陷贡献随Tb浓度增加而发生的变化。光学带隙由BFO的2.46 eV逐步减小至BTFO-15的1.85 eV，表明光学响应得到了有效的成分调控。室温磁性测量显示，存在一种随成分变化的弱铁磁响应，并与结构畸变和相演化相关。在光催化测试中，亚甲基蓝的降解效率由BFO的43.7%提高至BTFO-15的77.3%，并在石墨烯改性的BTFO-15（BTFO-15-G）中达到87%。这些结果确立了Tb取代和石墨烯改性作为调控BiFeO₃基纳米材料多功能性质的有前景途径，可用于光催化和光电子学应用。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>直接对应团队 BiFeO3 铁电/多铁与掺杂调控兴趣，结构相变、氧缺陷和极化—磁性耦合可作第一性原理对照；本工作为实验且不含 ML。</p><p class="daily-relation-idea"><strong>启发：</strong>可借鉴沿同一组成序列联测相分数、XPS 缺陷证据与带隙，再补做 x=0.15 附近的极化、磁滞及光催化对照，检验相变关联。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Terbium-substituted bismuth ferrite (Bi1−xTbₓFeO₃; x = 0.0, 0.05, 0.08, 0.10, 0.12, and 0.15) samples were synthesized using a tartaric acid-based sol–gel method to investigate the influence of Tb substitution on their structural, microstructural, magnetic, optical, and photocatalytic properties. X-ray diffraction combined with Rietveld refinement revealed a composition-dependent structural evolution from the rhombohedral (R3c) phase toward the orthorhombic (Pnma) phase, with the orthorhombic phase fraction reaching 83.1% in the x = 0.15 sample. Raman spectroscopy and X-ray photoelectron spectroscopy further revealed changes in lattice dynamics, chemical states, and the contributions of oxygen-related defects with increasing Tb concentration. The optical band gap decreased progressively from 2.46 eV for BFO to 1.85 eV for BTFO-15, demonstrating effective compositional tuning of the optical response. Room-temperature magnetic measurements indicated a composition-dependent weak-ferromagnetic response associated with structural distortion and phase evolution. In photocatalytic tests, the methylene blue degradation efficiency increased from 43.7% for BFO to 77.3% for BTFO-15 and 87% for graphene-modified BTFO-15 (BTFO-15-G). These findings establish Tb substitution and graphene modification as promising approaches for tailoring the multifunctional properties of BiFeO₃-based nanomaterials for photocatalytic and optoelectronic applications.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-12104217/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-7">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79759?af=R" id="paper-8">
+<span class="daily-paper-number">08</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79759?af=R" rel="noopener noreferrer" target="_blank">手性钙钛矿：维度工程方向明确，增强幅度未知</a><a class="daily-permalink-link" href="#paper-8" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79759?af=R" rel="noopener noreferrer" target="_blank">Dimensional Engineering of Chiral Perovskites for Enhanced Chiroptical Properties in Spin Light‐Emitting Diodes</a><a class="daily-permalink-link" href="#paper-8" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Jongmin Han、Yong‐Jun Choi、Seong Hyeon Kweon、Jongbeom Kim、Jungho Han、Min Hyeong Lee 等 13 人。</span><span class="daily-byline-source">Wiley，2026-12-26</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>这篇与钙钛矿自旋器件有主题交集，但与团队的计算模拟主线关系较远。题名指向用维度工程增强手性钙钛矿的手性光学响应，面向自旋发光二极管；具体材料和调控方式未给出。未提供手性光学或发光效率数值及对照结果，无法判断增强幅度与机制。目前只能作为实验选题线索，不能作为材料设计依据或性能基准。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>根据标题，该研究围绕通过维度工程调控手性钙钛矿、进而增强自旋发光二极管中的手性光学性能展开。题录信息显示其刊于《Advanced Functional Materials》第36卷第102期，日期为2026年12月21日；由于未提供原始摘要，具体研究方法、材料组成、性能指标与机制结论均不能由现有信息确定，需查阅原文。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>材料体系与团队的钙钛矿及光电材料研究相关，自旋发光应用也与团队的自旋相关材料方向存在一定交集。不过，团队更侧重钙钛矿载流子复合、激发态动力学和缺陷物理，手性光学与自旋发光器件并非其明确核心。</p><p class="daily-relation-idea"><strong>启发：</strong>若追踪圆偏振自旋发光，可进一步核查手性光学指标与器件对照。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, Volume 36, Issue 102, 21 December 2026.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79759?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-8">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.76185?af=R" id="paper-9">
+<span class="daily-paper-number">09</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.76185?af=R" rel="noopener noreferrer" target="_blank">共价网络聚合物：表面钝化兼顾稳定与自适应</a><a class="daily-permalink-link" href="#paper-9" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.76185?af=R" rel="noopener noreferrer" target="_blank">Selective Surface Passivation Enables Stable Yet Adaptive Covalent Network Polymers</a><a class="daily-permalink-link" href="#paper-9" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Zepeng Lei、Yunfeng Zhou、Zihao Yue、Shaofeng Huang、Hongxuan Chen、Lacey J. Wayment 等 8 人。</span><span class="daily-byline-source">Wiley: Advanced Materials: Table of Contents，2026-12-26</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>这篇与团队缺陷和界面钝化仅有弱概念相关，对象是共价网络聚合物。标题主张用选择性表面钝化兼顾稳定与自适应，但摘要只有早期在线出版信息，未给出聚合物化学、钝化剂、处理位置或自适应机制。也无稳定性保持率、循环或力学性能数据，无法判断两种性能如何兼容。它只适合作为待补全文的文献线索，不能提供可复用方法或参数。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>根据标题，该研究围绕通过选择性表面钝化，使共价网络聚合物在保持或提高稳定性的同时具备自适应能力展开。题录信息显示其为《Advanced Materials》的EarlyView提前在线发表内容，但未提供原始摘要；因此，表面钝化位点与选择性的实现方式、网络结构设计、自适应机制、实验条件及性能比较均无法由现有信息确认，需查阅原文。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>仅在界面钝化与稳定性兼顾上有概念呼应；与团队无机缺陷、磁性或铁电计算无直接关系。</p><p class="daily-relation-idea"><strong>启发：</strong>目前仅可借鉴“选择性”处理思路；材料参数与工艺均不可迁移。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Materials, EarlyView.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.76185?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-9">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79635?af=R" id="paper-10">
+<span class="daily-paper-number">10</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79635?af=R" rel="noopener noreferrer" target="_blank">超表面逆向设计：界面效应纳入多维电磁波调控</a><a class="daily-permalink-link" href="#paper-10" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79635?af=R" rel="noopener noreferrer" target="_blank">Inverse Design of Strongly Coupled Metasurfaces With Interface Effects for Multidimensional Electromagnetic Wave Control</a><a class="daily-permalink-link" href="#paper-10" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Hao Li、Jia Nan Zhang、Ming Rui Su、Jian Wei You、Qiang Cheng。</span><span class="daily-byline-source">Wiley，2026-12-26</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 磁性·自旋电子学</span><span aria-label="AI×科学交叉 0 / 10" class="daily-relevance is-cross" title="AI×科学交叉 0 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:0.0%"></i></span><strong>0</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>这篇与团队主线无直接关系，仅有逆设计概念的宽泛呼应。标题表明作者在强耦合超表面设计中纳入界面效应，用于多维电磁波调控。但摘要只有卷期信息，未说明材料结构、界面模型及采用优化还是机器学习算法，也无效率、带宽或实验数据。因此不能把“逆向设计”默认为神经网络方法，也无法评价性能；目前只适合作待补全文的线索。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>根据标题，该工作研究在考虑界面效应的情况下，对强耦合超表面进行逆向设计，以实现对电磁波的多维调控。题录信息显示其刊于《Advanced Functional Materials》第36卷第102期，日期为2026年12月21日；由于未提供原始摘要，具体的物理模型、设计算法、器件构型、实验验证和性能数值均无法确认，需查阅原文。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与团队的光物质相互作用、界面光学响应、等离激元及光学吸收调控仅有潜在的概念交叉。其逆向电磁设计和宏观波调控目标，与团队铁电、磁性、缺陷和载流子动力学等核心方向重叠较少。</p><p class="daily-relation-idea"><strong>启发：</strong>可借鉴将界面效应显式写入设计问题的思路；具体模型须待全文。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Advanced Functional Materials, Volume 36, Issue 102, 21 December 2026.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79635?af=R" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-10">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-11968672/latest" id="paper-11">
+<span class="daily-paper-number">11</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11968672/latest" rel="noopener noreferrer" target="_blank">猪流感：母猪乳腺传播假说仍缺结果证据</a><a class="daily-permalink-link" href="#paper-11" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-11968672/latest" rel="noopener noreferrer" target="_blank">Assessing the porcine mammary gland as a potential site for swine influenza A virus infection</a><a class="daily-permalink-link" href="#paper-11" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Charlotte Kristensen、Kasper Pedersen、María Ríos Carrasco、Philipp Peter Petric、Chrysillis Hellemann Polhaus、Denis Koylyu 等 13 人。</span><span class="daily-byline-source">Preprints，2026-12-26</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 0 / 10" class="daily-relevance is-cross" title="AI×科学交叉 0 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:0.0%"></i></span><strong>0</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>这篇与团队材料计算方向无直接关系，属兽医病毒学。核心问题是母猪乳腺是否具备流感病毒复制所需的受体糖链和蛋白酶，从而支持病毒复制及乳汁哺乳传播。摘要只给出研究目标，方法在福尔马林固定和石蜡处截断，未报告受体、蛋白酶或病毒检测结果。因此不能判断母猪乳腺是否易感或仔猪感染风险；它仅适合作背景线索，不是数据或方法基准。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>在美国奶牛发生高致病性禽流感（HPAI）H5N1病毒疫情期间，由于牛乳腺受到感染，病毒在乳汁中被检测到且滴度极高。甲型流感病毒（IAV）成功复制需要若干条件，包括充分展示IAV宿主受体（末端为唾液酸与半乳糖相连接的聚糖），以及能够切割血凝素（HA）、从而使膜融合和病毒进入得以发生的特定宿主蛋白酶。鉴于猪甲型流感病毒（swIAV）在猪群中高度流行，母猪乳房是否可能成为swIAV的复制部位，以及母猪乳是否可能构成母猪向仔猪经乳传播的途径，目前仍不清楚。本研究旨在评估猪乳腺中是否存在支持IAV复制的因素，并调查母猪乳中是否存在swIAV。研究从丹麦一家屠宰场收集了泌乳母猪经福尔马林固定、石蜡包埋（FFPE）的乳腺组织，用于原位分析。通过凝集素组织化学检测发现，泌乳母猪的猪乳腺上皮细胞表面存在IAV受体展示。使用以糖蛋白HA和神经氨酸酶（NA）进行假型包装的、基于HIV Gag的荧光病毒样颗粒（VLP），以及代表不同IAV毒株的重组三聚体HA，观察到IAV不同亚型（H1和H5）之间、亚型内部以及不同个体之间存在不同的原位附着模式。通过定量PCR鉴定出若干对IAV复制重要的宿主蛋白酶转录本，但相应蛋白质的含量可能低于靶向蛋白质组学的检测限。采用微量中和试验，在IAV抗体阳性的母猪乳中检测到针对一种地方性流行swIAV H1N2毒株的中和作用，滴度为1:320；相比之下，牛奶未表现出中和作用，滴度低于1:40。最后，我们采用逆转录定量PCR，检测了四个丹麦母猪群中母猪奶样的IAV RNA，这些猪群近期在仔猪中检出过swIAV。在来自仔猪IAV阳性母猪的85份奶样中，有1份IAV RNA检测呈阳性，在16倍稀释条件下循环阈值（Ct）较高，但该样品无法培养成功，提示其为环境污染。总之，这些结果表明，母猪乳腺具备实现swIAV成功感染的若干条件，包括受体展示、病毒附着以及关键宿主蛋白酶基因的表达。所观察到的IAV抗体阳性母猪乳对H1N2的中和活性，可能解释了为何在swIAV阳性猪群的母猪乳中很少检测到IAV RNA。仍需在血清阴性的后备母猪或母猪中开展进一步研究，以确定猪乳腺内能否发生有效的swIAV复制，从而拓展目前对猪体内swIAV组织嗜性的认识，并加深我们对IAV在哺乳动物中组织嗜性决定因素的理解。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与团队铁电、磁性、半导体缺陷和机器学习方法均无直接关系。</p><p class="daily-relation-idea"><strong>启发：</strong>无材料模拟层面的直接可借鉴点；写作上可借鉴先列出机制必需条件再逐项检验。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">During an outbreak of high pathogenicity avian influenza virus (HPAI) H5N1 in US dairy cattle, the virus was detected in extremely high titers in milk, due to infection of the bovine mammary glands. Several factors are needed for successful IAV replication, including sufficient display of IAV host receptors (glycans with sialic acids linked to galactose at the terminal ends) and specific host proteases that cleave hemagglutinin (HA) enabling membrane fusion and viral entry. Given the high prevalence of swine IAV (swIAV) in pig herds, it remains unclear whether the sow udder is a potential replication site for swIAV and if sow milk could be a lactogenic route of sow-to-piglet transmission. The aim of the study was to assess the presence of the factors supporting IAV replication in the porcine mammary glands and to investigate the presence of swIAV in sow milk. Formalin-fixed and paraffin-embedded (FFPE) porcine mammary gland tissues from lactating sows were collected from a Danish slaughterhouse and used for in situ analyses. Display of IAV receptors was detected on the surface of the porcine mammary gland epithelial cells from lactating sows by lectin histochemistry. Different in situ attachment patterns between and within subtypes of IAV (H1 and H5) and as well as between individuals were observed using fluorescent HIV Gag-based virus-like particles (VLPs) pseudotyped with the glycoproteins HA and neuraminidase (NA) as well as recombinant trimeric HAs representing different IAV strains. Several transcripts of host proteases important for IAV replication were identified by qPCR, although the corresponding proteins might have been below the detection limit of targeted proteomics. Using a microneutralization assay, neutralizing effects (titer 1:320) against an enzootic swIAV H1N2 strain was detected in IAV-antibody-positive sow milk, contrasted by lack of neutralizing effects (titer &lt; 1:40) in cow milk. Lastly, we examined the presence of IAV RNA in milk from sows of four Danish sow herds with recent detection of swIAV in piglets using reverse-transcriptase qPCR. Of 85 milk samples from sows with IAV-positive piglets, one tested positive (high cycle-threshold (Ct) in 16-fold dilution) for IAV RNA, but it could not be cultivated, suggesting environmental contamination. In conclusion, these results suggest that the sow mammary gland possesses several requirements for successful swIAV infection, including receptor display, viral attachment and expression of key host protease genes. The observed neutralizing activity of IAV antibody-positive sow milk against H1N2 may explain the sparse detection of IAV RNA in sow milk from swIAV-positive herds. Further studies in seronegative gilts/sows are essential to determine whether productive swIAV replication can occur in the porcine mammary gland, thereby extending current knowledge of swIAV tissue tropism in pigs and contributing to our understanding of the determinants of IAV tissue tropism in mammals.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-11968672/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-11">页内定位</a></div></div>
+</div>
+</li>
+</ol></section>
+</section>
+<nav aria-label="日报日期导航" class="daily-nav daily-nav-bottom"><a class="daily-nav-link daily-nav-prev" href="2026-12-25.html">← 前一天 · 2026-12-25</a><a class="daily-nav-home" href="../index.html#daily">📅 日报索引</a><span class="daily-nav-link daily-nav-disabled">后一天 →</span></nav>
+<div class="daily-page-nav" id="daily-enhancement-bottom-nav"><a class="daily-page-nav-link" href="2026-12-25.html">前一天 · 2026-12-25</a><span class="daily-page-nav-link daily-page-nav-disabled">后一天 · 暂无</span><a class="daily-page-nav-link" href="2026-12-26.html">最新一期 · 2026-12-26</a><a class="daily-page-nav-link" href="index.html">日报归档</a><a class="daily-page-nav-link" href="2026-12-26.xml">当日RSS</a><a class="daily-page-nav-link" href="../feed.xml">站点RSS</a><a class="daily-page-nav-link" href="../index.html">主页</a><a class="daily-page-nav-link" href="#summary">今日摘要</a><a class="daily-page-nav-link" href="#papers">今日文献</a></div><div class="daily-footer">
+          本页由文献追踪系统自动生成，仅保留 AI × 物理 / 化学 / 材料主线相关文献，并按专题重新整理，方便快速筛选与深度阅读。
+        </div>
+</article>
+<aside class="daily-toc">
+<div class="daily-toc-card">
+<div class="daily-toc-title">目录</div>
+<a href="#summary"><span>今日摘要</span><span>01</span></a>
+<a href="#core-focus"><span>🎯 核心关注</span><span>4</span></a>
+<a href="#focus-interest"><span>🎯 与你相关</span><span>5</span></a>
+<a href="#papers"><span>今日文献</span><span>📚</span></a>
+<div class="daily-sidebar-block">
+<div class="daily-sidebar-title">专题分布</div>
+<div class="daily-sidebar-stats"><div class="daily-sidebar-fact"><span>文献总数</span><strong>11</strong></div><div class="daily-sidebar-fact"><span>含图深析</span><strong>0</strong></div><div class="daily-sidebar-fact"><span>期刊数</span><strong>4</strong></div></div>
+</div>
+<div class="daily-sidebar-block" id="daily-enhancement-outline"><div class="daily-sidebar-title">单页目录</div><div class="daily-outline-scroll"><div class="daily-outline-group"><a class="daily-outline-group-title" href="#papers">今日文献</a><div class="daily-outline-list"><a class="daily-outline-link" href="#paper-1">ZCrH3 钙钛矿：研究框架明确，性能数值缺失<span class="daily-outline-meta">01</span></a><a class="daily-outline-link" href="#paper-2">多组分电化学稳定性：预测与解释并重<span class="daily-outline-meta">02</span></a><a class="daily-outline-link" href="#paper-3">CoMnLiSn：金属性且自旋极化强<span class="daily-outline-meta">03</span></a><a class="daily-outline-link" href="#paper-4">Au 基合金势：贝叶斯优化辅助参数化，精度未知<span class="daily-outline-meta">04</span></a><a class="daily-outline-link" href="#paper-5">非厄米描述：后选择漂移给出有限尺寸适用边界<span class="daily-outline-meta">05</span></a><a class="daily-outline-link" href="#paper-6">磁静自旋波：应变脉冲实现86%强度非互易<span class="daily-outline-meta">06</span></a><a class="daily-outline-link" href="#paper-7">掺 Tb BiFeO3：正交相增多、带隙收窄<span class="daily-outline-meta">07</span></a><a class="daily-outline-link" href="#paper-8">手性钙钛矿：维度工程方向明确，增强幅度未知<span class="daily-outline-meta">08</span></a><a class="daily-outline-link" href="#paper-9">共价网络聚合物：表面钝化兼顾稳定与自适应<span class="daily-outline-meta">09</span></a><a class="daily-outline-link" href="#paper-10">超表面逆向设计：界面效应纳入多维电磁波调控<span class="daily-outline-meta">10</span></a><a class="daily-outline-link" href="#paper-11">猪流感：母猪乳腺传播假说仍缺结果证据<span class="daily-outline-meta">11</span></a></div></div></div></div><div class="daily-sidebar-block" id="daily-enhancement-sidebar-nav"><div class="daily-sidebar-title">日期跳转</div><div class="daily-page-nav" id="daily-sidebar-nav-inner"><a class="daily-page-nav-link" href="2026-12-25.html">前一天 · 2026-12-25</a><span class="daily-page-nav-link daily-page-nav-disabled">后一天 · 暂无</span><a class="daily-page-nav-link" href="2026-12-26.html">最新一期 · 2026-12-26</a><a class="daily-page-nav-link" href="index.html">日报归档</a><a class="daily-page-nav-link" href="2026-12-26.xml">当日RSS</a><a class="daily-page-nav-link" href="../feed.xml">站点RSS</a><a class="daily-page-nav-link" href="../index.html">主页</a><a class="daily-page-nav-link" href="#summary">今日摘要</a><a class="daily-page-nav-link" href="#papers">今日文献</a></div></div><div class="daily-sidebar-block">
+<div class="daily-sidebar-title">阅读建议</div>
+<ul class="insight-note-list">
+<li class="insight-note-item">含「📊 含图深析」徽标的条目可点开看信息图、中文要素与深度分析。</li>
+<li class="insight-note-item">明显偏离主线的医学、教育等内容已自动剔除。</li>
+<li class="insight-note-item">若需回看历史日报，可从日报索引页按日期倒序进入。</li>
+</ul>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<script>
+    const THEME_KEY = 'literature_theme';
+
+    function initTheme() {
+      const theme = localStorage.getItem(THEME_KEY) || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      updateThemeButton();
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
+      localStorage.setItem(THEME_KEY, next);
+      document.documentElement.setAttribute('data-theme', next);
+      updateThemeButton();
+    }
+
+    function updateThemeButton() {
+      const btn = document.getElementById('themeToggle');
+      const theme = document.documentElement.getAttribute('data-theme') || 'light';
+      if (btn) btn.textContent = theme === 'light' ? '🌙' : '☀️';
+    }
+
+    initTheme();
+  </script>
+</body>
+</html>
