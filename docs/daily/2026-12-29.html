@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>2026-12-29 文献日报 - 文献追踪系统</title>
+<link href="../style.css" rel="stylesheet"/>
+<link href="../bookmarks.css" rel="stylesheet"/>
+<script defer="" src="../exports.js"></script>
+<script defer="" src="../bookmarks.js"></script>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="文献追踪" name="apple-mobile-web-app-title"/>
+<meta content="#f59e0b" name="theme-color"/>
+<link href="2026-12-29.xml" rel="alternate" title="2026-12-29 日报 RSS" type="application/rss+xml"/>
+<link href="../daily-common.css" rel="stylesheet"/>
+<style id="daily-enhancement-style">
+#daily-enhancement-top-nav, #daily-enhancement-bottom-nav {
+    margin-top: 18px;
+}
+
+.daily-page-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.daily-page-nav-link,
+.daily-page-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: rgba(255,255,255,0.92);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: all var(--transition-fast);
+}
+
+.daily-page-nav-link:hover,
+.daily-page-nav-pill:hover {
+    color: var(--accent-primary);
+    border-color: rgba(99,102,241,0.35);
+    background: rgba(99,102,241,0.08);
+}
+
+.daily-page-nav-disabled {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.daily-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.daily-title-link:hover {
+    color: var(--accent-primary);
+}
+
+.daily-permalink-link {
+    margin-left: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.daily-permalink-link:hover {
+    color: var(--accent-primary);
+}
+
+.daily-inline-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.daily-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--accent-primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.daily-inline-link:hover {
+    color: var(--accent-hover);
+}
+
+.daily-toc-card {
+    max-height: min(74vh, calc(100vh - 40px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable both-edges;
+    padding-right: 12px;
+}
+
+.daily-toc-card::-webkit-scrollbar {
+    width: 10px;
+}
+
+.daily-toc-card::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.28);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.daily-toc-card::-webkit-scrollbar-track {
+    background: rgba(148, 163, 184, 0.10);
+    border-radius: 999px;
+}
+
+.daily-outline-scroll {
+    max-height: min(40vh, calc(100vh - 320px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable both-edges;
+    padding-right: 6px;
+}
+
+.daily-outline-scroll::-webkit-scrollbar {
+    width: 10px;
+}
+
+.daily-outline-scroll::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.28);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.daily-outline-scroll::-webkit-scrollbar-track {
+    background: rgba(148, 163, 184, 0.10);
+    border-radius: 999px;
+}
+
+.daily-outline-group + .daily-outline-group {
+    margin-top: 14px;
+}
+
+.daily-outline-group-title {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.daily-outline-group-title:hover {
+    color: var(--accent-primary);
+}
+
+.daily-outline-list {
+    display: grid;
+    gap: 6px;
+}
+
+.daily-outline-link {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 12px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(148,163,184,0.18);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.daily-outline-link:hover {
+    color: var(--accent-primary);
+    background: rgba(99,102,241,0.08);
+}
+
+.daily-outline-link-highlight {
+    border-color: rgba(99,102,241,0.24);
+}
+
+.daily-outline-meta {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.daily-topic-anchor {
+    margin-left: 8px;
+}
+
+@media (max-width: 980px) {
+    .daily-toc-card {
+        max-height: none;
+    }
+    .daily-outline-scroll {
+        max-height: none;
+    }
+}
+</style></head>
+<body>
+<div class="daily-shell">
+<div class="daily-topbar">
+<div class="daily-topbar-left">
+<a class="back-link" href="../index.html">← 返回主页</a>
+<span class="daily-mini-chip">AI × Science Daily</span>
+</div>
+<div class="daily-topbar-right">
+<a class="daily-mini-chip" href="2026-12-29.xml">📡 当日 RSS</a>
+<a class="daily-mini-chip" href="../feed.xml">📰 全站 RSS</a>
+<span class="daily-mini-chip">2026-12-29</span>
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="切换主题">🌙</button>
+</div>
+</div>
+<nav aria-label="日报日期导航" class="daily-nav daily-nav-top"><a class="daily-nav-link daily-nav-prev" href="2026-12-28.html">← 前一天 · 2026-12-28</a><a class="daily-nav-home" href="../index.html#daily">📅 日报索引</a><span class="daily-nav-link daily-nav-disabled">后一天 →</span></nav>
+<nav aria-label="移动目录" class="daily-toc-sticky">
+<a href="#summary">摘要</a>
+<a href="#core-focus">核心关注</a>
+<a href="#focus-interest">与你相关</a>
+<a href="#papers">今日文献</a>
+</nav>
+<div class="daily-layout">
+<article class="daily-article">
+<div class="daily-hero">
+<div class="daily-kicker">AI 文献日报</div>
+<h1 class="daily-title">AI × Science 文献日报 2026/12/29</h1>
+<p class="daily-subtitle">聚焦 AI × 物理 / 化学 / 材料交叉方向，按交叉强度与方向匹配度排序。</p>
+<div class="daily-stats">
+<div class="daily-stat">
+<div class="daily-stat-label">日报精选</div>
+<div class="daily-stat-value">32</div>
+</div>
+<div class="daily-stat">
+<div class="daily-stat-label">AI × 科学交叉</div>
+<div class="daily-stat-value">20</div>
+</div>
+<div class="daily-stat">
+<div class="daily-stat-label">主线候选</div>
+<div class="daily-stat-value">213</div>
+</div>
+<div class="daily-stat">
+<div class="daily-stat-label">arXiv / 期刊</div>
+<div class="daily-stat-value">32<small> / 0</small></div>
+</div>
+</div>
+<p class="daily-filter-note">原始候选 215 篇 → 剔除偏题 2 篇 → 主线 213 篇 → 精选 32 篇。</p>
+<details aria-label="今日概览" class="daily-viz"><summary>📊 今日分布图（主题 / 来源 / 分层）</summary><div class="daily-viz-grid"><svg aria-label="主题分布" class="daily-viz-svg" role="img" style="max-width:100%;height:auto" viewbox="0 0 360 210"><title>主题分布</title><text class="vt" x="8" y="20">主题分布</text><text class="vl" x="8" y="50">AI×物理</text><rect class="vb" height="18" rx="5" width="190.0" x="142" y="36"></rect><text class="vn" x="338" y="50">11</text><text class="vl" x="8" y="78">AI×化学·材料</text><rect class="vb" height="18" rx="5" width="172.7" x="142" y="64"></rect><text class="vn" x="320.7" y="78">10</text><text class="vl" x="8" y="106">其他</text><rect class="vb" height="18" rx="5" width="138.2" x="142" y="92"></rect><text class="vn" x="286.2" y="106">8</text><text class="vl" x="8" y="134">其他凝聚态</text><rect class="vb" height="18" rx="5" width="17.3" x="142" y="120"></rect><text class="vn" x="165.3" y="134">1</text><text class="vl" x="8" y="162">拓扑·电子结构</text><rect class="vb" height="18" rx="5" width="17.3" x="142" y="148"></rect><text class="vn" x="165.3" y="162">1</text><text class="vl" x="8" y="190">磁性·自旋电子学</text><rect class="vb" height="18" rx="5" width="17.3" x="142" y="176"></rect><text class="vn" x="165.3" y="190">1</text></svg><svg aria-label="来源构成" class="daily-viz-svg" role="img" style="max-width:100%;height:auto" viewbox="0 0 360 70"><title>来源构成</title><text class="vt" x="8" y="20">来源构成</text><text class="vl" x="8" y="50">arXiv</text><rect class="vb" height="18" rx="5" width="190.0" x="142" y="36"></rect><text class="vn" x="338" y="50">32</text></svg><svg aria-label="方向分层" class="daily-viz-svg" role="img" style="max-width:100%;height:auto" viewbox="0 0 360 126"><title>方向分层</title><text class="vt" x="8" y="20">方向分层</text><text class="vl" x="8" y="50">神经网络势·电子结构</text><rect class="vb" height="18" rx="5" width="81.4" x="142" y="36"></rect><text class="vn" x="229.4" y="50">6</text><text class="vl" x="8" y="78">AI × 物理/材料/化学</text><rect class="vb" height="18" rx="5" width="190.0" x="142" y="64"></rect><text class="vn" x="338" y="78">14</text><text class="vl" x="8" y="106">其他物理/材料</text><rect class="vb" height="18" rx="5" width="162.9" x="142" y="92"></rect><text class="vn" x="310.9" y="106">12</text></svg></div></details>
+<div class="daily-page-nav" id="daily-enhancement-top-nav"><a class="daily-page-nav-link" href="2026-12-28.html">前一天 · 2026-12-28</a><span class="daily-page-nav-link daily-page-nav-disabled">后一天 · 暂无</span><a class="daily-page-nav-link" href="2026-12-29.html">最新一期 · 2026-12-29</a><a class="daily-page-nav-link" href="index.html">日报归档</a><a class="daily-page-nav-link" href="2026-12-29.xml">当日RSS</a><a class="daily-page-nav-link" href="../feed.xml">站点RSS</a><a class="daily-page-nav-link" href="../index.html">主页</a><a class="daily-page-nav-link" href="#summary">今日摘要</a><a class="daily-page-nav-link" href="#papers">今日文献</a></div></div>
+<section class="daily-section" id="summary">
+<div class="daily-section-head">
+<span class="daily-section-index">01</span>
+<h2 class="daily-section-title">今日摘要</h2>
+</div>
+<div class="daily-summary-card">
+<p><strong>总览：</strong>今日精选 32 篇：神经网络势 · 电子结构（重点） 6 篇、AI × 物理 / 材料 / 化学 14 篇、其他物理 / 材料进展 12 篇。（AI 摘要服务今日不可用，以下条目的中文标题与摘要可能为机器翻译。）</p>
+<p><strong>与我们研究方向的总体关系：</strong>本日文献与团队研究的交集主要集中在等变神经网络与对称性保持表示、分子动力学与有限温度轨迹、密度泛函理论和电子结构计算、热力学自由能、相稳定与有限温度建模，并落到磁性、自旋以及自旋—晶格耦合、晶体结构、功能材料和结构—性质关系、声子、有限温度和输运性质、缺陷、畴壁、成核和开关动力学。对现有工作最直接的价值是提供可复用的表示、采样或验证流程，而不是替代具体材料体系的物理判断。</p>
+</div>
+</section>
+<section class="daily-section daily-core-section" id="core-focus">
+<div class="daily-section-head">
+<span class="daily-section-index">🎯</span>
+<h2 class="daily-section-title">核心关注（ML × ferro / 凝聚态）</h2>
+<span class="daily-core-count">4 篇</span>
+</div>
+<p class="daily-core-note">磁性势的实质推进是把局域磁矩与空间、时间反演对称性放进同一等变张量框架：CarNet-M在FeAl、CrN、FePd上优于现有磁性势并复现Fe居里温度和压力诱导bcc–hcp磁相变，磁矩为零即退化的设计使无磁标签MatPES预训练再微调即可恢复显式磁性预训练的大部分收益。</p>
+<ol class="daily-core-list">
+<li class="daily-core-card" data-bookmark-key="https://arxiv.org/abs/2612.42249">
+<div class="daily-core-number">01</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-1">基于等变笛卡尔张量网络的磁性原子间势</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 10 / 10" class="daily-relevance is-cross" title="AI×科学交叉 10 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:100.0%"></i></span><strong>10</strong></span><span aria-label="方向匹配 10 / 10" class="daily-relevance is-me" title="方向匹配 10 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:100.0%"></i></span><strong>10</strong></span></div>
+<p class="daily-core-work">该工作提出磁性机器学习原子间势 CarNet-M，用不可约笛卡尔张量同时表示原子环境和局域磁矩，并显式满足空间与时间反演对称性，可预测能量、原子力、磁力和应力。</p>
+<p class="daily-core-why">🎯 直接命中机器学习势、等变网络与磁性材料，并模拟原子运动对居里温度和磁结构相变的影响。</p>
+<a class="daily-core-jump" href="#paper-1">查看完整卡片 ↓</a>
+</div>
+</li>
+<li class="daily-core-card" data-bookmark-key="https://arxiv.org/abs/2612.42846">
+<div class="daily-core-number">02</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-3">具有显式充电响应的恒电势机器学习力场</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 10 / 10" class="daily-relevance is-cross" title="AI×科学交叉 10 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:100.0%"></i></span><strong>10</strong></span><span aria-label="方向匹配 8 / 10" class="daily-relevance is-me" title="方向匹配 8 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:80.0%"></i></span><strong>8</strong></span></div>
+<p class="daily-core-work">该工作提出恒电位机器学习力场 CR-MACE，直接从固定几何下不同电荷态的第一性原理能量和力差学习充电响应，并由同一能量函数推导原子力与费米能级以保证热力学一致性。</p>
+<p class="daily-core-why">🎯 机器学习势与等变网络直接对口，但恒电势电化学界面并非画像的重点研究体系。</p>
+<a class="daily-core-jump" href="#paper-3">查看完整卡片 ↓</a>
+</div>
+</li>
+<li class="daily-core-card" data-bookmark-key="https://arxiv.org/abs/2612.44902">
+<div class="daily-core-number">03</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-4">基于场条件等变倒空间神经算子的通用机器学习电子密度模型</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 10 / 10" class="daily-relevance is-cross" title="AI×科学交叉 10 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:100.0%"></i></span><strong>10</strong></span><span aria-label="方向匹配 8 / 10" class="daily-relevance is-me" title="方向匹配 8 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:80.0%"></i></span><strong>8</strong></span></div>
+<p class="daily-core-work">提出FERNO电子密度模型：由原子结构构造初始密度，再用连续原子场条件化各层的等变倒空间神经算子逐层精化；核只依赖波矢长度，与晶胞和分辨率解耦。</p>
+<p class="daily-core-why">🎯 高度契合机器学习电子结构与等变网络方向，但预测对象是电荷密度而非哈密顿量。</p>
+<a class="daily-core-jump" href="#paper-4">查看完整卡片 ↓</a>
+</div>
+</li>
+<li class="daily-core-card" data-bookmark-key="https://arxiv.org/abs/2612.42744">
+<div class="daily-core-number">04</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-21">在微调的原子间势中，更好的力为何可能意味着更差的结构</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 8 / 10" class="daily-relevance is-me" title="方向匹配 8 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:80.0%"></i></span><strong>8</strong></span></div>
+<p class="daily-core-work">在h-BN/硅氧烷界面上微调Orb-v3与SevenNet：八个测试结构的DFT极小点处力误差全部下降，但弛豫结构未必更接近DFT。</p>
+<p class="daily-core-why">🎯 对象与铁电/磁性材料不直接相关，但直击团队用MLP做弛豫、MD与界面模拟的共性风险；铁电软模、滑移与极化翻转由低曲率坐标主导，力RMSE下降不能证明这些路径可信。</p>
+<a class="daily-core-jump" href="#paper-21">查看完整卡片 ↓</a>
+</div>
+</li>
+</ol>
+</section>
+<section class="daily-section daily-focus-section" id="focus-interest">
+<div class="daily-section-head">
+<span class="daily-section-index">🎯</span>
+<h2 class="daily-section-title">与你方向相关</h2>
+<span class="daily-focus-count">5 篇</span>
+</div>
+<ol class="daily-focus-list">
+<li class="daily-focus-card" data-bookmark-key="https://arxiv.org/abs/2612.42249">
+<div class="daily-focus-number">01</div>
+<div class="daily-focus-body">
+<div class="daily-focus-title"><a class="daily-focus-link" href="#paper-1">基于等变笛卡尔张量网络的磁性原子间势</a>
+<span class="daily-chip daily-chip-focus">🎯 相关度 10</span></div>
+<p class="daily-focus-why"><strong>🔗 与我们工作的关系：</strong>与团队机器学习势、等变图神经网络、自旋—晶格耦合和磁性材料模拟高度直接相关。</p>
+</div>
+</li>
+<li class="daily-focus-card" data-bookmark-key="https://arxiv.org/abs/2612.44716">
+<div class="daily-focus-number">02</div>
+<div class="daily-focus-body">
+<div class="daily-focus-title"><a class="daily-focus-link" href="#paper-2">面向跨材料与界面高通量分子动力学的基础模型知识蒸馏</a>
+<span class="daily-chip daily-chip-focus">🎯 相关度 8</span></div>
+<p class="daily-focus-why"><strong>🔗 与我们工作的关系：</strong>与团队的机器学习势、高通量筛选、热输运和离子迁移方向直接相关，可加速界面及缺陷相关动力学模拟。</p>
+</div>
+</li>
+<li class="daily-focus-card" data-bookmark-key="https://arxiv.org/abs/2612.41931">
+<div class="daily-focus-number">03</div>
+<div class="daily-focus-body">
+<div class="daily-focus-title"><a class="daily-focus-link" href="#paper-14">范德华异质结构 TbCl/ZrNCl 中的电荷转移诱导超导与电场驱动拓扑超导转变</a>
+<span class="daily-chip daily-chip-focus">🎯 相关度 8</span></div>
+<p class="daily-focus-why"><strong>🔗 与我们工作的关系：</strong>与团队范德华材料、界面电荷转移、超导和拓扑量子功能材料方向高度相关，电场调控拓扑相及原子级平整界面设计也具有直接借鉴价值。</p>
+</div>
+</li>
+<li class="daily-focus-card" data-bookmark-key="https://arxiv.org/abs/2612.42846">
+<div class="daily-focus-number">04</div>
+<div class="daily-focus-body">
+<div class="daily-focus-title"><a class="daily-focus-link" href="#paper-3">具有显式充电响应的恒电势机器学习力场</a>
+<span class="daily-chip daily-chip-focus">🎯 相关度 7</span></div>
+<p class="daily-focus-why"><strong>🔗 与我们工作的关系：</strong>与团队机器学习和等变势、界面电荷转移及电化学相关模拟方向直接相关，尤其可借鉴其显式描述电荷态响应和跨电荷态训练的策略。</p>
+</div>
+</li>
+<li class="daily-focus-card" data-bookmark-key="https://arxiv.org/abs/2612.43672">
+<div class="daily-focus-number">05</div>
+<div class="daily-focus-body">
+<div class="daily-focus-title"><a class="daily-focus-link" href="#paper-15">长期暗储存下杂化钙钛矿太阳能电池的物理化学品质与退化指纹</a>
+<span class="daily-chip daily-chip-focus">🎯 相关度 4</span></div>
+<p class="daily-focus-why"><strong>🔗 与我们工作的关系：</strong>与团队卤化物钙钛矿、太阳能电池及缺陷相关退化研究有材料和应用层面的交集，但工作主体是器件老化统计与经验机器学习，不涉及团队常用的微观计算和动力学方法。</p>
+</div>
+</li>
+</ol>
+</section>
+<section class="daily-section" id="papers">
+<div class="daily-section-head">
+<span class="daily-section-index">📚</span>
+<h2 class="daily-section-title">今日文献</h2>
+<span class="daily-core-count">32 篇 · 0 含图深析</span>
+</div>
+<section class="daily-priority-group"><h3>🔬 神经网络势 · 电子结构（重点）</h3><p>神经网络势、哈密顿量、密度矩阵、电荷密度与电子结构。</p><ol class="daily-paper-list">
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.42249" id="paper-1">
+<span class="daily-paper-number">01</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42249" rel="noopener noreferrer" target="_blank">基于等变笛卡尔张量网络的磁性原子间势</a><a class="daily-permalink-link" href="#paper-1" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42249" rel="noopener noreferrer" target="_blank">Magnetic Interatomic Potentials with Equivariant Cartesian Tensor Networks</a><a class="daily-permalink-link" href="#paper-1" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Mingxiang Zhang、Yang Zhou、Qun Chen、Longjiang Deng、Mingjian Wen。</span><span class="daily-byline-source">arXiv · cond-mat，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🔬 神经网络势·电子结构 · AI×化学·材料</span><span aria-label="AI×科学交叉 10 / 10" class="daily-relevance is-cross" title="AI×科学交叉 10 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:100.0%"></i></span><strong>10</strong></span><span aria-label="方向匹配 10 / 10" class="daily-relevance is-me" title="方向匹配 10 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:100.0%"></i></span><strong>10</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>该工作提出磁性机器学习原子间势 CarNet-M，用不可约笛卡尔张量同时表示原子环境和局域磁矩，并显式满足空间与时间反演对称性，可预测能量、原子力、磁力和应力。模型在磁矩为零时自然退化为非磁性势，能够开展无磁矩标签预训练，在 FeAl、CrN 和 FePd 基准上优于已有磁性势，并再现了铁中磁—结构耦合对居里温度和压致体心立方向六方密堆积转变的影响。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>磁性材料的性质与原子结构和磁序之间的相互作用密切相关。由于磁相互作用的复杂性及其对局域原子环境的依赖，在原子尺度模拟中捕捉这种相互作用仍然具有挑战性。我们在此提出 CarNet-M，一种同时适用于磁性和非磁性体系的机器学习原子间势。该模型使用不可约笛卡尔张量来表示原子环境和局域磁矩，并遵守空间对称性和时间反演对称性。当所有磁矩为零时，它自然退化为相应的非磁性模型，从而无需磁矩标签即可进行预训练。CarNet-M 能在多种磁性材料上准确预测能量、原子力与磁力以及应力，在 FeAl、CrN 和 FePd 基准测试上优于现有磁性势函数。在铁中，它能够捕捉原子运动对居里温度的影响；经过针对性精修，还能描述压力诱导的 bcc–hcp 磁结构相变。值得注意的是，在没有磁矩标签的 MatPES 数据集上预训练后，在铁上进行微调时，即使对于固定原子几何下不同磁态之间能量差的预测，也恢复了显式磁性预训练的大部分收益。这些发现为利用现有大规模原子尺度数据集开发磁性原子间势开辟了一条途径。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>直接命中机器学习势、等变网络与磁性材料，并模拟原子运动对居里温度和磁结构相变的影响。</p><p class="daily-relation-idea"><strong>启发：</strong>采用“无磁标签通用数据预训练＋少量DFT磁矩标签微调”流程，并把磁矩为零一致性、居里温度和压力相变作为物理验收，而非只看能量力误差。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">The properties of magnetic materials are intimately linked to the interplay between atomic structure and magnetic order. Capturing this interplay in atomistic simulations remains challenging owing to the complexity of magnetic interactions and their dependence on the local atomic environment. Here we introduce CarNet-M, a machine learning interatomic potential for both magnetic and nonmagnetic systems. The model represents atomic environments and local magnetic moments using irreducible Cartesian tensors, respecting spatial and time-reversal symmetries. When all magnetic moments vanish, it naturally reduces to its nonmagnetic counterpart, enabling pretraining without magnetic moment labels. CarNet-M accurately predicts energies, atomic and magnetic forces, and stresses across diverse magnetic materials, outperforming existing magnetic potentials on FeAl, CrN, and FePd benchmarks. In iron, it captures the influence of atomic motion on the Curie temperature and, with targeted refinement, the pressure-induced bcc--hcp magnetostructural transition. Remarkably, pretraining on MatPES without magnetic moment labels recovers much of the benefit of explicit magnetic pretraining when finetuning on iron, even for predicting energy differences between magnetic states at fixed atomic geometry. These findings open a route to developing magnetic interatomic potentials by leveraging existing large-scale atomistic datasets.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.42249" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-1">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.44716" id="paper-2">
+<span class="daily-paper-number">02</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.44716" rel="noopener noreferrer" target="_blank">面向跨材料与界面高通量分子动力学的基础模型知识蒸馏</a><a class="daily-permalink-link" href="#paper-2" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.44716" rel="noopener noreferrer" target="_blank">Foundation-model knowledge distillation for high-throughput molecular dynamics across materials and interfaces</a><a class="daily-permalink-link" href="#paper-2" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Feiyu Zhou、Wei Qiu、Zihan Yan、Zhiqiang Zhao、Wenwu Jiang、Denan Li 等 36 人。</span><span class="daily-byline-source">arXiv · cond-mat，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🔬 神经网络势·电子结构 · AI×物理</span><span aria-label="AI×科学交叉 10 / 10" class="daily-relevance is-cross" title="AI×科学交叉 10 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:100.0%"></i></span><strong>10</strong></span><span aria-label="方向匹配 10 / 10" class="daily-relevance is-me" title="方向匹配 10 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:100.0%"></i></span><strong>10</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>提出基础模型知识蒸馏方法 FMKD，利用预训练原子基础模型的预测直接训练紧凑的任务专用原子势，无需额外密度泛函计算。蒸馏势的分子动力学吞吐提升二至五个数量级，可描述塑性变形、热输运、离子扩散和化学反应，并用于筛选45种金属—金刚石界面及提取热导标度关系，但会继承教师模型的部分系统偏差。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>高通量材料发现主要集中于静态性质，因为筛选动力学性质需要精确的原子间势以及大量分子动力学模拟。我们提出基础模型知识蒸馏（FMKD），利用预训练原子尺度基础模型的预测结果来训练紧凑的、面向特定任务的势函数，而无需额外的密度泛函理论计算。蒸馏得到的势函数其峰值分子动力学吞吐量比被基准比较的基础模型高出 2 至 5 个数量级，同时仍能捕捉塑性变形、热输运、离子扩散和化学反应。对不同教师模型的比较表明，即使是高保真度的蒸馏，也会保留在水扩散率和相变温度上的系统性偏差。利用 FMKD，我们通过非平衡模拟筛选了 45 个金属—金刚石界面，并提出了一种将体相振动性质与界面剪切刚度相结合的热导标度关系。因此，FMKD 将高通量材料发现拓展到由有限温度和非平衡条件下集体原子动力学所支配的性质。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>直接命中机器学习势与分子动力学核心，并涉及跨材料蒸馏、扩散和热输运模拟。</p><p class="daily-relation-idea"><strong>启发：</strong>可在 HfO2 相变与畴壁运动、卤化物钙钛矿离子迁移或固态电解质扩散中测试该方法。建议用少量高精度密度泛函数据及主动学习校正教师势偏差，重点核查相变温度和界面热导。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">High-throughput materials discovery has largely focused on static properties, as screening dynamical properties requires accurate interatomic potentials and extensive molecular dynamics simulations. Here we present foundation-model knowledge distillation (FMKD), which trains compact, task-specific potentials on predictions from pretrained atomistic foundation models without additional density functional theory calculations. The distilled potentials achieve peak molecular dynamics throughputs two to five orders of magnitude higher than those of the benchmarked foundation models while capturing plastic deformation, thermal transport, ionic diffusion and chemical reactions. Comparisons across teachers reveal that even high-fidelity distillation can preserve systematic biases in water diffusivity and phase transition temperatures. Using FMKD, we screen 45 metal-diamond interfaces through nonequilibrium simulations and identify a thermal conductance scaling relation combining bulk vibrational properties with interfacial shear stiffness. Thus, FMKD extends high-throughput materials discovery to properties governed by collective atomic dynamics at finite temperatures and under nonequilibrium conditions.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.44716" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-2">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.42846" id="paper-3">
+<span class="daily-paper-number">03</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42846" rel="noopener noreferrer" target="_blank">具有显式充电响应的恒电势机器学习力场</a><a class="daily-permalink-link" href="#paper-3" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42846" rel="noopener noreferrer" target="_blank">Constant-Potential Machine Learning Force Field with Explicit Charging Response</a><a class="daily-permalink-link" href="#paper-3" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Tao Luo、Pengfei Ou。</span><span class="daily-byline-source">arXiv · physics，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🔬 神经网络势·电子结构 · AI×物理</span><span aria-label="AI×科学交叉 10 / 10" class="daily-relevance is-cross" title="AI×科学交叉 10 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:100.0%"></i></span><strong>10</strong></span><span aria-label="方向匹配 8 / 10" class="daily-relevance is-me" title="方向匹配 8 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:80.0%"></i></span><strong>8</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>该工作提出恒电位机器学习力场 CR-MACE，直接从固定几何下不同电荷态的第一性原理能量和力差学习充电响应，并由同一能量函数推导原子力与费米能级以保证热力学一致性。在铂(111)/水界面，其微分电容、过剩电子数及表面电荷密度的尺度外推均与第一性原理结果吻合，且可开展更大尺度的恒电位分子动力学模拟。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>在电化学界面处，电极电势控制着电荷积累和溶剂结构。力场可能在各个给定电荷态下准确预测能量和力，却遗漏这些量随充电过程的变化。我们提出 CR-MACE，一种等变机器学习力场，它直接从固定几何构型下不同电荷态之间的密度泛函理论（DFT）能量差和力差中学习充电响应。由同一个能量函数推导原子力和费米能级，保证了热力学一致性。对于 Pt(111)/水界面，CR-MACE 给出的固定几何微分电容为 8.74 μF cm⁻²，而 DFT 结果为 8.30 μF cm⁻²。在来自三条相互独立的恒电势从头算分子动力学轨迹的 15,000 帧构型上，CR-MACE 预测过剩电子数的均方根误差为 0.037 e。CR-MACE 仅在一种晶胞尺寸上训练，却能在训练面积四倍的体系上复现 DFT 表面电荷密度。在最大达到训练面积九倍的体系上进行恒电势模拟表明，横向晶胞尺寸会影响界面水取向和氢键的电势依赖性。CR-MACE 为电化学界面的恒电势模拟提供了可迁移且热力学一致的力场。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>机器学习势与等变网络直接对口，但恒电势电化学界面并非画像的重点研究体系。</p><p class="daily-relation-idea"><strong>启发：</strong>训练时强制力与费米能级同源于一个能量函数；验证除小晶胞性质外，加做面积外推和横向尺寸收敛，专门检查界面水取向等慢变量。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">At electrochemical interfaces, the electrode potential controls charge accumulation and solvent structure. A force field can predict energies and forces accurately at individual charge states yet miss their changes upon charging. Here we introduce CR-MACE, an equivariant machine learning force field that learns the charging response directly from density functional theory (DFT) energy and force differences between charge states at fixed geometry. Deriving the atomic forces and the Fermi level from the same energy function enforces thermodynamic consistency. For the Pt(111)/water interface, CR-MACE gives a fixed-geometry differential capacitance of 8.74 μF cm⁻², compared with 8.30 μF cm⁻² from DFT. Across 15,000 frames from three independent constant-potential ab initio molecular dynamics trajectories, CR-MACE predicts the excess electron number with a root-mean-square error of 0.037 e. Trained on a single cell size, CR-MACE reproduces the DFT surface charge density at four times the training area. Constant-potential simulations at up to nine times the training area suggest that the lateral cell size affects the potential dependence of the orientation and hydrogen bonding of interfacial water. CR-MACE provides a transferable and thermodynamically consistent force field for constant-potential simulations of electrochemical interfaces.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.42846" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-3">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.44902" id="paper-4">
+<span class="daily-paper-number">04</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.44902" rel="noopener noreferrer" target="_blank">基于场条件等变倒空间神经算子的通用机器学习电子密度模型</a><a class="daily-permalink-link" href="#paper-4" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.44902" rel="noopener noreferrer" target="_blank">Universal machine learning electron density with a field-conditioned equivariant reciprocal-space neural operator</a><a class="daily-permalink-link" href="#paper-4" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Jeheon Woo。</span><span class="daily-byline-source">arXiv · physics，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🔬 神经网络势·电子结构 · AI×化学·材料</span><span aria-label="AI×科学交叉 10 / 10" class="daily-relevance is-cross" title="AI×科学交叉 10 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:100.0%"></i></span><strong>10</strong></span><span aria-label="方向匹配 8 / 10" class="daily-relevance is-me" title="方向匹配 8 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:80.0%"></i></span><strong>8</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>提出FERNO电子密度模型：由原子结构构造初始密度，再用连续原子场条件化各层的等变倒空间神经算子逐层精化；核只依赖波矢长度，与晶胞和分辨率解耦。晶体与分子基准误差较当前最优模型低1.8–9.5倍且速度居前，可在MOF上外推至远大于训练规模的晶胞。覆盖89种元素的FERNO-Uni在未见体系少样本微调后，以最多降至原来1/240的训练结构数量媲美已发表模型。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>电子密度是密度泛函理论的核心量，要建立其通用机器学习模型，需要一种精确、快速且可迁移的架构。我们在此提出 FERNO，一种场条件等变的倒空间神经算子。FERNO 对由原子结构构建的初始密度进行精化，并将每一层都条件化在一个连续的原子场上。由于其核函数仅依赖于波矢的长度，该算子具有等变性，并可适用于任意晶胞和任意分辨率。消融实验表明，这些组成部分中的每一个都对其精度有贡献。在覆盖晶体和分子的广泛基准测试中，FERNO 相对于当前最优模型使误差降低 1.8–9.5 倍，并且属于速度最快的模型之列。在金属有机框架（MOF）上，它能够外推到远大于训练所用晶胞的晶胞。在无机晶体、有机分子和 MOF 上联合训练得到的通用模型 FERNO-Uni 覆盖 89 种元素；通过少样本微调，它在未见体系上达到已发表模型的性能，而训练结构数量最多可缩减至原来的 1/240。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>高度契合机器学习电子结构与等变网络方向，但预测对象是电荷密度而非哈密顿量。</p><p class="daily-relation-idea"><strong>启发：</strong>迁移到自有体系时先做跨晶胞尺寸外推与少样本微调曲线，并把密度误差同下游能带/哈密顿量误差一起报告，避免只凭密度指标判断可用性。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">A universal machine learning model of the electron density, the central quantity of density functional theory, requires an accurate, fast and transferable architecture. Here we introduce FERNO, a field-conditioned equivariant reciprocal-space neural operator. FERNO refines an initial density built from the atomic structure, conditioning every layer on a continuous atom field. Because its kernel depends only on the length of the wavevector, the operator is equivariant and applies to any cell and resolution. Ablations show that each of these components contributes to its accuracy. Across extensive benchmarks of crystals and molecules, FERNO reduces errors 1.8-9.5-fold relative to state-of-the-art models and is among the fastest. On metal-organic frameworks (MOFs), it extrapolates to cells far larger than in training. Trained jointly on inorganic crystals, organic molecules and MOFs, the universal model FERNO-Uni covers 89 elements and, by few-shot fine-tuning, matches published models on unseen systems with up to 240-fold fewer training structures.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.44902" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-4">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.42117" id="paper-5">
+<span class="daily-paper-number">05</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42117" rel="noopener noreferrer" target="_blank">基于可微核电荷测度与精确叠加等价性的物质学习</a><a class="daily-permalink-link" href="#paper-5" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42117" rel="noopener noreferrer" target="_blank">Learning Matter from Differentiable Nuclear Charge Measures with Exact Superposition Equivalence</a><a class="daily-permalink-link" href="#paper-5" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Tianshang Shang、Yifei Wang、Hankun Li、Hongwei Du、Yongheng Li、Yongda Huang 等 13 人。</span><span class="daily-byline-source">arXiv · cond-mat，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🔬 神经网络势·电子结构 · 其他</span><span aria-label="AI×科学交叉 10 / 10" class="daily-relevance is-cross" title="AI×科学交叉 10 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:100.0%"></i></span><strong>10</strong></span><span aria-label="方向匹配 10 / 10" class="daily-relevance is-me" title="方向匹配 10 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:100.0%"></i></span><strong>10</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>机器学习原子间势（MLIP）通常依赖固定的元素标签，无法保证在任意核电荷重新分配下的不变性，也不提供具有空间分辨率的静电响应。我们提出叠加等价的 MLIP，将核电荷视为连续测度，使能量、力和探针响应在构造上对于电荷的合并、分裂或插入保持不变。正则化自能与解析修正使能量保持有限且可微，从而能够仅从一个标量能量出发，无需单独的预测头，就对能量、力以及网格采样静电势（ESP）进行联合监督。该模型将 ESP 和密度作为探针导数加以预测，不需要特定于元素的查找表，并可泛化到未见元素，以及从水团簇推广到材料和蛋白质。由此实现了代数上一致、具有电荷响应感知能力且可跨组成迁移的 MLIP。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>直接对应机器学习势的可迁移性与物理对称性约束，并扩展到静电势和密度响应预测。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Machine-learned interatomic potentials (MLIPs) usually rely on fixed element labels, cannot enforce invariance under arbitrary nuclear-charge redistribution, and do not expose spatially resolved electrostatic response. We introduce superposition-equivalent MLIPs that treat nuclear charge as a continuous measure, making energies, forces, and probe responses invariant under charge merging, splitting, or insertion by construction. A regularized self-energy and analytic correction keep the energy finite and differentiable, enabling joint supervision of energies, forces, and grid-sampled electrostatic potentials (ESP) from one scalar energy without a separate prediction head. The model predicts ESP and density as probe derivatives, requires no element-specific lookup table, and generalizes across unseen elements and from water clusters to materials and proteins. This enables algebraically consistent, charge-response-aware MLIPs transferable across compositions.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.42117" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-5">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.44744" id="paper-6">
+<span class="daily-paper-number">06</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.44744" rel="noopener noreferrer" target="_blank">Vibe-LCAO-DFT：由 AI 智能体编写的面向千原子尺度含金属器件的快速 GPU 杂化 DFT 程序</a><a class="daily-permalink-link" href="#paper-6" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.44744" rel="noopener noreferrer" target="_blank">Vibe-LCAO-DFT: Fast GPU hybrid DFT for metal-containing devices at thousand-atom scale, written by an AI agent</a><a class="daily-permalink-link" href="#paper-6" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Atsushi Takigawa、Akihide Hayashi、Iori Kurata。</span><span class="daily-byline-source">arXiv · cond-mat，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🔬 神经网络势·电子结构 · 其他</span><span aria-label="AI×科学交叉 6 / 10" class="daily-relevance is-cross" title="AI×科学交叉 6 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:60.0%"></i></span><strong>6</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>要准确预测含金属界面（例如高 k/金属栅（HKMG）叠层）的性质，需要在约 10³ 原子尺度上进行 HSE06 计算。为此，密度矩阵的求解代价必须低于对角化（其计算量随原子数立方增长），且所用方法还必须适用于金属；同时，HSE06 交换矩阵必须以线性标度的代价构建。我们使用基于大语言模型的智能体，在没有任何人阅读代码的情况下，用约五周时间以 C++ 和 CUDA 从零开发了 Vibe-LCAO-DFT——一个基于原子轨道线性组合（LCAO）的密度泛函理论程序，它满足上述三个条件。它组合了现有成熟方法：交换矩阵通过求解每一对轨道的局域泊松方程获得，密度矩阵由极点展开与选择性求逆（PEXSI）方法获得，计算在 GPU 上运行。作为对智能体生成代码的一项验证，22 种体相半导体和绝缘体的 HSE06 带隙相对于实验的平均绝对百分比误差为 17.1%，与 ABACUS 的 14.7% 相当。我们还独立构建了一个 Si|SiO₂|HfO₂|TiN 叠层，其原子数与此前研究的 HKMG 叠层相同（748 个），但原子排列不同；HSE06 计算在单个 V100 GPU 上于 3.99 小时内收敛（此前研究报道为 9 小时，估计是在 CPU 上完成）。一个 2,992 原子的晶胞在平面内扩展为 2 × 2 后，在 8 张 H200 GPU 上经过 25 次迭代、耗时 74.0 分钟，达到了为密度残差和交换更新设定的停止判据，这使含金属界面的 HSE06 计算能够在数小时内完成。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Predicting metal-containing interfaces, such as high-k/metal-gate (HKMG) stacks, accurately requires HSE06 calculations at the scale of sim 10³ atoms. For this, the density matrix must be obtained at a lower cost than diagonalization (which grows as the cube of the number of atoms) by a method that also works for metals, and the HSE06 exchange matrix must be built with linear scaling. Using an agent based on a large language model, and without any human reading the code, we developed Vibe-LCAO-DFT, a density-functional-theory code based on a linear combination of atomic orbitals (LCAO), which satisfies these three conditions, from scratch in C++ and CUDA in about five weeks. It combines existing, well-established methods: the exchange matrix is obtained as the solution of local Poisson equations for each pair of orbitals, the density matrix is obtained by the pole expansion and selected inversion (PEXSI) method, and the calculation runs on GPUs. As one verification of the agent-generated code, the mean absolute percentage error of the HSE06 band gaps of 22 bulk semiconductors and insulators with respect to experiment is 17.1%, comparable to 14.7% for ABACUS. We also independently constructed an Si|SiO₂|HfO₂|TiN stack with the same number of atoms (748) but a different atomic arrangement from the HKMG stack of a previous study; the HSE06 calculation converged in 3.99 h on a single V100 GPU (the previous study reports 9 h, estimated to be on CPUs). A cell of 2,992 atoms, extended 2 × 2 in the plane, met the stopping criteria set for the density residual and the exchange update in 25 iterations and 74.0 min on eight H200 GPUs, which brings HSE06 calculations of metal-containing interfaces within a few hours.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.44744" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-6">页内定位</a></div></div>
+</div>
+</li>
+</ol></section><section class="daily-priority-group"><h3>🤖 AI × 物理 / 材料 / 化学</h3><p>机器学习与第一性原理、分子动力学、材料与化学问题的交叉研究。</p><ol class="daily-paper-list">
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.45200" id="paper-7">
+<span class="daily-paper-number">07</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.45200" rel="noopener noreferrer" target="_blank">利用物理信息神经网络反演非等温 Rolie–Poly 熔体纺丝中的 Deborah 数</a><a class="daily-permalink-link" href="#paper-7" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.45200" rel="noopener noreferrer" target="_blank">Inverse Identification of the Deborah Number in Non-Isothermal Rolie-Poly Melt Spinning Using Physics-informed neural networks</a><a class="daily-permalink-link" href="#paper-7" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Sourav Banerjee、Renu Dhadwal、Satyananda Panda。</span><span class="daily-byline-source">arXiv · physics，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · AI×物理</span><span aria-label="AI×科学交叉 9 / 10" class="daily-relevance is-cross" title="AI×科学交叉 9 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:90.0%"></i></span><strong>9</strong></span><span aria-label="方向匹配 2 / 10" class="daily-relevance is-me" title="方向匹配 2 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:20.0%"></i></span><strong>2</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>根据在线测量识别材料和工艺参数，仍然是聚合物纤维制造中的一项长期挑战。本研究针对由非拉伸 Rolie–Poly 本构方程支配的缠结聚合物熔体非等温熔体纺丝，引入反演物理信息神经网络框架，以根据实验数据估计纤维加工参数。首先采用数值正问题求解器研究模型参数对纤维变量的影响，并识别最具影响力的参数。随后，利用正问题求解器生成的合成数据，通过 IPINN 框架估计所选参数，并评估其在不同噪声水平下的稳健性。最后，将同一 IPINN 框架应用于现有的实验数据，并将所得数值解与实验测量结果进行比较。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>研究对象是聚合物熔体加工参数反演，与机器学习势、磁性或铁电机制均不对口。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Identifying material and process parameters from in-line measurements remains a long-standing challenge in polymer fiber manufacturing. In the present study, an Inverse Physics Informed Neural Network framework is introduced for the non isothermal melt spinning of entangled polymer melts, governed by the non-stretching Rolie Poly constitutive equation, to estimate fiber-processing parameters from experimental data. A numerical forward solver is first employed to investigate the influence of the model parameters on the fiber variables and identify the most influential parameter. Subsequently, synthetic data generated by the forward solver are used to estimate the selected parameter using the IPINN framework and to assess its robustness under varying noise levels. Finally, the same IPINN framework is applied to the available experimental data, and the resulting numerical solution is compared with the experimental measurements.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.45200" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-7">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.41620" id="paper-8">
+<span class="daily-paper-number">08</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.41620" rel="noopener noreferrer" target="_blank">基于径向基本解的自适应神经网络求解分子 Poisson–Boltzmann 界面问题</a><a class="daily-permalink-link" href="#paper-8" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.41620" rel="noopener noreferrer" target="_blank">An Adaptive Neural Network Using Radial Fundamental Solutions for Molecular Poisson-Boltzmann Interface Problems</a><a class="daily-permalink-link" href="#paper-8" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Bobo Lian、Sheng Gui、Benzhuo Lu、Minxin Chen。</span><span class="daily-byline-source">arXiv · physics，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · AI×化学·材料</span><span aria-label="AI×科学交叉 9 / 10" class="daily-relevance is-cross" title="AI×科学交叉 9 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:90.0%"></i></span><strong>9</strong></span><span aria-label="方向匹配 3 / 10" class="daily-relevance is-me" title="方向匹配 3 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:30.0%"></i></span><strong>3</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>本文提出一种基于基本解方法的自适应神经网络（AMFSNet），用于求解三维线性化和非线性 Poisson–Boltzmann（PB）界面问题。具体而言，构建了一个双分支径向基函数网络，其中拉普拉斯基本解和汤川基本解分别作为激活函数，用于表示溶质反应势和溶剂势的齐次分量。为考虑非线性离子响应，通过将高斯源函数与汤川核卷积来构造特解基函数，从而能够解析计算非线性 PB 残差。为平衡近似精度与网络紧凑性，引入了残差驱动的自适应基函数扩充策略，并结合稀疏正则化。此外，还建立了一种多阶段优化策略，以提高非线性优化的稳定性。从线性化 PB 方程的解出发，将阻尼 Picard 迭代与自适应电荷延拓方案结合，逐步纳入非线性离子响应。在达到全电荷时，根据界面残差和溶剂方程残差，自适应地引入额外的基本解基函数和特解基函数。随后，使用分块 Levenberg–Marquardt 算法对所有网络参数进行联合优化。球体和分子测试算例上的数值实验表明，与现有神经网络方法相比，AMFSNet 实现了更小的界面电势跃变，以及更准确的静电势分布和极性溶剂化自由能，同时平均所需参数显著更少、计算时间更短。相应的可执行程序已公开发布。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>属于分子静电数值方法，与连续介电响应略有联系，但不涉及画像的电子结构或势函数核心。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">In this paper, an adaptive neural network based on the method of fundamental solutions (AMFSNet) is proposed for solving three-dimensional linearized and nonlinear Poisson-Boltzmann (PB) interface problems. Specifically, a dual-branch radial basis function network is constructed, in which Laplace and Yukawa fundamental solutions serve as activation functions to represent the solute reaction potential and the homogeneous component of the solvent potential, respectively. To account for the nonlinear ionic response, particular solution basis functions are constructed by convolving Gaussian source functions with the Yukawa kernel, enabling analytical evaluation of the nonlinear PB residual. To balance approximation accuracy and network compactness, a residual-driven adaptive basis enrichment strategy is introduced in conjunction with sparse regularization. Furthermore, a multistage optimization strategy is developed to improve the stability of nonlinear optimization. Starting from the linearized PB solution, damped Picard iteration is combined with an adaptive charge continuation scheme to progressively incorporate the nonlinear ionic response. At full charge, additional fundamental and particular solution basis functions are adaptively introduced according to the interface and solvent equation residuals. All network parameters are then jointly optimized using a block Levenberg-Marquardt algorithm. Numerical experiments on spherical and molecular test cases demonstrate that, compared with existing neural network methods, AMFSNet achieves smaller interface potential jumps and more accurate electrostatic potential distributions and polar solvation free energies, while requiring substantially fewer parameters and less computational time on average. The corresponding executable program is publicly available at https://github.com/lianbobo/AMFSNet.git.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.41620" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-8">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.42092" id="paper-9">
+<span class="daily-paper-number">09</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42092" rel="noopener noreferrer" target="_blank">FIRE：利用范艾伦探测器观测对外辐射带电子开展福克–普朗克输运系数的物理信息推断</a><a class="daily-permalink-link" href="#paper-9" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42092" rel="noopener noreferrer" target="_blank">FIRE: Physics-Informed Inference of Fokker-Planck Transport Coefficients for Outer Radiation Belt Electrons from Van Allen Probes Observations</a><a class="daily-permalink-link" href="#paper-9" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Luis Eduardo Antunes Vieira、José Paulo Marchezi、Ligia Alves da Silva、Paulo Ricardo Jauer、Livia Ribeiro Alves、Marcos Vinicius Dias Silveira 等 22 人。</span><span class="daily-byline-source">arXiv · physics，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · AI×物理</span><span aria-label="AI×科学交叉 9 / 10" class="daily-relevance is-cross" title="AI×科学交叉 9 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:90.0%"></i></span><strong>9</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>外辐射带中的相对论性电子由径向输运、局地加速和损失共同塑造，而观测只能通过它们对通量的净效应来了解这些过程。我们提出 FIRE（辐射带电子福克–普朗克推断），这是一种以太阳风和地磁状态为条件的物理信息神经网络；它基于范艾伦探测器观测，将2014—2016年0.24–4.2 MeV的电子通量重建为 L 壳层、地方时、投掷角、能量和时间的函数，并返回福克–普朗克方程的各场量：三个扩散系数、一个源产生率和一个寿命。模型以0.94–0.97的预测效率复现了被同化的相对论性通量，对留出的通道达到0.89，并能跟踪地球同步轨道上的GOES通量——该位置在其定义域之外——向阳侧相关系数为0.73–0.89。在2014年9月的一次磁暴中，即高速流内的一次通量骤降和随后的恢复过程中，径向扩散系数和寿命保持在其先验值，源项未被使用，能量扩散对恢复的供给速率是径向输运的十倍；这种分配由被留作自由变量的场决定，而不是对局地加速的测量。重建的相空间密度在恢复期于 L*≈5.2 处形成内部极大值，与观测一致。推断的径向扩散系数在数值水平上与由地面磁强计功率推导的结果一致，并在两次激波跨越期间与全球磁流体力学模拟的结果相符，但在高速流期间则不然。仅凭通量无法确定输运系数；这还需要波动和沉降测量。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>研究辐射带电子输运与空间物理，和材料计算、磁性或铁电方向无关。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Relativistic electrons in the outer radiation belt are shaped by radial transport, local acceleration, and loss, observed only through their net effect on the flux. We present FIRE (Fokker-Planck Inference of Radiation-belt Electrons), a physics-informed neural network, conditioned on the solar wind and geomagnetic state, that reconstructs the electron flux from 0.24 to 4.2 MeV over 2014 to 2016 as a function of L-shell, local time, pitch angle, energy, and time from the Van Allen Probes, and returns the fields of the Fokker-Planck equation: three diffusion coefficients, a source rate, and a lifetime. It reproduces the assimilated relativistic fluxes with prediction efficiencies of 0.94 to 0.97 and a withheld channel with 0.89, and follows GOES fluxes at geosynchronous orbit, outside its domain, with dayside correlations of 0.73 to 0.89. In the September 2014 storm, a dropout and a recovery in a high-speed stream, the radial diffusion coefficient and the lifetime remain at their priors, the source is not used, and energy diffusion feeds the recovery at ten times the rate of radial transport, a partition set by the fields left free, not a measurement of local acceleration. The reconstructed phase space density develops an internal maximum at L* approx 5.2 during the recovery, as observed. The inferred radial diffusion coefficient matches in level that derived from ground magnetometer power, and follows that of a global magnetohydrodynamic simulation across two shocks but not during the stream. The flux alone does not determine the transport coefficients; that requires wave and precipitation measurements.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.42092" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-9">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.43823" id="paper-10">
+<span class="daily-paper-number">10</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.43823" rel="noopener noreferrer" target="_blank">利用晶体扩散模型按能量条件生成 Pt 表面结构</a><a class="daily-permalink-link" href="#paper-10" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.43823" rel="noopener noreferrer" target="_blank">Energy-conditioned generation of Pt surface structures with a crystal diffusion model</a><a class="daily-permalink-link" href="#paper-10" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Kazuya Miyamoto、Ibuki Okuda、Izumi Takahara、Teruyasu Mizoguchi。</span><span class="daily-byline-source">arXiv · cond-mat，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · AI×物理</span><span aria-label="AI×科学交叉 9 / 10" class="daily-relevance is-cross" title="AI×科学交叉 9 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:90.0%"></i></span><strong>9</strong></span><span aria-label="方向匹配 8 / 10" class="daily-relevance is-me" title="方向匹配 8 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:80.0%"></i></span><strong>8</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>金属表面构型（包括亚稳构型）决定表面性质，但对含缺陷表面进行正向搜索代价高昂。我们将 MatterGen——一个为完美块体晶体构建的生成模型——通过两处小的改动应用于 Pt 表面上的空位和吸附原子。我们构建了两个以单一能量标量为条件的模型。第一个模型生成连同其晶胞一起的表面片段，并根据目标选择 (111)、(100) 或 (110) 晶面。尽管只在含点缺陷的平板模型上训练，它生成了一个与 (1×3) 缺列重构相匹配的 Pt(110) 表面。该结构是通过筛选发现的，而非由条件直接指定；密度泛函理论计算发现它比未重构表面更稳定。第二个模型在固定块体上仅对近表面原子进行扩散生成，并以表面能 γ 为条件。弛豫后，对于四个目标中能量最高的两个目标，它给出的接近目标值的比例高于无条件生成。我们报告了该方法目前能够和尚且不能做到的事情。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>能量条件结构生成与点缺陷处理贴近晶体结构预测，但对象偏重铂表面重构而非读者核心体系。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Metal-surface configurations, including metastable ones, govern surface properties, but forward search of defective surfaces is costly. We applied MatterGen, a generative model built for perfect bulk crystals, to vacancies and adatoms on Pt surfaces with two small changes. We built two models conditioned on a single energy scalar. The first, generating a surface fragment with its cell, selected the (111), (100), or (110) facet according to the target. Although trained only on point-defect slabs, it generated a Pt(110) surface matching the (1×3) missing-row reconstruction. It was found by screening, not targeted by the condition, and density functional theory found it more stable than the unreconstructed surface. The second diffuses only near-surface atoms on a fixed bulk, conditioned on the surface energy γ. After relaxation, it gave a higher near-target fraction than unconditional generation for the two highest of four targets. We report what this approach can and cannot yet do.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.43823" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-10">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.42690" id="paper-11">
+<span class="daily-paper-number">11</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42690" rel="noopener noreferrer" target="_blank">动力学保持型反应坐标的深度学习</a><a class="daily-permalink-link" href="#paper-11" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42690" rel="noopener noreferrer" target="_blank">Deep Learning of Kinetics-Preserving Reaction Coordinates</a><a class="daily-permalink-link" href="#paper-11" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Vahid Nateghi、Hao Wu、Feliks Nüske。</span><span class="daily-byline-source">arXiv · physics，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · AI×化学·材料</span><span aria-label="AI×科学交叉 8 / 10" class="daily-relevance is-cross" title="AI×科学交叉 8 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:80.0%"></i></span><strong>8</strong></span><span aria-label="方向匹配 2 / 10" class="daily-relevance is-me" title="方向匹配 2 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:20.0%"></i></span><strong>2</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>在原子尺度模拟不可行的情况下，粗粒化被广泛用于模拟大型生物分子。定义粗粒化（CG）模型既需要一组作为约化状态空间的反应坐标（RC），也需要定义在这些反应坐标上的有效运动方程。然而，确定合适的反应坐标仍然是一个困难步骤。在这里，我们提出一种基于深度学习的方法，在学习反应坐标的同时保持全空间动力学的动力学特性。由于确保粗粒化动力学的动力学一致性可能产生非平凡的扩散，我们引入一个辅助目标，以在反应坐标空间强制扩散率为常数。这将粗粒化模型转化为简单的（过阻尼）朗之万动力学，使其更易于解释和分析。我们通过一个二维模型体系，以及十聚丙氨酸和 NTL9 蛋白质的分子动力学模拟，验证了所提出的方法。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>虽涉及分子动力学，但对象为蛋白质粗粒化，不对应材料势能面或电子结构方向。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Coarse-graining is widely used to simulate large biomolecules where atomistic simulations are infeasible. Defining a coarse-grained (CG) model requires both a set of reaction coordinates (RCs), which serve as reduced state space, and effective equations of motion on the reaction coordinates. Identifying appropriate RCs, however, remains a difficult step. Here, we propose a deep learning-based approach to learn the RCs while preserving the kinetic properties of the full-space dynamics. As ensuring kinetic consistency of the CG dynamics can result in a non-trivial diffusion, we introduce a secondary objective to enforce a constant diffusivity in RC space. This turns the CG model into a simple (overdamped) Langevin dynamics, which is easier to interpret and analyze. We demonstrate the proposed method using a two-dimensional model system and molecular dynamics simulation of deca alanine and the NTL9 protein.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.42690" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-11">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.44679" id="paper-12">
+<span class="daily-paper-number">12</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.44679" rel="noopener noreferrer" target="_blank">统一的多材料结构到属性框架：一种自适应且可迁移的机器学习方法</a><a class="daily-permalink-link" href="#paper-12" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.44679" rel="noopener noreferrer" target="_blank">A Unified Multi-Material Structure-to-Property Framework: An Adaptive and Transferable Machine Learning Approach</a><a class="daily-permalink-link" href="#paper-12" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：James Bowbrick Smith、Mark J. Whiting、Tanmoy Chatterjee、Kosala Bandara、Martin Weismann、Hamid Attar 等 8 人。</span><span class="daily-byline-source">arXiv · cond-mat，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · AI×化学·材料</span><span aria-label="AI×科学交叉 7 / 10" class="daily-relevance is-cross" title="AI×科学交叉 7 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:70.0%"></i></span><strong>7</strong></span><span aria-label="方向匹配 4 / 10" class="daily-relevance is-me" title="方向匹配 4 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:40.0%"></i></span><strong>4</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>微结构材料的拓扑优化通常需要重复的计算均质化，使得大规模设计探索的计算成本昂贵。尽管机器学习替代品已显示出加速性能预测的希望，但大多数替代品仍然局限于狭窄的材料领域，并且在应用于新材料系统时需要重新训练。在这里，我们提出了一个统一的机器学习框架，用于预测跨越八种工程材料类别的物理可实现的两相微结构的弹性特性。包含 87,473 个独特微架构的数据库与由杨氏模量和泊松比定义的广泛材料设计空间中的计算均质化相结合。开发了卷积神经网络来学习单个全局模型中的拓扑、组成材料属性和均匀弹性响应之间的关系。研究了三种泛化策略：局部材料类模型、覆盖整个材料空间的全局网格模型以及结合自适应采样、渐进学习和早期停止的加速模型。加速模型的最低评估精度为 R2 = 0.940，平均精度为 R2 = 0.988，同时将训练数据要求降低至仅 15 GB。其他研究表明，加速模型能够预测看不见的拓扑和材料的性能。这些结果表明，广泛的跨类泛化、拓扑级泛化和高计算效率（相对于计算同质化而言评估时间减少 99.5%）是可以同时实现的，为多尺度拓扑优化和材料设计提供了可转移的结构到属性映射的途径。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>同属机器学习材料性质预测，但连续介质弹性与微结构拓扑设计偏离画像核心方向。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Topology optimisation of micro-architected materials often requires repeated computational homogenisation, making large-scale design exploration computationally expensive. Although machine-learning surrogates have shown promise for accelerating property prediction, most remain restricted to narrow material domains and require retraining when applied to new material systems. Here, we present a unified machine-learning framework for predicting the elastic properties of physically realisable two-phase micro-architectures spanning eight engineering material classes. A database of 87,473 unique micro-architectures was combined with computational homogenisation across a broad materials design space defined by Young's modulus and Poisson's ratio. A Convolutional Neural Network was developed to learn the relationship between topology, constituent material properties, and homogenised elastic response within a single global model. Three generalisation strategies were investigated: localised material-class models, a global grid model covering the full materials space, and an accelerated model incorporating adaptive sampling, progressive learning, and early stopping. The accelerated model achieved a minimum evaluation accuracy of R² = 0.940 with an average accuracy of R² = 0.988 while reducing the training data requirements to only 15 GB. Additional studies showed that the accelerated model was able to predict the performance of unseen topologies and materials. These results demonstrate that broad cross-class generalisation, topology-level generalisation, and high computational efficiency, a 99.5% reduction in evaluation time relative to computational homogenisation, are simultaneously attainable, providing a route towards transferable structure-to-property mapping for multiscale topology optimisation and materials design.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.44679" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-12">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.43577" id="paper-13">
+<span class="daily-paper-number">13</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.43577" rel="noopener noreferrer" target="_blank">类神经元的材料混沌实现节能机器学习</a><a class="daily-permalink-link" href="#paper-13" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.43577" rel="noopener noreferrer" target="_blank">Neuron-like Material Chaos Enables Energy-Efficient Machine Learning</a><a class="daily-permalink-link" href="#paper-13" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Vivek Dey、Jaise Johnson、Guna Sai Chintada、Pramod Yadav、Uddipan Ghosh、Shubham Kumar Parate 等 14 人。</span><span class="daily-byline-source">arXiv · cond-mat.supr-con，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · AI×化学·材料</span><span aria-label="AI×科学交叉 6 / 10" class="daily-relevance is-cross" title="AI×科学交叉 6 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:60.0%"></i></span><strong>6</strong></span><span aria-label="方向匹配 2 / 10" class="daily-relevance is-me" title="方向匹配 2 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:20.0%"></i></span><strong>2</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>混沌在生物系统中无处不在，从单个神经元的簇发动力学直到神经网络的集体活动。然而，其在脑启发计算中的潜力仍在很大程度上未被探索，这引出一个问题：我们是否忽视了一种更加节能的范式。在这里，我们提出基于混沌的材料内学习（in-materio learning），其中物理材料系统中的混沌充当计算平台。我们确定，来自原代海马神经元的信号以及材料平台中的雪崩——包括渗流型二维忆阻网络、纳米颗粒组装体和铁电体中的巴克豪森噪声——都是具有正李雅普诺夫指数的混沌动力学的表现。以它们作为混沌源，我们实现了神经混沌学习（Neurochaos Learning）的首个硬件实现，并演示了从小规模数据集到MNIST等基准的分类任务；对于弱混沌源（0 &lt; λ &lt; 1），F1分数介于0.75–0.9之间。尽管我们的架构十分简单，它在持续学习任务中却优于深度学习（DL），并且对噪声保持稳健。关键在于，缓解灾难性遗忘这一DL的根本问题，带来了持续学习中的能耗优势，使其能耗较基于RRAM的交叉阵列架构低一至两个数量级。我们的工作确立了基于材料内混沌的硬件在神经形态计算发展路线图中的地位，并揭示了高能效人工智能的一个发展方向。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>虽采用铁电巴克豪森噪声作混沌源，研究目标却是神经形态计算而非铁电机制。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Chaos is ubiquitous in biological systems, from the bursting dynamics of individual neurons to the collective activity of neural networks. Yet its potential remains largely unexplored in brain2 inspired computing, raising the question of whether a more energy-efficient paradigm has been overlooked. Here, we introduce chaos-based in-materio learning, in which chaos in physical material systems serves as the computational platform. We establish signals from primary hippocampal neurons, and avalanches in material platforms, including percolative 2D memristive networks, nanoparticle assemblies, and Barkhausen's noise in ferroelectrics, are manifestations of chaotic dynamics with positive Lyapunov exponents. Leveraging them as sources, we realize the first hardware implementation of Neurochaos Learning and demonstrate classification tasks from small datasets to benchmarks such as MNIST, with F1 scores between 0.75-0.9 for mildly chaotic sources (0 &lt; λ &lt; 1). Despite its simplicity, our architecture surpasses deep learning (DL) in continual-learning tasks and remains robust against noise. Crucially, mitigation of catastrophic forgetting, a fundamental problem with DL, enables an energy advantage by one to two orders of magnitude in continual learning compared to RRAM based crossbar architectures. Our work positions in-materio chaos based hardware on the roadmap of neuromorphic computing and reveals a direction for energy efficient AI.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.43577" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-13">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.41931" id="paper-14">
+<span class="daily-paper-number">14</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.41931" rel="noopener noreferrer" target="_blank">范德华异质结构 TbCl/ZrNCl 中的电荷转移诱导超导与电场驱动拓扑超导转变</a><a class="daily-permalink-link" href="#paper-14" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.41931" rel="noopener noreferrer" target="_blank">Charge-Transfer-Induced Superconductivity and Electric-Field-Driven Topological Superconducting Transition in van der Waals Heterostructure TbCl/ZrNCl</a><a class="daily-permalink-link" href="#paper-14" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Zhiliang Wang、Yongheng Ge、Ziyi Chen、Jinyu Zou、Gang Xu。</span><span class="daily-byline-source">arXiv · cond-mat，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · 拓扑·电子结构</span><span aria-label="AI×科学交叉 6 / 10" class="daily-relevance is-cross" title="AI×科学交叉 6 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:60.0%"></i></span><strong>6</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>该工作利用第一性原理计算研究量子反常霍尔单层 TbCl 与超导材料 ZrNCl 组成的范德华异质结构，提出界面自发电荷转移诱导超导。通过拓扑能带结构和博戈留波夫—德热纳陈数计算，作者给出电场调控的拓扑超导相图，并指出垂直电场可驱动其从 |N|=2 相转变至具有单个手性马约拉纳边界模的 |N|=1 相。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>实现手性拓扑超导及其标志性特征——马约拉纳零模，是凝聚态物理和拓扑量子计算的核心目标。我们在此提出一种范德华异质结构，由未掺杂的量子反常霍尔单层 TbCl 和实验已证实的超导体 ZrNCl 组成。这一设计有利于克服界面复杂性问题，而这一问题阻碍了此前尝试的进展。利用第一性原理计算，我们表征了其拓扑能带结构，并揭示从 TbCl 到 ZrNCl 的自发 电荷转移在该异质结构中诱导了超导。通过计算 Bogoliubov–de Gennes 陈数，我们建立了随电场变化的超导拓扑相图。垂直电场能够驱动拓扑相变，使其从 |N|=2 相转变为承载单一手性马约拉纳边缘模的 |N|=1 相。我们的结果将 TbCl/ZrNCl 确定为一种本征的、原子级平整且可电调控的手性拓扑超导与马约拉纳物理研究平台。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与团队范德华材料、界面电荷转移、超导和拓扑量子功能材料方向高度相关，电场调控拓扑相及原子级平整界面设计也具有直接借鉴价值。该文未使用机器学习势或机器学习哈密顿量，但属于团队关注的物理体系与问题类型。</p><p class="daily-relation-idea"><strong>启发：</strong>建议进一步核查其超导起源、磁有序与自旋轨道耦合的处理方式，并结合电子—声子耦合、声子稳定性和界面结合能评估结论的稳健性。团队后续可系统研究层间堆叠、应变、层数和电场对电荷转移及拓扑超导相图的协同调控，或探索同类异质结构的高通量筛选。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Realizing chiral topological superconductivity and its hallmark Majorana zero modes is a central goal in condensed-matter physics and topological quantum computation. Here we propose a Van der Waals heterostructure composed of the nondoped quantum anomalous Hall monolayer TbCl and the experimentally identified superconductor ZrNCl. This design is advantageous to overcome the problem of interfacial complexity, which have impeded progress in prior attempts. Using first-principles calculations, we characterize the topological band structure and reveal that the spontaneous charge transfer from TbCl to ZrNCl induces superconductivity in the heterostructure. By calculating the Bogoliubov-de Gennes Chern number, the electric-field-dependent superconducting topological phase diagram is established. A perpendicular electric field can drive the topologica transition from the |N|=2 phase to the |N|=1 phase that hosts a single chiral Majorana edge mode. Our results identify TbCl/ZrNCl as an intrinsic, atomically flat, and electrically tunable platform for chiral topological superconductivity and Majorana physics.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.41931" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-14">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.43672" id="paper-15">
+<span class="daily-paper-number">15</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.43672" rel="noopener noreferrer" target="_blank">长期暗储存下杂化钙钛矿太阳能电池的物理化学品质与退化指纹</a><a class="daily-permalink-link" href="#paper-15" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.43672" rel="noopener noreferrer" target="_blank">Physicochemical Quality and Degradation Fingerprints of Hybrid Perovskite Solar Cells under Long-Term Dark Storage</a><a class="daily-permalink-link" href="#paper-15" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Ekaterina I. Marchenko、Natalia N. Udalova、Nikolai A. Belich、Pavel A. Ivlev、Chengyuan Wang、Yumao Li 等 8 人。</span><span class="daily-byline-source">arXiv · cond-mat，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · AI×化学·材料</span><span aria-label="AI×科学交叉 6 / 10" class="daily-relevance is-cross" title="AI×科学交叉 6 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:60.0%"></i></span><strong>6</strong></span><span aria-label="方向匹配 8 / 10" class="daily-relevance is-me" title="方向匹配 8 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:80.0%"></i></span><strong>8</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>该研究以多维雷达图整合器件性能指标，分析了封装混合钙钛矿太阳能电池暗储存超过两年的退化规律，并用标准化线性回归构建器件“稳定性护照”。结果表明长期稳定性主要与初始二极管质量相关，初始效率、开路电压和填充因子具有统计预测价值，高稳定器件仍保持约百分之九十四的初始效率。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>我们提出了一种评价杂化钙钛矿太阳能电池运行稳定性的新概念，其基于多参数“雷达映射”，将电池的关键性能指标整合为单一的视觉与数值画像。对在高效率封装状态下制备、并在黑暗中老化两年以上的钙钛矿太阳能电池（PSC）进行系统分析后发现，长期稳定性从根本上由初始二极管品质预先决定，而电池效率、开路电压和填充因子的初始参数均为PSC稳定性的统计显著预测因子。高度稳定的器件保持初始效率的94%，且参数衰减极小。这些物理观察通过机器学习中的标准化线性回归被形式化，从而为器件建立“稳定性护照”。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与团队卤化物钙钛矿、太阳能电池及缺陷相关退化研究有材料和应用层面的交集，但工作主体是器件老化统计与经验机器学习，不涉及团队常用的微观计算和动力学方法。其多参数稳定性表征方式可作为器件层面的结果验证参考。</p><p class="daily-relation-idea"><strong>启发：</strong>若继续跟踪，建议优先阅读其暗储存实验数据和失效分类标准，而非简单的回归预测模型。团队可将这些器件退化指纹与离子迁移、动态缺陷、非辐射复合或相分离的第一性原理和非绝热动力学计算相对照，建立微观机制与宏观稳定性指标的联系。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">We introduced a new concept of evaluation of operational stability of hybrid perovskite solar cells based on multi-parameter'radar mappin' integrating key performance indicators of the cells into a single visual and numerical profile. A systematic analysis of high-efficiency encapsulated perovskite solar cells (PSCs) aged in darkness for over two years reveals that long-term stability is fundamentally predetermined by the initial diode quality while pristine parameters of cell effectiveness, open-circuit voltage and fill factor are statistically significant predictors of PSCs stability. Highly stable devices maintained 94 percents of initial efficiency with minimal parameters decay. These physical observations were formalized via machine learning standardized linear regression to build a "Stability Passport" for the devices.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.43672" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-15">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.43229" id="paper-16">
+<span class="daily-paper-number">16</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.43229" rel="noopener noreferrer" target="_blank">作为生成式材料设计先验的晶体拓扑</a><a class="daily-permalink-link" href="#paper-16" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.43229" rel="noopener noreferrer" target="_blank">Crystal Topology as a Prior for Generative Materials Design</a><a class="daily-permalink-link" href="#paper-16" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Rundong Yao、Hang Xiao、Yan Chen、Xiaobin Deng、Yujie Ke、Xi Chen 等 8 人。</span><span class="daily-byline-source">arXiv · cond-mat，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · AI×化学·材料</span><span aria-label="AI×科学交叉 6 / 10" class="daily-relevance is-cross" title="AI×科学交叉 6 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:60.0%"></i></span><strong>6</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>原子之间的接触网络塑造着晶体的稳定性和性质。已知晶体记录了这类网络，但大多数生成模型不得不在放置原子的同时推断它们。在这里，我们将这些配位网络转化为显式先验。我们提出 symSLICES，这是一种利用晶体学对称性压缩这些网络而不丢失任何连接的编码。为使模型能够读取这种编码，我们扩展了自注意力机制，使其能够处理每个原子对对应的多重周期性接触。不带元素标签时，网络就成为拓扑模板，我们的扩散模型 CryWeave 围绕该模板生成元素和几何结构。仅在MP20上训练时，CryWeave生成的晶体中有33.40%为稳定或亚稳、唯一且新颖的晶体；在LeMat-GenBench上，这是不使用强化学习的开源模型中的最高值。从带隙或体弹模接近目标值的晶体中选择模板，无需微调即可引导生成，并优于经过性质微调的MatterGen。这些模板也能提升Chemeleon2和MatterGen的性能。因此，晶体数据库成为面向逆向设计的可复用配位网络库。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">The network of contacts between atoms shapes a crystal's stability and properties. Known crystals record such networks, yet most generative models have to infer them while placing atoms. Here we turn these coordination networks into an explicit prior. We introduce symSLICES, an encoding that compresses them by crystallographic symmetry without losing any connection. To let models read this encoding, we extend self-attention to handle multiple periodic contacts per atom pair. Without element labels, a network becomes a topology template, around which our diffusion model CryWeave generates elements and geometry. Trained only on MP20, CryWeave yields 33.40% stable or metastable, unique and novel crystals, the highest on LeMat-GenBench among open-source models without reinforcement learning. Choosing templates from crystals near a target bandgap or bulk modulus steers generation without fine-tuning and outperforms property-fine-tuned MatterGen. Templates also improve Chemeleon2 and MatterGen. Crystal databases thus become libraries of reusable coordination networks for inverse design.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.43229" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-16">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.43937" id="paper-17">
+<span class="daily-paper-number">17</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.43937" rel="noopener noreferrer" target="_blank">CAGE：用于多孔材料吸附的神经密度泛函</a><a class="daily-permalink-link" href="#paper-17" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.43937" rel="noopener noreferrer" target="_blank">CAGE: Neural Density Functionals for Adsorption in Porous Materials</a><a class="daily-permalink-link" href="#paper-17" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Jacobus Dijkman、Youri Ran、Leontii Shtokolenko、David Dubbeldam、Bernd Ensing、Max Welling 等 7 人。</span><span class="daily-byline-source">arXiv · cond-mat，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · AI×物理</span><span aria-label="AI×科学交叉 6 / 10" class="daily-relevance is-cross" title="AI×科学交叉 6 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:60.0%"></i></span><strong>6</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>经典密度泛函理论预测受限流体的平衡结构和热力学。其精度取决于过剩自由能泛函能够被近似到何种程度。人们已利用神经网络从模拟数据中学习该泛函的导数，即一体直接相关泛函。我们提出 CAGE，一种多尺度神经算子，将这一方法拓展到纳米多孔晶体。这一场景带来两个挑战：剪切形变的晶胞会使标准网格卷积的体素模板发生畸变；巨正则蒙特卡洛（GCMC）密度中的采样噪声会导致采用神经泛函的 cDFT 不动点迭代发散。为处理剪切形变晶胞，CAGE 将卷积核定义为物理距离的连续函数。为防止网络学习采样噪声，我们在同一密度的成对去相关估计上训练网络，以其中一个作为输入，另一个用于计算目标值。我们在数百个未见过的金属有机框架中，于 110 至 500 K 温度范围内，以 Lennard-Jones 甲烷为对象评估 CAGE。在 300 K 的消融实验中，我们提出的独立噪声直接相关损失使 CAGE 在强非均一孔道中能够稳定地实现求解器收敛，而在这些孔道中普通平方误差训练会导致求解发散。在各温度下，CAGE 相对于已确立的解析方法 PC-SAFT DFT 使平均密度误差降低 1.9–3.5 倍。在完整吸附等温线上，在参考模拟结果可靠的范围内，它将吸附量、过剩化学势和等量吸附热的误差降低 1.8–5.2 倍。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与你方向的关键词重合：density functional theory。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Classical density functional theory predicts the equilibrium structure and thermodynamics of confined fluids. Its accuracy depends on how well the excess free-energy functional can be approximated. Neural networks have been used to learn the derivative of this functional, the one-body direct correlation functional, from simulation data. We introduce CAGE, a multi-scale neural operator that extends this approach to nanoporous crystals. This setting poses two challenges: sheared unit cells distort the voxel stencils of standard grid convolutions, and sampling noise in grand canonical Monte Carlo (GCMC) densities can cause cDFT fixed-point iterations with the neural functional to diverge. To handle sheared cells, CAGE defines its convolution kernels as continuous functions of physical distance. To prevent the network from learning sampling noise, we train it on pairs of decorrelated estimates of the same density, using one as input and the other to compute the target. We evaluate CAGE on Lennard-Jones methane in hundreds of unseen metal-organic frameworks, from 110 to 500 K. In ablations at 300 K, our independent-noise direct-correlation loss enables consistent solver convergence for CAGE in strongly inhomogeneous pores, where plain squared-error training causes solves to diverge. Across temperatures, CAGE reduces the mean density error by a factor of 1.9 to 3.5 relative to PC-SAFT DFT, an established analytical approach. On full isotherms, it reduces errors in loading, excess chemical potential and isosteric heat by factors of 1.8 to 5.2 where the reference simulations are reliable.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.43937" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-17">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.42133" id="paper-18">
+<span class="daily-paper-number">18</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42133" rel="noopener noreferrer" target="_blank">FieldForge-2：条件晶体流模型是多任务材料设计器</a><a class="daily-permalink-link" href="#paper-18" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42133" rel="noopener noreferrer" target="_blank">FieldForge-2: Conditional Crystal Flows Are Multi-Task Materials Designers</a><a class="daily-permalink-link" href="#paper-18" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Canhui Li、Caiyuan Ye、Hanyu Gao、Ziyan Chen、Quansheng Wu、Liwei Wang 等 7 人。</span><span class="daily-byline-source">arXiv · cond-mat，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · AI×化学·材料</span><span aria-label="AI×科学交叉 6 / 10" class="daily-relevance is-cross" title="AI×科学交叉 6 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:60.0%"></i></span><strong>6</strong></span><span aria-label="方向匹配 3 / 10" class="daily-relevance is-me" title="方向匹配 3 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:30.0%"></i></span><strong>3</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>深度生成模型在无机晶体设计中展现出日益增长的潜力，但仍分化为处理孤立任务的各个独立专用模型。我们提出 FieldForge-2，这是一种条件整流流生成器，通过两个轻量级条件模块，将多性质逆向设计、晶体结构预测（CSP）和从头生成（DNG）整合到一个共享模型中。通过在大规模语言—晶体语料库上进行单阶段混合预训练并结合联合后训练，FieldForge-2 提高了条件与无条件两种生成模式下的候选发现产率。我们还建立了跨公共晶体数据集的标准化统一基准，以衡量条件生成质量。在该评测方案下，单个 FieldForge-2 模型在多种条件生成任务上达到或超过最先进的任务专用基线，同时在DNG和CSP基准上取得有竞争力的性能。结合自然语言接口后，我们这种基于流的晶体生成器展现出作为复杂晶体逆向设计通用系统核心组件的潜力。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与你方向的关键词重合：crystal structure prediction。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Deep generative models show growing promise in inorganic crystal design, yet remain divided into separate specialists for isolated tasks. We present FieldForge-2, a conditional rectified-flow generator that consolidates multi-property inverse design, crystal structure prediction (CSP), and de novo generation (DNG) in one shared model via two lightweight conditioning modules. Pairing single-stage hybrid pretraining on a large-scale language-crystal corpus with joint post-training, FieldForge-2 boosts discovery yield across conditional and unconditional regimes. We also establish a standardised unified benchmark across public crystal datasets to measure conditional generation quality. Under this protocol, a single FieldForge-2 model matches or outperforms state-of-the-art (SOTA) task-specific baselines across diverse conditional generation tasks, while achieving competitive performance on DNG and CSP benchmarks. Combined with a natural-language interface, our flow-based crystal generator highlights its potential as a core component of general-purpose systems for complex crystal inverse design.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.42133" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-18">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.43734" id="paper-19">
+<span class="daily-paper-number">19</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.43734" rel="noopener noreferrer" target="_blank">Mech-JEPA：预测而非训练描述材料力学的物理约束模型</a><a class="daily-permalink-link" href="#paper-19" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.43734" rel="noopener noreferrer" target="_blank">Mech-JEPA: Predicting instead of training physics-constrained models that describe the mechanics of materials</a><a class="daily-permalink-link" href="#paper-19" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Marius Tacke、Matthias Busch、Kian Abdolazizi、Roland Aydin、Christian Cyron。</span><span class="daily-byline-source">arXiv · cond-mat，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · AI×物理</span><span aria-label="AI×科学交叉 6 / 10" class="daily-relevance is-cross" title="AI×科学交叉 6 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:60.0%"></i></span><strong>6</strong></span><span aria-label="方向匹配 6 / 10" class="daily-relevance is-me" title="方向匹配 6 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:60.0%"></i></span><strong>6</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>当机器学习整体正朝着越来越通用的模型发展时，许多面向物理的研究领域中的机器学习却专门化为相对较小的模型。本构建模就是一个例子，即对材料力学行为进行建模。在此类建模中，本构人工神经网络（CANN）将物理知识直接构建进自身架构，因此只需几十个权重即可描述一种材料。因此，CANN的权重可以被解读为材料力学行为的紧凑编码。联合嵌入预测架构（JEPA）预测的正是这类编码，它们将其称为嵌入：即编码器把其收到的任何输入凝练而成的向量。在本工作中，我们将物理约束CANN的权重视为潜在空间，并改造JEPA以连接两种截然不同的模态：从材料非均质结构的图像——也就是其图案——出发，JEPA预测描述该材料的CANN权重。在这类材料中，性质不同的相——例如软基体中的高刚度夹杂——按某种图案排布，而每一种新的排布都有不同的行为，否则就需要为其单独建立模型。因此，JEPA充当超网络：CANN本身从不被训练，而是完全被预测出来。我们用相分离模拟得到的图案，以及带数字形夹杂的打印板，来测试我们的方法。预测得到的CANN精度很高、由构造保证物理有效性，而且外推效果很好，甚至能外推至真实实验；在这些实验中，它们复现测量力的效果几乎与对板材本身进行模拟一样好。据我们所知，此前尚未从结构图像预测过完整的本构模型，JEPA也从未被用来预测模型权重。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与你方向的关键词重合：artificial neural network。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">While machine learning at large moves towards ever more general models, machine learning in many physics-oriented research fields has specialized into comparatively small models. One example is constitutive modeling, the modeling of the mechanical behavior of materials. Here, constitutive artificial neural networks (CANNs) build physical knowledge directly into their architecture, so that a few dozen weights describe a material. The weights of a CANN can therefore be read as a compact code of the mechanical behavior of a material. Joint-embedding predictive architectures (JEPAs) predict codes of this kind, which they call embeddings: vectors into which an encoder condenses whatever input it is given. In this work, we consider the weights of a physics-constrained CANN as a latent space and adapt JEPA to connect two very different modalities: from an image of the heterogeneous structure of a material, its pattern, JEPA predicts the weights of the CANN that describes this material. In such a material, phases with different properties, for example stiff inclusions in a soft matrix, are arranged in a pattern, and every new arrangement behaves differently and would otherwise need a model of its own. JEPA thus acts as a hypernetwork: the CANNs are never trained themselves but entirely predicted. We test our approach for simulated patterns from phase separation and for printed plates with a digit-shaped inclusion. The predicted CANNs are highly accurate, physically valid by construction and extrapolate well even to real experiments, where they reproduce the measured forces almost as well as a simulation of the plate itself. To our knowledge, a complete constitutive model has not been predicted from an image of the structure before, and JEPA has not been used to predict the weights of a model at all.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.43734" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-19">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.41922" id="paper-20">
+<span class="daily-paper-number">20</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.41922" rel="noopener noreferrer" target="_blank">基于偏好条件超网络的流驱动多性质优化：面向新型晶体材料发现</a><a class="daily-permalink-link" href="#paper-20" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.41922" rel="noopener noreferrer" target="_blank">Flow-Driven Multi-Property Optimization with Preference-Conditioned Hypernetworks for Novel Crystal Material Discovery</a><a class="daily-permalink-link" href="#paper-20" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Zhenzhong Wang、Lu Qiu、Jon Garibaldi、Min Jiang。</span><span class="daily-byline-source">arXiv · cs.AI，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · AI×物理</span><span aria-label="AI×科学交叉 6 / 10" class="daily-relevance is-cross" title="AI×科学交叉 6 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:60.0%"></i></span><strong>6</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>晶体材料支撑着众多领域的技术进步，但发现能同时满足多种期望性质的候选材料仍然具有挑战性。深度生成模型可以从海量材料数据中学习，但通常针对单一性质目标或目标性质的固定加权组合进行训练。因此，它们难以平衡多种性质之间的权衡。相比之下，多目标优化算法能够促进Pareto前沿上的多样性，但它们缺乏物理信息先验或数据驱动先验，导致搜索效率低下并产生结构无效的候选。为缓解这一缺口，我们提出一种用于晶体材料发现的学习增强多目标优化框架，其中基于流的生成模型被设计为子代生成算子，并向其注入数据先验和物理先验。具体而言，我们开发了一种偏好条件超网络，将性质偏好向量映射为流模型权重，使单个模型无需针对每种偏好分别训练模型，即可适应多样的性质权衡。此外，我们将物理先验（晶体学对称性）纳入搜索策略，以施加对称性约束，从而提高结构有效性。围绕多性质优化、结构与成分约束以及供应链风险最小化开展的大量实验表明，我们的框架能够生成具有高有效性和高新颖性的晶体结构，同时在物理约束和多性质目标下保持可控性。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Crystalline materials underpin technological advances in numerous fields, yet discovering candidates that simultaneously satisfy multiple desired properties remains challenging. Deep generative models can learn from massive material data, but they are typically trained for a single property objective or a fixed weighted combination of objectives. As a result, they struggle to balance multiple property trade-offs. Multi-objective optimization algorithms, in contrast, promote diversity along the Pareto front, but they lack physics-informed or data-driven priors, leading to low search efficiency and structurally invalid candidates. To mitigate this gap, we propose a learning-enhanced multi-objective optimization framework for crystal material discovery, in which a flow-based generative model is devised as an offspring-generation operator that is injected with data and physical priors. Specifically, a preference-conditioned hypernetwork is developed to map property preference vectors to flow-model weights, enabling a single model to adapt to diverse property trade-offs without training separate models for each preference. In addition, we incorporate physical priors (crystallographic symmetry) into the search strategy to enforce symmetry constraints, thereby enhancing structural validity. Extensive experiments on multi-property optimization, structural and compositional constraints, and supply-chain risk minimization demonstrate that our framework generates crystal structures with high validity and novelty while maintaining controllability under physical constraints and multiple property targets.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.41922" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-20">页内定位</a></div></div>
+</div>
+</li>
+</ol></section><section class="daily-priority-group"><h3>🧲 其他物理 / 材料进展</h3><p>不含机器学习成分的凝聚态、铁电磁性与材料工作。</p><ol class="daily-paper-list">
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.42744" id="paper-21">
+<span class="daily-paper-number">21</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42744" rel="noopener noreferrer" target="_blank">在微调的原子间势中，更好的力为何可能意味着更差的结构</a><a class="daily-permalink-link" href="#paper-21" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42744" rel="noopener noreferrer" target="_blank">Why Better Forces Can Mean Worse Structures in Fine-Tuned Interatomic Potentials</a><a class="daily-permalink-link" href="#paper-21" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Shrish Goel、Stephen A. Adeoye、Tridip Das。</span><span class="daily-byline-source">arXiv · cond-mat，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 8 / 10" class="daily-relevance is-me" title="方向匹配 8 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:80.0%"></i></span><strong>8</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>在h-BN/硅氧烷界面上微调Orb-v3与SevenNet：八个测试结构的DFT极小点处力误差全部下降，但弛豫结构未必更接近DFT。模态分解显示，微调Orb-v3中低于50 cm⁻¹的软模仅占极小点平方力误差不足2%，却占平方位移的90%以上，消除这些模式的力误差可去掉大部分位移偏差；逆DFT海森加权、软模式曲率匹配和原始权重平均三种补救均不可靠，作者建议同时报告弛豫误差与力误差。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>基础机器学习原子间势通常在小规模密度泛函理论（DFT）数据集上微调，并以力误差来评判。微调可以降低这一误差，却仍然使弛豫后的结构离 DFT 结果更远。我们研究其发生的原因，以及是否可以通过改变训练方式来减轻这一现象。我们在六方氮化硼与一种硅氧烷之间的界面上微调两个基础势 Orb-v3 和 SevenNet，并在八个未参与训练的结构上测试它们。微调在全部八个结构上降低了 DFT 极小点处的力误差。然而，当模型对这些极小点进行弛豫时，微调版 Orb-v3 在其中七个结构上的原子移动距离大于其原始版本，平均位移从 0.26 埃增至 0.46 埃。SevenNet 在三个结构上移动得更远，在五个结构上移动得更少。利用 DFT 海森矩阵，我们将力误差和位移分解到各振动模式上。在微调版 Orb-v3 中，低于 50 cm⁻¹ 的模式只包含极小点处平方力误差的不到 2%，却包含平方位移的 90% 以上。消除沿这些软模式的力误差，在完成该测试的四个结构上可消除 75% 至 91% 的位移；而消除所有其他力误差最多只能消除约一半的位移。随后我们测试三种补救办法。用 DFT 海森矩阵的逆对力误差加权，在一些结构上有帮助，但在其中一个结构上对不同随机种子表现不稳定。匹配软模式方向的曲率，可在一个结构上消除 SevenNet 的两个虚假不稳定模式，并将其在该结构上的位移从 0.61 埃降至 0.38 埃，但却使它在三个训练结构上的位移增大。与原始权重取平均，是以力精度为代价换取更小的位移。没有任何一种补救办法是可靠的。我们建议与力误差一起报告弛豫误差。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>对象与铁电/磁性材料不直接相关，但直击团队用MLP做弛豫、MD与界面模拟的共性风险；铁电软模、滑移与极化翻转由低曲率坐标主导，力RMSE下降不能证明这些路径可信。</p><p class="daily-relation-idea"><strong>启发：</strong>微调验收加入DFT弛豫位移、声子曲率和软模投影力误差，按模态分解而非整体平均；低曲率坐标单独设阈值并做弛豫路径对比。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Foundation machine-learning interatomic potentials are routinely fine-tuned on small density functional theory (DFT) datasets and judged by force error. Fine-tuning can lower this error and still move relaxed structures further from DFT. We study why this happens and whether changes in training can reduce it. We fine-tune two foundation potentials, Orb-v3 and SevenNet, on interfaces between hexagonal boron nitride and a siloxane and test them on eight structures left out of training. Fine-tuning lowers the force error at the DFT minimum on all eight. Yet when the models relax these minima, fine-tuned Orb-v3 moves the atoms further than its stock version on seven of them, and its mean displacement rises from 0.26 to 0.46 angstrom. SevenNet moves further on three and less on five. Using DFT Hessians, we split force error and displacement into vibrational modes. In fine-tuned Orb-v3, modes below 50 cm⁻¹ hold less than 2% of the squared force error at the minimum but over 90% of the squared displacement. Cancelling the force error along these soft modes removes 75 to 91% of the displacement on the four structures where this test finishes, while cancelling all the other force error removes at most about half. We then test three remedies. Weighting force errors by the inverse DFT Hessian helps on some structures but is unstable between seeds on one. Matching the curvature along soft modes removes two spurious unstable modes from SevenNet on one structure and lowers its displacement there from 0.61 to 0.38 angstrom, but raises it on three training structures. Averaging with the stock weights trades force accuracy for smaller displacement. No remedy is reliable. We recommend reporting relaxation error alongside force error.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.42744" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-21">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.41625" id="paper-22">
+<span class="daily-paper-number">22</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.41625" rel="noopener noreferrer" target="_blank">基于第一性原理的常压 InₓGa₁₋ₓN 金属有机气相外延动力学与热力学框架</a><a class="daily-permalink-link" href="#paper-22" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.41625" rel="noopener noreferrer" target="_blank">A First-Principles-Informed Kinetic and Thermodynamic Framework for Atmospheric-Pressure MOVPE of InxGa1-xN</a><a class="daily-permalink-link" href="#paper-22" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Masataka Imura、Yuichi Ota。</span><span class="daily-byline-source">arXiv · cond-mat，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他凝聚态</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 6 / 10" class="daily-relevance is-me" title="方向匹配 6 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:60.0%"></i></span><strong>6</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>我们结合杂化泛函热化学、动力学建模和热力学，研究常压（100 kPa）下 x&lt;0.25 的共格 InₓGa₁₋ₓN 超晶格的金属有机气相外延（MOVPE）。我们区分计算得到的能量学、拟合的生长参数和模型假设。在所测试的理想气体和双分子损耗模型范围内，无论是可逆 In 二聚还是二级凝聚，都不能在保持生长速率对前驱体流量呈观测到的线性依赖的同时，解释 In 并入效率相对于 Ga 表观降低 78%–90% 的现象。该结果对计算所得和实验测得的 In₂ 解离能均成立。仅靠线性关系无法区分气相中的一级 In 损耗与表面一级 In 损耗。在 700–790 ℃ 下，H₂ 辅助的 InN 刻蚀在 H₂ 中于热力学上有利（ΔG 为 −8.6 至 −8.3 kcal/mol），但在 N₂ 中不利（在 NH₃ 分压为 0.33 atm 时，ΔG 为 +5.4 至 +8.6 kcal/mol）。在固定有效 In 供给量下，表面覆盖度模型预测 In 并入速率对 Ga 流量呈亚线性响应，即 0≤∂ln R_In/∂ln f_Ga&lt;1。因此，除非 In 损耗随 Ga 流量增加而降低，否则仅增加 Ga 流量就会降低 x。相比之下，在固定标称 V/III 比和气相 In 比例下，按相同比例提高所有前驱体流量，可通过降低因脱附而损失的 In 的比例来提高 x。密度泛函理论和机器学习原子间势结合 72 原子晶胞中的谐波声子计算表明，在 GaN(0001) 上均匀共格钳制条件下，对于 x&lt;0.25，700–790 ℃ 下的自由能严格凸且相分离（binodal）驱动力为零。这些结果并不能确立弛豫薄膜或富 In 薄膜中的稳定性。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与你方向的关键词重合：density functional theory、interatomic potential、superlattices。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">We combine hybrid-functional thermochemistry, kinetic modeling, and thermodynamics to study atmospheric-pressure (100 kPa) metal-organic vapor phase epitaxy (MOVPE) of coherent InₓGa₁₋ₓN superlattices with x&lt;0.25. We distinguish calculated energetics from fitted growth parameters and model assumptions. Within the ideal-gas and bimolecular loss models tested, neither reversible In dimerization nor second-order condensation can explain the apparent 78-90 percent reduction in In incorporation efficiency relative to Ga while preserving the observed linear dependence of growth rate on precursor flow. This result holds for both calculated and experimental In₂ dissociation energies. Linearity alone cannot distinguish first-order In loss in the gas phase from that at the surface. At 700-790 ^circC, H₂-assisted InN etching is thermodynamically favorable in H₂ (Δ G from -8.6 to -8.3 kcal/mol) but unfavorable in N₂ (+5.4 to +8.6 kcal/mol at an NH₃ partial pressure of 0.33 atm). At fixed effective In supply, a surface coverage model predicts a sublinear response of the In incorporation rate to Ga flow, 0 ≤ partialln Rᵣₘ Iₙ/partialln fᵣₘ Gₐ&lt;1. Increasing Ga flow alone thus lowers x unless In loss decreases with Ga flow. By contrast, scaling all precursor flows proportionally at fixed nominal V/III and vapor-phase In ratios raises x by reducing the fraction of In lost to desorption. Density functional theory and machine-learning interatomic potentials, combined with harmonic phonon calculations in 72-atom cells, yield a strictly convex free energy and zero binodal driving force for x&lt;0.25 at 700-790 ^circC under uniform coherent clamping on GaN(0001). These results do not establish stability in relaxed or In-rich films.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.41625" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-22">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.41731" id="paper-23">
+<span class="daily-paper-number">23</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.41731" rel="noopener noreferrer" target="_blank">调和映射平均方法的有限差分实现：一种无需力和 Hessian 的方法</a><a class="daily-permalink-link" href="#paper-23" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.41731" rel="noopener noreferrer" target="_blank">Finite-difference implementation of the harmonically mapped averaging method: A force- and hessian-free approach</a><a class="daily-permalink-link" href="#paper-23" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Sabry G. Moustafa。</span><span class="daily-byline-source">arXiv · cond-mat，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 3 / 10" class="daily-relevance is-me" title="方向匹配 3 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:30.0%"></i></span><strong>3</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>我们提出调和映射平均方法的有限差分（FD）实现，即 FD-HMA，用于计算经典晶体的体相热力学性质，包括能量 U、压力 P、等容热容 C_V、等温体弹性模量 B_T 和热压系数 γ_V。该方法利用两个受扰状态的中心有限差分，计算瞬时势能相对于温度和体积的物质导数，其中原子坐标按照 Einstein 准谐晶体模型进行映射。这一形式在计算原始 HMA 方法所需的热力学估计量时，避免了显式的力和 Hessian 计算。我们分别采用成对 Lennard-Jones（LJ）相互作用模型和多体嵌入原子方法（EAM）相互作用模型来验证该方法。对于两种模型，在很宽的温度范围内，FD-HMA 结果均与标准 HMA 得到的结果高度一致，差异低于相应统计不确定度的 0.1%。与常规系综平均相比，FD-HMA 估计量可将统计不确定度降低约 3–1000 倍。这些结果确立了 FD-HMA 作为解析 HMA 的准确且通用替代方法的地位，其有望适用于广泛的基于能量的模拟框架，包括复杂原子间势和第一性原理方法。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与你方向的关键词重合：interatomic potential。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">We present a finite-difference (FD) implementation of the harmonically mapped averaging (FD-HMA) approach for evaluating bulk thermodynamic properties of classical crystals, namely, the energy, U, pressure P, isochoric heat capacity C_V, isothermal bulk modulus B_T, and thermal pressure coefficient γ_V. The method evaluates the material derivatives of the instantaneous potential energy with respect to temperature and volume using central finite differences of two perturbed states, with atomic coordinates mapped according to the Einstein quasi-harmonic crystal model. This formulation avoids explicit force and Hessian calculations in evaluating the thermodynamic estimators required by the original HMA approach. We demonstrate the method using both pairwise Lennard-Jones (LJ) and many-body embedded-atom method (EAM) interaction models. For both models, FD-HMA results show excellent agreement with those obtained using standard HMA over a wide temperature range, with discrepancies below 0.1% of the corresponding statistical uncertainties. The FD-HMA estimators offer reduction in statistical uncertainties by factors of approximately 3--1000 compared with conventional ensemble averaging. These findings establish FD-HMA as an accurate and versatile alternative to analytical HMA, with potential applicability to a broad range of energy-based simulation frameworks, including complex interatomic potentials and first-principles approaches.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.41731" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-23">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.44689" id="paper-24">
+<span class="daily-paper-number">24</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.44689" rel="noopener noreferrer" target="_blank">基于电荷的集体变量用于增强反应过程的采样</a><a class="daily-permalink-link" href="#paper-24" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.44689" rel="noopener noreferrer" target="_blank">Charge-Based Collective Variables for Enhanced Sampling of Reactive Processes</a><a class="daily-permalink-link" href="#paper-24" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Simone Perego、Jintu Zhang、Tingjun Hou、Michele Parrinello、Luigi Bonati。</span><span class="daily-byline-source">arXiv · physics，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 3 / 10" class="daily-relevance is-me" title="方向匹配 3 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:30.0%"></i></span><strong>3</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>增强采样的成功在很大程度上取决于集体变量的选择；对于化学和催化反应，集体变量通常建立在跟踪键断裂/形成以及与活性位点相互作用的几何描述符之上。对于多相催化，反应性往往由电子密度在表面与吸附物之间的重新分配所支配，因此原子部分电荷的变化可以提供一种具有物理依据的反应进程度量。在这里，我们介绍基于多任务 MACE 模型预测构建的、以电荷为基础的集体变量，该模型在单一可微框架内同时提供原子间势和集体变量。我们在两个催化体系上测试了这一方法。首先，我们研究 Fe(111) 上的氮解离，其中吸附物电荷驱动可逆吸附和解离，同时将探索集中于反应自由能谷附近，从而提高重加权效率。随后，我们考察双金属铁钴表面上的氨分解，证明基于电荷的集体变量能够驱动跨越不同局部环境的三步连续脱氢过程。这些结果展示了学习得到的电子描述符如何能够在无需预先指定活性位点的情况下引导催化反应采样。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与你方向的关键词重合：interatomic potential。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">The success of enhanced sampling depends critically on the choice of collective variables, which, for chemical and catalytic reactions, are commonly built on geometric descriptors that track bond breaking/formation and interactions with the active site. For heterogeneous catalysis, where reactivity is often governed by redistribution of the electron density between the surface and the adsorbates, changes in atomic partial charges can provide a physically motivated measure of reaction progress. Here, we introduce charge-based collective variables built from the predictions of a multitask MACE model, providing both the interatomic potential and the collective variable within a single differentiable framework. We test this approach on two catalytic systems. First, we investigate nitrogen dissociation on Fe(111), where the adsorbate charge drives reversible adsorption and dissociation while concentrating exploration near the reactive free-energy valley, thereby improving reweighting efficiency. We then examine ammonia decomposition on a bimetallic iron-cobalt surface, demonstrating that a charge-based collective variable can drive all three consecutive dehydrogenation steps across distinct local environments. These results demonstrate how learned electronic descriptors can guide the sampling of catalytic reactions without requiring prior specification of the active site.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.44689" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-24">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.44665" id="paper-25">
+<span class="daily-paper-number">25</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.44665" rel="noopener noreferrer" target="_blank">用于超离子固体电解质发现的校准不确定性：基于多模态预训练模型的状态域路由级联方法</a><a class="daily-permalink-link" href="#paper-25" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.44665" rel="noopener noreferrer" target="_blank">Calibrated uncertainty for the discovery of superionic solid electrolytes: a regime-routed cascade on a multimodal pretrained model</a><a class="daily-permalink-link" href="#paper-25" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Igor Gabriel Ito Iwakiri、Rafael Bessa Loureiro、Nuno M. Delgado、Erick Giovani Sperandio Nascimento、Idelfonso B. R. Nogueira。</span><span class="daily-byline-source">arXiv · cond-mat.supr-con，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>被信任并用于作出发现决策的机器学习代理模型，必须能够根据组成和已有结构进行泛化，并报告可用于决策的不确定性。在这里，我们将一个多模态预训练模型与状态域路由级联模型耦合，该级联模型输出经校准的离子电导率（σ）估计值；我们在每一步将级联模型与更简单的模型并列比较，以考察一次搜索需要多大的模型。在 1103 项锂电解质测量数据上训练后，级联模型与采用相同损失函数的单阶段基线模型达到相同的点预测精度（R² 分别为 0.61 和 0.62），且两者都能对已知家族中未见的组成进行排序：在室温下，排名前 10% 的候选中包含的快导体比例是基础发生率的五倍，其中快导体指 σ≥1×10⁻³ S/cm 的材料。采用最近的五个已知组成的均值进行排序，表现也大致相当。级联模型的优势在于其区间。在各模型各自排序居首的数据行上，级联模型原生 90% 区间的宽度为 2.5 个数量级，而基线模型和分位数森林分别为 3.5 和 3.4 个数量级；在所有区间均以相同方式居中的条件下，覆盖率至少为 96%。基于这些区间构建的发现循环找回快导体的速率为随机筛选的 2.1 倍（95% 置信区间为 2.0–2.1 倍）；对于起始标签中未出现的化学家族，该倍数为 1.3 倍（1.1–1.5 倍）。单阶段代理模型驱动这一循环的速度也大致相同，因此级联模型额外提供的是每个候选物所携带的区间。在晶体结构可用时，预训练模型能够读取晶体结构：利用其 MACE、ORB 和描述符输入，可将单阶段模型在具有这些输入的 215 条数据上的 R² 从 0.48 提高到 0.55（增益的 95% 置信区间为 −0.02 至 0.19），而在未见组成上尚未测得增益。在已知家族内部，简单模型已经能够很好地选择首先测试哪个候选物。级联模型为这些候选物提供更窄的区间，而预训练模型则提供了一种利用结构的途径，随着数据库中结构的增多，后者的价值可能进一步提升。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">A machine-learning surrogate trusted with discovery decisions must generalise from composition and available structure, and report uncertainty that a decision can use. Here we couple a multimodal pretrained model to a regime-routed cascade that outputs calibrated ionic-conductivity (sigma) estimates, and ask how much model a search needs by setting the cascade beside simpler models at each step. Trained on 1,103 measurements of lithium electrolytes, the cascade and a single-stage baseline with the same losses reach the same point accuracy (R² 0.61 vs. 0.62), and both rank unseen compositions of known families: at room temperature, the 10% ranked first hold five times the base rate of fast conductors (sigma &gt;= 1e-3 S/cm). The mean of the five nearest known compositions ranks about as well. The cascade's advantage is in its intervals. On the rows that each model ranks first, its native 90% intervals are 2.5 decades wide, against 3.5 for the baseline's and 3.4 for a quantile forest's, at a coverage of at least 96% with every interval centred in the same way. A discovery loop built on these intervals recovers fast conductors at 2.1x the random-screening rate (95% CI 2.0-2.1x), and at 1.3x (1.1-1.5x) for chemical families absent from the starting labels. A single-stage surrogate drives the loop about as fast, so what the cascade adds is the interval that each candidate carries. The pretrained model can read a crystal structure where one is available: its MACE, ORB and descriptor inputs raise a single-stage model's R² from 0.48 to 0.55 on the 215 rows that have them (95% CI of the gain -0.02 to 0.19), and on unseen compositions no gain is measured yet. Within known families, simple models already choose well which candidate to test first. The cascade adds a narrower range on those candidates, and the pretrained model a way to use structures, whose value can grow as databases gain them.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.44665" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-25">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.42171" id="paper-26">
+<span class="daily-paper-number">26</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42171" rel="noopener noreferrer" target="_blank">从局部结构到 Kohn–Sham 势的可迁移映射</a><a class="daily-permalink-link" href="#paper-26" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42171" rel="noopener noreferrer" target="_blank">A transferable map from local structure to the Kohn Sham potential</a><a class="daily-permalink-link" href="#paper-26" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Liang Fu。</span><span class="daily-byline-source">arXiv · cond-mat，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · AI×物理</span><span aria-label="AI×科学交叉 0 / 10" class="daily-relevance is-cross" title="AI×科学交叉 0 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:0.0%"></i></span><strong>0</strong></span><span aria-label="方向匹配 3 / 10" class="daily-relevance is-me" title="方向匹配 3 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:30.0%"></i></span><strong>3</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>通过利用化学键的局域性质，我们学习从结构到 Kohn–Sham 势的可迁移映射，并使用小体系的电子密度作为训练数据。神经网络根据每条键的局部几何结构确定其对势的贡献。随后，只需对所得的 Kohn–Sham 哈密顿量进行一次对角化，即可得到整个体系的电子密度。我们在小烃分子上训练这一结构到势（S2P）映射，并将其用于预测较大烃分子的电子密度，所得平均误差低于七种广泛使用的密度泛函中的任何一种。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">By exploiting the local nature of chemical bonding, we learn a transferable map from structure to the Kohn--Sham potential, using the electron densities of small systems as training data. A neural network determines each bond's contribution to the potential from its local geometry. A single diagonalization of the resulting Kohn--Sham Hamiltonian then yields the electron density of the entire system. We train this structure-to-potential (S2P) map on small hydrocarbons and apply it to predict the electron densities of larger ones, achieving lower mean error than any of seven widely used density functionals.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.42171" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-26">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.43498" id="paper-27">
+<span class="daily-paper-number">27</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.43498" rel="noopener noreferrer" target="_blank">学习采样：复杂统计物理系统的生成模型</a><a class="daily-permalink-link" href="#paper-27" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.43498" rel="noopener noreferrer" target="_blank">Learning to sample: generative models for complex statistical physics systems</a><a class="daily-permalink-link" href="#paper-27" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Luca Maria Del Bono。</span><span class="daily-byline-source">arXiv · cond-mat，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · AI×物理</span><span aria-label="AI×科学交叉 0 / 10" class="daily-relevance is-cross" title="AI×科学交叉 0 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:0.0%"></i></span><strong>0</strong></span><span aria-label="方向匹配 5 / 10" class="daily-relevance is-me" title="方向匹配 5 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:50.0%"></i></span><strong>5</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>数值采样是统计力学的核心工具，但在粗糙的能源景观中，其计算成本可能会变得过高。生成机器学习可以通过启用加速配置空间探索的全局提案来补充经典的蒙特卡罗方法。本论文从解析和数值角度分析了生成模型在统计力学采样和优化中的应用。首先，在 O(n) 模型的大 n 高斯极限下研究扩散模型，其中可以明确导出准确的分数和训练动态。该分析展示了神经网络训练中如何出现某种形式的严重减慢，以及合适的架构选择如何减轻这种减慢。然后，论文考虑了无法提前获得平衡样本的情况，研究了全局退火程序（也称为顺序回火），其中生成模型沿着退火时间表逐步重新训练，并用于提出全局蒙特卡罗移动。首先使用浅层自回归架构对 Curie-Weiss 模型的过程进行了分析，表明一旦考虑到网络的有限训练时间，局部移动就变得至关重要。然后，这些见解在优化三维 Edwards-Anderson 自旋玻璃的 NP 难题上进行了测试，其中全局退火在不同系统尺寸下的性能优于模拟退火，以及在较大系统尺寸上的总体退火（就挂钟时间而言）。最后，论文介绍了最近邻神经网络架构，这是一种利用物理交互局部性的稀疏自回归模型。它正确地再现了感兴趣的可观察量，同时在系统的层数和相关长度之间保持清晰的联系。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Numerical sampling is a central tool in statistical mechanics, but its computational cost can become prohibitive in the presence of rough energy landscapes. Generative machine learning can complement classical Monte Carlo methods by enabling global proposals that accelerate the exploration of configuration space. This thesis analyzes the application of generative models to sampling and optimization in statistical mechanics from both analytical and numerical perspectives. First, diffusion models are studied in the large-n Gaussian limit of the O(n) model, where the exact score and training dynamics can be derived explicitly. This analysis shows how a form of critical slowing down can arise in the training of neural networks and how suitable architectural choices can mitigate it. The thesis then considers the setting in which equilibrium samples are not available in advance, studying the global annealing procedure (also termed sequential tempering), in which generative models are progressively retrained along an annealing schedule and used to propose global Monte Carlo moves. The procedure is first analyzed for the Curie-Weiss model using a shallow autoregressive architecture, showing that, once the finite training time of the network is taken into account, local moves become essential. These insights are then tested on the NP-hard problem of optimizing three-dimensional Edwards-Anderson spin glasses, where global annealing outperforms simulated annealing at different system sizes, and population annealing on larger system sizes, in terms of wall-clock time. Finally, the thesis introduces the nearest-neighbors neural network architecture, a sparse autoregressive model that exploits the locality of physical interactions. It correctly reproduces the observables of interest while keeping a clear connection between the number of layers and the correlation length of the system.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.43498" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-27">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.42573" id="paper-28">
+<span class="daily-paper-number">28</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42573" rel="noopener noreferrer" target="_blank">使用卷积神经网络和径向分布函数从单个快照推断二维汤川液体的耦合和筛选参数</a><a class="daily-permalink-link" href="#paper-28" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42573" rel="noopener noreferrer" target="_blank">Inferring Coupling and Screening Parameters of Two-Dimensional Yukawa Liquids from Single Snapshots using Convolutional Neural Networks and Radial Distribution Functions</a><a class="daily-permalink-link" href="#paper-28" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Kushman Goyal、Vishnu S. Chinta、Siddhartha S. Kausik、Rakesh Moulick。</span><span class="daily-byline-source">arXiv · physics，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · AI×化学·材料</span><span aria-label="AI×科学交叉 0 / 10" class="daily-relevance is-cross" title="AI×科学交叉 0 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:0.0%"></i></span><strong>0</strong></span><span aria-label="方向匹配 8 / 10" class="daily-relevance is-me" title="方向匹配 8 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:80.0%"></i></span><strong>8</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>我们使用卷积神经网络 (CNN) 从单个静态快照推断二维 (2D) 汤川液体的耦合参数 Γ 和筛选参数 κ，并将它们与基于对相关函数 g(r) 的方法进行比较。训练数据来自我们自己的分子动力学代码，周期方框中有 256 个粒子，在 Langevin 恒温器下与速度 Verlet 集成。该数据集涵盖 [2, 1200] 中的 20 个 gamma 值和 [1, 3] 中的 10 个 κ 值，每个值有 10 次独立运行。平衡测试后，保留 138 个状态点的 1380 个液体快照，除以状态点的五倍分割。每个快照都被光栅化为图像，其模糊度针对网络进行了调整。 CNN 具有三个带有圆形填充和全局平均池化的卷积块，超参数由 Optuna 选择。它与 5 个 g(r) 估计器在精度、κ 与 κ 的分离、超出有效耦合 κ^* 的 κ 信息以及速度方面进行了比较。有效耦合完全包含在 g(r) (R² = 0.966) 中，其中 CNN 的表现稍差，因为它仅通过 Г 和 κ 达到 Г^*。对于 κ，CNN 明显更好（R² = 0.49 相对于 0.37），消除了精确 Γ^* 留下的 44% 的误差，而 g(r) 则为 30%，并且是唯一能部分地将 κ 与 κ 分开的方法。所有方法在笔记本电脑 CPU 上每个快照只需要几毫秒。因此，单个快照保存了超出配对相关性的筛选信息。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与你方向的关键词重合：molecular dynamics。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">We infer the coupling parameter Γ and screening parameter κ of a two-dimensional (2D) Yukawa liquid from single static snapshots with convolutional neural networks (CNNs), and compare them with methods based on the pair correlation function g(r). Training data come from our own molecular dynamics code, with 256 particles in a periodic square box integrated with velocity Verlet under a Langevin thermostat. The dataset covers 20 values of Γ in [2, 1200] and 10 values of κ in [1, 3], with 10 independent runs each. After an equilibration test, 1380 liquid snapshots of 138 state points remain, divided by a five-fold split over state points. Each snapshot is rasterized into an image whose blur is tuned for the network. The CNN has three convolutional blocks with circular padding and global average pooling, with hyperparameters chosen by Optuna. It is compared with five g(r) estimators on accuracy, separation of Γ from κ, information on κ beyond the effective coupling Γ^*, and speed. The effective coupling is fully contained in g(r) (R² = 0.966), where the CNN does slightly worse because it reaches Γ^* only through Γ and κ. For κ the CNN is significantly better (R² = 0.49 against 0.37), removes 44% of the error left by an exact Γ^* against 30% for g(r), and is the only method that partly separates Γ from κ. All methods need only milliseconds per snapshot on a laptop CPU. A single snapshot thus holds screening information beyond pair correlations.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.42573" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-28">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.42960" id="paper-29">
+<span class="daily-paper-number">29</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42960" rel="noopener noreferrer" target="_blank">基于机器学习的荒地-城市界面火灾中结构的损坏概率评估</a><a class="daily-permalink-link" href="#paper-29" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.42960" rel="noopener noreferrer" target="_blank">Machine Learning-Based Damage Probability Assessment of Structures in Wildland-Urban Interface Fires</a><a class="daily-permalink-link" href="#paper-29" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Chenzhi Ma、Majid Bavandpour、Negar Elhami-Khorasani、Hamed Ebrahimian。</span><span class="daily-byline-source">arXiv · cs.LG，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · AI×物理</span><span aria-label="AI×科学交叉 0 / 10" class="daily-relevance is-cross" title="AI×科学交叉 0 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:0.0%"></i></span><strong>0</strong></span><span aria-label="方向匹配 6 / 10" class="daily-relevance is-me" title="方向匹配 6 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:60.0%"></i></span><strong>6</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>荒地与城市交界处 (WUI) 火灾对社区构成的威胁越来越大，因此需要对结构层面的损坏概率进行可靠的估计，以支持火灾前风险评估和缓解规划。很少有已发表的数据驱动研究同时报告歧视和概率校准，并且在表示物理火灾暴露路径和评估独立事件的普遍性方面仍然存在关键挑战。本研究开发了一种可解释的、物理引导的机器学习框架，用于评估 WUI 火灾中结构的损坏概率。该框架使用 CAL FIRE 损害检查 (DINS) 记录，该记录覆盖野火周边 300 英尺以内或 300 英尺以内的建筑物，并集成了建筑物属性、天气条件和地理空间特征。一个核心贡献是一组基于物理的特征，这些特征描述了植被和其他结构的潜在火焰接触、辐射加热和余烬暴露。使用事件内测试、加州的三起事件以及 2021 年科罗拉多州马歇尔火灾中受损的结构来评估性能和普遍性。该模型在事件内测试子集上实现了 0.883 的 ROC-AUC 值，在三个保留事件上实现了 0.784 的 ROC-AUC 值。使用留一事件预测进行校准可以改善汇总概率估计，尽管其有效性因火灾而异；校准后，合并后的 Brier 分数和预期校准误差分别为 0.193 和 0.074。 SHAP 分析确定了阵风、通风口屏蔽、燃料湿度和地形坡度是最有影响力的预测因素，其中来自邻近建筑物和植被以及余烬代理的辐射暴露的显着贡献。该模型支持将结构级损坏概率纳入概率野火风险和损失评估框架。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Wildland-urban interface (WUI) fires pose growing threats to communities, creating a need for reliable estimates of structure-level damage probability to support pre-fire risk assessment and mitigation planning. Few published data-driven studies report both discrimination and probability calibration, and key challenges remain in representing physical fire exposure pathways and evaluating generalizability across independent incidents. This study develops an interpretable, physics-guided machine learning framework for assessing the damage probability of structures in WUI fires. The framework uses CAL FIRE Damage Inspection (DINS) records, which cover structures inside or within 300 ft of a wildfire perimeter, and integrates building attributes, weather conditions, and geospatial characteristics. A central contribution is a set of physics-informed features that characterize potential flame contact, radiative heating, and ember exposure from vegetation and other structures. Performance and generalizability are evaluated using within-incident testing, three held-out California incidents, and damaged structures from the 2021 Marshall Fire in Colorado. The model achieves ROC-AUC values of 0.883 on the within-incident test subset and 0.784 across the three held-out incidents. Calibration using leave-one-incident-out predictions improves pooled probability estimates, though its effectiveness varies among fires; after calibration, the pooled held-out Brier score and expected calibration error are 0.193 and 0.074. SHAP analysis identifies wind gust, vent screening, fuel moisture, and terrain slope among the most influential predictors, with notable contributions from radiative exposure from neighboring buildings and vegetation and from ember proxies. The model supports incorporating structure-level damage probabilities into probabilistic wildfire risk and loss assessment frameworks.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.42960" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-29">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.45105" id="paper-30">
+<span class="daily-paper-number">30</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.45105" rel="noopener noreferrer" target="_blank">非晶硅中的逾渗与隐藏结构转变</a><a class="daily-permalink-link" href="#paper-30" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.45105" rel="noopener noreferrer" target="_blank">Percolation and Hidden Structural Transitions in Amorphous Silicon</a><a class="daily-permalink-link" href="#paper-30" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Xu Zhibin、Li Mengmeng、Wang Xipeng、Zhang Huijun、Han Yilong。</span><span class="daily-byline-source">arXiv · cond-mat，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 0 / 10" class="daily-relevance is-cross" title="AI×科学交叉 0 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:0.0%"></i></span><strong>0</strong></span><span aria-label="方向匹配 3 / 10" class="daily-relevance is-me" title="方向匹配 3 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:30.0%"></i></span><strong>3</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>四面体网络玻璃中非晶多型转变的微观本质仍是一项基础性挑战，部分原因在于难以确定合适的序参量。我们发现，畸变四面体结构基元的比例提供了一种自然的序参量。利用高保真机器学习原子间势，我们证明，低密度非晶硅与高密度非晶硅之间在约 10 GPa 附近的转变受一个逾渗转变支配，该转变同时满足三维随机逾渗普适类的标度关系和超标度关系。我们进一步揭示了一个约 6.5 GPa 附近的隐藏交叉，它将低密度玻璃划分为两个子区域。高于这一压力时，键弯曲和摇摆运动的大量出现触发了反常性质：负热膨胀、拉伸—压缩不对称性出现峰值，以及弹性软化。由于这些局域结构基元具有四面体特征，而非硅所特有，因此这一基于结构基元的逾渗框架应适用于其他四面体玻璃。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与你方向的关键词重合：interatomic potential。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">The microscopic nature of polyamorphic transitions in tetrahedral network glasses remains a fundamental challenge, partly due to difficulties in identifying a proper order parameter. We find that the fraction of distorted tetrahedral motifs provides a natural order parameter. Using high-fidelity machine-learning interatomic potentials, we show that the transition between low-density and high-density amorphous silicon near 10 GPa is governed by a percolation transition satisfying both the scaling and hyperscaling relations of the 3D random percolation universality class. We further uncover a hidden crossover near 6.5 GPa that divides the low-density glass into two subregions. Above this pressure, the proliferation of bond-bending and rocking motions triggers anomalous properties: negative thermal expansion, a peak in tension--compression asymmetry, and elastic softening. Because these local motifs are tetrahedral rather than silicon-specific, this motif-based percolation framework should apply to other tetrahedral glasses.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.45105" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-30">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.44449" id="paper-31">
+<span class="daily-paper-number">31</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.44449" rel="noopener noreferrer" target="_blank">SALMONpy：用于光–物质模拟和 AI 辅助研究的模块化平台</a><a class="daily-permalink-link" href="#paper-31" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.44449" rel="noopener noreferrer" target="_blank">SALMONpy: A modular platform for light-matter simulations and AI-assisted research</a><a class="daily-permalink-link" href="#paper-31" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Tomohito Otobe、Mizuki Tani、Shunsuke Yamada、Takeshi Iwasa。</span><span class="daily-byline-source">arXiv · physics，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 磁性·自旋电子学</span><span aria-label="AI×科学交叉 0 / 10" class="daily-relevance is-cross" title="AI×科学交叉 0 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:0.0%"></i></span><strong>0</strong></span><span aria-label="方向匹配 3 / 10" class="daily-relevance is-me" title="方向匹配 3 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:30.0%"></i></span><strong>3</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>SALMONpy 是一个用于将宏观电磁传播与微观电子动力学相耦合的 Python 平台。它在统一的有限差分时域（FDTD）计算域中结合色散介电模型和实时含时密度泛函理论（RT-TDDFT），并提供二阶非线性介电模型。每个 TDDFT 区域都可以使用自己的电子网格、交换—相关泛函和消息传递接口（MPI）资源分配。耦合模拟可以从检查点重新启动，并采用不同的 MPI 布局。我们演示了两种双向耦合形式。在色散多层腔中，一个采用 HSE06 RT-TDDFT 处理的硅位点从 FDTD 接收矢势，并提供电荷—电流密度作为 FDTD 的源项。对于金椭球附近的乙炔，空间变化的电场和磁场被纳入分子哈密顿量，感应偶极矩的时间导数则提供 FDTD 的源电流。减去直接真空偶极场可分离出由结构介导的电场，其在分子区域内的最大分量为峰值入射场的 5.12×10⁻⁵。一个适配器还演示了与全电子代码 exciting 的时间步交换。机器可读的任务目录和工作流文档使 AI 编程助手能够组合现有模块，并提出观测量、收敛性测试和数值设置。研究人员评估这些方案，而研究支撑框架则将其决策与经过审计的输入关联起来。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与你方向的关键词重合：density functional theory。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">SALMONpy is a Python platform for coupling macroscopic electromagnetic propagation to microscopic electron dynamics. It combines dispersive dielectric models and real-time time-dependent density functional theory (RT-TDDFT) in a common finite-difference time-domain (FDTD) domain and also provides second-order nonlinear dielectric models. Each TDDFT region can use its own electronic grid, exchange-correlation functional, and Message Passing Interface (MPI) allocation. Coupled simulations can restart from checkpoints on a different MPI layout. We demonstrate two forms of bidirectional coupling. In a dispersive multilayer cavity, a single silicon site treated with HSE06 RT-TDDFT receives the vector potential from FDTD and supplies the charge-current density as an FDTD source. For acetylene near a gold ellipsoid, spatially varying electric and magnetic fields enter the molecular Hamiltonian, and the time derivative of the induced dipole supplies the FDTD source current. Subtracting the direct vacuum dipole field isolates the structure-mediated electric field, whose largest component in the molecular region is 5.12 x 10⁻⁵ of the peak incident field. An adapter also demonstrates time-step exchange with the all-electron code exciting. A machine-readable task catalog and workflow documentation enable AI coding assistants to combine existing modules and propose observables, convergence tests, and numerical settings. Researchers assess these proposals, and a research harness links their decisions to audited inputs.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.44449" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-31">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.41608" id="paper-32">
+<span class="daily-paper-number">32</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.41608" rel="noopener noreferrer" target="_blank">监督微调是否应偏好熟悉内容？多样性坍缩及通过模型合并实现恢复</a><a class="daily-permalink-link" href="#paper-32" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.41608" rel="noopener noreferrer" target="_blank">Should SFT Prefer the Familiar? Diversity Collapse and Recovery via Model Merging</a><a class="daily-permalink-link" href="#paper-32" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Nuoya Xiong、Aarti Singh。</span><span class="daily-byline-source">arXiv · cs.LG，2026-12-29</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 0 / 10" class="daily-relevance is-cross" title="AI×科学交叉 0 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:0.0%"></i></span><strong>0</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>监督微调（SFT）被广泛用于下游适配，并常常作为后续强化学习（RL）的初始化。近期，若干方法通过提高当前策略已经熟悉的词元的权重来改进 SFT。其中一些方法（如 DFT）优先考虑外部数据中的高概率词元，另一些方法则在自生成轨迹上训练，而这些轨迹天然包含当前模型熟悉的词元。尽管这些方法在 SFT 后具有良好的性能，我们实证发现，在 SFT 中偏好熟悉词元会显著降低策略多样性，并导致后续 RL 性能变差。我们进一步从理论上证明，这类方法会造成一种自我强化的动态过程，逐步收缩模型的有效支撑集，使模型过度集中并降低多样性。为缓解这一效应，我们提出一种简单的恢复方法：在 RL 之前，将微调后的模型与其预训练基座模型合并。该方法能够在保留 SFT 后性能收益的同时，恢复微调过程中损失的多样性。在多个数学推理和代码生成基准上，基座模型合并始终优于近期的 SFT 变体以及 KL 散度正则化等标准正则化方法，并同时带来 SFT 后准确率和后续 RL 性能的提升。</p>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Supervised fine-tuning (SFT) is widely used for downstream adaptation and often serves as initialization for further reinforcement learning (RL). Recently, several methods have improved SFT by upweighting tokens that are already familiar to the current policy. Some approaches such as DFT prioritize high-probability tokens within external data, while some approaches train on self-generated trajectories, which naturally contain tokens that are familiar to the current model. Although these methods have good post-SFT performance, we empirically find that preferring familiar tokens in SFT can substantially reduce policy diversity and lead to worse subsequent RL performance. We further show theoretically that such methods create a self-reinforcing dynamic that progressively contracts the model's effective support, causing the model to become overly concentrated and reduce diversity. To mitigate this effect, we propose a simple recovery approach: merging the fine-tuned model with its pretrained base model before RL. This approach can restore diversity lost during fine-tuning while preserving the gains in post-SFT performance. Across multiple mathematical reasoning and code generation benchmarks, base-model merging consistently outperforms recent SFT variants and standard regularization approaches such as KL-divergence regularization, yielding improvements in both post-SFT accuracy and subsequent RL performance.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.41608" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-32">页内定位</a></div></div>
+</div>
+</li>
+</ol></section>
+</section>
+<nav aria-label="日报日期导航" class="daily-nav daily-nav-bottom"><a class="daily-nav-link daily-nav-prev" href="2026-12-28.html">← 前一天 · 2026-12-28</a><a class="daily-nav-home" href="../index.html#daily">📅 日报索引</a><span class="daily-nav-link daily-nav-disabled">后一天 →</span></nav>
+<div class="daily-page-nav" id="daily-enhancement-bottom-nav"><a class="daily-page-nav-link" href="2026-12-28.html">前一天 · 2026-12-28</a><span class="daily-page-nav-link daily-page-nav-disabled">后一天 · 暂无</span><a class="daily-page-nav-link" href="2026-12-29.html">最新一期 · 2026-12-29</a><a class="daily-page-nav-link" href="index.html">日报归档</a><a class="daily-page-nav-link" href="2026-12-29.xml">当日RSS</a><a class="daily-page-nav-link" href="../feed.xml">站点RSS</a><a class="daily-page-nav-link" href="../index.html">主页</a><a class="daily-page-nav-link" href="#summary">今日摘要</a><a class="daily-page-nav-link" href="#papers">今日文献</a></div><div class="daily-footer">
+          本页由文献追踪系统自动生成，仅保留 AI × 物理 / 化学 / 材料主线相关文献，并按专题重新整理，方便快速筛选与深度阅读。
+        </div>
+</article>
+<aside class="daily-toc">
+<div class="daily-toc-card">
+<div class="daily-toc-title">目录</div>
+<a href="#summary"><span>今日摘要</span><span>01</span></a>
+<a href="#core-focus"><span>🎯 核心关注</span><span>4</span></a>
+<a href="#focus-interest"><span>🎯 与你相关</span><span>5</span></a>
+<a href="#papers"><span>今日文献</span><span>📚</span></a>
+<div class="daily-sidebar-block">
+<div class="daily-sidebar-title">专题分布</div>
+<div class="daily-sidebar-stats"><div class="daily-sidebar-fact"><span>文献总数</span><strong>32</strong></div><div class="daily-sidebar-fact"><span>含图深析</span><strong>0</strong></div><div class="daily-sidebar-fact"><span>期刊数</span><strong>1</strong></div></div>
+</div>
+<div class="daily-sidebar-block" id="daily-enhancement-outline"><div class="daily-sidebar-title">单页目录</div><div class="daily-outline-scroll"><div class="daily-outline-group"><a class="daily-outline-group-title" href="#papers">今日文献</a><div class="daily-outline-list"><a class="daily-outline-link" href="#paper-1">基于等变笛卡尔张量网络的磁性原子间势<span class="daily-outline-meta">01</span></a><a class="daily-outline-link" href="#paper-2">面向跨材料与界面高通量分子动力学的基础模型知识蒸馏<span class="daily-outline-meta">02</span></a><a class="daily-outline-link" href="#paper-3">具有显式充电响应的恒电势机器学习力场<span class="daily-outline-meta">03</span></a><a class="daily-outline-link" href="#paper-4">基于场条件等变倒空间神经算子的通用机器学习电子密度模型<span class="daily-outline-meta">04</span></a><a class="daily-outline-link" href="#paper-5">基于可微核电荷测度与精确叠加等价性的物质学习<span class="daily-outline-meta">05</span></a><a class="daily-outline-link" href="#paper-6">Vibe-LCAO-DFT：由 AI 智能体编写的面向千原子尺度含金属器件的快速 GPU 杂化 DFT 程序<span class="daily-outline-meta">06</span></a><a class="daily-outline-link" href="#paper-7">利用物理信息神经网络反演非等温 Rolie–Poly 熔体纺丝中的 Deborah 数<span class="daily-outline-meta">07</span></a><a class="daily-outline-link" href="#paper-8">基于径向基本解的自适应神经网络求解分子 Poisson–Boltzmann 界面问题<span class="daily-outline-meta">08</span></a><a class="daily-outline-link" href="#paper-9">FIRE：利用范艾伦探测器观测对外辐射带电子开展福克–普朗克输运系数的物理信息推断<span class="daily-outline-meta">09</span></a><a class="daily-outline-link" href="#paper-10">利用晶体扩散模型按能量条件生成 Pt 表面结构<span class="daily-outline-meta">10</span></a><a class="daily-outline-link" href="#paper-11">动力学保持型反应坐标的深度学习<span class="daily-outline-meta">11</span></a><a class="daily-outline-link" href="#paper-12">统一的多材料结构到属性框架：一种自适应且可迁移的机器学习方法<span class="daily-outline-meta">12</span></a><a class="daily-outline-link" href="#paper-13">类神经元的材料混沌实现节能机器学习<span class="daily-outline-meta">13</span></a><a class="daily-outline-link" href="#paper-14">范德华异质结构 TbCl/ZrNCl 中的电荷转移诱导超导与电场驱动拓扑超导转变<span class="daily-outline-meta">14</span></a><a class="daily-outline-link" href="#paper-15">长期暗储存下杂化钙钛矿太阳能电池的物理化学品质与退化指纹<span class="daily-outline-meta">15</span></a><a class="daily-outline-link" href="#paper-16">作为生成式材料设计先验的晶体拓扑<span class="daily-outline-meta">16</span></a><a class="daily-outline-link" href="#paper-17">CAGE：用于多孔材料吸附的神经密度泛函<span class="daily-outline-meta">17</span></a><a class="daily-outline-link" href="#paper-18">FieldForge-2：条件晶体流模型是多任务材料设计器<span class="daily-outline-meta">18</span></a><a class="daily-outline-link" href="#paper-19">Mech-JEPA：预测而非训练描述材料力学的物理约束模型<span class="daily-outline-meta">19</span></a><a class="daily-outline-link" href="#paper-20">基于偏好条件超网络的流驱动多性质优化：面向新型晶体材料发现<span class="daily-outline-meta">20</span></a><a class="daily-outline-link" href="#paper-21">在微调的原子间势中，更好的力为何可能意味着更差的结构<span class="daily-outline-meta">21</span></a><a class="daily-outline-link" href="#paper-22">基于第一性原理的常压 InₓGa₁₋ₓN 金属有机气相外延动力学与热力学框架<span class="daily-outline-meta">22</span></a><a class="daily-outline-link" href="#paper-23">调和映射平均方法的有限差分实现：一种无需力和 Hessian 的方法<span class="daily-outline-meta">23</span></a><a class="daily-outline-link" href="#paper-24">基于电荷的集体变量用于增强反应过程的采样<span class="daily-outline-meta">24</span></a><a class="daily-outline-link" href="#paper-25">用于超离子固体电解质发现的校准不确定性：基于多模态预训练模型的状态域路由级联方法<span class="daily-outline-meta">25</span></a><a class="daily-outline-link" href="#paper-26">从局部结构到 Kohn–Sham 势的可迁移映射<span class="daily-outline-meta">26</span></a><a class="daily-outline-link" href="#paper-27">学习采样：复杂统计物理系统的生成模型<span class="daily-outline-meta">27</span></a><a class="daily-outline-link" href="#paper-28">使用卷积神经网络和径向分布函数从单个快照推断二维汤川液体的耦合和筛选参数<span class="daily-outline-meta">28</span></a><a class="daily-outline-link" href="#paper-29">基于机器学习的荒地-城市界面火灾中结构的损坏概率评估<span class="daily-outline-meta">29</span></a><a class="daily-outline-link" href="#paper-30">非晶硅中的逾渗与隐藏结构转变<span class="daily-outline-meta">30</span></a><a class="daily-outline-link" href="#paper-31">SALMONpy：用于光–物质模拟和 AI 辅助研究的模块化平台<span class="daily-outline-meta">31</span></a><a class="daily-outline-link" href="#paper-32">监督微调是否应偏好熟悉内容？多样性坍缩及通过模型合并实现恢复<span class="daily-outline-meta">32</span></a></div></div></div></div><div class="daily-sidebar-block" id="daily-enhancement-sidebar-nav"><div class="daily-sidebar-title">日期跳转</div><div class="daily-page-nav" id="daily-sidebar-nav-inner"><a class="daily-page-nav-link" href="2026-12-28.html">前一天 · 2026-12-28</a><span class="daily-page-nav-link daily-page-nav-disabled">后一天 · 暂无</span><a class="daily-page-nav-link" href="2026-12-29.html">最新一期 · 2026-12-29</a><a class="daily-page-nav-link" href="index.html">日报归档</a><a class="daily-page-nav-link" href="2026-12-29.xml">当日RSS</a><a class="daily-page-nav-link" href="../feed.xml">站点RSS</a><a class="daily-page-nav-link" href="../index.html">主页</a><a class="daily-page-nav-link" href="#summary">今日摘要</a><a class="daily-page-nav-link" href="#papers">今日文献</a></div></div><div class="daily-sidebar-block">
+<div class="daily-sidebar-title">阅读建议</div>
+<ul class="insight-note-list">
+<li class="insight-note-item">含「📊 含图深析」徽标的条目可点开看信息图、中文要素与深度分析。</li>
+<li class="insight-note-item">明显偏离主线的医学、教育等内容已自动剔除。</li>
+<li class="insight-note-item">若需回看历史日报，可从日报索引页按日期倒序进入。</li>
+</ul>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<script>
+    const THEME_KEY = 'literature_theme';
+
+    function initTheme() {
+      const theme = localStorage.getItem(THEME_KEY) || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      updateThemeButton();
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
+      localStorage.setItem(THEME_KEY, next);
+      document.documentElement.setAttribute('data-theme', next);
+      updateThemeButton();
+    }
+
+    function updateThemeButton() {
+      const btn = document.getElementById('themeToggle');
+      const theme = document.documentElement.getAttribute('data-theme') || 'light';
+      if (btn) btn.textContent = theme === 'light' ? '🌙' : '☀️';
+    }
+
+    initTheme();
+  </script>
+</body>
+</html>

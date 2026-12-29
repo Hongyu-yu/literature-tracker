@@ -1,353 +1,363 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-    <title>2026-12-28 AI × Science 文献日报 RSS</title>
-    <link>https://hongyu-yu.github.io/literature-tracker/daily/2026-12-28.html</link>
-    <description>2026-12-28 当天筛选出的 AI × 物理 / 化学 / 材料交叉文献 RSS。</description>
+    <title>2026-12-29 AI × Science 文献日报 RSS</title>
+    <link>https://hongyu-yu.github.io/literature-tracker/daily/2026-12-29.html</link>
+    <description>2026-12-29 当天筛选出的 AI × 物理 / 化学 / 材料交叉文献 RSS。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 29 Dec 2026 05:44:14 GMT</lastBuildDate>
-    <atom:link href="https://hongyu-yu.github.io/literature-tracker/daily/2026-12-28.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Tue, 29 Dec 2026 19:56:29 GMT</lastBuildDate>
+    <atom:link href="https://hongyu-yu.github.io/literature-tracker/daily/2026-12-29.xml" rel="self" type="application/rss+xml"/>
     <item>
-        <title>通用机器学习原子间势不确定性量化基准中的参考质量偏差：来自分子体系的证据</title>
-        <link>https://www.researchsquare.com/article/rs-12077661/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>基于等变笛卡尔张量网络的磁性原子间势</title>
+        <link>https://arxiv.org/abs/2612.42249</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Neslinaz Çermik
+👤 Mingxiang Zhang, Yang Zhou, Qun Chen, Longjiang Deng, Mingjian Wen
 
-机器学习原子间势的不确定性量化信号通常按其对模型误差的排序能力进行评价，但参考计算本身也存在误差，因此信号可能因识别参考计算的误差而得到奖励。固定模型、结构和信号，仅沿 PBE 阶梯改变参考计算精度并对 MACE-MP-0、CHGNet 的七种免训练信号进行测试后发现，最小基参考会降低信号排序的一致性，分裂价基参考虽保留粗略排序，却会双向改变两两差异结论，还会使最近邻距离倒数信号的表观能力明显上升。研究表明，关键在于参考噪声的结构而非噪声大小：def2-SVP 噪声集中于短接触，而较大的 ωB97X–PBE 差异并不如此，积分网格噪声则基本无害。分裂价基标签足以用于粗略排序；在由 10 个干净分子组成的留出测试中，并列委员会的误报率接近标称值，同时能在 95% 的抽样中检出真实差异。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-12077661/latest</guid>
+提出 CarNet-M，一种适用于磁性与非磁性体系的机器学习原子间势，以不可约笛卡尔张量表示原子环境和局域磁矩，并尊重空间对称性与时间反演对称性。磁矩全部为零时，模型自然退化为非磁性对应版本，从而可在无磁矩标签的数据上预训练。CarNet-M 能准确预测多种磁性材料的能量、原子力与磁力以及应力，在 FeAl、CrN 和 FePd 基准上优于现有磁性势，并能描述铁中的居里温度及压力诱导的 bcc–hcp 磁结构相变。在铁上微调时，无磁矩标签的 MatPES 预训练可恢复显式磁性预训练的大部分收益。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.42249</guid>
     </item>
     <item>
-        <title>使用边界网格图神经网络预测船用螺旋桨压力分布</title>
-        <link>https://www.researchsquare.com/article/rs-12153745/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>具有显式充电响应的恒电势机器学习力场</title>
+        <link>https://arxiv.org/abs/2612.42846</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Sankalp Jena, Artur K. Lidtke, Andrea Coraddu, Gabriel D. Weymouth
+👤 Tao Luo, Pengfei Ou
 
-本研究提出基于非参数叶片表面网格的物理机器学习代理模型，在训练分布内和分布外均能较可靠地预测压力分布。多级边界有界图 U-Net（BB-GUN）直接以三角化叶片网格为输入，并可加入升力线理论预测等物理输入形成 BB-GUN+LL。训练分布内，BB-GUN+LL 的压力分布误差约为 6%，明显低于参数化 POD-RBF 模型的约 25%；借助置换层级池化和图边卷积中的均差，在粗网格上训练的模型还能在单元数约为 2.8 倍的网格上进行预测。在训练分布之外的几何形状上，POD-RBF 的预测误差约为 139%，而非参数 BB-GUN+LL 的误差饱和于约 17%，因而有望用于发现新的优化形状。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-12153745/latest</guid>
+提出等变机器学习力场 CR-MACE，通过固定几何下不同电荷态的 DFT 能量差和力差直接学习充电响应，并由同一能量函数推导原子力和费米能级以保证热力学一致性。在 Pt(111)/水界面，其固定几何微分电容为 8.74 μF cm⁻²（DFT 为 8.30 μF cm⁻²），过剩电子数预测的均方根误差为 0.037 e。模型在训练面积四倍的体系上复现 DFT 表面电荷密度，更大面积的模拟还表明横向晶胞尺寸会影响界面水取向和氢键的电势依赖性。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.42846</guid>
     </item>
     <item>
-        <title>冰川厚度反演的物理约束概率不确定性量化：跨亚洲高山区的实测数据验证研究</title>
-        <link>https://www.researchsquare.com/article/rs-11431379/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>基于场条件等变倒空间神经算子的通用机器学习电子密度模型</title>
+        <link>https://arxiv.org/abs/2612.44902</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Yongqing Zhou, Haibo Zhao, Jiayi Lu, Xingwang Chen, Mengke Li, Xiangyun Kong 等7位作者
+👤 Jeheon Woo
 
-本研究提出面向亚洲高山区的物理信息神经网络框架，包含基于测高的 dH/dt、坡度自适应质量守恒加权和冰碛/气候带特征三项物理改进，并比较 MC Dropout、Deep Ensemble 和异方差偶然不确定性三种概率 UQ 方法。基于 GlaThiDa v3.1.0 中 139 条具有探地雷达实测数据的冰川，5 折交叉验证显示完整模型的 RMSE 为 5.44 m，优于多项既有估算或产品且差异具有统计显著性。消融实验表明物理约束和 UQ 头有助于降低系统偏差并改善物理一致性；MC Dropout 的总体校准最佳（ECE = 0.020），Deep Ensemble 给出的不确定性估计最尖锐。研究建议总体层面校准场景采用 MC Dropout，而需要逐冰川不确定性排序的场景采用 Deep Ensemble，因为 MC Dropout 的逐冰川不确定性缺乏区分能力（r = 0.000）。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-11431379/latest</guid>
+提出 FERNO，一种场条件等变倒空间神经算子，通过连续原子场条件化各层来精化由原子结构构建的初始电子密度；其核只依赖波矢长度，因而可适用于任意晶胞和分辨率。在晶体与分子基准测试中，其误差较当前最优模型降低 1.8–9.5 倍且速度位居前列，并能在金属有机框架上外推至远大于训练规模的晶胞。联合训练的通用模型 FERNO-Uni 覆盖 89 种元素，经少样本微调可在未见体系上以最多缩减至原来 1/240 的训练结构数量媲美已发表模型。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.44902</guid>
     </item>
     <item>
-        <title>二维杂化金属卤化物中具有磁手性自旋劈裂的手性极性交变 d 波磁体</title>
-        <link>https://www.researchsquare.com/article/rs-11933929/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>面向跨材料与界面高通量分子动力学的基础模型知识蒸馏</title>
+        <link>https://arxiv.org/abs/2612.44716</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Gayathri Palanichamy, Biplab Sanyal, Jonas Fransson
+👤 Feiyu Zhou, Wei Qiu, Zihan Yan, Zhiqiang Zhao, Wenwu Jiang, Denan Li 等36位作者
 
-第一性原理计算预测了一类同时具有交变磁性、手性和极性的二维杂化金属卤化物 S-4-NO2MBA2MX4·H2O（M = Mn、Fe、Co、Ni、Cu；X = Br、Cl），其层内奈尔序因 2₁ 螺旋轴对称性而构成 d 波交变磁体。在七种共线磁序中，该序是 Mn、Fe、Co 和 Ni 溴化物及氯化物的基态且层间耦合可忽略，而 Cu 化合物为铁磁性；自旋劈裂源于交换作用，在 Mn 溴化物中达到 62 meV。SOC 还会产生由每种金属奈尔矢量决定方向的非互易能带位移。晶体手性控制自旋劈裂：两种对映体在所有面内波矢处具有相反的交变磁性劈裂，并在加入 SOC 后表现出磁手性效应，因此可通过选择对映体选定其自旋劈裂。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-11933929/latest</guid>
+提出基础模型知识蒸馏（FMKD），直接利用预训练原子尺度基础模型的预测训练紧凑、任务特定的势函数，无需额外 DFT 计算。蒸馏势的峰值分子动力学吞吐量比基准基础模型高 2 至 5 个数量级，同时能捕捉塑性变形、热输运、离子扩散和化学反应，但高保真蒸馏仍可能保留水扩散率和相变温度方面的系统性偏差。作者利用 FMKD 通过非平衡模拟筛选 45 个金属—金刚石界面，并提出结合体相振动性质与界面剪切刚度的热导标度关系。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.44716</guid>
     </item>
     <item>
-        <title>温度和氧分压对La–B–O（B = Li、Na、Ru和Ir）相图的影响</title>
-        <link>https://pubs.aip.org/aip/jcp/article/165/24/244704/3411173/Effect-of-temperature-and-oxygen-partial-pressure</link>
-        <description><![CDATA[📚 The Journal of Chemical Physics Current Issue
+        <title>利用晶体扩散模型按能量条件生成 Pt 表面结构</title>
+        <link>https://arxiv.org/abs/2612.43823</link>
+        <description><![CDATA[📚 arXiv
 
-该研究以La–Li–O、La–Na–O、La–Ru–O和La–Ir–O典型三元相图为案例，将温度和氧分压效应纳入氧化学势，修正零温DFT相图的分解边界偏差。在0 K时LaO₂、LiO和NaO被确定为二元基态，并给出LaLiO₃和LaNaO₃反直觉的分解路径；在900 K、10⁻⁶ atm下这些二元氧化物热力学失稳，分解图景相应改变。La–Ru–O和La–Ir–O体系虽形成能改变但凸包拓扑保持，分解路径不变，作者由此强调温度与氧分压对准确氧化物相图和稳定性评估的重要性。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://pubs.aip.org/aip/jcp/article/165/24/244704/3411173/Effect-of-temperature-and-oxygen-partial-pressure</guid>
+👤 Kazuya Miyamoto, Ibuki Okuda, Izumi Takahara, Teruyasu Mizoguchi
+
+将 MatterGen 经两处小改动用于 Pt 表面空位与吸附原子，构建两个以单一能量标量为条件的模型。生成表面片段及其晶胞的模型可按目标选择 (111)、(100) 或 (110) 晶面，并在仅由点缺陷平板模型训练的情况下，经筛选生成与 (1×3) 缺列重构相符的 Pt(110) 表面，DFT 表明其比未重构表面更稳定。第二个模型固定块体、仅对近表面原子进行扩散并以表面能 γ 为条件，弛豫后对四个目标中能量最高的两个给出高于无条件生成的近目标比例。作者同时讨论了该方法目前的能力与局限。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.43823</guid>
     </item>
     <item>
-        <title>科学家预测用于自旋电子学的材料磁结构</title>
-        <link>https://phys.org/news/2026-12-scientists-magnetic-materials-spintronics.html</link>
-        <description><![CDATA[📚 Physics News
+        <title>CAGE：用于多孔材料吸附的神经密度泛函</title>
+        <link>https://arxiv.org/abs/2612.43937</link>
+        <description><![CDATA[📚 arXiv
 
-东京都立大学研究人员及合作者提出一种计算方法，应用新的理论框架预测磁性材料中的自旋方向。该团队利用“自旋空间群”提出两步法，以高效预测复杂晶格上的电子自旋。在广泛材料中，该方法约有 80% 的情况能预测出与实验相符的磁结构；相关成果发表于 Physical Review X，有望推动反铁磁自旋电子学新材料的研究。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://phys.org/news/2026-12-scientists-magnetic-materials-spintronics.html</guid>
+👤 Jacobus Dijkman, Youri Ran, Leontii Shtokolenko, David Dubbeldam, Bernd Ensing, Max Welling 等7位作者
+
+提出多尺度神经算子 CAGE，将神经经典密度泛函方法拓展到纳米多孔晶体，通过以物理距离的连续函数定义卷积核来处理剪切形变晶胞，并利用同一密度的成对去相关估计训练以避免学习采样噪声。其独立噪声直接相关损失可使求解器在强非均一孔道中稳定收敛，而普通平方误差训练会导致发散。对 110–500 K 范围内数百个未见金属有机框架中的 Lennard-Jones 甲烷，CAGE 相较 PC-SAFT DFT 将平均密度误差降低 1.9–3.5 倍；在参考模拟可靠时，完整等温线上的吸附量、过剩化学势和等量吸附热误差降低 1.8–5.2 倍。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.43937</guid>
     </item>
     <item>
-        <title>多功能 Fe₂SiO₄ 过渡中间层同时优化高硅钢软磁复合材料的界面稳定性与电磁性能</title>
-        <link>https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.79233?af=R</link>
-        <description><![CDATA[📚 Wiley: Advanced Science: Table of Contents
+        <title>范德华异质结构 TbCl/ZrNCl 中的电荷转移诱导超导与电场驱动拓扑超导转变</title>
+        <link>https://arxiv.org/abs/2612.41931</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Rui Wang, Jianwei Zheng, Jingwu Zheng, Ailin Xia, Zhaoyang Wu, Shenglei Che 等7位作者
+👤 Zhiliang Wang, Yongheng Ge, Ziyi Chen, Jinyu Zou, Gang Xu
 
-该工作围绕在高硅钢软磁复合材料中构筑多功能 Fe₂SiO₄ 过渡中间层展开，旨在同时改善复合材料的界面稳定性与电磁性能。该条目仅提供 Advanced Science 的 EarlyView 元数据，具体制备方法、性能指标与结论详情需查阅原文。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.79233?af=R</guid>
+提出由未掺杂量子反常霍尔单层 TbCl 与实验已证实的超导体 ZrNCl 构成的范德华异质结构，以规避界面复杂性。第一性原理计算表明，TbCl 向 ZrNCl 的自发 电荷转移可在异质结构中诱导超导。基于 Bogoliubov–de Gennes 陈数建立的相图显示，垂直电场可驱动体系从 |N|=2 相转变为承载单一手性马约拉纳边缘模的 |N|=1 相，使 TbCl/ZrNCl 成为本征、原子级平整且可电调控的手性拓扑超导与马约拉纳物理平台。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.41931</guid>
     </item>
     <item>
-        <title>磁性中空层状水镁石状框架：构建力—离子响应型细胞龛以实现协同生物矿化</title>
-        <link>https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.76272?af=R</link>
-        <description><![CDATA[📚 Wiley: Advanced Materials: Table of Contents
+        <title>基于可微核电荷测度与精确叠加等价性的物质学习</title>
+        <link>https://arxiv.org/abs/2612.42117</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Zhaojie Wang, Bianbian Zhao, Li Yang, Mian Wang, Zhibo Liu, Yuchen Ke 等12位作者
+👤 Tianshang Shang, Yifei Wang, Hankun Li, Hongwei Du, Yongheng Li, Yongda Huang 等13位作者
 
-该工作围绕磁性中空层状水镁石状框架展开，旨在构筑具有力学和离子响应特性的细胞微环境，并用于促进协同生物矿化。该条目仅提供 Advanced Materials 的 EarlyView 元数据，具体材料组成、响应机制、生物矿化效果与实验结论详情需查阅原文。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.76272?af=R</guid>
+提出叠加等价机器学习原子间势，将核电荷视为连续测度，使能量、力和探针响应在构造上对电荷合并、分裂或插入保持不变。正则化自能与解析修正保证能量有限且可微，从而仅凭一个标量能量即可联合监督能量、力和网格采样静电势，无需单独预测头。模型将静电势和密度作为探针导数预测，无需元素查找表，并可泛化到未见元素以及从水团簇到材料和蛋白质的体系。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.42117</guid>
     </item>
     <item>
-        <title>碳化硅物理气相传输生长中热—电磁建模假设的评估</title>
-        <link>https://www.researchsquare.com/article/rs-11460506/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>Vibe-LCAO-DFT：由 AI 智能体编写的面向千原子尺度含金属器件的快速 GPU 杂化 DFT 程序</title>
+        <link>https://arxiv.org/abs/2612.44744</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Jeffrey Allen
+👤 Atsushi Takigawa, Akihide Hayashi, Iori Kurata
 
-本研究建立感应加热 SiC 物理气相传输系统的耦合轴对称热—电磁模型，综合考虑复数磁矢势表述、SiC 粉末源的多孔介质等效性质、温度相关材料属性和辐射传热。模型通过圆柱导体解析基准验证，磁矢势偏差低于 0.2%；忽略异相分量会在感应体部分区域造成接近 30% 的局部电磁能量沉积差异。在 1200 A 线圈电流和 10 kHz 频率下，最高温度超过 3075 K、源—籽晶温差约 80 K，漫灰辐射模型则使所考察构型的最大轴向温度梯度降低约 15%。结果表明，电磁与辐射建模选择会显著影响 PVT 炉的预测行为，该框架可作为进一步耦合组元输运、生长动力学和热力学模型的基础。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-11460506/latest</guid>
+利用基于大语言模型的智能体，在无人阅读代码的情况下，约五周内以 C++ 和 CUDA 从零开发出 Vibe-LCAO-DFT。该程序结合局部泊松方程求交换矩阵、PEXSI 求密度矩阵和 GPU 计算，以低于对角化的代价处理适用于金属的密度矩阵并获得线性标度的 HSE06 交换矩阵构建；22 种体相材料 HSE06 带隙相对实验的平均绝对百分比误差为 17.1%，与 ABACUS 的 14.7% 相当。对 748 原子 Si|SiO₂|HfO₂|TiN 叠层，HSE06 在单张 V100 GPU 上 3.99 小时收敛；2,992 原子晶胞平面 2×2 扩展后在 8 张 H200 GPU 上以 25 次迭代、74.0 分钟满足停止判据。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.44744</guid>
     </item>
     <item>
-        <title>通过三重动态类玻璃高分子网络构筑可循环利用的碳纤维层合板</title>
-        <link>https://www.researchsquare.com/article/rs-12105145/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>在微调的原子间势中，更好的力为何可能意味着更差的结构</title>
+        <link>https://arxiv.org/abs/2612.42744</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Ashis Halder, Bhashkar Singh Bohra, Akash Basu, Anurima De, Subodh Kumar, SURYASARATHI BOSE
+👤 Shrish Goel, Stephen A. Adeoye, Tridip Das
 
-本研究将亚胺、硅醚和二硫键共价自适应网络与胺功能化氧化石墨烯相结合，制备多功能碳纤维增强类玻璃高分子环氧层合板。CFRVE-aGO 的弯曲强度和层间剪切强度分别达到 698 MPa 和 57 MPa，较传统碳纤维增强环氧层合板提高 26% 和 27%；同时具有 57% 的自愈效率、−46 dB 的电磁干扰屏蔽效能、50 s 内快速除冰能力以及最高 382°C 的热稳定性。材料还可用 SaLSO™ 工艺回收环氧基体和碳纤维，回收基体能用于重新制备层合板。回收基体进一步与功能化消费后回收聚丙烯复合，可制备无缺陷 3D 打印产品，展示了闭环回收和跨平台升级利用路径。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-12105145/latest</guid>
+在六方氮化硼/硅氧烷界面上微调 Orb-v3 和 SevenNet 后发现，力误差在全部八个测试结构的 DFT 极小点处下降，但弛豫结构不一定更接近 DFT。模态分解显示，微调 Orb-v3 中低于 50 cm⁻¹ 的软模式虽只占极小点平方力误差的不足 2%，却占平方位移的 90% 以上，消除这些模式的力误差可去除大部分位移。逆 DFT 海森加权、软模式曲率匹配和原始权重平均三种补救方法均不可靠，作者建议同时报告弛豫误差与力误差。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.42744</guid>
     </item>
     <item>
-        <title>液态金属毛细多孔系统中热电磁流体动力学效应评估的模型实验</title>
-        <link>https://www.researchsquare.com/article/rs-12169813/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>基于第一性原理的常压 InₓGa₁₋ₓN 金属有机气相外延动力学与热力学框架</title>
+        <link>https://arxiv.org/abs/2612.41625</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Imants Kaldre, Valdemars Felcis, Didzis Berenis
+👤 Masataka Imura, Yuichi Ota
 
-液态金属毛细多孔系统（CPS）是磁约束聚变反应堆面向等离子体部件的重要候选方案，但陡峭温度梯度与强磁场共同诱发的热电电流和洛伦兹力会驱动热电磁对流，可能破坏液层稳定性并降低运行效率。研究采用填充共晶 GaInSn 液态合金的固体钴多孔基体搭建缩比实验模型，在受控温度梯度和不同方向外磁场下直接测量液面金属速度与流型。基于 COMSOL Multiphysics 建立的三维耦合数值模型经实验验证后，可形成预测热电磁对流行为的无量纲标度关系，并用于评估其对聚变反应堆液态金属 CPS 偏滤器靶的影响。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-12169813/latest</guid>
+该工作结合杂化泛函热化学、动力学建模与热力学，研究 100 kPa 下共格 InₓGa₁₋ₓN 超晶格（x<0.25）的常压金属有机气相外延。模型表明，所测试的可逆 In 二聚和二级凝聚损耗机制无法同时解释 In 并入效率的大幅下降与生长速率对前驱体流量的线性依赖，并指出单独提高 Ga 流量通常会降低 x。自由能计算在所述共格钳制条件下对 x<0.25 给出严格凸性和零相分离驱动力，但不能证明弛豫膜或富 In 膜稳定。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.41625</guid>
     </item>
     <item>
-        <title>基于四开口圆环的偏振与入射角不敏感太赫兹超材料生物传感器</title>
-        <link>https://www.researchsquare.com/article/rs-11519033/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>调和映射平均方法的有限差分实现：一种无需力和 Hessian 的方法</title>
+        <link>https://arxiv.org/abs/2612.41731</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Boyu Hao, Zhidong Zhang, Huiliang Cao
+👤 Sabry G. Moustafa
 
-本文设计、制备并实验表征了一种四开口圆环结构太赫兹超材料吸收器生物传感器，其单元为铅玻璃/分析物/铅玻璃夹层、背覆连续铜反射层，近完美吸收源于顶部谐振器与底部反射层反平行电流形成的磁共振。全波仿真在0.318 THz处获得99.99%峰值吸收，凭借四重旋转对称性在0°–90°偏振范围内不敏感，TE和TM模式下入射角至35°吸收率仍高于95%。折射率由1.0增至2.0时共振线性红移，灵敏度98.4 GHz/RIU、Q因子77.86、FOM为10.31；器件经磁控溅射、光刻和离子束刻蚀制备，THz-TDS对不同浓度NaCl溶液测得单调红移，证实了其用于无标记折射率生物分子检测的能力。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-11519033/latest</guid>
+该工作提出调和映射平均方法的有限差分实现 FD-HMA，用于计算经典晶体的体相热力学性质，并避免原方法中显式的力和 Hessian 计算。Lennard-Jones 与嵌入原子模型测试均表明，其热力学估计量与标准 HMA 高度一致，同时相较常规系综平均显著降低统计不确定度。因此，FD-HMA 有望成为可广泛用于复杂原子间势和第一性原理模拟的替代方法。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.41731</guid>
     </item>
     <item>
-        <title>美国液态金属等离子体面对部件（LMPFC）研发计划成果总结</title>
-        <link>https://www.researchsquare.com/article/rs-12124326/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>基于电荷的集体变量用于增强反应过程的采样</title>
+        <link>https://arxiv.org/abs/2612.44689</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Daniel Andruczyk, Davide Curreli, Rajesh Maingi, Andrei Khodak, Sergey Smolentsev, Luke Olson 等7位作者
+👤 Simone Perego, Jintu Zhang, Tingjun Hou, Michele Parrinello, Luigi Bonati
 
-本报告总结美国多机构LMPFC计划在实验、理论与建模方面的主要成果：HIDRA研究给出了液态锂等离子体–材料相互作用的关键观测，包括锂蒸气屏蔽，以及锂可移除背景He和Ar从而改善等离子体性能。研究通过液态金属磁流体力学（LM-MHD）代码与SOLPS-ITER等离子体边界代码的耦合建模评估了多类锂偏滤器概念，围绕热流降至约10 MW/m²、稳定自由表面流、锂自由表面温度低于蒸发极限或借助蒸气屏蔽降低入射热流等可行运行要求展开。计划还在耦合刮削层与LMPFC模型（含液态金属蒸发和溅射）、磁场中液态金属流动及水力跃变形成条件方面取得进展，这些结果共同为未来聚变装置LM PFC的可行性、性能极限和设计要求评估提供综合基础，后续工作将并入更广泛的LM Core Edge（LMCE）计划。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-12124326/latest</guid>
+该研究提出基于原子部分电荷的集体变量，并利用多任务 MACE 模型在同一可微框架内同时给出原子间势和集体变量，以电子密度重分布表征反应进程。Fe(111) 上的氮解离测试显示，该方法可将探索集中于反应自由能谷附近并改善重加权效率；在铁钴双金属表面氨分解测试中，它还能驱动不同局部环境下的三步连续脱氢。该方法无需预先指定活性位点，展示了学习得到的电子描述符引导催化反应采样的潜力。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.44689</guid>
     </item>
     <item>
-        <title>外延Ni1−xWx薄膜中多方向自旋轨道转矩的调控</title>
-        <link>https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.80107?af=R</link>
-        <description><![CDATA[📚 Wiley
+        <title>用于超离子固体电解质发现的校准不确定性：基于多模态预训练模型的状态域路由级联方法</title>
+        <link>https://arxiv.org/abs/2612.44665</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Brahmdutta Dixit, Yifei Yang, Seungjun Lee, Yu‐Chia Chen, Shivasheesh Varshney, Michael Odlyzko 等10位作者
+👤 Igor Gabriel Ito Iwakiri, Rafael Bessa Loureiro, Nuno M. Delgado, Erick Giovani Sperandio Nascimento, Idelfonso B. R. Nogueira
 
-原文摘要仅为出版状态元数据“Advanced Functional Materials, EarlyView.”，未给出正文内容。根据标题与该刊（Wiley旗下Advanced Functional Materials）信息，该工作围绕外延Ni1−xWx薄膜中多方向自旋轨道转矩的调控展开。具体的薄膜制备与外延结构、转矩方向或效率随成分变化的规律及其物理机制均不能由所给信息确定，详情需查阅原文。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.80107?af=R</guid>
+该工作将多模态预训练模型与状态域路由级联模型结合，为锂离子电导率预测提供校准区间，并系统比较其与更简单模型在候选排序和发现循环中的作用。级联模型与相同损失函数的单阶段基线点预测精度相近，但区间更窄且覆盖率达到要求；基于这些区间的发现循环能更快找回快离子导体，尤其体现在每个候选物所携带的不确定性区间上。预训练模型可利用晶体结构改善部分样本的拟合，但对未见组成的收益尚未显现。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.44665</guid>
     </item>
     <item>
-        <title>替位型Pt1−xAuxSn4半金属中的大非传统自旋–轨道转矩</title>
-        <link>https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.76274?af=R</link>
-        <description><![CDATA[📚 Wiley: Advanced Materials: Table of Contents
+        <title>从局部结构到 Kohn–Sham 势的可迁移映射</title>
+        <link>https://arxiv.org/abs/2612.42171</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Yi Zhang, Yunchi Zhao, Zeyu Zhang, Jie Qi, He Huang, Jiaxu Li 等16位作者
+👤 Liang Fu
 
-原文摘要仅为“Advanced Materials, EarlyView.”的元数据信息，未提供研究细节。根据标题与Advanced Materials期刊信息，该工作围绕替位（Au取代Pt类）成分调控的Pt1−xAuxSn4半金属展开，报道主题为大而非传统的自旋–轨道转矩。转矩的具体数值、产生机制、晶体对称性或自旋轨道耦合来源等详情需查阅原文，此处不作数值或结论性推断。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.76274?af=R</guid>
+该研究利用化学键的局域性，以小体系的电子密度为训练数据，学习从局部结构到 Kohn–Sham 势的可迁移映射，并通过对所得哈密顿量一次对角化获得整个体系的电子密度。该方法在小烃分子上训练后用于较大烃分子的电子密度预测，其平均误差低于所比较的七种常用密度泛函中的任何一种。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.42171</guid>
     </item>
     <item>
-        <title>用于质量预测的集成特征选择与机器学习框架：半导体行业的比较研究</title>
-        <link>https://www.researchsquare.com/article/rs-11636385/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>非晶硅中的逾渗与隐藏结构转变</title>
+        <link>https://arxiv.org/abs/2612.45105</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Abdelkarim Ait Brik, Anwar Meddaoui, Ahmed En-nhaili
+👤 Xu Zhibin, Li Mengmeng, Wang Xipeng, Zhang Huijun, Han Yilong
 
-本文以半导体行业SECOM数据集（1567个观测、590个匿名变量、104个缺陷单元）研究特征选择与决策阈值调整对不合格品预测的影响，比较低缺陷比例背景下九种特征排序方法单独及三、五、九种组合的效果。主实验中40个入选特征用随机森林评估，采用三个分层外折和内部两折阈值选择，所有有监督操作仅在训练数据上拟合：F检验、随机森林重要性和Pearson相关的三法组合取得观测到的最低平均平衡错误率（BER），五法组合取得最高平均ROC-AUC，九法组合并未改善。补充实验显示按时间顺序评估观测时预测性能下降，说明增加排序方法数量不足以改善质量预测，并强调处理不平衡工业数据时明确验证流程的重要性。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-11636385/latest</guid>
+该研究将畸变四面体结构基元的比例作为非晶硅非晶多型转变的自然序参量，并利用高精度机器学习原子间势研究其微观机制。结果表明，约 10 GPa 附近的低密度至高密度非晶硅转变由符合三维随机逾渗标度与超标度关系的逾渗转变控制，而约 6.5 GPa 附近还存在划分低密度玻璃两个子区域的隐藏交叉。该基于四面体基元的框架有望推广至其他四面体玻璃。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.45105</guid>
     </item>
     <item>
-        <title>Sr取代诱导的(Ca₁₋ₓSrₓ)₂ZnMoO₆双钙钛矿带隙调制与光学各向异性：第一性原理HSE06研究</title>
-        <link>https://www.researchsquare.com/article/rs-12079046/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>SALMONpy：用于光–物质模拟和 AI 辅助研究的模块化平台</title>
+        <link>https://arxiv.org/abs/2612.44449</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Zahra Adineh, Tayebeh Movlarooy
+👤 Tomohito Otobe, Mizuki Tani, Shunsuke Yamada, Takeshi Iwasa
 
-采用PBE广义梯度近似和HSE06屏蔽杂化泛函的密度泛函理论，研究了正交双钙钛矿(Ca1-xSrx)2ZnMoO6（x = 0.00、0.25、0.50）的结构、电子和光学性质。HSE06带隙由x=0.00时的0.538 eV增至x=0.50时的1.485 eV（PBE对应值为0.000、0.384、0.688 eV），三种结构的HSE06带边均位于Y点而呈直接带隙；价带上部以O-2p为主并含Mo-4d贡献，导带边主要为Mo-4d特征。光谱呈现成分和偏振依赖特征，较高能量区吸收系数达10⁵ cm⁻¹量级，介电响应和反射率具有方向依赖性（a、c轴偏振相近，b轴不同），表明A位Sr取代可调控其电子与光学响应，提示其在光伏及其他光电子应用上值得进一步研究。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-12079046/latest</guid>
+SALMONpy 是一个将宏观电磁传播与微观电子动力学相耦合的 Python 平台，可在统一 FDTD 计算域中结合色散介电模型、实时含时密度泛函理论和二阶非线性介电模型。该平台支持不同 TDDFT 区域采用独立电子网格、交换—相关泛函和 MPI 配置，并演示了多层腔中的硅位点以及金椭球附近乙炔的两种双向耦合。其机器可读任务目录和工作流文档还支持 AI 编程助手组合模块、提出研究方案，并由研究人员审核和关联至经过审计的输入。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.44449</guid>
     </item>
     <item>
-        <title>10 GHz下钙与镁铝硅酸盐玻璃中离子极化的局域结构约束：实验与分子动力学相结合的研究</title>
-        <link>https://www.researchsquare.com/article/rs-12138965/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>监督微调是否应偏好熟悉内容？多样性坍缩及通过模型合并实现恢复</title>
+        <link>https://arxiv.org/abs/2612.41608</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Jianhao Fu, Lulu Zhang, Jiafang Wang, Xinyu Li, Jiahong Hou, Wenkai Gao 等7位作者
+👤 Nuoya Xiong, Aarti Singh
 
-低介电常数铝硅酸盐玻璃是高频电子器件的潜在基板，但Clausius–Mossotti加和模型假设离子极化率与成分无关，无法解释Ca–O有效极化率高于Mg–O的结构根源。本文结合实验表征与分子动力学模拟，研究Al2O3/RO摩尔比为1（R=Ca或Mg）的CAS与MAS玻璃在网络连接性、局域配位及10 GHz交变电场下分物种偶极响应方面的行为：随SiO2/(Al2O3+RO)比降低，两系列体积归一化极化均增大，但每个修饰离子的场致偶极振幅分别下降约28%（CAS）和23%（MAS），归因于五配位Al（[AlO5]）和三桥氧（TBO）比例增加在整体网络解聚的同时对修饰体位移产生局域约束。相同氧化物摩尔组成（C27与M27）下，Ca²⁺和O的单离子偶极振幅分别比Mg²⁺和O高16.6%和35.4%，说明碱土阳离子及其周围氧网络共同决定Ca–O与Mg–O有效极化率差异，为设计低介电常数铝硅酸盐玻璃提供原子尺度依据。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-12138965/latest</guid>
+该研究发现，监督微调（SFT）中偏好当前策略已熟悉的词元，虽然可能改善微调后的表现，却会形成自我强化过程、收缩模型有效支撑集并降低策略多样性，进而损害后续强化学习。理论上和实证分析支持这一机制；为此，作者提出在强化学习前将微调模型与其预训练基座模型合并的简单恢复方法。在多个数学推理和代码生成基准上，该合并方法持续优于所比较的 SFT 变体及 KL 散度正则化，并同时改善 SFT 后准确率和后续强化学习表现。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.41608</guid>
     </item>
     <item>
-        <title>氧化铪铁电体中由堆叠顺序编码的内建电场</title>
-        <link>https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.76256?af=R</link>
-        <description><![CDATA[📚 Wiley: Advanced Materials: Table of Contents
+        <title>类神经元的材料混沌实现节能机器学习</title>
+        <link>https://arxiv.org/abs/2612.43577</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Junseok Kim, Hyeonjung Park, Changwoo Han, Huiseong Shin, Myeongjae Choi, Seungjoon Jeong 等7位作者
+👤 Vivek Dey, Jaise Johnson, Guna Sai Chintada, Pramod Yadav, Uddipan Ghosh, Shubham Kumar Parate 等14位作者
 
-原文摘要仅给出“Advanced Materials, EarlyView.”，属于出版状态元数据。根据标题与Advanced Materials期刊信息，该工作围绕氧化铪（铪氧化物）铁电体展开，主题是堆叠顺序与内建电场之间的编码关系，即将不同堆叠序列与铁电体内建场联系起来。具体的堆叠结构类型、内建场调控规律、表征或计算方法及其对铁电行为的影响等详情需查阅原文，不能据标题推断定量结论。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.76256?af=R</guid>
+提出基于混沌的材料内学习，将物理材料系统中的混沌作为计算平台，并证明原代海马神经元信号以及渗流型二维忆阻网络、纳米颗粒组装体和铁电体巴克豪森噪声中的雪崩或涨落信号均可表现为具有正李雅普诺夫指数的混沌动力学。以这些信号为源实现了神经混沌学习的首个硬件版本，在弱混沌源条件下于小数据集至MNIST等任务上取得0.75–0.9的F1分数；该简单架构在持续学习中优于深度学习且抗噪，并通过缓解灾难性遗忘获得相对RRAM交叉阵列架构一至两个数量级的能耗优势，从而进入神经形态计算的发展路线图。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.43577</guid>
     </item>
     <item>
-        <title>外加电势构建方式控制反应分子动力学模拟中的金属氧化界面化学</title>
-        <link>https://www.sciencedirect.com/science/article/pii/S0927025626008840?dgcid=rss_sd_all</link>
-        <description><![CDATA[📚 ScienceDirect
+        <title>基于径向基本解的自适应神经网络求解分子 Poisson–Boltzmann 界面问题</title>
+        <link>https://arxiv.org/abs/2612.41620</link>
+        <description><![CDATA[📚 arXiv
 
-所给材料仅含出版元数据，未提供可据以概括研究方法和结论的摘要。根据标题，该工作围绕反应分子动力学模拟金属氧化时，外加电势的构建方式对界面化学的控制作用展开。文献来源为 Computational Materials Science 第 278 卷，作者为 Kevin Sangoi 和 Yao Fu，具体模型、模拟条件与结论需查阅原文。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.sciencedirect.com/science/article/pii/S0927025626008840?dgcid=rss_sd_all</guid>
+👤 Bobo Lian, Sheng Gui, Benzhuo Lu, Minxin Chen
+
+该研究提出 AMFSNet，将基本解方法和径向基函数网络结合，用于求解三维线性化与非线性 Poisson–Boltzmann 界面问题，并通过解析构造特解基函数、残差驱动的自适应基函数扩充及多阶段优化处理非线性离子响应。球体和分子算例显示，与已有神经网络方法相比，该方法具有更小的界面电势跃变，能更准确地给出静电势分布和极性溶剂化自由能，同时平均所需参数更少、计算时间更短。相应可执行程序已公开发布。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.41620</guid>
     </item>
     <item>
-        <title>地球地幔上幔条件下超临界水中的范德华相互作用</title>
-        <link>https://pubs.aip.org/aip/jcp/article/165/24/244503/3411176/van-der-Waals-interactions-in-supercritical-water</link>
-        <description><![CDATA[📚 The Journal of Chemical Physics Current Issue
+        <title>利用物理信息神经网络反演非等温 Rolie–Poly 熔体纺丝中的 Deborah 数</title>
+        <link>https://arxiv.org/abs/2612.45200</link>
+        <description><![CDATA[📚 arXiv
 
-作者在1、5和10 GPa及1000 K下对超临界水开展从头算分子动力学模拟，比较PBE、PBE-D3、RPBE-D3和SCAN交换关联泛函所给出的结构、动力学和振动性质。总体而言，极端P–T条件下各泛函之间的差异较环境条件下减小；PBE和PBE-D3的质子转移率高于RPBE-D3和SCAN，表明范德华相互作用对极端条件下水结构影响不显著，而氧–氢键强度会影响质子转移。结果提供了对地幔水的分子层面认识，并为极端条件下水溶液模拟的泛函选择提供指导。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://pubs.aip.org/aip/jcp/article/165/24/244503/3411176/van-der-Waals-interactions-in-supercritical-water</guid>
+👤 Sourav Banerjee, Renu Dhadwal, Satyananda Panda
+
+该研究针对由非拉伸 Rolie–Poly 本构方程支配的缠结聚合物熔体非等温熔体纺丝，构建反演物理信息神经网络框架，用于从实验数据估计纤维加工参数。作者先通过数值正问题求解器筛选影响最显著的模型参数，再利用不同噪声水平的合成数据检验参数估计的稳健性。最后，将同一框架用于实际实验数据，并将所得数值解与实验测量进行比较。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.45200</guid>
     </item>
     <item>
-        <title>变分二电子约化密度矩阵理论大规模半定规划程序的自动生成与执行</title>
-        <link>https://pubs.aip.org/aip/jcp/article/165/24/244113/3411200/Automated-generation-and-execution-of-large-scale</link>
-        <description><![CDATA[📚 The Journal of Chemical Physics Current Issue
+        <title>动力学保持型反应坐标的深度学习</title>
+        <link>https://arxiv.org/abs/2612.42690</link>
+        <description><![CDATA[📚 arXiv
 
-作者提出变分二电子约化密度矩阵（v2RDM）问题半定规划（SDP）的自动生成与执行流程，由p†q包生成编码系综N表示性条件的代数约束，并自动转为稀疏矩阵供求解器读取。libsdp中实现的边界点SDP求解器可在CPU或GPU上运行。应用包括用两粒子条件描述固氮酶FeMoco的76轨道模型（单张H100约25小时）、在二维H₁₀团簇上评估四粒子正定性条件，以及生成并应用混合费米子–玻色子体系的新正定性约束于从头算腔量子电动力学模拟。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://pubs.aip.org/aip/jcp/article/165/24/244113/3411200/Automated-generation-and-execution-of-large-scale</guid>
+👤 Vahid Nateghi, Hao Wu, Feliks Nüske
+
+该研究提出一种深度学习方法，在学习反应坐标的同时保留全空间动力学的动力学特性，并通过辅助目标在反应坐标空间强制恒定扩散率，从而将粗粒化模型转化为易于解释和分析的过阻尼朗之万动力学。该方法在二维模型体系以及十聚丙氨酸和 NTL9 蛋白质的分子动力学模拟中得到验证。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.42690</guid>
     </item>
     <item>
-        <title>超薄金属氧化物纳米涂层中用于增强介电击穿强度的氧空位工程</title>
-        <link>https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.79367?af=R</link>
-        <description><![CDATA[📚 Wiley: Advanced Science: Table of Contents
+        <title>FIRE：利用范艾伦探测器观测对外辐射带电子开展福克–普朗克输运系数的物理信息推断</title>
+        <link>https://arxiv.org/abs/2612.42092</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Xi Lin, Haozhe Li, Xudong Wu, Ji‐hui Yang, Yachin Ivry, Daniel Q. Tan
+👤 Luis Eduardo Antunes Vieira, José Paulo Marchezi, Ligia Alves da Silva, Paulo Ricardo Jauer, Livia Ribeiro Alves, Marcos Vinicius Dias Silveira 等22位作者
 
-原文摘要仅为“Advanced Science, EarlyView.”的出版元数据，未提供具体研究内容。根据标题和Advanced Science（Wiley）期刊信息，该工作围绕超薄金属氧化物纳米涂层中的氧空位工程展开，目标是提高其介电击穿强度。涂层具体材料体系、厚度与制备方法、氧空位调控手段、击穿强度提升幅度及机理详情均需查阅原文，不能由标题推断数值结论。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.79367?af=R</guid>
+提出以太阳风和地磁状态为条件的物理信息神经网络 FIRE，利用范艾伦探测器数据重建2014—2016年0.24–4.2 MeV电子通量，并给出福克–普朗克方程的三个扩散系数、源产生率和寿命。模型对同化通量的预测效率为0.94–0.97、留出通道为0.89，在定义域外的地球同步轨道也能以0.73–0.89的向阳侧相关系数跟踪GOES通量，并复现了恢复期 L*≈5.2 处的相空间密度内部极大值。2014年9月风暴案例中的扩散与恢复分工取决于自由场设定而非局地加速实测，作者据此强调，仅凭通量不能确定输运系数，还需波动和沉降测量。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.42092</guid>
     </item>
     <item>
-        <title>金属纳米颗粒（Au、Ag、Pt、Cu）的乳液包封：等离激元与非线性吸收</title>
-        <link>https://www.researchsquare.com/article/rs-11951776/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>统一的多材料结构到属性框架：一种自适应且可迁移的机器学习方法</title>
+        <link>https://arxiv.org/abs/2612.44679</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Soheil Sharifi
+👤 James Bowbrick Smith, Mark J. Whiting, Tanmoy Chatterjee, Kosala Bandara, Martin Weismann, Hamid Attar 等8位作者
 
-本文对柠檬酸盐修饰的Au、Ag、Pt、Cu纳米颗粒在AOT/水/正己烷乳液体系和水溶液中的线性及非线性光学性质开展比较原位研究；包封后由于封装过程中发生聚集，特征表面等离激元共振吸收较自由纳米颗粒红移。532 nm开孔Z扫描评估了AOT稳定乳液中四种纳米颗粒的非线性光学特性，揭示反饱和吸收并使非线性吸收系数明显增大，包封颗粒相对其溶液分别实现Ag 20倍、Pt 15.5倍和Au 15倍的增强。包封后非线性性质提升源于纳米颗粒聚集，以及正己烷相低介电常数引起的颗粒周围电场增强；包封主要影响带内等离激元跃迁，作者据此提出一种调控金属纳米颗粒光学响应的乳液包封技术。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-11951776/latest</guid>
+微结构材料的拓扑优化通常需要重复的计算均质化，使得大规模设计探索的计算成本昂贵。尽管机器学习替代品已显示出加速性能预测的希望，但大多数替代品仍然局限于狭窄的材料领域，并且在应用于新材料系统时需要重新训练。在这里，我们提出了一个统一的机器学习框架，用于预测跨越八种工程材料类别的物理可实现的两相微结构的弹性特性。包含 87,473 个独特微架构的数据库与由杨氏模量和泊松比定义的广泛材料设计空间中的计算均质化相结合。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.44679</guid>
     </item>
     <item>
-        <title>光纤链路上基于纠缠的量子密钥分发系统复用</title>
-        <link>https://www.researchsquare.com/article/rs-12109496/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>长期暗储存下杂化钙钛矿太阳能电池的物理化学品质与退化指纹</title>
+        <link>https://arxiv.org/abs/2612.43672</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Ali Hreibi, Tara Cubel Liebisch, Ann-Kathrin Kniggendorf, Jochen Kronjäger, Stefan Kück
+👤 Ekaterina I. Marchenko, Natalia N. Udalova, Nikolai A. Belich, Pavel A. Ivlev, Chengyuan Wang, Yumao Li 等8位作者
 
-本文使用定制的粗波分复用（CWDM）方案在光纤上复用偏振纠缠量子密钥分发（QKD）信号，将两套商用BBM92 QKD系统复用到单根光纤上，并在2 km（已敷设光纤）至102 km的距离范围内进行评估。与单独运行相比，复用在2 km短距离下使密钥率略降约16%，与复用装置额外0.7 dB插入损耗一致；但在更长距离下，由于CWDM构型有效抑制带外噪声，复用系统实现了相当或更高的成钥率。该工作表明波长复用可在长距离光网络中同时分发多路QKD信号，既可提高单用户的总密钥率，也可支持多用户，同时保持甚至在某些情况下改善密钥生成性能。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-12109496/latest</guid>
+提出基于多参数“雷达映射”的杂化钙钛矿太阳能电池运行稳定性评价概念，将关键性能指标整合为统一的视觉与数值画像。对暗处老化两年以上的高效封装电池分析表明，初始二极管品质从根本上预先决定长期稳定性，电池效率、开路电压和填充因子的初始参数也是统计显著的预测因子。高度稳定器件保持初始效率的94%，并通过标准化线性回归建立了器件“稳定性护照”。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.43672</guid>
     </item>
     <item>
-        <title>由内部测量对各向异性电导率成像的全变分方法</title>
-        <link>https://www.researchsquare.com/article/rs-12240041/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>Mech-JEPA：预测而非训练描述材料力学的物理约束模型</title>
+        <link>https://arxiv.org/abs/2612.43734</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Huan Liu
+👤 Marius Tacke, Matthias Busch, Kian Abdolazizi, Roland Aydin, Christian Cyron
 
-本文研究由对应多个源项、含噪声的内部电位测量恢复对称、一致椭圆电导率张量的问题。为适应不连续系数，作者在矩阵值有界变差空间中结合系数加权能量偏差与全变分正则化，所得泛函为凸但不假设严格凸与唯一性；建立了极小元存在性、对H¹数据范数扰动的稳定性，以及在噪声水平与正则化参数适当耦合下子序列收敛到全变分最小的精确解，并用变分不等式和次微分条件刻画极小元。对协调有限元逼近证明了固定正正则化参数下离散极小元的收敛性，还给出带投影牛顿更新和启发式参数选择的光滑迭代重加权最小二乘格式。二维数值算例展示了各向同性与各向异性张量（含尖锐界面系数）的重构及噪声和参数选择的影响；解析收敛结论针对变分问题极小元，计算采用有限连续化调度，仅作为该框架的实际近似。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-12240041/latest</guid>
+将物理约束本构人工神经网络（CANN）的权重作为潜在空间，并改造联合嵌入预测架构（JEPA），使其从材料非均质结构图像直接预测描述该材料的CANN权重。JEPA由此充当超网络，CANN本身无需训练，可适应软基体中不同排布的硬夹杂等结构变化。在相分离模拟图案和带数字形夹杂的打印板上，预测模型精度高、按构造满足物理约束，并能良好外推至真实实验，复现测量力的效果几乎与直接模拟板材相当。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.43734</guid>
     </item>
     <item>
-        <title>通过超临界连续水热合成调控磷酸铁锂（LiFePO₄）近表面化学</title>
-        <link>https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.79171?af=R</link>
-        <description><![CDATA[📚 Wiley: Advanced Science: Table of Contents
+        <title>FieldForge-2：条件晶体流模型是多任务材料设计器</title>
+        <link>https://arxiv.org/abs/2612.42133</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Kangjae Lee, Hao Zhen, Jihong Jeong, Hyun Seung Jung, Xiuquan Zhou, Seoung‐Bum Son 等11位作者
+👤 Canhui Li, Caiyuan Ye, Hanyu Gao, Ziyan Chen, Quansheng Wu, Liwei Wang 等7位作者
 
-该工作围绕利用超临界连续水热合成调控 LiFePO₄ 近表面化学展开，原文仅标注为 Advanced Science 的 EarlyView（在线优先）文献。由于摘要未提供方法细节和实验结果，具体合成条件、调控机制及性能结论需查阅原文。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.79171?af=R</guid>
+提出条件整流流生成器 FieldForge-2，通过两个轻量级条件模块，在单一共享模型中整合多性质逆向设计、晶体结构预测和从头生成。结合大规模语言—晶体语料库上的单阶段混合预训练与联合后训练，并建立跨公共晶体数据集的标准化统一基准后，单个模型在多种条件生成任务上达到或超过任务专用最优基线，同时在从头生成和晶体结构预测基准上具有竞争力。结合自然语言接口，该生成器展现出成为复杂晶体逆向设计通用系统核心组件的潜力。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.42133</guid>
     </item>
     <item>
-        <title>太空环境中巴西曲霉诱导的聚四氟乙烯（SFB-1）腐蚀行为</title>
-        <link>https://www.researchsquare.com/article/rs-12146428/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>作为生成式材料设计先验的晶体拓扑</title>
+        <link>https://arxiv.org/abs/2612.43229</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Yao Tan, Ziwei He, NaNa Chen, Qin Zhang, Xiaowen Song, Tong Tong 等10位作者
+👤 Rundong Yao, Hang Xiao, Yan Chen, Xiaobin Deng, Yujie Ke, Xi Chen 等8位作者
 
-本研究基于空间站平台并设置同步地面对照，首次在真实微重力环境下开展在轨研究，系统分析巴西曲霉诱导 SFB-1 聚四氟乙烯腐蚀降解的代谢特征、腐蚀形貌与化学结构变化。空间组分泌的有机酸总量更高，菌体形成紧密附着于材料表面的大面积连续簇，生物膜形成效率更高，且两组 C–F 键的峰强度和峰面积均降低，但空间组的 C–F 键断裂更严重。去除腐蚀产物后，空间样品表面呈大面积均匀微孔，地面样品则表现为局部集中损伤。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-12146428/latest</guid>
+将原子间配位接触网络转化为生成式材料设计的显式先验，提出利用晶体学对称性无损压缩网络的 symSLICES 编码，并扩展自注意力机制以处理同一原子对的多重周期性接触。去掉元素标签后，这些网络成为拓扑模板，扩散模型 CryWeave 围绕模板生成元素与几何结构；仅在 MP20 上训练时，其稳定或亚稳、唯一且新颖晶体的比例达到33.40%，为 LeMat-GenBench 上不使用强化学习的开源模型中最高。按目标带隙或体弹模选择模板可在无需微调的情况下引导生成并优于性质微调后的 MatterGen，模板也能改善 Chemeleon2 和 MatterGen，从而使晶体数据库成为可复用配位网络库。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.43229</guid>
     </item>
     <item>
-        <title>氧化石墨烯负载的 Pd、PdCu、PdCo 和 PdRh 催化甲酸氧化：氧化态 Cu 和 Co 限制毒化，而 Rh 促进 CO 生成</title>
-        <link>https://www.researchsquare.com/article/rs-11948926/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>基于偏好条件超网络的流驱动多性质优化：面向新型晶体材料发现</title>
+        <link>https://arxiv.org/abs/2612.41922</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Víctor Alberto Medina Rojano, María Guadalupe Montes de Oca Yemha, Mario Alberto Romero Romo, Claudia Ramírez, Perla Morales Gil
+👤 Zhenzhong Wang, Lu Qiu, Jon Garibaldi, Min Jiang
 
-采用浸渍和 NaBH₄ 还原在氧化石墨烯上制备 Pd 及 Pd–M（M = Cu、Co、Rh）催化剂，并与商业 Pd/C 比较甲酸氧化活性；结构表征显示 Cu、Co 主要以邻近 Pd 的氧化态物种存在，PdRh/GO 表面则富 Rh。按单位电活性面积计，PdCu/GO 的正向峰电流高于 Pd/GO；按 Pd 质量计，PdCo/GO 活性最高，氧化态 Cu 和 Co 通过使 CO 氧化向更低电位移动并降低毒化速率来改善性能，而未改变速率决定步骤。富 Rh 表面虽在最低电位下氧化 CO，但扫描中 70–80% 的位点被阻塞并抑制甲酸氧化；由于 CO 仅在高于 0.45 V 时被去除，燃料电池电位下的电流主要取决于阻塞物种的形成速率。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-11948926/latest</guid>
+针对单一目标或固定权重生成模型难以平衡性质权衡、传统多目标优化又缺乏先验的问题，提出学习增强的多目标晶体材料发现框架，将注入数据和物理先验的流式生成模型作为子代生成算子。偏好条件超网络把性质偏好向量映射为流模型权重，使单个模型无需按偏好分别训练即可适应不同权衡，同时将晶体学对称性作为物理先验纳入搜索。多性质优化、结构与成分约束以及供应链风险最小化实验表明，该框架能生成高有效性、高新颖性的晶体，并在物理约束和多性质目标下保持可控性。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.41922</guid>
     </item>
     <item>
-        <title>绿色合成的 Ag/rGO 纳米复合材料增强 SPR 生物传感器用于灵敏检测蜂蜜掺假</title>
-        <link>https://www.researchsquare.com/article/rs-12053031/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>使用卷积神经网络和径向分布函数从单个快照推断二维汤川液体的耦合和筛选参数</title>
+        <link>https://arxiv.org/abs/2612.42573</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Karina Anggraeni, Muhammad Riswan, Putri Dwi Jayanti, Nugraheni Puspita Rini, Vincent Milano, Lia Aprilia 等10位作者
+👤 Kushman Goyal, Vishnu S. Chinta, Siddhartha S. Kausik, Rakesh Moulick
 
-该工作提出基于表面改性的表面等离子体共振（SPR）方法，以快速、准确、无损地检测蜂蜜掺假，并采用棱镜/Au 膜/Ag-rGO 纳米复合材料/掺假蜂蜜/空气的五层 Krestchmann 测量结构。以 Amaranthus viridis 叶提取物绿色合成 Ag/rGO，XRD、SEM、紫外—可见光谱和傅里叶变换红外光谱表征确认了复合材料的形成，其中 Ag 为面心立方结构，测得能隙为 3.08 eV。向蜂蜜中分别添加浓度为 5%、10%、15% 和 20% 的果糖时，SPR 角分别偏移 0.43°、0.57°、0.69° 和 1.07°，果糖浓度每增加 1% 共振角约偏移 0.18°，且检测精度随果糖浓度升高而提高，表明该方法有望提高 SPR 对掺假蜂蜜的检测灵敏度。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-12053031/latest</guid>
+我们使用卷积神经网络 (CNN) 从单个静态快照推断二维 (2D) 汤川液体的耦合参数 Γ 和筛选参数 κ，并将它们与基于对相关函数 g(r) 的方法进行比较。训练数据来自我们自己的分子动力学代码，周期方框中有 256 个粒子，在 Langevin 恒温器下与速度 Verlet 集成。该数据集涵盖 [2, 1200] 中的 20 个 gamma 值和 [1, 3] 中的 10 个 κ 值，每个值有 10 次独立运行。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.42573</guid>
     </item>
     <item>
-        <title>有序大孔Mn 2 O 3中表面受限的Ir–O–Mn基元实现了稳定的酸性析氧反应</title>
-        <link>https://www.researchsquare.com/article/rs-12143575/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>基于机器学习的荒地-城市界面火灾中结构的损坏概率评估</title>
+        <link>https://arxiv.org/abs/2612.42960</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Fan zhou, Shengfang Yao, Jiehui Zeng, Xiaoxia Wang, Sheng Han, Likun Xiong
+👤 Chenzhi Ma, Majid Bavandpour, Negar Elhami-Khorasani, Hamed Ebrahimian
 
-质子交换膜水电解是实现大规模绿色氢气生产的一种有前途的途径，但其应用受到强酸性和高电位条件下析氧反应（OER）缓慢的限制。虽然IrO2仍是基准阳极催化剂，但其质量活性低且稀缺，因此需要采用原子经济型设计，以同时提高固有动力学和耐腐蚀性。本文报道了一种表面受限的配位策略，该策略将微量铱植入三维有序大孔（3DOM）Mn2O3骨架中，以构建致密可及的Ir–O–Mn杂金属基元。光谱分析表明，这种构型驱动了Ir–O–Mn键合处的定向电荷再分布；]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-12143575/latest</guid>
+荒地与城市交界处 (WUI) 火灾对社区构成的威胁越来越大，因此需要对结构层面的损坏概率进行可靠的估计，以支持火灾前风险评估和缓解规划。很少有已发表的数据驱动研究同时报告歧视和概率校准，并且在表示物理火灾暴露路径和评估独立事件的普遍性方面仍然存在关键挑战。本研究开发了一种可解释的、物理引导的机器学习框架，用于评估 WUI 火灾中结构的损坏概率。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.42960</guid>
     </item>
     <item>
-        <title>强制风冷 4680 电池模块中的热模型表示和最大核心温度预测</title>
-        <link>https://www.researchsquare.com/article/rs-11848030/latest</link>
-        <description><![CDATA[📚 Preprints
+        <title>学习采样：复杂统计物理系统的生成模型</title>
+        <link>https://arxiv.org/abs/2612.43498</link>
+        <description><![CDATA[📚 arXiv
 
-👤 Wajih Nazim Kamal, Aydin Ulus, Nick Z. Allen, Young Jik Youn, Kyosung Choo
+👤 Luca Maria Del Bono
 
-风冷电池模块的预测最高温度取决于每个电池在热模型中的表示方式。本研究比较了强制风冷 4 × 4 模块中 4680 圆柱形锂离子电池的三种表现形式：均质各向同性电池 (ISO)、均质正交各向异性电池 (ORT) 和具有独立电池体、罐体和正极端子区域的参考电池 (REF)。在 1.0–3.0 m s⁻1 的入口速度下运行 15 个稳定的三维共轭传热模拟，每个单元产生 6 W 的热量。]]></description>
-        <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-        <guid isPermaLink="true">https://www.researchsquare.com/article/rs-11848030/latest</guid>
+数值采样是统计力学的核心工具，但在粗糙的能源景观中，其计算成本可能会变得过高。生成机器学习可以通过启用加速配置空间探索的全局提案来补充经典的蒙特卡罗方法。本论文从解析和数值角度分析了生成模型在统计力学采样和优化中的应用。首先，在 O(n) 模型的大 n 高斯极限下研究扩散模型，其中可以明确导出准确的分数和训练动态。该分析展示了神经网络训练中如何出现某种形式的严重减慢，以及合适的架构选择如何减轻这种减慢。]]></description>
+        <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://arxiv.org/abs/2612.43498</guid>
     </item>
 </channel>
 </rss>
