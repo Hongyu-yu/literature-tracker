@@ -1,8 +1,8 @@
 [
   {
     "title": "Magnetic Interatomic Potentials with Equivariant Cartesian Tensor Networks",
-    "title_zh": "基于等变笛卡尔张量网络的磁性原子间势",
-    "summary": "与磁机器学习势、自旋-晶格方向直接相关。模型用不可约笛卡尔张量编码环境与磁矩以刻画其耦合，满足空间和时间反演对称，磁矩归零即退化为非磁模型，可无磁标签预训练。FeAl、CrN、FePd上能量、原子力、磁力和应力优于现有磁性势，但摘要无误差数值、铁基结果截断，不能外推至任意非共线磁序或自旋动力学。定位是磁势架构参考，而非自旋哈密顿量。",
+    "title_zh": "等变笛卡尔张量网络的磁性原子间势",
+    "summary": "这篇与磁性机器学习势、自旋-晶格耦合直接相关。针对结构—磁序耦合，CarNet-M 用遵守空间、时间反演对称的笛卡尔张量编码环境与磁矩，零磁矩退化为非磁势，可无磁矩标签预训练；在 FeAl、CrN、FePd 上优于已有磁性势，但结论仅限这些基准，摘要未验证非共线磁序或 DMI。它适合作为磁性势方法与基准，而非已验证的自旋动力学方案。",
     "abstract": "arXiv:2612.42249v1 Announce Type: new Abstract: The properties of magnetic materials are intimately linked to the interplay between atomic structure and magnetic order. Capturing this interplay in atomistic simulations remains challenging owing to the complexity of magnetic interactions and their dependence on the local atomic environment. Here we introduce CarNet-M, a machine learning interatomic potential for both magnetic and nonmagnetic systems. The model represents atomic environments and local magnetic moments using irreducible Cartesian tensors, respecting spatial and time-reversal symmetries. When all magnetic moments vanish, it naturally reduces to its nonmagnetic counterpart, enabling pretraining without magnetic moment labels. CarNet-M accurately predicts energies, atomic and magnetic forces, and stresses across diverse magnetic materials, outperforming existing magnetic potentials on FeAl, CrN, and FePd benchmarks. In iron, it captures the influence of atomic motion on the Curie temperature and, with targeted refinement, the pressure-induced bcc--hcp magnetostructural transition. Remarkably, pretraining on MatPES without magnetic moment labels recovers much of the benefit of explicit magnetic pretraining when finetuning on iron, even for predicting energy differences between magnetic states at fixed atomic geometry. These findings open a route to developing magnetic interatomic potentials by leveraging existing large-scale atomistic datasets.",
     "category": "AI×化学·材料",
     "link": "https://arxiv.org/abs/2612.42249",
@@ -10,47 +10,47 @@
   },
   {
     "title": "Foundation-model knowledge distillation for high-throughput molecular dynamics across materials and interfaces",
-    "title_zh": "跨材料与界面高通量分子动力学的基础模型知识蒸馏",
-    "summary": "与机器学习势、高通量分子动力学直接相关。为降低动力学筛选成本，FMKD以基础模型预测训练任务势、免新增DFT，验证塑性、热输运、离子扩散与化学反应，峰值MD通量较基准基础模型高2–5个数量级。该提速只是峰值吞吐口径，且高保真蒸馏仍继承水扩散率与相变温度偏差，不能等同普遍DFT精度或准确相图。定位是动力学筛选流程，而非无偏定量基准。",
+    "title_zh": "基础模型知识蒸馏用于跨材料与界面高通量分子动力学",
+    "summary": "这篇与机器学习势和高通量分子动力学直接相关。洞见是以基础模型预测训练紧凑任务势、不新增 DFT，但高拟合不等于无偏；FMKD 峰值通量较所测基础模型高 2–5 个数量级，覆盖塑性、热输运、扩散和反应，却可能继承教师的水扩散率、相变温度偏差。速度仅限峰值口径，它适合作为快速筛选流程，而非精度基准。",
     "abstract": "arXiv:2612.44716v1 Announce Type: new Abstract: High-throughput materials discovery has largely focused on static properties, as screening dynamical properties requires accurate interatomic potentials and extensive molecular dynamics simulations. Here we present foundation-model knowledge distillation (FMKD), which trains compact, task-specific potentials on predictions from pretrained atomistic foundation models without additional density functional theory calculations. The distilled potentials achieve peak molecular dynamics throughputs two to five orders of magnitude higher than those of the benchmarked foundation models while capturing plastic deformation, thermal transport, ionic diffusion and chemical reactions. Comparisons across teachers reveal that even high-fidelity distillation can preserve systematic biases in water diffusivity and phase transition temperatures. Using FMKD, we screen 45 metal-diamond interfaces through nonequilibrium simulations and identify a thermal conductance scaling relation combining bulk vibrational properties with interfacial shear stiffness. Thus, FMKD extends high-throughput materials discovery to properties governed by collective atomic dynamics at finite temperatures and under nonequilibrium conditions.",
     "category": "AI×物理",
     "link": "https://arxiv.org/abs/2612.44716",
     "journal": "arXiv"
   },
   {
-    "title": "Learning Matter from Differentiable Nuclear Charge Measures with Exact Superposition Equivalence",
-    "title_zh": "基于可微核电荷测度与精确叠加等价的物质学习",
-    "summary": "与机器学习势对称约束和可迁移性直接相关。将核电荷连续化，以正则自能和解析修正保持能量可微，用一个标量能量监督力与网格静电势，探针导数给出静电势和密度。验证含未见元素及水团簇、材料、蛋白质但无误差数值；合并、分裂、插入不变不能外推为任意体系高精度，也不代表解决带电缺陷修正。适合作为无元素表势架构参考，而非现成缺陷模型。",
-    "abstract": "arXiv:2612.42117v1 Announce Type: cross Abstract: Machine-learned interatomic potentials (MLIPs) usually rely on fixed element labels, cannot enforce invariance under arbitrary nuclear-charge redistribution, and do not expose spatially resolved electrostatic response. We introduce superposition-equivalent MLIPs that treat nuclear charge as a continuous measure, making energies, forces, and probe responses invariant under charge merging, splitting, or insertion by construction. A regularized self-energy and analytic correction keep the energy finite and differentiable, enabling joint supervision of energies, forces, and grid-sampled electrostatic potentials (ESP) from one scalar energy without a separate prediction head. The model predicts ESP and density as probe derivatives, requires no element-specific lookup table, and generalizes across unseen elements and from water clusters to materials and proteins. This enables algebraically consistent, charge-response-aware MLIPs transferable across compositions.",
-    "category": "其他",
-    "link": "https://arxiv.org/abs/2612.42117",
-    "journal": "arXiv"
-  },
-  {
-    "title": "Universal machine learning electron density with a field-conditioned equivariant reciprocal-space neural operator",
-    "title_zh": "基于场条件等变倒空间神经算子的通用电子密度学习",
-    "summary": "与机器学习电子结构、等变网络直接相关，但预测密度而非哈密顿量。为兼顾精度与可迁移性，FERNO以连续原子场条件化各层、在倒空间细化密度，核只依赖波矢长度，故等变并适配任意晶胞和分辨率。晶体和分子误差较最佳模型缩小1.8–9.5倍、速度居最快之列，MOF可外推大晶胞；这些仅是密度基准口径，不能外推至未验证的磁性、缺陷体系或哈密顿量精度。定位是通用密度预测器。",
-    "abstract": "arXiv:2612.44902v1 Announce Type: new Abstract: A universal machine learning model of the electron density, the central quantity of density functional theory, requires an accurate, fast and transferable architecture. Here we introduce FERNO, a field-conditioned equivariant reciprocal-space neural operator. FERNO refines an initial density built from the atomic structure, conditioning every layer on a continuous atom field. Because its kernel depends only on the length of the wavevector, the operator is equivariant and applies to any cell and resolution. Ablations show that each of these components contributes to its accuracy. Across extensive benchmarks of crystals and molecules, FERNO reduces errors 1.8-9.5-fold relative to state-of-the-art models and is among the fastest. On metal-organic frameworks (MOFs), it extrapolates to cells far larger than in training. Trained jointly on inorganic crystals, organic molecules and MOFs, the universal model FERNO-Uni covers 89 elements and, by few-shot fine-tuning, matches published models on unseen systems with up to 240-fold fewer training structures.",
-    "category": "AI×化学·材料",
-    "link": "https://arxiv.org/abs/2612.44902",
-    "journal": "arXiv"
-  },
-  {
     "title": "Constant-Potential Machine Learning Force Field with Explicit Charging Response",
-    "title_zh": "具有显式充电响应的恒电势机器学习力场",
-    "summary": "与读者铁电、磁和哈密顿量主线关系较弱，与团队界面电荷转移有交叉。针对单电荷态准确却错估充电变化，CR-MACE学习固定几何跨电荷态DFT能量与力差，由同一能量导出力与费米能级。Pt(111)/水固定几何微分电容为8.74对DFT的8.30 μF cm⁻²，15000帧超额电子数均方根误差0.037 e；结果仅限该界面与电容口径，不能推广到其他界面或全电位窗口。定位为恒电势力场训练范式与基准。",
+    "title_zh": "具有显式充电响应的恒电位机器学习力场",
+    "summary": "这篇与机器学习力场有方法交叉，与铁电、缺陷主线较远。洞见是把充电响应直接写入能量：CR-MACE 用电荷态间 DFT 能量、力差训练，并同源导出力与费米能级；Pt(111)/水微分电容为 8.74（DFT 8.30）μF cm⁻²，过剩电子数 RMSE 为 0.037 e。结果仅限所测界面，适合作为恒电位框架基准，不宜外推其他体系。",
     "abstract": "arXiv:2612.42846v1 Announce Type: new Abstract: At electrochemical interfaces, the electrode potential controls charge accumulation and solvent structure. A force field can predict energies and forces accurately at individual charge states yet miss their changes upon charging. Here we introduce CR-MACE, an equivariant machine learning force field that learns the charging response directly from density functional theory (DFT) energy and force differences between charge states at fixed geometry. Deriving the atomic forces and the Fermi level from the same energy function enforces thermodynamic consistency. For the Pt(111)/water interface, CR-MACE gives a fixed-geometry differential capacitance of 8.74 μF cm⁻², compared with 8.30 μF cm⁻² from DFT. Across 15,000 frames from three independent constant-potential ab initio molecular dynamics trajectories, CR-MACE predicts the excess electron number with a root-mean-square error of 0.037 e. Trained on a single cell size, CR-MACE reproduces the DFT surface charge density at four times the training area. Constant-potential simulations at up to nine times the training area suggest that the lateral cell size affects the potential dependence of the orientation and hydrogen bonding of interfacial water. CR-MACE provides a transferable and thermodynamically consistent force field for constant-potential simulations of electrochemical interfaces.",
     "category": "AI×物理",
     "link": "https://arxiv.org/abs/2612.42846",
     "journal": "arXiv"
   },
   {
+    "title": "Universal machine learning electron density with a field-conditioned equivariant reciprocal-space neural operator",
+    "title_zh": "通用机器学习电子密度的场条件等变倒易空间神经算子",
+    "summary": "这篇与机器学习电子结构直接相关，但预测密度而非 Kohn–Sham 哈密顿量。为兼顾精度与可迁移性，FERNO 用原子场条件化各层、以波矢长度核保持等变和分辨率无关；在晶体、分子上误差较最先进模型降低 1.8–9.5 倍，并可在 MOF 外推大晶胞，但“通用”仅限所列基准。它适合作为密度学习架构与基准，对哈密顿量或能量的收益未证。",
+    "abstract": "arXiv:2612.44902v1 Announce Type: new Abstract: A universal machine learning model of the electron density, the central quantity of density functional theory, requires an accurate, fast and transferable architecture. Here we introduce FERNO, a field-conditioned equivariant reciprocal-space neural operator. FERNO refines an initial density built from the atomic structure, conditioning every layer on a continuous atom field. Because its kernel depends only on the length of the wavevector, the operator is equivariant and applies to any cell and resolution. Ablations show that each of these components contributes to its accuracy. Across extensive benchmarks of crystals and molecules, FERNO reduces errors 1.8-9.5-fold relative to state-of-the-art models and is among the fastest. On metal-organic frameworks (MOFs), it extrapolates to cells far larger than in training. Trained jointly on inorganic crystals, organic molecules and MOFs, the universal model FERNO-Uni covers 89 elements and, by few-shot fine-tuning, matches published models on unseen systems with up to 240-fold fewer training structures.",
+    "category": "AI×化学·材料",
+    "link": "https://arxiv.org/abs/2612.44902",
+    "journal": "arXiv"
+  },
+  {
     "title": "Energy-conditioned generation of Pt surface structures with a crystal diffusion model",
-    "title_zh": "晶体扩散模型按能量条件生成Pt表面结构",
-    "summary": "与结构预测和缺陷搜索有交叉，与读者磁、铁电主线关系较弱。MatterGen被改为单能量条件，生成表面片段与晶胞，或固定体相只扩散近表面原子。仅用点缺陷平板训练便在Pt(110)经筛选得到(1×3)缺行重构，DFT只确认比未重构表面稳定而非全局最低；第二模型近目标比例更高但无数值。能量条件不等于精确逆向设计，定位是候选生成器而非完整表面相图工具。",
+    "title_zh": "能量条件晶体扩散模型生成 Pt 表面结构",
+    "summary": "这篇与结构生成有方法交叉，Pt 表面与团队主线较远。针对缺陷表面搜索昂贵，作者把 MatterGen 改为两种单能量条件模型：联合生成表面与晶胞，或固定块体只扩散近表面原子。前者只学点缺陷板层，仍筛出 Pt(110) (1×3) 缺行重构且 DFT 更稳定，但这是筛选命中而非条件定向，结论仅限 Pt。它适合作为表面候选流程，而非通用能量条件基准。",
     "abstract": "arXiv:2612.43823v1 Announce Type: new Abstract: Metal-surface configurations, including metastable ones, govern surface properties, but forward search of defective surfaces is costly. We applied MatterGen, a generative model built for perfect bulk crystals, to vacancies and adatoms on Pt surfaces with two small changes. We built two models conditioned on a single energy scalar. The first, generating a surface fragment with its cell, selected the (111), (100), or (110) facet according to the target. Although trained only on point-defect slabs, it generated a Pt(110) surface matching the (1×3) missing-row reconstruction. It was found by screening, not targeted by the condition, and density functional theory found it more stable than the unreconstructed surface. The second diffuses only near-surface atoms on a fixed bulk, conditioned on the surface energy γ. After relaxation, it gave a higher near-target fraction than unconditional generation for the two highest of four targets. We report what this approach can and cannot yet do.",
     "category": "AI×物理",
     "link": "https://arxiv.org/abs/2612.43823",
+    "journal": "arXiv"
+  },
+  {
+    "title": "CAGE: Neural Density Functionals for Adsorption in Porous Materials",
+    "title_zh": "用于多孔材料吸附的神经密度泛函",
+    "summary": "这篇与团队电子 DFT、铁电和磁性主线无直接关系，仅神经泛函弱相关。针对剪切晶胞和 GCMC 噪声导致的发散，CAGE 用多尺度神经算子学习多孔材料中的一体直接关联泛函，以物理距离连续核适配剪切晶胞，并用去相关估计量配对训练。摘要未给吸附误差或加速数值；它适合作为受限流体经典密度泛函方法，而非电子结构工具。",
+    "abstract": "arXiv:2612.43937v1 Announce Type: new Abstract: Classical density functional theory predicts the equilibrium structure and thermodynamics of confined fluids. Its accuracy depends on how well the excess free-energy functional can be approximated. Neural networks have been used to learn the derivative of this functional, the one-body direct correlation functional, from simulation data. We introduce CAGE, a multi-scale neural operator that extends this approach to nanoporous crystals. This setting poses two challenges: sheared unit cells distort the voxel stencils of standard grid convolutions, and sampling noise in grand canonical Monte Carlo (GCMC) densities can cause cDFT fixed-point iterations with the neural functional to diverge. To handle sheared cells, CAGE defines its convolution kernels as continuous functions of physical distance. To prevent the network from learning sampling noise, we train it on pairs of decorrelated estimates of the same density, using one as input and the other to compute the target. We evaluate CAGE on Lennard-Jones methane in hundreds of unseen metal-organic frameworks, from 110 to 500 K. In ablations at 300 K, our independent-noise direct-correlation loss enables consistent solver convergence for CAGE in strongly inhomogeneous pores, where plain squared-error training causes solves to diverge. Across temperatures, CAGE reduces the mean density error by a factor of 1.9 to 3.5 relative to PC-SAFT DFT, an established analytical approach. On full isotherms, it reduces errors in loading, excess chemical potential and isosteric heat by factors of 1.8 to 5.2 where the reference simulations are reliable.",
+    "category": "AI×物理",
+    "link": "https://arxiv.org/abs/2612.43937",
     "journal": "arXiv"
   }
 ]
