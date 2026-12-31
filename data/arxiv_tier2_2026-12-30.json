@@ -1,56 +1,56 @@
 [
   {
     "title": "EMBRACE: Reformulating tensor coupling in equivariant interatomic potentials for efficient atomistic simulations",
-    "title_zh": "等变原子间势的张量耦合重构",
-    "summary": "这篇与机器学习势和等变GNN直接相关。为降低球张量积开销，作者分离角分辨率与方向耦合阶数，精确分解张量积以复用收缩，并用标量消息补充高阶角关联。3BPA上混合耦合以更低成本逼近全张量积的力精度；该优势仅限此测试，摘要其余结果截断，不能外推为全场景无损。它更适合作为等变势加速方法，而非新通用势基准。",
+    "title_zh": "EMBRACE：重构等变原子间势的张量耦合",
+    "summary": "这篇与机器学习势、等变神经网络兴趣直接相关。作者针对球张量积成本瓶颈，将角度分辨率与方向张量耦合解耦：精确因式分解复用共享收缩且不改变等变映射，高阶不变量投影把细角度关联写进标量消息。3BPA上混合耦合以显著更低成本达到全张量积的力精度；但摘要未给加速倍数或更多体系证据，不宜外推为普遍最优。定位是可复用的等变势降本架构，而非新材料结论。",
     "abstract": "arXiv:2612.46233v1 Announce Type: new Abstract: Machine learning interatomic potentials (MLIPs) have expanded system sizes and timescales accessible to accurate atomistic simulations, enabling microscopic descriptions of macroscopic molecular and material properties. Although equivariant representations systematically describe atomic geometry, spherical tensor product costs hinder accurate, fast and stable simulations of large, complex systems. We introduce EMBRACE, which separates angular resolution from the degree of directional tensor coupling. An exact factorization of irreducible Cartesian tensor products reuses shared contractions without changing the retained equivariant maps, while higher degree invariant projections encode finer angular correlations in scalar messages. On 3BPA, hybrid coupling approaches full tensor product force accuracy at substantially lower evaluation cost. Hybrid coupling also achieves high accuracy for both forces and liquid water polarizability in NequIP, demonstrating its transferability beyond EMBRACE. Across molecular and material benchmarks, EMBRACE supports accurate, fast and stable dynamics beyond training conditions and extends to a universal potential for demanding materials simulations.",
     "category": "AI×化学·材料",
     "link": "https://arxiv.org/abs/2612.46233",
     "journal": "arXiv"
   },
   {
-    "title": "Accurate and efficient finite-temperature molecular dynamics across materials with a universal interatomic potential",
-    "title_zh": "面向材料有限温模拟的通用原子间势",
-    "summary": "这篇与机器学习势、有限温MD及相变计算直接相关。为兼顾精度与采样，作者用覆盖83元素的OpenMD训练DPA4-OpenMD，310万条DFT标注比OMat24少97%。缺陷、相变、熔点和热导率测试总体持平或优于OMat24对照；“通用”仅限这些测试。它更适合作为可复用势和训练集基准，而非特定机制模型。",
-    "abstract": "arXiv:2612.46237v1 Announce Type: new Abstract: Finite-temperature molecular dynamics requires accurate interatomic potentials and extensive sampling. Here we introduce DPA4-OpenMD, a universal machine-learning interatomic potential for such simulations. Its open training dataset, OpenMD, spans 83 elements and combines chemically diverse crystals from databases and structure searches with configurations selected from molecular dynamics trajectories of these crystals at 50--4000~K and 0--10~GPa. Although OpenMD contains only 3.1 million configurations labeled using density functional theory, 97% fewer than in the OMat24 training set, DPA4-OpenMD generally matches or outperforms its OMat24-trained counterpart and other universal potentials in tests of defect energetics, solid--solid phase transitions, melting points and lattice thermal conductivity. In a single-GPU benchmark, it achieves 4.3--19.5 times the estimated saturated throughput of MACE-OMat, PET-MAD and MatterSim and accommodates at least twice as many atoms. We use DPA4-OpenMD to screen scandium nitride alloys for low lattice thermal conductivity, identifying tantalum as the most effective of five proposed dopants. The fine-tuned model predicts lithium self-diffusion coefficients directly from room-temperature simulations of solid electrolytes, revealing microscopic migration pathways. The accuracy and computational efficiency of DPA4-OpenMD make it practical to predict how material properties vary with composition, temperature and pressure across diverse materials, and to identify the atomic processes that drive those changes.",
-    "category": "其他",
-    "link": "https://arxiv.org/abs/2612.46237",
+    "title": "Fermisurf: A Large-Scale First-Principles Database, Open-Source Tools, and Machine-Learning Models for Fermi Surfaces",
+    "title_zh": "费米面大规模第一性原理数据库、开源工具与机器学习模型",
+    "summary": "这篇与高通量第一性原理、电声耦合和GNN预测中等相关，离铁电/自旋主线较远。针对实验已知费米面的金属很少，作者基于JARVIS-DFT建立39,966种金属的费米面库并配描述符与ALIGNN模型；43个dHvA轨道对实验中位偏差5%，开放面关联更强电声耦合、主要因态密度更高。5%只对应8种元素、7种化合物，关联亦非因果证明。定位是数据基准与初筛资源，而非新电子结构方法。",
+    "abstract": "arXiv:2612.45395v1 Announce Type: new Abstract: The Fermi surface controls the transport, thermodynamic, superconducting, and topological properties of metals, yet it is known experimentally for only a few hundred of them. We present Fermisurf, a database, open-source tools, and machine-learning models for Fermi surfaces. The database, FermisurfDB, contains 123,214 per-band Fermi surfaces for 39,966 metals computed from JARVIS-DFT, with the density of states, plasma energy, Fermi velocity, electron or hole character, de Haas-van Alphen (dHvA) orbits with band masses, and sheet topology of every metal. For 43 dHvA orbits of 8 elements and 7 compounds the median deviation from experiment is 5%. Fermi-surface topology follows crystal symmetry, and open sheets go with stronger electron-phonon coupling, largely through a higher density of states. An atomistic line graph neural network (ALIGNN) predicts the density of states, plasma energy, and Fermi velocity from the structure with errors two to three times below their spread. The code is available at https://github.com/atomgptlab/fermisurf, and the database and an interactive app at https://atomgpt.org/fermisurf.",
+    "category": "AI×物理",
+    "link": "https://arxiv.org/abs/2612.45395",
     "journal": "arXiv"
   },
   {
     "title": "Toward universal excited-state machine-learned potentials: a local excitation Hamiltonian for size consistency and transferability",
-    "title_zh": "面向通用激发态机器学习势的局部激发哈密顿量",
-    "summary": "这篇与机器学习哈密顿量和激发态动力学在方法上相关，但对象是分子TD-DFT，非固体Kohn–Sham哈密顿量。作者以原子中心块组装局部激发哈密顿量，用本征值保证尺寸一致性；远离训练集时相对直接读出的优势增大，分子对仅该方法保持单分子精度。较大发色团S1动力学仍以softmin更佳，因此更适合作为多态尺寸一致性方法，而非通用固体激发态势。",
+    "title_zh": "面向通用势的激发态学习：尺寸一致的局域激发哈密顿量",
+    "summary": "这篇与机器学习有效哈密顿量方法间接相关，对象是分子激发态而非固体KS哈密顿量。针对激发能不可加和、池化读出破坏尺寸一致的问题，作者在MACE中以原子中心块组装局域激发哈密顿量并取其本征值，用约30万构型、逾10万分子的TD-DFT能量训练。LEH优势随外推距离增大、S₁以上最强，分子对中仅它保持单分子精度，但大生色团S₁动力学仍不如softmin读出，故不能称已通用。定位是尺寸一致建模的范式参考。",
     "abstract": "arXiv:2611.11019v2 Announce Type: replace-cross Abstract: Universal machine-learned interatomic potentials could make excited-state simulations across chemical space routine, but excitation energies, unlike ground-state energies, are not sums of atomic contributions. The excited states of noninteracting molecules are the union of their states, which pooled multistate readouts reproduce at best for the lowest state. We introduce LEH-MACE, whose excitation energies are the eigenvalues of a local excitation Hamiltonian assembled from atom-centred blocks, so this union holds exactly. We generated TD-DFT energies and forces for about 300,000 geometries of over 100,000 molecules. The advantage of LEH over direct readouts grew with the distance from the training data and was largest above S₁. For molecule pairs, only LEH kept its single-molecule accuracy, while a softmin readout remained superior for S₁ dynamics of larger chromophores. Trained on the data of the OMNI-P3x foundation model, LEH was up to ten times more accurate than OMNI-P3x for oligomers beyond the training sizes. Exact size consistency is thus one step toward universal excited state potentials.",
     "category": "AI×物理",
     "link": "https://arxiv.org/abs/2611.11019",
     "journal": "arXiv"
   },
   {
+    "title": "Accurate and efficient finite-temperature molecular dynamics across materials with a universal interatomic potential",
+    "title_zh": "通用原子间势实现跨材料精确高效的有限温分子动力学",
+    "summary": "这篇与机器学习势、有限温MD、缺陷与相变模拟直接相关。作者用跨83元素的开放数据集OpenMD训练DPA4，混入50–4000 K、0–10 GPa轨迹构型，仅310万DFT构型、比OMat24少97%。它在缺陷能量学、固-固相变、熔点和晶格热导率上总体匹配或优于对照；但非逐项必胜，4.3–19.5倍吞吐的比较对象在摘要中不完整，也未验证铁电/磁性体系。定位是候选通用基础势与数据配方，而非免精调替代品。",
+    "abstract": "arXiv:2612.46237v1 Announce Type: new Abstract: Finite-temperature molecular dynamics requires accurate interatomic potentials and extensive sampling. Here we introduce DPA4-OpenMD, a universal machine-learning interatomic potential for such simulations. Its open training dataset, OpenMD, spans 83 elements and combines chemically diverse crystals from databases and structure searches with configurations selected from molecular dynamics trajectories of these crystals at 50--4000~K and 0--10~GPa. Although OpenMD contains only 3.1 million configurations labeled using density functional theory, 97% fewer than in the OMat24 training set, DPA4-OpenMD generally matches or outperforms its OMat24-trained counterpart and other universal potentials in tests of defect energetics, solid--solid phase transitions, melting points and lattice thermal conductivity. In a single-GPU benchmark, it achieves 4.3--19.5 times the estimated saturated throughput of MACE-OMat, PET-MAD and MatterSim and accommodates at least twice as many atoms. We use DPA4-OpenMD to screen scandium nitride alloys for low lattice thermal conductivity, identifying tantalum as the most effective of five proposed dopants. The fine-tuned model predicts lithium self-diffusion coefficients directly from room-temperature simulations of solid electrolytes, revealing microscopic migration pathways. The accuracy and computational efficiency of DPA4-OpenMD make it practical to predict how material properties vary with composition, temperature and pressure across diverse materials, and to identify the atomic processes that drive those changes.",
+    "category": "其他",
+    "link": "https://arxiv.org/abs/2612.46237",
+    "journal": "arXiv"
+  },
+  {
     "title": "Universal coarse-grained models with equivariant tensor embeddings",
     "title_zh": "基于等变张量嵌入的通用粗粒化模型",
-    "summary": "这篇仅与等变GNN方法交叉，软物质粗粒化与本组铁电、磁性主线关系较远。为降低原子模拟成本，作者以原子级GNN编码粗粒单元，再池化张量嵌入做单元间消息传递。分子晶体性质和有机/聚合物势能验证未给定量结果，第三项亦被截断，故“通用”不能外推。它更适合作为层级等变架构参考，而非已验证的通用势。",
+    "summary": "这篇与本组方向关系较远，对象是软物质粗粒化，仅等变张量消息传递可借鉴。针对原子GNN准而贵的问题，EquiCG用原子GNN编码各刚性/半刚性基团内部结构，池化为张量值粗粒嵌入，再在粗粒间传递消息。验证包括分子晶体性质预测和分子液体、聚合物、有机晶态/无定形材料势开发；但摘要未给精度、加速或尺度数值，扩散模型任务亦未完整说明，不能据“通用”外推。定位是粗粒化架构参考，而非无机晶体势。",
     "abstract": "arXiv:2612.46201v1 Announce Type: new Abstract: {Graph neural networks that represent atoms as nodes can accurately describe soft matter systems, but their computational cost often imposes a trade-off between predictive accuracy and system size. Here we present EquiCG, an equivariant coarse-grained architecture for molecular systems. Each rigid or semi-rigid group of atoms, such as a molecule, a building block or a polymer fragment, is represented as a single grain. An atomistic graph neural network encodes the internal structure of each grain, and the resulting atomic features are pooled into tensor-valued grain embeddings. Message passing is then performed between grains using these tensor embeddings. We evaluate EquiCG across three tasks, including property prediction for molecular crystals, interatomic potential development for molecular liquids, polymers and amorphous and crystalline organic materials, and diffusion-model-based structure generation for metal--organic frameworks. Across all these tasks, EquiCG matches or outperforms state-of-the-art models with about 10--50 times fewer parameters.",
     "category": "AI×化学·材料",
     "link": "https://arxiv.org/abs/2612.46201",
     "journal": "arXiv"
   },
   {
-    "title": "Automated first-principles phase diagram calculations",
-    "title_zh": "自动化第一性原理相图计算",
-    "summary": "这篇与机器学习势、MD和相变计算直接相关。作者用MD熵方法从uMLIP轨迹求液固熵，自动构建210个二元CALPHAD数据库，Gibbs能不引入实验数据。熔点平均差111 K，固溶度误差由42.4降至10.9 at.%；验证口径为实验熔点和已评估相图，非所有相区精确。它更适合作为自动流程与基准，而非免验证的热力学模型。",
-    "abstract": "arXiv:2612.46859v1 Announce Type: new Abstract: The liquid has long been the bottleneck of computed phase diagrams. Here one trajectory-based method, MDS (molecular dynamics entropy), gives the entropy of liquids and solids alike from molecular dynamics with a universal machine-learning potential (uMLIP), run by the SLUSCHI-UP service. From these data an automated pipeline builds CALPHAD databases for 21 metals and their 210 binary systems, without experimental data in the Gibbs energies. Melting points differ from experiment by 111K on average. The binaries are built in stages, each scored against 148 assessed diagrams. Solution terms from the uMLIP reduce the terminal-solubility error from 42.4 to 10.9 at.% and the phase-fraction distance from 0.73 to 0.50, and alloy molecular dynamics of liquids, compounds and solid solutions in 67 systems lowers it further. Every choice is a stated rule, every equilibrium is verified against all phases, and fits to published data are reported separately.",
+    "title": "Kinetic Analysis of Classical Molecular Dynamics using Quantum Monte Carlo",
+    "title_zh": "经典分子动力学的量子蒙特卡洛动力学分析",
+    "summary": "这篇与团队长时MD/缺陷动力学仅间接相关，并非机器学习势工作。针对亚稳态间跃迁太慢的问题，作者将过阻尼MD生成元经对数变换映到Witten拉普拉斯量，用扩散蒙特卡洛采样、重加权后构建Koopman生成元的数据驱动近似，只用平衡样本恢复弛豫时间尺度。演示从解析可处理模型扩展到更复杂体系，但摘要未给误差、实例细节或加速倍数；且限过阻尼动力学，不能外推到惯性铁电翻转或自旋-晶格过程。定位是弛豫估计框架。",
+    "abstract": "arXiv:2612.46411v1 Announce Type: new Abstract: Studying dynamical properties of molecular systems using molecular dynamics simulations is a challenging problem due to metastability: the transitions between long-lived states occur on timescales that require prohibitively long molecular dynamics simulations. Here, we map the generator of overdamped molecular dynamics to its quantum Hamiltonian counterpart, called the Witten Laplacian, using a logarithmic transformation. Employing Diffusion Monte Carlo as a sampler for the resulting quantum system, and with appropriate reweighting, we use these samples to construct a data-driven approximation of the Koopman generator. This allows us to recover important information about the classical dynamics, including the relaxation timescales of the metastable processes, while using only equilibrium samples. We demonstrate the framework on systems of increasing complexity, from analytically tractable ones to a coarse-grained deca-alanine, thus demonstrating its applicability to higher-dimensional systems. Our results connect quantum Monte Carlo methods with data-driven approaches for the analysis of classical stochastic dynamics, establishing an alternative approach for the investigation of metastable systems.",
     "category": "其他",
-    "link": "https://arxiv.org/abs/2612.46859",
-    "journal": "arXiv"
-  },
-  {
-    "title": "Fermisurf: A Large-Scale First-Principles Database, Open-Source Tools, and Machine-Learning Models for Fermi Surfaces",
-    "title_zh": "费米面大规模数据库、工具与机器学习模型",
-    "summary": "这篇与高通量电子结构、GNN和电声耦合较直接相关，但不涉及机器学习哈密顿量。作者由JARVIS-DFT建立近4万种金属的费米面库及ALIGNN模型，开放面片与更强电声耦合相关，主要与较高态密度有关。5%中位偏差仅限特定43条dHvA轨道，不能代表全库；ALIGNN误差未给出。它更适合作为数据与基准资源，而非输运预测器。",
-    "abstract": "arXiv:2612.45395v1 Announce Type: new Abstract: The Fermi surface controls the transport, thermodynamic, superconducting, and topological properties of metals, yet it is known experimentally for only a few hundred of them. We present Fermisurf, a database, open-source tools, and machine-learning models for Fermi surfaces. The database, FermisurfDB, contains 123,214 per-band Fermi surfaces for 39,966 metals computed from JARVIS-DFT, with the density of states, plasma energy, Fermi velocity, electron or hole character, de Haas-van Alphen (dHvA) orbits with band masses, and sheet topology of every metal. For 43 dHvA orbits of 8 elements and 7 compounds the median deviation from experiment is 5%. Fermi-surface topology follows crystal symmetry, and open sheets go with stronger electron-phonon coupling, largely through a higher density of states. An atomistic line graph neural network (ALIGNN) predicts the density of states, plasma energy, and Fermi velocity from the structure with errors two to three times below their spread. The code is available at https://github.com/atomgptlab/fermisurf, and the database and an interactive app at https://atomgpt.org/fermisurf.",
-    "category": "AI×物理",
-    "link": "https://arxiv.org/abs/2612.45395",
+    "link": "https://arxiv.org/abs/2612.46411",
     "journal": "arXiv"
   }
 ]
