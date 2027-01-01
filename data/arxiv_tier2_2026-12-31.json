@@ -1,44 +1,44 @@
 [
   {
-    "title": "Hessian-Informed Conformation Augmentation for Potential Energy Surface Curvature in Machine Learning Interatomic Potentials",
-    "title_zh": "机器学习原子间势势能面曲率的黑塞信息构象增广",
-    "summary": "这篇与团队机器学习势训练直接相关。针对能量、力标签难约束曲率，以及黑塞目标使反传显存随原子数平方增长的问题，UniAug 和 ModeAug 分别用高斯与简正模加权位移，以二阶泰勒展开赋标签，不改模型和训练流程。标签对 DFT 的误差仅在所用训练位移尺度内被称较小。摘要未给验证材料和精度增益，故它更适合作为低显存增广方法，而非已验证基准。",
-    "abstract": "arXiv:2609.05233v4 Announce Type: replace-cross Abstract: While machine learning interatomic potentials (MLIPs) have successfully learned potential energy surfaces (PES) and atomic forces, properties such as vibrational modes and transition states are characterized by the PES Hessian. Yet standard MLIPs are trained on energy and forces only, and using the Hessian as an additional training objective requires backpropagation whose memory cost grows quadratically with the number of atoms. To address these limitations, we propose two Hessian-derived data augmentation schemes: isotropic Gaussian displacement (UniAug) and normal mode-weighted displacement (ModeAug). Both methods label the displaced structures by a second-order Taylor expansion, whose errors against DFT remain small at the displacement scale used for training and grow systematically with the displacement. By preserving the underlying MLIP architecture and training procedure, this approach contributes to improving energy and force predictions in various benchmarks. Comprehensive evaluations across non-equilibrium and equilibrium datasets demonstrate that our approach enhances model accuracy where reference forces are large and training data are limited.",
-    "category": "AI×物理",
-    "link": "https://arxiv.org/abs/2609.05233",
-    "journal": "arXiv"
-  },
-  {
     "title": "Physics-informed learning of molecular mechanics force fields from first principles",
-    "title_zh": "从第一性原理物理约束学习分子力学力场",
-    "summary": "这篇与团队机器学习势的参数可迁移性有方法交叉，但分子力场并非同一对象。核心难点是经验非键参数限制精度，而不同键合和非键参数组合又可复现相似能量面、却编码不同物理作用。graFFa 因而从第一性原理参考数据联合学习两类相互作用。摘要未给验证分子、参数物理性检验或迁移性数值，它更适合作为联合参数化思路，而非已证实通用力场。",
+    "title_zh": "分子力学力场的第一性原理物理信息学习",
+    "summary": "这篇与团队机器学习势有中等方法关联，但偏分子力场。核心问题是经验非成键参数损害迁移性，且不同参数组合可复现相似能量面却对应不同相互作用；graFFa 从第一性原理数据同步学习两类相互作用。摘要截断，约束细节、验证体系与误差数值均未知，不能判断相对优势。适合作为力场参数学习的问题框架，不是已验证的晶体势方案。",
     "abstract": "arXiv:2612.47270v1 Announce Type: new Abstract: Classical force fields (FFs) are the workhorse for large-scale simulations. They are defined by parameters such as partial charges, Lennard-Jones (LJ) radii and well depths, and atom-type dependent constants describing bonded interactions. Machine learning (ML) has further improved the accuracy of FFs by predicting bonded parameters from molecular environments, but these are typically combined with empirical nonbonded parameters, which limits the accuracy and transferability of MLFFs. Learning both bonded and nonbonded parameters simultaneously from quantum-mechanical (QM) reference data is challenging because different parameter combinations can reproduce similar energy surfaces but encode different physical interactions, thus compromising transferability. In this work, we introduce graFFa which learns bonded and nonbonded interactions simultaneously from ab initio reference data, and show how physically motivated regularization can resolve the parameter non-uniqueness. We show that our model can be efficiently adapted to solvation environments through physics-informed corrections on parsimonious reference data. The resulting model recovers accurate electric response observables and statistical properties, including hydration free energies of the FreeSolv benchmark, reproduces experimental backbone NMR couplings of small peptides, and transfers to large biomolecules such as proteins.",
     "category": "AI×物理",
     "link": "https://arxiv.org/abs/2612.47270",
     "journal": "arXiv"
   },
   {
-    "title": "Force-guided flow matching unlocks transition-state kinetics for heterogeneous catalyst discovery",
-    "title_zh": "力引导流匹配助力非均相催化过渡态动力学",
-    "summary": "这篇与等变网络和机器学习势有中等交叉，但应用是催化而非团队核心方向。针对慢搜索与无结构快速回归的割裂，作者用 23.9 万条 CI-NEB 路径训练 13.26M 参数模型，以共享等变骨干做两遍流匹配、中间查询冻结原子势。数据覆盖 3296 个晶面、55 种元素；势垒误差仅称下降且数值缺失，不能推断跨体系泛化。它更适合作为生成数据与在线求力流程，而非通用搜索替代品。",
-    "abstract": "arXiv:2612.48191v1 Announce Type: new Abstract: Heterogeneous catalyst discovery depends on activation barriers across thermodynamically exposed facets and competing active sites, yet computational kinetics remains split between slow trajectory searches and fast, structure-free barrier regressors. Here we introduce CatPass, a physics-in-the-loop generative framework trained on CatPass-239k, comprising 239,000 periodic climbing-image nudged elastic band (CI-NEB) pathways spanning 3,296 exposed intermetallic facets, four adsorption-site modes, 88 templates, and 55 elements. Extending weight-tied looping from reasoning and structural-biology transformers, CatPass-Unified (13.26M parameters) runs two flow-matching passes through one shared O(3)-equivariant (l_max = 2) Flow-DiT backbone, querying a frozen interatomic potential between passes so online forces resolve metallic geometry-energy decoupling, lowering validation median barrier error from 0.335 to 0.106 eV across passes and to 0.050 eV after single-step refinement. By pairing 3D saddle physics with ~100 ms throughput, CatPass-Unified expands the accuracy-speed Pareto frontier, achieving 0.070 eV four-domain out-of-distribution median error (44.0% lower MAE and 69.7% lower MedAE than the best direct predictor), 0.125 eV zero-shot error on external DFT pathways, and 609-fold screening speedup over historical CI-NEB production. Across 64 panels, multi-site CatPass-Unified recovers 90.2% of lowest-barrier catalysts at a 20% budget, orders multistep networks (Spearman rho = 0.926-0.980), reproduces selected literature DFT rankings, ranks Ni55Co10Fe35 first among tested oxygen-evolution alloys, and retrieves all three leading methane-cracking catalysts in the Top 50 of 783 candidates (rho = +0.850 across nine tested catalysts).",
-    "category": "AI×物理",
-    "link": "https://arxiv.org/abs/2612.48191",
-    "journal": "arXiv"
-  },
-  {
     "title": "Structural Origin of Antiferroelectric-Ferroelectric Crossover in PbZrO₃ under Biaxial Strain with Machine-Learning Molecular Dynamics",
-    "title_zh": "机器学习分子动力学解析 PbZrO3 双轴应变反铁电-铁电交叉",
-    "summary": "这篇与团队铁电和反铁电翻转及机器学习势直接相关。为解析 PbZrO3 回线的应变结构起源，作者以预测结构依赖玻恩有效电荷的 MACE-Field 做电场分子动力学，计算 c 取向、400 K、-3%～+3% 应变。拉伸提高开关场，压缩形成方形铁电回线；-1% 时非极性倾斜相仍呈双回线。结论限于上述温度、取向、应变与模型，摘要末句截断；它更适合作为回线机制参照，而非完整相图。",
+    "title_zh": "双轴应变下 PbZrO3 反铁电—铁电交叉的结构起源",
+    "summary": "这篇与铁电翻转和机器学习势直接相关。为解释应变回线结构起源，作者用 MACE-Field 做场致分子动力学，在 400 K、-3%～+3% 应变下模拟 PbZrO3。拉应变提高翻转场，压应变给出方形回线，-1% 非极性倾斜相也有双回线。结论限于所设温度与协议，不能推广成普适相图；适合作为应变—位移竞争的模拟参照。",
     "abstract": "arXiv:2612.47636v1 Announce Type: new Abstract: The antiferroelectric (AFE) hysteresis of PbZrO₃ is sensitive to epitaxial strain, but its structural origin remains unclear. Using electric-field-induced molecular dynamics with a machine-learning potential (MACE-Field) that predicts structure-dependent Born effective charges, we investigated the hysteresis behavior and structural evolution of c-oriented PbZrO₃ under biaxial strain from -3% to +3% at 400 K. Tensile strain strengthens the in-plane antiparallel Pb displacements, increasing the AFE-to-ferroelectric (FE) switching field, whereas compressive strain enhances Pb off-centering along the field, producing square FE hysteresis loops. At -1% strain, where both antipolar and polar orders are suppressed, a nonpolar tilted phase emerges, exhibiting a double hysteresis loop despite having an atomic structure distinct from that of the AFE phase with spontaneous Pb displacement. These results reveal that the strain-induced hysteresis evolution is governed by the competition between in-plane antipolar order and out-of-plane polarization, providing an atomistic basis for strain engineering of PbZrO₃.",
     "category": "铁电·极化",
     "link": "https://arxiv.org/abs/2612.47636",
     "journal": "arXiv"
   },
   {
+    "title": "Hessian-Informed Conformation Augmentation for Potential Energy Surface Curvature in Machine Learning Interatomic Potentials",
+    "title_zh": "用于机器学习原子间势势能面曲率的Hessian信息构象增广",
+    "summary": "振动模式和过渡态由势能面Hessian刻画，仅靠能量与力训练的MLIP难以保证曲率预测准确。核心洞见是用Hessian启发的构象增广注入曲率信息，避免直接Hessian训练目标的二阶反传开销。作者提出两种增广方案，但摘要在首个方案名称中途截断，完整公式和另一方案未显示。没有方法定量结果；已知标度仅是直接Hessian训练的内存随原子数平方增长，未给误差或加速比。证据范围仅限这一动机，具体材料体系、模型与元素范围均不能确认。定位为以构象增广降低二阶监督依赖的MLIP训练策略，精度收益须由全文验证。",
+    "abstract": "arXiv:2609.05233v4 Announce Type: replace-cross Abstract: While machine learning interatomic potentials (MLIPs) have successfully learned potential energy surfaces (PES) and atomic forces, properties such as vibrational modes and transition states are characterized by the PES Hessian. Yet standard MLIPs are trained on energy and forces only, and using the Hessian as an additional training objective requires backpropagation whose memory cost grows quadratically with the number of atoms. To address these limitations, we propose two Hessian-derived data augmentation schemes: isotropic Gaussian displacement (UniAug) and normal mode-weighted displacement (ModeAug). Both methods label the displaced structures by a second-order Taylor expansion, whose errors against DFT remain small at the displacement scale used for training and grow systematically with the displacement. By preserving the underlying MLIP architecture and training procedure, this approach contributes to improving energy and force predictions in various benchmarks. Comprehensive evaluations across non-equilibrium and equilibrium datasets demonstrate that our approach enhances model accuracy where reference forces are large and training data are limited.",
+    "category": "AI×物理",
+    "link": "https://arxiv.org/abs/2609.05233",
+    "journal": "arXiv"
+  },
+  {
+    "title": "Force-guided flow matching unlocks transition-state kinetics for heterogeneous catalyst discovery",
+    "title_zh": "力引导流匹配解锁多相催化剂发现的过渡态动力学",
+    "summary": "多相催化动力学苦于慢速轨迹搜索与无结构能垒回归割裂。核心洞见是以力引导流匹配生成过渡态路径，并让物理过程参与生成，而非仅回归能垒。CatPass的训练集含23.9万条周期性CI-NEB路径，覆盖3296个金属间化合物暴露晶面、4类吸附位模式、88种模板和55种元素。最强定量信息是上述数据规模，摘要未给出能垒误差、命中率或加速比。当前可讨论的范围限于上述数据覆盖设定，跨化学空间和实验动力学外推均需验证。定位为过渡态动力学生成框架与数据基座，尚不能认定可替代CI-NEB。",
+    "abstract": "arXiv:2612.48191v1 Announce Type: new Abstract: Heterogeneous catalyst discovery depends on activation barriers across thermodynamically exposed facets and competing active sites, yet computational kinetics remains split between slow trajectory searches and fast, structure-free barrier regressors. Here we introduce CatPass, a physics-in-the-loop generative framework trained on CatPass-239k, comprising 239,000 periodic climbing-image nudged elastic band (CI-NEB) pathways spanning 3,296 exposed intermetallic facets, four adsorption-site modes, 88 templates, and 55 elements. Extending weight-tied looping from reasoning and structural-biology transformers, CatPass-Unified (13.26M parameters) runs two flow-matching passes through one shared O(3)-equivariant (l_max = 2) Flow-DiT backbone, querying a frozen interatomic potential between passes so online forces resolve metallic geometry-energy decoupling, lowering validation median barrier error from 0.335 to 0.106 eV across passes and to 0.050 eV after single-step refinement. By pairing 3D saddle physics with ~100 ms throughput, CatPass-Unified expands the accuracy-speed Pareto frontier, achieving 0.070 eV four-domain out-of-distribution median error (44.0% lower MAE and 69.7% lower MedAE than the best direct predictor), 0.125 eV zero-shot error on external DFT pathways, and 609-fold screening speedup over historical CI-NEB production. Across 64 panels, multi-site CatPass-Unified recovers 90.2% of lowest-barrier catalysts at a 20% budget, orders multistep networks (Spearman rho = 0.926-0.980), reproduces selected literature DFT rankings, ranks Ni55Co10Fe35 first among tested oxygen-evolution alloys, and retrieves all three leading methane-cracking catalysts in the Top 50 of 783 candidates (rho = +0.850 across nine tested catalysts).",
+    "category": "AI×物理",
+    "link": "https://arxiv.org/abs/2612.48191",
+    "journal": "arXiv"
+  },
+  {
     "title": "AmorphousMat: A Large-Scale Amorphous Materials Database with Crystal-to-Glass Generative Modeling",
-    "title_zh": "大规模非晶材料数据库与晶体到玻璃生成建模",
-    "summary": "与团队机器学习势和结构搜索中等相关，非晶生成并非其核心方向。针对非晶难规模生成，作者用统一熔淬与 ALIGNN-FF 建 202741 个结构库，再以图扩散模型从成分生成玻璃。密度对 110 个实验的 MAE 为 0.21 g/cm³；约 50 秒生成复现的是留出的力场结构，“最准”也仅限 21 个力场同协议比较，不能外推为实验或普适性质精度。它更适合作为非晶训练与生成基准数据。",
+    "title_zh": "AmorphousMat：大规模非晶材料数据库与晶体到玻璃生成建模",
+    "summary": "非晶材料对光电和能源技术重要，但计算数据库几乎全为晶体，瓶颈是规模化生成。核心洞见是以统一熔淬和通用力场，把晶体数据批量转为非晶样本。AmorphousMat从JARVIS-DFT与Alexandria出发，用ALIGNN-FF制备202,741个非晶结构，服务晶体到玻璃生成建模。最强验证结果是DFT熔淬密度对110项实验的MAE为0.21 g/cm³，且ALIGNN-FF复现DFT局部结构。证据仅支持该流程的密度与局部结构合理性，不外推至全部非晶性质或成玻璃能力；生成精度未披露。定位为大规模非晶数据基座与基准，不是已验证的通用玻璃生成器。",
     "abstract": "arXiv:2612.47486v1 Announce Type: new Abstract: Amorphous materials are central to optical, electronic and energy technologies, yet computational materials databases remain almost entirely crystalline, because amorphous solids are hard to generate at scale. Here we introduce AmorphousMat, 202,741 amorphous structures made from JARVIS-DFT and Alexandria database with one melt-quench protocol and the ALIGNN-FF universal force field. Against 110 experimental results, DFT melt-quench densities have a mean absolute error (MAE) of 0.21 g/cm³. ALIGNN-FF reproduces the DFT local structure and MAE, and is the most accurate of 21 universal force fields run through the same protocol. AmorphousMat enables generative modeling from composition alone: a graph-based diffusion model, ALIGNN-Inverse, generates a glass in about 50 s and reproduces held-out ALIGNN-FF melt-quench structures. Code and data are available at https://github.com/atomgptlab/amorphousmat and a web application at https://atomgpt.org/amorphous.",
     "category": "AI×物理",
     "link": "https://arxiv.org/abs/2612.47486",
@@ -46,8 +46,8 @@
   },
   {
     "title": "Performance of two machine-learning interatomic potentials for studying hydrogen isotope diffusion in vanadium",
-    "title_zh": "两种机器学习原子间势研究钒中氢同位素扩散的性能",
-    "summary": "这篇与团队机器学习势和原子扩散模拟有中等交叉，但钒中氢同位素并非其核心材料方向。题名只显示比较两种机器学习原子间势用于钒中氢同位素扩散的性能，具体核心问题与洞见因无摘要不可知。势模型、参考计算、扩散模拟设置和扩散算例均未提供，因而没有可引用的精度或优劣结论，更不能外推适用温区与机制。它目前只能作为待查原文的文献线索，不是性能基准。",
+    "title_zh": "用于研究钒中氢同位素扩散的两种机器学习原子间势的性能",
+    "summary": "钒中氢同位素扩散关系到氢同位素输运与滞留，机器学习势能否替代高成本计算因此值得评估。核心问题是检验两种机器学习原子间势在该任务上的可靠性，但所给文本无摘要正文，无法提炼作者结论。现有信息仅能确认对象为钒、任务为同位素扩散、做法为两种势的性能比较；势的名称、训练数据和模拟方法均未披露。没有可核验的定量性能结果，扩散系数、能垒误差和加速比均不能补写。故结论适用范围不能判定，不能外推到特定温度、浓度或同位素。定位为钒中氢同位素扩散的机器学习势性能评估研究；元数据标注出版日期为2027年1月15日，细节须查全文。",
     "abstract": "Publication date: 15 January 2027 Source: Computational Materials Science, Volume 277 Author(s): Prashanth Srinivasan, Krishna Chaitanya Pitike, Wahyu Setyawan, Mark R. Gilbert, Duc Nguyen-Manh",
     "category": "其他",
     "link": "https://www.sciencedirect.com/science/article/pii/S0927025626007135?dgcid=rss_sd_all",
