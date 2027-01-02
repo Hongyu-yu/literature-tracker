@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>2027-01-02 文献日报 - 文献追踪系统</title>
+<link href="../style.css" rel="stylesheet"/>
+<link href="../bookmarks.css" rel="stylesheet"/>
+<script defer="" src="../exports.js"></script>
+<script defer="" src="../bookmarks.js"></script>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="文献追踪" name="apple-mobile-web-app-title"/>
+<meta content="#f59e0b" name="theme-color"/>
+<link href="2027-01-02.xml" rel="alternate" title="2027-01-02 日报 RSS" type="application/rss+xml"/>
+<link href="../daily-common.css" rel="stylesheet"/>
+<style id="daily-enhancement-style">
+#daily-enhancement-top-nav, #daily-enhancement-bottom-nav {
+    margin-top: 18px;
+}
+
+.daily-page-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.daily-page-nav-link,
+.daily-page-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: rgba(255,255,255,0.92);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: all var(--transition-fast);
+}
+
+.daily-page-nav-link:hover,
+.daily-page-nav-pill:hover {
+    color: var(--accent-primary);
+    border-color: rgba(99,102,241,0.35);
+    background: rgba(99,102,241,0.08);
+}
+
+.daily-page-nav-disabled {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.daily-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.daily-title-link:hover {
+    color: var(--accent-primary);
+}
+
+.daily-permalink-link {
+    margin-left: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.daily-permalink-link:hover {
+    color: var(--accent-primary);
+}
+
+.daily-inline-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.daily-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--accent-primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.daily-inline-link:hover {
+    color: var(--accent-hover);
+}
+
+.daily-toc-card {
+    max-height: min(74vh, calc(100vh - 40px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable both-edges;
+    padding-right: 12px;
+}
+
+.daily-toc-card::-webkit-scrollbar {
+    width: 10px;
+}
+
+.daily-toc-card::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.28);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.daily-toc-card::-webkit-scrollbar-track {
+    background: rgba(148, 163, 184, 0.10);
+    border-radius: 999px;
+}
+
+.daily-outline-scroll {
+    max-height: min(40vh, calc(100vh - 320px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable both-edges;
+    padding-right: 6px;
+}
+
+.daily-outline-scroll::-webkit-scrollbar {
+    width: 10px;
+}
+
+.daily-outline-scroll::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.28);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.daily-outline-scroll::-webkit-scrollbar-track {
+    background: rgba(148, 163, 184, 0.10);
+    border-radius: 999px;
+}
+
+.daily-outline-group + .daily-outline-group {
+    margin-top: 14px;
+}
+
+.daily-outline-group-title {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.daily-outline-group-title:hover {
+    color: var(--accent-primary);
+}
+
+.daily-outline-list {
+    display: grid;
+    gap: 6px;
+}
+
+.daily-outline-link {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 12px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(148,163,184,0.18);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.daily-outline-link:hover {
+    color: var(--accent-primary);
+    background: rgba(99,102,241,0.08);
+}
+
+.daily-outline-link-highlight {
+    border-color: rgba(99,102,241,0.24);
+}
+
+.daily-outline-meta {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.daily-topic-anchor {
+    margin-left: 8px;
+}
+
+@media (max-width: 980px) {
+    .daily-toc-card {
+        max-height: none;
+    }
+    .daily-outline-scroll {
+        max-height: none;
+    }
+}
+</style></head>
+<body>
+<div class="daily-shell">
+<div class="daily-topbar">
+<div class="daily-topbar-left">
+<a class="back-link" href="../index.html">← 返回主页</a>
+<span class="daily-mini-chip">AI × Science Daily</span>
+</div>
+<div class="daily-topbar-right">
+<a class="daily-mini-chip" href="2027-01-02.xml">📡 当日 RSS</a>
+<a class="daily-mini-chip" href="../feed.xml">📰 全站 RSS</a>
+<span class="daily-mini-chip">2027-01-02</span>
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="切换主题">🌙</button>
+</div>
+</div>
+<nav aria-label="日报日期导航" class="daily-nav daily-nav-top"><a class="daily-nav-link daily-nav-prev" href="2027-01-01.html">← 前一天 · 2027-01-01</a><a class="daily-nav-home" href="../index.html#daily">📅 日报索引</a><span class="daily-nav-link daily-nav-disabled">后一天 →</span></nav>
+<nav aria-label="移动目录" class="daily-toc-sticky">
+<a href="#summary">摘要</a>
+<a href="#core-focus">核心关注</a>
+<a href="#papers">今日文献</a>
+</nav>
+<div class="daily-layout">
+<article class="daily-article">
+<div class="daily-hero">
+<div class="daily-kicker">AI 文献日报</div>
+<h1 class="daily-title">AI × Science 文献日报 2027/01/02</h1>
+<p class="daily-subtitle">聚焦 AI × 物理 / 化学 / 材料交叉方向，按交叉强度与方向匹配度排序。</p>
+<div class="daily-stats">
+<div class="daily-stat">
+<div class="daily-stat-label">日报精选</div>
+<div class="daily-stat-value">6</div>
+</div>
+<div class="daily-stat">
+<div class="daily-stat-label">AI × 科学交叉</div>
+<div class="daily-stat-value">1</div>
+</div>
+<div class="daily-stat">
+<div class="daily-stat-label">主线候选</div>
+<div class="daily-stat-value">6</div>
+</div>
+<div class="daily-stat">
+<div class="daily-stat-label">arXiv / 期刊</div>
+<div class="daily-stat-value">2<small> / 4</small></div>
+</div>
+</div>
+<details aria-label="今日概览" class="daily-viz"><summary>📊 今日分布图（主题 / 来源 / 分层）</summary><div class="daily-viz-grid"><svg aria-label="主题分布" class="daily-viz-svg" role="img" style="max-width:100%;height:auto" viewbox="0 0 360 98"><title>主题分布</title><text class="vt" x="8" y="20">主题分布</text><text class="vl" x="8" y="50">其他</text><rect class="vb" height="18" rx="5" width="190.0" x="142" y="36"></rect><text class="vn" x="338" y="50">5</text><text class="vl" x="8" y="78">磁性·自旋电子学</text><rect class="vb" height="18" rx="5" width="38.0" x="142" y="64"></rect><text class="vn" x="186.0" y="78">1</text></svg><svg aria-label="来源构成" class="daily-viz-svg" role="img" style="max-width:100%;height:auto" viewbox="0 0 360 98"><title>来源构成</title><text class="vt" x="8" y="20">来源构成</text><text class="vl" x="8" y="50">arXiv</text><rect class="vb" height="18" rx="5" width="95.0" x="142" y="36"></rect><text class="vn" x="243.0" y="50">2</text><text class="vl" x="8" y="78">期刊</text><rect class="vb" height="18" rx="5" width="190.0" x="142" y="64"></rect><text class="vn" x="338" y="78">4</text></svg><svg aria-label="方向分层" class="daily-viz-svg" role="img" style="max-width:100%;height:auto" viewbox="0 0 360 126"><title>方向分层</title><text class="vt" x="8" y="20">方向分层</text><text class="vl" x="8" y="50">神经网络势·电子结构</text><rect class="vb" height="18" rx="5" width="0.0" x="142" y="36"></rect><text class="vn" x="148.0" y="50">0</text><text class="vl" x="8" y="78">AI × 物理/材料/化学</text><rect class="vb" height="18" rx="5" width="38.0" x="142" y="64"></rect><text class="vn" x="186.0" y="78">1</text><text class="vl" x="8" y="106">其他物理/材料</text><rect class="vb" height="18" rx="5" width="190.0" x="142" y="92"></rect><text class="vn" x="338" y="106">5</text></svg></div></details>
+<div class="daily-page-nav" id="daily-enhancement-top-nav"><a class="daily-page-nav-link" href="2027-01-01.html">前一天 · 2027-01-01</a><span class="daily-page-nav-link daily-page-nav-disabled">后一天 · 暂无</span><a class="daily-page-nav-link" href="2027-01-02.html">最新一期 · 2027-01-02</a><a class="daily-page-nav-link" href="index.html">日报归档</a><a class="daily-page-nav-link" href="2027-01-02.xml">当日RSS</a><a class="daily-page-nav-link" href="../feed.xml">站点RSS</a><a class="daily-page-nav-link" href="../index.html">主页</a><a class="daily-page-nav-link" href="#summary">今日摘要</a><a class="daily-page-nav-link" href="#papers">今日文献</a></div></div>
+<section class="daily-section" id="summary">
+<div class="daily-section-head">
+<span class="daily-section-index">01</span>
+<h2 class="daily-section-title">今日摘要</h2>
+</div>
+<div class="daily-summary-card">
+<p><strong>总览：</strong>今日六篇文献横跨二氧化碳催化、MXenes吸波、材料智能体、雷达超表面、托卡马克控制与混合机器学习势，但三篇仅有题录、三篇摘要截断。与团队最贴近的是Tersoff-NN的键级势杂化扩展；信息相对完整的是帕累托优化反馈比较与FUABench控制基准，可直接支持方法判断的定量结果却有限。</p>
+<p><strong>热点：</strong>智能体研究正从单次生成转向受预算约束的迭代搜索和闭环交互，反馈表示、推理强度与模拟器协议成为新的评测变量。材料机器学习呈现两条并行路线：大模型智能体做多目标优化设计，以及保留解析势骨架的混合建模。超表面和MXenes工作都强调多因素协同实现多功能，但前者是器件波形层面的集成，后者涉及离子化学、起皱与吸波，不能因“通用”或“更优”等字眼合并外推。鉴于多数原文缺少结果数值，今日趋势判断只反映研究议题，不代表现有方法已被证明优于传统方案。</p>
+<p><strong>与我们研究方向的总体关系：</strong>本日文献与团队研究的交集主要集中在强化学习和闭环控制，并落到磁性、自旋以及自旋—晶格耦合、晶体结构、功能材料和结构—性质关系。对现有工作最直接的价值是提供可复用的表示、采样或验证流程，而不是替代具体材料体系的物理判断。</p>
+</div>
+</section>
+<section class="daily-section daily-core-section" id="core-focus">
+<div class="daily-section-head">
+<span class="daily-section-index">🎯</span>
+<h2 class="daily-section-title">核心关注（ML × ferro / 凝聚态）</h2>
+<span class="daily-core-count">1 篇</span>
+</div>
+<p class="daily-core-note">本日唯一可核实进展来自 MXene，而非铁电或磁性材料：题录将阳离子电荷密度与离子特异化学共同列为起皱调控因素，并以提升电磁波吸收为目标。该工作未披露机器学习模型，不能确认使用等变 GNN、MACE、NEP 或 DFT+U，也没有依据将其归为 ML × ferro 进展。</p>
+<ol class="daily-core-list">
+<li class="daily-core-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S2095927326016166?dgcid=rss_sd_all">
+<div class="daily-core-number">01</div>
+<div class="daily-core-body">
+<div class="daily-core-title-zh"><a class="daily-core-title-link" href="#paper-4">MXene吸波：电荷与离子化学共控起皱</a></div>
+<div class="daily-core-meta"><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-core-work">这篇与团队低维材料和电荷调控仅有弱关联，起皱吸波并非核心方向。标题认为阳离子电荷密度与离子特异化学共同调控MXene起皱，但摘要缺失，材料组成、表征和机制证据均未知。</p>
+<p class="daily-core-why">🎯 与团队主线无直接对应：研究对象是 MXene 起皱与吸波，并非铁电/磁性或缺陷问题，也未披露 ML 势、等变 GNN 等方法。仅离子化学调控低维结构这一点与团队低维材料研究有宽泛交集。</p>
+<a class="daily-core-jump" href="#paper-4">查看完整卡片 ↓</a>
+</div>
+</li>
+</ol>
+</section>
+<section class="daily-section" id="papers">
+<div class="daily-section-head">
+<span class="daily-section-index">📚</span>
+<h2 class="daily-section-title">今日文献</h2>
+<span class="daily-core-count">6 篇 · 0 含图深析</span>
+</div>
+<section class="daily-priority-group"><h3>🤖 AI × 物理 / 材料 / 化学</h3><p>机器学习与第一性原理、分子动力学、材料与化学问题的交叉研究。</p><ol class="daily-paper-list">
+<li class="daily-paper-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0009261426005646?dgcid=rss_sd_all" id="paper-1">
+<span class="daily-paper-number">01</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0009261426005646?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">二氧化碳制甲酸：双原子协同结论暂不可核</a><a class="daily-permalink-link" href="#paper-1" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0009261426005646?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">DFT and machine-learning insights into g-C 3 N 4 supported co-based heteronuclear dual-atom catalysts for CO 2 reduction to formic acid</a><a class="daily-permalink-link" href="#paper-1" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-source">ScienceDirect，2027-01-02</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p1">🤖 AI×科学 · 其他</span><span aria-label="AI×科学交叉 7 / 10" class="daily-relevance is-cross" title="AI×科学交叉 7 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:70.0%"></i></span><strong>7</strong></span><span aria-label="方向匹配 4 / 10" class="daily-relevance is-me" title="方向匹配 4 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:40.0%"></i></span><strong>4</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>这篇与团队DFT和机器学习方法兴趣有交集，但二氧化碳催化方向关联较弱。题目指向g-C3N4负载钴基异核双原子生成甲酸；摘要缺失，核心洞见、模型设置和最佳构型均不能确认。未给活性、选择性或稳定性数值，不能断言双原子协同或甲酸选择性提升。仅适合作为补全信息后再跟踪的候选题录。</p>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>原始条目未提供摘要，仅给出出版日期、来源期刊 Chemical Physics Letters 和作者信息。依据标题，可判断其采用 DFT 与机器学习方法研究 g-C₃N₄ 负载钴基异核双原子催化剂催化 CO₂ 还原为甲酸的过程；具体模型、催化剂筛选策略、反应机理和结论需查阅原文。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>虽使用DFT和机器学习，但研究对象是催化与CO2还原，不属于画像的势、磁性或铁电核心方向。</p><p class="daily-relation-idea"><strong>启发：</strong>可借鉴点暂难判断；补全摘要后重点核对构型空间、机器学习任务与性能指标口径。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Publication date: Available online 31 December 2026 Source: Chemical Physics Letters Author(s): Tianhao Yang, Haiying Wang</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.sciencedirect.com/science/article/pii/S0009261426005646?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-1">页内定位</a></div></div>
+</div>
+</li>
+</ol></section><section class="daily-priority-group"><h3>🧲 其他物理 / 材料进展</h3><p>不含机器学习成分的凝聚态、铁电磁性与材料工作。</p><ol class="daily-paper-list">
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.50677" id="paper-2">
+<span class="daily-paper-number">02</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.50677" rel="noopener noreferrer" target="_blank">材料智能体：帕累托探索最需哪类奖励</a><a class="daily-permalink-link" href="#paper-2" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.50677" rel="noopener noreferrer" target="_blank">Pareto Optimization with Agents: A Comparison of Reward Representations in Two Materials Design Tasks</a><a class="daily-permalink-link" href="#paper-2" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Satanu Ghosh、Collin Holgate、Neal R. Brodnik、Doug Downey、Samantha Daly、Tresa M. Pollock 等 7 人。</span><span class="daily-byline-source">arXiv · cs.LG，2027-01-02</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 4 / 10" class="daily-relevance is-cross" title="AI×科学交叉 4 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:40.0%"></i></span><strong>4</strong></span><span aria-label="方向匹配 2 / 10" class="daily-relevance is-me" title="方向匹配 2 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:20.0%"></i></span><strong>2</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>这篇与团队机器学习材料设计兴趣直接相关，但不涉及本组哈密顿量或磁性铁电机制。核心问题是生成—评估智能体需要何种反馈才能有效探索帕累托前沿，作者用四种奖励或文本表示作对照。定量设置仅见1000次预言机调用预算和8目标BCC/B2高温合金设计，第二任务及结果缺失，不能判断哪类反馈更优。它适合作为反馈协议与多目标评估的候选基准，而非已证实高效的通用设计流程。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>基于大语言模型 (LLM) 的自主科学发现代理工作流程在加速科学发展方面具有巨大潜力，但产生的解决方案很难让科学家验证或推理。多目标帕累托学习提供了一种潜在的解决方案：迭代探索问题的帕累托前沿的代理可以揭示解决方案空间中的趋势、权衡和知识差距。然而，目前尚不清楚法学硕士代理人需要什么样的反馈才能有效地探索帕累托前沿。在本文中，我们探讨了不同形式的反馈对生成器评估器工作流程性能的影响：标量化分数、多目标分数向量、LLM 编写的文本反馈或与文本相结合的向量。我们在 1,000 次预言机调用的预算下对两个结构不同的问题进行了测试：具有 8 个目标的 BCC/B2 高温合金设计，以及基于 PMO 基准构建的具有 4-6 个目标的多目标分子设计。在每种情况下，多目标反馈都优于标准化反馈。多元分数向量是最一致的选择，但哪种类型最好取决于 LLM 主干和任务。在每个合金实验以及 24 个分子设计实验中的 23 个实验中，LLM 试剂还实现了比进化基线 NSGA-II、NSGA-III 和 KGB-DMOEA 更高的超体积。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>超合金多目标设计与分子设计均偏离画像核心，相关性仅来自机器学习这一通用方法词。</p><p class="daily-relation-idea"><strong>启发：</strong>团队做逆向设计时可将分数向量、文本解释及混合反馈设为对照变量，而不只比较最终分数。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Large language model (LLM)-based agentic workflows for autonomous scientific discovery hold enormous potential for accelerating science, but produce solutions that are difficult for scientists to verify or reason over. Multiobjective Pareto learning offers a potential solution: an agent that iteratively explores the Pareto frontier of a problem can reveal trends, trade-offs, and knowledge gaps in the solution space. However, it is unclear what kind of feedback an LLM agent needs to explore the Pareto frontier effectively. In this paper we explore the effect of different forms of feedback on the performance of a generator-evaluator workflow: a scalarized score, multiobjective score vectors, LLM-written textual feedback, or vectors combined with text. We test these on two structurally different problems under a budget of 1,000 oracle calls: BCC/B2 superalloy design with 8 objectives, and multi-objective molecular design built on the PMO benchmark with 4-6 objectives. In every setting, multiobjective feedback outperforms scalarized feedback; multivariate score vectors are the most consistent choice, but which type is best depends on the LLM backbone and the task. LLM agents also achieve higher hypervolume than the evolutionary baselines NSGA-II, NSGA-III, and KGB-DMOEA in every alloy experiment and in 23 of 24 molecular design experiments.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.50677" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-2">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://arxiv.org/abs/2612.49909" id="paper-3">
+<span class="daily-paper-number">03</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://arxiv.org/abs/2612.49909" rel="noopener noreferrer" target="_blank">托卡马克控制：给大模型直接闭环能力立基准</a><a class="daily-permalink-link" href="#paper-3" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://arxiv.org/abs/2612.49909" rel="noopener noreferrer" target="_blank">FUABench: Benchmarking LLM Agents for Direct Tokamak Plasma Control</a><a class="daily-permalink-link" href="#paper-3" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Yuanpan Zhu、Yushuai Cui、Chao Bai、Guohong Deng、Heng Liu、Jie Yang 等 12 人。</span><span class="daily-byline-source">arXiv · cs.AI，2027-01-02</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>这篇与团队方向关系较远，只可借鉴智能体—模拟器的交互评测。针对现有控制多靠任务特定强化学习、大模型直接闭环控制又缺乏基准，作者在模拟器中设四项任务，覆盖位置形状维持、多X点构型与轨迹跟踪，并比较推理强度和交互协议。摘要未给误差或最佳成绩，不能判断其优于强化学习，也不能外推到真实装置。它适合作为闭环控制评测基准设计参考，而非控制性能证据。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>大语言模型（LLM）驱动的代理在计算机使用和机器人控制等交互领域取得了快速进展。相比之下，核聚变中的托卡马克等离子体控制是一个更具挑战性的领域，人工智能方法已经取得了显着的进步。然而，现有的方法仍然依赖于特定任务的强化学习（RL）方法，并且LLM代理是否可以直接执行闭环血浆控制仍有待探索，并且缺乏专门的基准。为了弥补这一差距，我们引入了 FUABench，它评估托卡马克模拟器中 LLM 代理的直接闭环控制能力。该基准涵盖稳态位置和形状维护、多 X 点配置和动态轨迹跟踪等四项任务，并系统地检查 LLM 推理工作和 LLM 模拟器交互协议如何影响控制质量。总体而言，我们的评估描绘了 LLM 试剂用于直接血浆控制的能力边界。一方面，领先的LLM代理在稳态位置和形状维护方面表现可靠；另一方面，它在多 X 点和动态轨迹任务上远远落后于特定任务的 RL 控制器。此外，消除测量噪声和延迟可以显着提高这些复杂任务的效率，并且当所有四个 X 点同时有效时，代理的性能可与 RL 控制器相媲美。这些发现揭示了 LLM 制剂在直接血浆控制中的潜在和当前局限性。通过建立系统的评估框架，FUABench 为未来将 LLM 智能体集成到融合控制系统中的研究铺平了道路。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>托卡马克等离子体控制与画像中的材料计算、磁性、铁电及机器学习势均不相关。</p><p class="daily-relation-idea"><strong>启发：</strong>若发展自动模拟工作流，可将推理强度与工具交互协议分开评测，而不只报最终成功率。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Large language model (LLM)-driven agents have made rapid progress in interactive domains such as computer use and robotic control. In comparison, tokamak plasma control in nuclear fusion represents a far more challenging frontier, where AI methods have already achieved notable advances. However, existing approaches still rely on task-specific reinforcement learning (RL) methods, and whether LLM agents can directly perform closed-loop plasma control remains unexplored and lacks a dedicated benchmark. To address this gap, we introduce FUABench, which evaluates the direct closed-loop control capabilities of LLM agents in the tokamak simulator. The benchmark spans four tasks covering steady-state position and shape maintenance, multi-X-point configuration, and dynamic trajectory tracking, and systematically examines how LLM reasoning effort and LLM-simulator interaction protocols affect control quality. Overall, our evaluation delineates the capability boundaries of LLM agents for direct plasma control. On the one hand, the leading LLM agent performs reliably on steady-state position and shape maintenance; on the other hand, it falls far behind task-specific RL controllers on multi-X-point and dynamic trajectory tasks. Furthermore, removing measurement noise and delay yields marked gains on these complex tasks, and when all four X-points are simultaneously valid, the agent achieves performance comparable to that of the RL controller. These findings reveal both the potential and current limitations of LLM agents in direct plasma control. By establishing a systematic evaluation framework, FUABench paves the way for future research on integrating LLM agents into fusion control systems.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://arxiv.org/abs/2612.49909" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-3">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S2095927326016166?dgcid=rss_sd_all" id="paper-4">
+<span class="daily-paper-number">04</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S2095927326016166?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">MXene吸波：电荷与离子化学共控起皱</a><a class="daily-permalink-link" href="#paper-4" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S2095927326016166?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">Cation charge density and ion-specific chemistry jointly tune wrinkling in MXenes for superior electromagnetic wave absorption</a><a class="daily-permalink-link" href="#paper-4" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-source">ScienceDirect Publication: Science Bulletin，2027-01-02</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 磁性·自旋电子学</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>这篇与团队低维材料和电荷调控仅有弱关联，起皱吸波并非核心方向。标题认为阳离子电荷密度与离子特异化学共同调控MXene起皱，但摘要缺失，材料组成、表征和机制证据均未知。未给反射损耗、有效带宽或厚度等数值，不能把“更优吸收”解释成可比结论。它只适合作为待补全摘要的候选题录，而非机制证据。</p>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>原始条目未提供摘要，仅给出出版信息与作者。依据标题和期刊信息，可谨慎判断该工作研究阳离子电荷密度及离子特异性化学对 MXene 褶皱的联合调控，并以提升电磁波吸收性能为目标；具体实验或计算细节需查阅原文。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与团队主线无直接对应：研究对象是 MXene 起皱与吸波，并非铁电/磁性或缺陷问题，也未披露 ML 势、等变 GNN 等方法。仅离子化学调控低维结构这一点与团队低维材料研究有宽泛交集。</p><p class="daily-relation-idea"><strong>启发：</strong>可借鉴的是验证要求：获取全文后重点核查不同离子对照是否控制浓度，起皱是否有直接结构表征，并用反射损耗与有效带宽共同验证吸波提升。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Publication date: Available online 31 December 2026 Source: Science Bulletin Author(s): Pan Fei, Yongpeng Wu, Chunhua Sun, Pengxu Chen, Wei Lu</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.sciencedirect.com/science/article/pii/S2095927326016166?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-4">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.researchsquare.com/article/rs-12248441/latest" id="paper-5">
+<span class="daily-paper-number">05</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12248441/latest" rel="noopener noreferrer" target="_blank">超表面雷达：双波形合成演示消除近距盲区</a><a class="daily-permalink-link" href="#paper-5" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.researchsquare.com/article/rs-12248441/latest" rel="noopener noreferrer" target="_blank">A Universal Metasurface for Physical-Layer Synthesis of All Essential Radar Waveforms with Simultaneous Multitasking</a><a class="daily-permalink-link" href="#paper-5" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-authors">作者：Boyang Qian、Peng Li、Rui Xu、Yongxin Guo、Xiaohua Zhu、Hong Hong 等 7 人。</span><span class="daily-byline-source">Preprints，2027-01-02</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 2 / 10" class="daily-relevance is-cross" title="AI×科学交叉 2 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:20.0%"></i></span><strong>2</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>这篇与本组方向关系较远，只有电磁功能设计的概念外围联系。针对超表面波形多样性不足，作者提出物理层通用合成器，并演示脉冲与连续波同时发射的双波形雷达。可见摘要报告互不干扰、远距可靠探测和消除近距盲区，但未给保真度、距离或带宽数值；“全部基本波形”也不能外推到所有雷达体制。它适合作为波形合成方案参考，而非材料计算或学习基准。</p>
+<p class="daily-paper-abstract is-clamped" onclick="this.classList.toggle('is-open')" title="点击展开 / 收起"><strong>📄 摘要（中文翻译）：</strong>超表面已经展现出产生波形的能力。然而，现有设计缺乏波形多样性，这严重限制了这种物理层合成所赋予的巨大功能潜力的充分发挥。本文展示了一种通用超表面实现的波形合成器，能够生成所有基本雷达波形。除了高波形保真度之外，它还提供独特的多任务功能，而这些功能是传统波形生成系统不易实现的。本文展示了一种采用所提合成方法的双波形雷达方案。通过以相互不干扰的方式同时发射脉冲波和连续波，该系统实现了可靠的远距离探测，并完全消除了近距离盲区，展现出同时探测远距离和近距离目标的巨大潜力。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与团队铁电、磁性、缺陷和机器学习电子结构工作均无直接关系。</p><p class="daily-relation-idea"><strong>启发：</strong>对本组无可直接借鉴的材料模拟方法；仅器件多功能集成思路有外围参考。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Metasurfaces have demonstrated their capability to generate waveforms. However, existing designs lack waveform diversity, which severely limits the full exploitation of their vast functional potential afforded by such physical-layer synthesis. Herein, we demonstrate a universal metasurface-enabled waveform synthesizer capable of generating all essential radar waveforms. Beyond high waveform fidelity, it further offers distinctive multitasking functionalities that are not readily attainable with conventional waveform generation systems. A dual-waveform radar scheme employing the proposed synthesis approach is demonstrated. By transmitting pulsed and continuous waves simultaneously in a mutually non-interfering manner, the system achieves reliable far-range detection while fully eliminating the near-range blind zone, exhibiting great potential for concurrent detection of both distant and close targets.</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.researchsquare.com/article/rs-12248441/latest" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-5">页内定位</a></div></div>
+</div>
+</li>
+<li class="daily-paper-card" data-bookmark-key="https://www.sciencedirect.com/science/article/pii/S0927025626008803?dgcid=rss_sd_all" id="paper-6">
+<span class="daily-paper-number">06</span>
+<div class="daily-paper-body">
+<div class="daily-paper-head"><div class="daily-paper-titles">
+<div class="daily-paper-title-zh"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0927025626008803?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">键级势：神经网络杂化扩展的效果尚待核实</a><a class="daily-permalink-link" href="#paper-6" title="复制本页定位">#</a></div>
+<div class="daily-paper-title-en"><a class="daily-title-link" href="https://www.sciencedirect.com/science/article/pii/S0927025626008803?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">Tersoff-NN: Hybrid machine-learned bond-order extension of the Tersoff potential</a><a class="daily-permalink-link" href="#paper-6" title="复制本页定位">#</a></div>
+</div></div>
+<div class="daily-paper-byline"><span class="daily-byline-source">ScienceDirect，2027-01-02</span></div>
+<div class="daily-paper-meta"><span class="daily-chip daily-chip-category daily-chip-priority-p3">🧲 物理/材料 · 其他</span><span aria-label="AI×科学交叉 0 / 10" class="daily-relevance is-cross" title="AI×科学交叉 0 / 10"><span class="daily-relevance-label">AI×科学交叉</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-cross" style="width:0.0%"></i></span><strong>0</strong></span><span aria-label="方向匹配 0 / 10" class="daily-relevance is-me" title="方向匹配 0 / 10"><span class="daily-relevance-label">方向匹配</span><span class="daily-relevance-track"><i class="daily-relevance-bar is-me" style="width:0.0%"></i></span><strong>0</strong></span></div>
+<p class="daily-paper-lede"><strong>💡 导读：</strong>这篇与团队机器学习势和分子动力学兴趣直接相关。标题思路是向解析键级势加入机器学习杂化键级项，但摘要缺失，训练数据、网络与验证体系均未知。未给精度、速度或跨体系测试数值，不能声称优于原势或其他机器学习势，更不能外推到磁性和铁电体系。它只适合作为“解析势加学习修正”的候选方法线索，而非可用势或精度基准。</p>
+<p class="daily-paper-abstract"><strong>📄 摘要（中文翻译）：</strong>原始条目未提供摘要，仅包含出版日期、期刊及卷号和作者等元数据。依据标题，可判断 Tersoff-NN 是一种对 Tersoff 势进行扩展的混合式方法，其核心涉及机器学习键序描述；其具体数学形式、训练数据、计算效率以及能量和力的预测精度需查阅原文。</p>
+<div class="daily-research-relation"><div class="daily-relation-head">🔗 与我们工作的关联与启发</div><p class="daily-relation-link"><strong>关联：</strong>与团队机器学习势、分子动力学及可迁移性兴趣直接相关，是最需要补全摘要跟踪的一篇。</p><p class="daily-relation-idea"><strong>启发：</strong>可借鉴保留解析键级骨架、引入学习项的混合建模思路；是否省数据或更易迁移待核实。</p></div>
+<details class="daily-abstract-en"><summary>📖 英文原文</summary><p class="daily-abstract-en-body">Publication date: 20 January 2027 Source: Computational Materials Science, Volume 278 Author(s): Yusuke Nishimura, Sho Kubota, Kotaro Takematsu, Kentaro Hirai, Takanobu Watanabe</p></details>
+<div class="daily-paper-actions"><a class="daily-news-link" href="https://www.sciencedirect.com/science/article/pii/S0927025626008803?dgcid=rss_sd_all" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a><div class="daily-inline-links"><a class="daily-inline-link" href="#paper-6">页内定位</a></div></div>
+</div>
+</li>
+</ol></section>
+</section>
+<nav aria-label="日报日期导航" class="daily-nav daily-nav-bottom"><a class="daily-nav-link daily-nav-prev" href="2027-01-01.html">← 前一天 · 2027-01-01</a><a class="daily-nav-home" href="../index.html#daily">📅 日报索引</a><span class="daily-nav-link daily-nav-disabled">后一天 →</span></nav>
+<div class="daily-page-nav" id="daily-enhancement-bottom-nav"><a class="daily-page-nav-link" href="2027-01-01.html">前一天 · 2027-01-01</a><span class="daily-page-nav-link daily-page-nav-disabled">后一天 · 暂无</span><a class="daily-page-nav-link" href="2027-01-02.html">最新一期 · 2027-01-02</a><a class="daily-page-nav-link" href="index.html">日报归档</a><a class="daily-page-nav-link" href="2027-01-02.xml">当日RSS</a><a class="daily-page-nav-link" href="../feed.xml">站点RSS</a><a class="daily-page-nav-link" href="../index.html">主页</a><a class="daily-page-nav-link" href="#summary">今日摘要</a><a class="daily-page-nav-link" href="#papers">今日文献</a></div><div class="daily-footer">
+          本页由文献追踪系统自动生成，仅保留 AI × 物理 / 化学 / 材料主线相关文献，并按专题重新整理，方便快速筛选与深度阅读。
+        </div>
+</article>
+<aside class="daily-toc">
+<div class="daily-toc-card">
+<div class="daily-toc-title">目录</div>
+<a href="#summary"><span>今日摘要</span><span>01</span></a>
+<a href="#core-focus"><span>🎯 核心关注</span><span>1</span></a>
+<a href="#papers"><span>今日文献</span><span>📚</span></a>
+<div class="daily-sidebar-block">
+<div class="daily-sidebar-title">专题分布</div>
+<div class="daily-sidebar-stats"><div class="daily-sidebar-fact"><span>文献总数</span><strong>6</strong></div><div class="daily-sidebar-fact"><span>含图深析</span><strong>0</strong></div><div class="daily-sidebar-fact"><span>期刊数</span><strong>4</strong></div></div>
+</div>
+<div class="daily-sidebar-block" id="daily-enhancement-outline"><div class="daily-sidebar-title">单页目录</div><div class="daily-outline-scroll"><div class="daily-outline-group"><a class="daily-outline-group-title" href="#papers">今日文献</a><div class="daily-outline-list"><a class="daily-outline-link" href="#paper-1">二氧化碳制甲酸：双原子协同结论暂不可核<span class="daily-outline-meta">01</span></a><a class="daily-outline-link" href="#paper-2">材料智能体：帕累托探索最需哪类奖励<span class="daily-outline-meta">02</span></a><a class="daily-outline-link" href="#paper-3">托卡马克控制：给大模型直接闭环能力立基准<span class="daily-outline-meta">03</span></a><a class="daily-outline-link" href="#paper-4">MXene吸波：电荷与离子化学共控起皱<span class="daily-outline-meta">04</span></a><a class="daily-outline-link" href="#paper-5">超表面雷达：双波形合成演示消除近距盲区<span class="daily-outline-meta">05</span></a><a class="daily-outline-link" href="#paper-6">键级势：神经网络杂化扩展的效果尚待核实<span class="daily-outline-meta">06</span></a></div></div></div></div><div class="daily-sidebar-block" id="daily-enhancement-sidebar-nav"><div class="daily-sidebar-title">日期跳转</div><div class="daily-page-nav" id="daily-sidebar-nav-inner"><a class="daily-page-nav-link" href="2027-01-01.html">前一天 · 2027-01-01</a><span class="daily-page-nav-link daily-page-nav-disabled">后一天 · 暂无</span><a class="daily-page-nav-link" href="2027-01-02.html">最新一期 · 2027-01-02</a><a class="daily-page-nav-link" href="index.html">日报归档</a><a class="daily-page-nav-link" href="2027-01-02.xml">当日RSS</a><a class="daily-page-nav-link" href="../feed.xml">站点RSS</a><a class="daily-page-nav-link" href="../index.html">主页</a><a class="daily-page-nav-link" href="#summary">今日摘要</a><a class="daily-page-nav-link" href="#papers">今日文献</a></div></div><div class="daily-sidebar-block">
+<div class="daily-sidebar-title">阅读建议</div>
+<ul class="insight-note-list">
+<li class="insight-note-item">含「📊 含图深析」徽标的条目可点开看信息图、中文要素与深度分析。</li>
+<li class="insight-note-item">明显偏离主线的医学、教育等内容已自动剔除。</li>
+<li class="insight-note-item">若需回看历史日报，可从日报索引页按日期倒序进入。</li>
+</ul>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<script>
+    const THEME_KEY = 'literature_theme';
+
+    function initTheme() {
+      const theme = localStorage.getItem(THEME_KEY) || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      updateThemeButton();
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
+      localStorage.setItem(THEME_KEY, next);
+      document.documentElement.setAttribute('data-theme', next);
+      updateThemeButton();
+    }
+
+    function updateThemeButton() {
+      const btn = document.getElementById('themeToggle');
+      const theme = document.documentElement.getAttribute('data-theme') || 'light';
+      if (btn) btn.textContent = theme === 'light' ? '🌙' : '☀️';
+    }
+
+    initTheme();
+  </script>
+</body>
+</html>
